@@ -5285,10 +5285,21 @@
       LUMORA10: { code: 'LUMORA10', type: 'percent', value: 10, min: 0, label: 'Giảm 10% toàn bộ giá trị đơn hàng' },
       NOEL2026: { code: 'NOEL2026', type: 'fixed', value: 20000, min: 100000, label: 'Giảm 20.000đ cho đơn từ 100.000đ' },
       FREESHIP: { code: 'FREESHIP', type: 'ship', value: 30000, min: 0, label: 'Miễn phí vận chuyển toàn quốc' },
-      LUMORA15K: { code: 'LUMORA15K', type: 'fixed', value: 15000, min: 80000, label: 'Giảm 15.000đ cho đơn từ 80.000đ', missionOnly: true },
-      LOVE12: { code: 'LOVE12', type: 'percent', value: 12, min: 50000, label: 'Giảm 12% cho đơn từ 50.000đ', missionOnly: true },
-      THANKS30K: { code: 'THANKS30K', type: 'fixed', value: 30000, min: 150000, label: 'Giảm 30.000đ cho đơn từ 150.000đ', missionOnly: true },
-      VIP50K: { code: 'VIP50K', type: 'fixed', value: 50000, min: 250000, label: 'Giảm 50.000đ cho đơn từ 250.000đ', missionOnly: true }
+      NOEL20: {
+        code: 'NOEL20', type: 'percent', value: 20, min: 0,
+        validFrom: '2026-12-24T00:00:00+07:00', validTo: '2026-12-25T23:59:59+07:00',
+        label: 'Giảm 20% — Chỉ áp dụng trong 2 ngày 24 & 25/12/2026'
+      },
+      NOEL50: {
+        code: 'NOEL50', type: 'percent', value: 50, min: 150000, maxSlots: 10,
+        countdownFrom: '2026-12-23T18:00:00+07:00',
+        validFrom: '2026-12-24T00:00:00+07:00', validTo: '2026-12-24T23:59:59+07:00',
+        label: 'Giảm 50% (Đơn từ 150K) — 10 suất duy nhất đêm 24/12 (từ 00:00)'
+      },
+      DAILY20K: { code: 'DAILY20K', type: 'fixed', value: 20000, min: 200000, label: 'Giảm 20.000đ cho đơn từ 200.000đ (Nhiệm vụ ngày)', missionOnly: true },
+      WEEK100K: { code: 'WEEK100K', type: 'fixed', value: 100000, min: 250000, label: 'Giảm 100.000đ cho đơn từ 250.000đ (Nhiệm vụ tuần)', missionOnly: true },
+      MONTH50: { code: 'MONTH50', type: 'percent', value: 50, min: 0, label: 'Giảm 50% cho đơn từ 0đ (Nhiệm vụ tháng)', missionOnly: true },
+      MONTH30: { code: 'MONTH30', type: 'percent', value: 30, min: 0, maxSubtotal: 100000, label: 'Giảm 30% cho đơn từ 100.000đ trở xuống (Nhiệm vụ tháng)', missionOnly: true }
     };
 
     const PRODUCT_CATEGORIES = [
@@ -6480,58 +6491,129 @@
       return null;
     }
 
+    function parseOrderDateObj(dateStr) {
+      if (!dateStr) return null;
+      const m = String(dateStr).match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+      if (!m) return null;
+      return new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]));
+    }
+
+    function getVoucherRemainingSlots(v) {
+      if (!v || !v.maxSlots) return null;
+      const usedMap = (state.voucherUsedCounts && typeof state.voucherUsedCounts === 'object') ? state.voucherUsedCounts : {};
+      const used = Number(usedMap[v.code] || 0);
+      return Math.max(0, Number(v.maxSlots) - used);
+    }
+
+    function checkVoucherEligibility(v, subtotal) {
+      if (!v) return { ok: false, reason: 'Mã giảm giá không hợp lệ.' };
+      const now = Date.now();
+      if (v.validFrom) {
+        const startMs = new Date(v.validFrom).getTime();
+        if (!isNaN(startMs) && now < startMs) {
+          if (v.code === 'NOEL20') return { ok: false, reason: 'Mã NOEL20 chỉ áp dụng trong 2 ngày 24 & 25/12/2026 (chưa đến giờ mở).' };
+          if (v.code === 'NOEL50') return { ok: false, reason: 'Mã NOEL50 chỉ mở dùng từ 00:00 đêm 24/12/2026 (10 suất duy nhất).' };
+          return { ok: false, reason: `Mã ${v.code} chưa đến thời gian sử dụng.` };
+        }
+      }
+      if (v.validTo) {
+        const endMs = new Date(v.validTo).getTime();
+        if (!isNaN(endMs) && now > endMs) {
+          return { ok: false, reason: `Mã ${v.code} đã hết thời gian áp dụng.` };
+        }
+      }
+      if (v.maxSlots) {
+        const rem = getVoucherRemainingSlots(v);
+        if (rem <= 0) return { ok: false, reason: `Mã ${v.code} đã hết toàn bộ ${v.maxSlots} suất ưu đãi.` };
+      }
+      if (v.min && subtotal < v.min) {
+        return { ok: false, reason: `Mã ${v.code} áp dụng cho đơn từ ${fmt(v.min)}.` };
+      }
+      if (v.maxSubtotal && subtotal > v.maxSubtotal) {
+        return { ok: false, reason: `Mã ${v.code} chỉ áp dụng cho đơn từ ${fmt(v.maxSubtotal)} trở xuống.` };
+      }
+      return { ok: true, reason: '' };
+    }
+
     function getPromoMissions() {
-      const viewedCount = (state.viewedProducts || []).length;
-      const favCount = (state.favorites || []).length;
-      const orderCount = (state.orders || []).length;
-      const totalSpent = (state.orders || []).reduce((s, o) => s + (Number(o.finalTotal) || 0), 0);
+      const now = new Date();
+      const y = now.getFullYear(), mo = now.getMonth(), d = now.getDate();
+      const dayOfWeek = now.getDay();
+      const diffToMon = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
+      const weekStart = new Date(y, mo, d + diffToMon);
+      weekStart.setHours(0, 0, 0, 0);
+
+      let dailySpent = 0;
+      let weeklySpent = 0;
+      let monthlySpent = 0;
+      let monthlyOrders = 0;
+
+      (state.orders || []).forEach(o => {
+        const od = parseOrderDateObj(o.date);
+        const amt = Number(o.finalTotal) || 0;
+        if (!od) return;
+        if (od.getFullYear() === y && od.getMonth() === mo && od.getDate() === d) {
+          dailySpent += amt;
+        }
+        if (od >= weekStart) {
+          weeklySpent += amt;
+        }
+        if (od.getFullYear() === y && od.getMonth() === mo) {
+          monthlySpent += amt;
+          monthlyOrders += 1;
+        }
+      });
+
       const claimedSet = new Set(state.claimedPromoMissions || []);
 
       const defs = [
         {
-          id: 'pm_view2',
-          ico: '👀',
-          title: 'Khám phá 2 sản phẩm bất kỳ',
-          desc: 'Xem trang chi tiết của ít nhất 2 sản phẩm LUMORA.',
-          cur: Math.min(2, viewedCount),
-          target: 2,
-          rewardCode: 'LUMORA15K',
-          rewardText: 'Giảm 15.000đ (Đơn từ 80K)',
-          ctaNav: 'products'
-        },
-        {
-          id: 'pm_fav3',
-          ico: '❤️',
-          title: 'Thả tim 3 sản phẩm yêu thích',
-          desc: 'Bấm biểu tượng trái tim trên 3 sản phẩm bạn quan tâm.',
-          cur: Math.min(3, favCount),
-          target: 3,
-          rewardCode: 'LOVE12',
-          rewardText: 'Giảm 12% (Đơn từ 50K)',
-          ctaNav: 'products'
-        },
-        {
-          id: 'pm_order1',
-          ico: '📦',
-          title: 'Hoàn tất đặt 1 đơn hàng đầu tiên',
-          desc: 'Đặt thành công ít nhất 1 đơn hàng bất kỳ tại LUMORA.',
-          cur: Math.min(1, orderCount),
-          target: 1,
-          rewardCode: 'THANKS30K',
-          rewardText: 'Giảm 30.000đ (Đơn từ 150K)',
-          ctaNav: 'products'
-        },
-        {
-          id: 'pm_spend150',
-          ico: '👑',
-          title: 'Tích lũy mua sắm từ 150.000đ',
-          desc: 'Tổng giá trị các đơn hàng đã đặt đạt từ 150.000đ trở lên.',
-          cur: Math.min(150000, totalSpent),
-          target: 150000,
+          id: 'pm_daily_200k',
+          ico: '☀️',
+          period: 'Theo ngày',
+          title: 'Tích lũy mua sắm trong ngày đạt 200.000đ',
+          desc: 'Tổng giá trị đơn hàng đặt trong hôm nay đạt từ 200.000đ.',
+          cur: Math.min(200000, dailySpent),
+          target: 200000,
           isMoney: true,
-          rewardCode: 'VIP50K',
-          rewardText: 'Giảm 50.000đ (Đơn từ 250K)',
-          ctaNav: 'products'
+          rewardCode: 'DAILY20K',
+          rewardText: 'Giảm 20.000đ (Đơn từ 200K)'
+        },
+        {
+          id: 'pm_week_1m',
+          ico: '📅',
+          period: 'Theo tuần',
+          title: 'Tích lũy mua sắm trong tuần đạt 1.000.000đ',
+          desc: 'Tổng giá trị đơn hàng đặt trong tuần này đạt từ 1.000.000đ.',
+          cur: Math.min(1000000, weeklySpent),
+          target: 1000000,
+          isMoney: true,
+          rewardCode: 'WEEK100K',
+          rewardText: 'Giảm 100.000đ (Đơn từ 250K)'
+        },
+        {
+          id: 'pm_month_2m',
+          ico: '👑',
+          period: 'Theo tháng',
+          title: 'Tích lũy mua sắm trong tháng đạt 2.000.000đ',
+          desc: 'Tổng giá trị đơn hàng đặt trong tháng này đạt từ 2.000.000đ.',
+          cur: Math.min(2000000, monthlySpent),
+          target: 2000000,
+          isMoney: true,
+          rewardCode: 'MONTH50',
+          rewardText: 'Giảm 50% (Đơn từ 0đ)'
+        },
+        {
+          id: 'pm_month_10ord',
+          ico: '🛍️',
+          period: 'Theo tháng',
+          title: 'Tích lũy 10 đơn hàng bất kỳ trong tháng',
+          desc: 'Hoàn tất đặt từ 10 đơn hàng bất kỳ trong tháng này.',
+          cur: Math.min(10, monthlyOrders),
+          target: 10,
+          isMoney: false,
+          rewardCode: 'MONTH30',
+          rewardText: 'Giảm 30% (Đơn ≤ 100K)'
         }
       ];
 
@@ -6577,10 +6659,9 @@
 
       if (state.couponCode) {
         const found = resolveCouponByCode(state.couponCode);
-        if (!found) {
-          couponMsg = `Mã "${state.couponCode}" không hợp lệ.`;
-        } else if (subtotal < (found.min || 0)) {
-          couponMsg = `Mã ${found.code} áp dụng cho đơn từ ${fmt(found.min)}.`;
+        const check = checkVoucherEligibility(found, subtotal);
+        if (!check.ok) {
+          couponMsg = check.reason;
         } else {
           coupon = found;
           if (found.type === 'percent') discount = Math.round(subtotal * (found.value / 100));
@@ -6620,7 +6701,8 @@
           <div style="font-size:11.5px;font-weight:800;color:var(--text-strong);margin-bottom:4px;">Kho mã đã lưu & đang sở hữu (${owned.length})</div>
           ${owned.length ? owned.map(v => {
             const isApplied = curCode === v.code;
-            const eligible = t.subtotal >= (v.min || 0);
+            const eligCheck = checkVoucherEligibility(v, t.subtotal);
+            const eligible = eligCheck.ok;
             return `<div class="coupon-owned-item">
               <div style="min-width:0;">
                 <div style="font-size:12.5px;font-weight:800;color:var(--fhs-red);">${esc(v.code)} <span class="tag tag-amber" style="font-size:9.5px;padding:1px 6px;">${esc(v.sourceLabel)}</span></div>
@@ -7644,6 +7726,7 @@
 
     function renderPromoHubSection() {
       const savedSet = new Set((state.savedVouchers || []).map(x => String(x).toUpperCase()));
+      const specialVouchers = [COUPONS.NOEL20, COUPONS.NOEL50];
       const quickVouchers = [COUPONS.LUMORA10, COUPONS.NOEL2026, COUPONS.FREESHIP];
       const missions = getPromoMissions();
 
@@ -7655,6 +7738,45 @@
             <div style="font-size:13px;color:#F1F5F9;">Toàn bộ mã đã lưu hoặc nhận từ nhiệm vụ sẽ tự động xuất hiện trong <strong>Tài khoản → Mã giảm giá</strong> và <strong>Giỏ hàng</strong>.</div>
           </div>
           <button type="button" class="btn btn-gold btn-sm" data-nav="account" data-tab="vouchers">🎟️ Xem kho mã của tôi (${getOwnedVouchers().length})</button>
+        </div>
+
+        <div class="fhs-block" style="margin-top:0;margin-bottom:16px;border:1.5px solid #FDBA74;background:linear-gradient(180deg,#FFFDF7 0%,#FFFFFF 100%);">
+          <div class="fhs-block-head" style="margin-bottom:12px;">
+            <h2 class="fhs-block-title">🎄 Voucher Săn Giờ Vàng Giáng Sinh (Lưu trước • Dùng đúng giờ)</h2>
+            <span class="tag tag-red">⏳ Đếm ngược mở khóa</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px;">
+            ${specialVouchers.map(v => {
+              const isSaved = savedSet.has(v.code);
+              const isNoel50 = v.code === 'NOEL50';
+              const remSlots = isNoel50 ? getVoucherRemainingSlots(v) : null;
+              const cdId = isNoel50 ? 'vchCdNoel50' : 'vchCdNoel20';
+              const checkNow = checkVoucherEligibility(v, 200000);
+              return `<div class="voucher-card" style="border-width:2px;border-color:${isNoel50 ? '#DC2626' : '#F59E0B'};">
+                <div class="voucher-stub" style="width:94px;background:${isNoel50 ? 'linear-gradient(145deg,#991B1B,#DC2626)' : 'linear-gradient(145deg,#D97706,#EA580C)'};">
+                  <span style="font-size:22px;">${isNoel50 ? '⚡' : '🎄'}</span>
+                  <strong style="font-size:13px;margin-top:2px;">-${v.value}%</strong>
+                  <span style="font-size:10px;opacity:0.92;">${esc(v.code)}</span>
+                </div>
+                <div class="voucher-body" style="flex-direction:column;align-items:stretch;gap:8px;">
+                  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+                    <div>
+                      <div style="font-size:14px;font-weight:800;color:var(--text-strong);">${esc(v.code)} ${isNoel50 ? `<span class="tag tag-red" style="font-size:10px;padding:2px 7px;">Còn ${remSlots}/10 suất</span>` : '<span class="tag tag-amber" style="font-size:10px;padding:2px 7px;">24–25/12</span>'}</div>
+                      <div style="font-size:12px;color:var(--muted);margin-top:3px;">${esc(v.label)}</div>
+                    </div>
+                  </div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-top:6px;border-top:1px dashed #EFE7DC;">
+                    <span id="${cdId}" style="font-size:11.5px;font-weight:800;color:${isNoel50 ? '#B91C1C' : '#B45309'};">⏳ Đang tính giờ...</span>
+                    ${isSaved
+                      ? (checkNow.ok
+                        ? `<button type="button" class="btn btn-red btn-sm" data-action="use-promo-code" data-code="${esc(v.code)}">Dùng ngay</button>`
+                        : `<button type="button" class="btn btn-outline btn-sm" disabled title="Đã lưu — chưa đến thời gian sử dụng">✓ Đã lưu (Chưa mở)</button>`)
+                      : `<button type="button" class="btn btn-red btn-sm" data-action="apply-voucher-home" data-code="${esc(v.code)}">Lưu mã trước</button>`}
+                  </div>
+                </div>
+              </div>`;
+            }).join('')}
+          </div>
         </div>
 
         <div class="fhs-block" style="margin-top:0;margin-bottom:16px;">
@@ -7682,15 +7804,16 @@
 
         <div class="fhs-block" style="margin-top:0;margin-bottom:16px;">
           <div class="fhs-block-head" style="margin-bottom:12px;">
-            <h2 class="fhs-block-title">🎯 Nhiệm vụ săn mã giảm giá độc quyền</h2>
-            <span class="tag tag-amber">Hoàn thành → Nhận mã ngay</span>
+            <h2 class="fhs-block-title">🎯 Nhiệm vụ tích lũy nhận voucher</h2>
+            <span class="tag tag-amber">Ngày • Tuần • Tháng</span>
           </div>
           <div class="promo-mission-grid">
             ${missions.map(m => {
-              const progText = m.isMoney ? `${fmt(m.cur)} / ${fmt(m.target)}` : `${m.cur} / ${m.target}`;
+              const progText = m.isMoney ? `${fmt(m.cur)} / ${fmt(m.target)}` : `${m.cur} / ${m.target} đơn`;
               return `<div class="promo-mission-card ${m.claimed ? 'is-claimed' : (m.completed ? 'is-ready' : '')}">
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
                   <div>
+                    <span class="tag tag-blue" style="font-size:10px;padding:1px 8px;margin-bottom:4px;">${esc(m.period)}</span>
                     <div style="font-size:14px;font-weight:800;color:var(--text-strong);">${m.ico} ${esc(m.title)}</div>
                     <div style="font-size:12px;color:var(--muted);margin-top:2px;">${esc(m.desc)}</div>
                   </div>
@@ -7708,7 +7831,7 @@
                     ? `<button type="button" class="btn btn-outline btn-sm" data-action="use-promo-code" data-code="${esc(m.rewardCode)}">✓ Đã nhận • Dùng mã ${esc(m.rewardCode)}</button>`
                     : (m.completed
                       ? `<button type="button" class="btn btn-red btn-sm" data-action="claim-promo-mission" data-mid="${esc(m.id)}">🎁 Nhận mã ngay</button>`
-                      : `<button type="button" class="btn btn-outline btn-sm" data-nav="products" data-reset-filter="1">Đi thực hiện →</button>`)}
+                      : `<button type="button" class="btn btn-outline btn-sm" data-nav="products" data-reset-filter="1">Mua sắm ngay →</button>`)}
                 </div>
               </div>`;
             }).join('')}
@@ -9201,20 +9324,52 @@
     /* ============================================================
        11. COUNTDOWN & SNOW CANVAS
        ============================================================ */
-    function updateCountdown() {
-      const box = document.getElementById('cdBoxes');
-      if (!box) return;
-      const target = new Date('2026-12-25T00:00:00+07:00').getTime();
-      const diff = Math.max(0, target - Date.now());
+    function fmtCdStr(ms) {
+      const diff = Math.max(0, ms);
       const d = Math.floor(diff / 86400000);
       const h = Math.floor((diff % 86400000) / 3600000);
       const m = Math.floor((diff % 3600000) / 60000);
       const s = Math.floor((diff % 60000) / 1000);
-      box.innerHTML = `
-        <span class="cd-box">${String(d).padStart(2, '0')}d</span><span class="cd-sep">:</span>
-        <span class="cd-box">${String(h).padStart(2, '0')}</span><span class="cd-sep">:</span>
-        <span class="cd-box">${String(m).padStart(2, '0')}</span><span class="cd-sep">:</span>
-        <span class="cd-box">${String(s).padStart(2, '0')}</span>`;
+      const p = x => String(x).padStart(2, '0');
+      return d > 0 ? `${d} ngày ${p(h)}:${p(m)}:${p(s)}` : `${p(h)}:${p(m)}:${p(s)}`;
+    }
+
+    function updateCountdown() {
+      const now = Date.now();
+      const box = document.getElementById('cdBoxes');
+      if (box) {
+        const target = new Date('2026-12-25T00:00:00+07:00').getTime();
+        const diff = Math.max(0, target - now);
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
+        box.innerHTML = `
+          <span class="cd-box">${String(d).padStart(2, '0')}d</span><span class="cd-sep">:</span>
+          <span class="cd-box">${String(h).padStart(2, '0')}</span><span class="cd-sep">:</span>
+          <span class="cd-box">${String(m).padStart(2, '0')}</span><span class="cd-sep">:</span>
+          <span class="cd-box">${String(s).padStart(2, '0')}</span>`;
+      }
+
+      const cd20 = document.getElementById('vchCdNoel20');
+      if (cd20) {
+        const s20 = new Date('2026-12-24T00:00:00+07:00').getTime();
+        const e20 = new Date('2026-12-25T23:59:59+07:00').getTime();
+        if (now < s20) cd20.textContent = `⏳ Mở dùng sau: ${fmtCdStr(s20 - now)}`;
+        else if (now <= e20) cd20.textContent = `🔥 Đang mở! Kết thúc sau: ${fmtCdStr(e20 - now)}`;
+        else cd20.textContent = '⏹ Đã kết thúc chương trình';
+      }
+
+      const cd50 = document.getElementById('vchCdNoel50');
+      if (cd50) {
+        const cdStart50 = new Date('2026-12-23T18:00:00+07:00').getTime();
+        const s50 = new Date('2026-12-24T00:00:00+07:00').getTime();
+        const e50 = new Date('2026-12-24T23:59:59+07:00').getTime();
+        if (now < cdStart50) cd50.textContent = `⏳ Bắt đầu đếm ngược từ 18:00 tối 23/12 (${fmtCdStr(s50 - now)} tới 00:00 đêm 24)`;
+        else if (now < s50) cd50.textContent = `⚡ Sắp mở lúc 00:00 đêm 24/12: ${fmtCdStr(s50 - now)}`;
+        else if (now <= e50) cd50.textContent = `🔥 ĐANG MỞ! Còn lại: ${fmtCdStr(e50 - now)}`;
+        else cd50.textContent = '⏹ Đã kết thúc đêm 24/12';
+      }
     }
     setInterval(updateCountdown, 1000);
 
@@ -9589,9 +9744,15 @@
         const code = (actEl.getAttribute('data-code') || '').trim().toUpperCase();
         if (code) {
           if (!state.savedVouchers.includes(code)) state.savedVouchers.push(code);
-          state.couponCode = code;
+          const vObj = resolveCouponByCode(code);
+          const chk = checkVoucherEligibility(vObj, calcTotals().subtotal);
+          if (chk.ok) {
+            state.couponCode = code;
+            toast(`Đã lưu & chọn mã ${code} vào kho mã giảm giá của bạn!`);
+          } else {
+            toast(`✓ Đã lưu mã ${code}! Mã sẽ tự mở dùng khi đạt đúng thời gian & điều kiện.`);
+          }
           persist();
-          toast(`Đã lưu mã ${code} vào kho mã giảm giá của bạn!`);
           if (currentRoute.page === 'home' || (currentRoute.page === 'products' && prodFilter.tag === 'promo')) {
             navigate(currentRoute.page, Object.assign({}, currentRoute.opts, { scrollMode: 'preserve' }));
           }
