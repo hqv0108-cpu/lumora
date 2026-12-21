@@ -4675,6 +4675,80 @@
       background: #FFF5F5;
       color: var(--fhs-red);
     }
+
+    /* ============================================================
+       FULL LOGO BANNER & HARMONIOUS CHAMPAGNE-NOEL HEADER PALETTE
+       ============================================================ */
+    .header-main {
+      background: linear-gradient(90deg, #F8EED8 0%, #FDF9F0 42%, #FAF2E1 100%);
+      border-bottom: 1.5px solid #E8D5B0;
+    }
+    .header-main .search-box {
+      background: #FFFFFF;
+      border: 1.5px solid #E3CFA8;
+      box-shadow: 0 3px 12px rgba(154, 114, 52, 0.08);
+    }
+    .header-main .search-box:focus-within {
+      border-color: #C92127;
+      box-shadow: 0 0 0 4px rgba(201, 33, 39, 0.12);
+    }
+    .header-main .fhs-icon-btn {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid #E6D4B2;
+      color: #4A3728;
+    }
+    .header-main .fhs-icon-btn:hover {
+      background: #FFF1F2;
+      border-color: #F2B5BC;
+      color: #C92127;
+    }
+    .brand.brand-full-logo {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .brand-logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1.5px solid #E5C890;
+      background: #F4E4C1;
+      box-shadow: 0 4px 14px rgba(164, 120, 48, 0.16);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .brand.brand-full-logo:hover .brand-logo-wrap {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(201, 33, 39, 0.18);
+    }
+    .brand-logo-img {
+      height: 58px;
+      width: auto;
+      max-width: 230px;
+      object-fit: contain;
+      display: block;
+    }
+    .footer-logo-wrap {
+      border-radius: 12px;
+      border-color: #E8D5B0;
+      box-shadow: 0 3px 10px rgba(164, 120, 48, 0.12);
+    }
+    .footer-logo-img {
+      height: 48px;
+      max-width: 200px;
+    }
+    @media (max-width: 680px) {
+      .brand-logo-img {
+        height: 44px;
+        max-width: 175px;
+      }
+      .footer-logo-img {
+        height: 42px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -4733,11 +4807,9 @@
         <div class="header-candy-line"></div>
       </div>
       <div class="container header-main-inner">
-        <button type="button" class="brand" data-nav="home" aria-label="LUMORA Trang chủ">
-          <span class="brand-icon" id="headerLogoSlot"><img src="images/logo.webp" alt="Logo LUMORA" style="width:100%;height:100%;object-fit:cover;display:block;"></span>
-          <span class="brand-text-wrap">
-            <span class="brand-name">LUMORA</span>
-            <span class="brand-slogan">Thắp sáng tri thức • Sáng tạo</span>
+        <button type="button" class="brand brand-full-logo" data-nav="home" aria-label="LUMORA Trang chủ">
+          <span id="headerLogoSlot" class="brand-logo-wrap">
+            <img src="images/logo.webp" alt="LUMORA - Thắp sáng tri thức • Sáng tạo" class="brand-logo-img">
           </span>
         </button>
 
@@ -4913,12 +4985,11 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
-          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
-            <span class="brand-icon" id="footerLogoSlot"><img src="images/logo.webp" alt="Logo LUMORA" style="width:100%;height:100%;object-fit:cover;display:block;"></span>
-            <div>
-              <div style="font-family:var(--font-serif);font-size:20px;font-weight:800;color:var(--fhs-red);line-height:1;">LUMORA</div>
-              <div style="font-size:10.5px;color:var(--muted);font-weight:700;">CÔNG TY CỔ PHẦN VĂN PHÒNG PHẨM LUMORA</div>
-            </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-bottom:12px;">
+            <span id="footerLogoSlot" class="brand-logo-wrap footer-logo-wrap">
+              <img src="images/logo.webp" alt="LUMORA - Công ty Cổ phần Văn phòng phẩm LUMORA" class="brand-logo-img footer-logo-img">
+            </span>
+            <div style="font-size:11px;color:var(--muted);font-weight:700;letter-spacing:0.2px;">CÔNG TY CỔ PHẦN VĂN PHÒNG PHẨM LUMORA</div>
           </div>
           <div style="font-size:12.5px;color:#555;line-height:1.75;">
             <div class="">📍 123 Nguyễn Thái Học, Phường Quy Nhơn, Tỉnh Gia Lai</div>
