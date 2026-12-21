@@ -4213,6 +4213,233 @@
       .prod-buy-btn { height: 36px; font-size: 13px; padding: 0 8px; }
       .prod-cart-icon-btn { width: 36px; height: 36px; }
     }
+
+    /* ============================================================
+       UPGRADED PROFESSIONAL RECEIPT & POST-PURCHASE REVIEW
+       ============================================================ */
+    .rcp-wrap {
+      max-width: 880px;
+      margin: 18px auto 0;
+    }
+    .rcp-card {
+      background: #FFFFFF;
+      border-radius: 22px;
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 34px rgba(31, 27, 24, 0.08);
+      overflow: hidden;
+      position: relative;
+    }
+    .rcp-header {
+      background: linear-gradient(125deg, #0B1221 0%, #245742 52%, #C92127 100%);
+      color: #FFFFFF;
+      padding: 22px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      border-bottom: 3px solid #F3D37A;
+    }
+    .rcp-header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .rcp-logo-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: #FFFFFF;
+      border: 2px solid #F3D37A;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .rcp-body {
+      padding: 22px 24px 26px;
+    }
+    .rcp-stepper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 4px 0 20px;
+      position: relative;
+    }
+    .rcp-step {
+      background: #F8FAFC;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 12px 10px;
+      text-align: center;
+      color: #64748B;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.25s ease;
+    }
+    .rcp-step .rcp-step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #E2E8F0;
+      color: #475569;
+      font-size: 13px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .rcp-step.done {
+      background: #F0FDF4;
+      border-color: #86EFAC;
+      color: #166534;
+    }
+    .rcp-step.done .rcp-step-num {
+      background: #16A34A;
+      color: #FFFFFF;
+    }
+    .rcp-step.current {
+      background: #FEF2F2;
+      border-color: #F87171;
+      color: #B91C1C;
+      box-shadow: 0 4px 14px rgba(220, 38, 38, 0.14);
+    }
+    .rcp-step.current .rcp-step-num {
+      background: #DC2626;
+      color: #FFFFFF;
+    }
+    .rcp-info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .rcp-info-box {
+      background: #FAF8F5;
+      border: 1px solid #ECE5DA;
+      border-radius: 16px;
+      padding: 15px 16px;
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+    .rcp-info-box h4 {
+      margin: 0 0 8px;
+      font-size: 13.5px;
+      color: var(--text-strong);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .rcp-table-wrap {
+      margin-top: 18px;
+      border: 1px solid #ECE5DA;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .rcp-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    .rcp-table th {
+      background: #FAF6F0;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid #ECE5DA;
+    }
+    .rcp-table td {
+      padding: 12px 14px;
+      border-bottom: 1px dashed #ECE5DA;
+      vertical-align: middle;
+    }
+    .rcp-table tr:last-child td { border-bottom: 0; }
+    .rcp-summary {
+      margin-top: 16px;
+      background: #FFFDF9;
+      border: 1.5px solid #F3E4CA;
+      border-radius: 16px;
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .rcp-sum-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+    .rcp-sum-row.total {
+      padding-top: 9px;
+      margin-top: 4px;
+      border-top: 1.5px dashed #E5D4B8;
+      font-size: 16.5px;
+      font-weight: 900;
+      color: var(--text-strong);
+    }
+    .rcp-review-section {
+      margin-top: 22px;
+      background: linear-gradient(135deg, #FFFBEB 0%, #FFF7F7 100%);
+      border: 1.5px solid #FCD34D;
+      border-radius: 18px;
+      padding: 18px 20px;
+    }
+    .rcp-review-item {
+      background: #FFFFFF;
+      border: 1px solid #EFE7DC;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-top: 12px;
+    }
+    .rcp-star-row {
+      display: inline-flex;
+      gap: 4px;
+      margin: 6px 0 10px;
+    }
+    .rcp-star-btn {
+      border: 0;
+      background: transparent;
+      font-size: 24px;
+      line-height: 1;
+      padding: 2px 3px;
+      color: #D1D5DB;
+      transition: transform 0.14s, color 0.14s;
+    }
+    .rcp-star-btn.active { color: #F59E0B; }
+    .rcp-star-btn:hover { transform: scale(1.18); }
+    .rcp-sim-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px dashed #94A3B8;
+      background: #F8FAFC;
+      color: #475569;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      transition: all 0.18s;
+    }
+    .rcp-sim-btn:hover {
+      border-color: var(--pine);
+      background: #F0FDF4;
+      color: var(--pine);
+    }
+    @media (max-width: 680px) {
+      .rcp-stepper { grid-template-columns: repeat(2, 1fr); }
+      .rcp-info-grid { grid-template-columns: 1fr; }
+      .rcp-body { padding: 16px; }
+      .rcp-header { padding: 18px 16px; }
+    }
   </style>
 </head>
 <body>
@@ -7697,6 +7924,7 @@
       }
       const st = orderStatusInfo(o.status);
       const isPaid = ['paid', 'shipping', 'delivered'].includes(o.status);
+      const isDelivered = o.status === 'delivered';
       const isTransfer = o.payMethod === 'vietqr';
       const steps = isTransfer
         ? ['Đặt hàng', 'Xác nhận thanh toán', 'Giao hàng', 'Hoàn tất nhận hàng']
@@ -7704,72 +7932,165 @@
 
       function stepClass(idx) {
         const stepNum = idx + 1;
-        if (stepNum === 1) return 'done'; // Luôn hiện xanh ở mục Đặt hàng
+        if (stepNum === 1) return 'done';
         if (stepNum === 2) {
-          if (isTransfer) return isPaid ? 'done' : 'current'; // QR: đỏ khi chưa CK, xanh khi đã CK
-          return (o.status === 'shipping' || o.status === 'delivered') ? 'done' : 'current'; // COD: đang ở bước Xác nhận
+          if (isTransfer) return isPaid ? 'done' : 'current';
+          return (o.status === 'shipping' || o.status === 'delivered') ? 'done' : 'current';
         }
-        if (stepNum < st.step) return 'done';
-        if (stepNum === st.step) return 'current';
+        if (stepNum === 3) {
+          if (o.status === 'delivered') return 'done';
+          if (o.status === 'shipping') return 'current';
+          return '';
+        }
+        if (stepNum === 4) {
+          return o.status === 'delivered' ? 'done' : '';
+        }
         return '';
       }
 
-      return `<section class="section" style="max-width:860px;margin:16px auto 0;">
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding-bottom:12px;border-bottom:1px solid #EFEFEF;">
-            <div>
-              <div style="font-size:12px;color:var(--muted);font-weight:700;">PHIẾU XÁC NHẬN ĐƠN HÀNG LUMORA</div>
-              <h1 style="margin:2px 0 0;font-size:21px;">Đơn hàng #${esc(o.id)}</h1>
+      let nextStepLbl = '';
+      if (isTransfer && o.status === 'pending_transfer') nextStepLbl = 'Hoàn thành: Xác nhận thanh toán';
+      else if (!isTransfer && o.status === 'pending_cod') nextStepLbl = 'Hoàn thành: Xác nhận';
+      else if (o.status === 'paid') nextStepLbl = 'Hoàn thành: Giao hàng';
+      else if (o.status === 'shipping') nextStepLbl = 'Hoàn thành: Hoàn tất nhận hàng';
+
+      const itemsSubtotal = (o.items || []).reduce((s, it) => s + (Number(it.price) || 0) * (Number(it.qty) || 1), 0);
+      const shipFee = Number(o.shipFee != null ? o.shipFee : Math.max(0, (Number(o.finalTotal) || 0) - itemsSubtotal + (Number(o.discount) || 0) + (Number(o.auraUsed) || 0)));
+      if (!o.reviewedItems || typeof o.reviewedItems !== 'object') o.reviewedItems = {};
+
+      return `<section class="rcp-wrap">
+        <div class="rcp-card">
+          <div class="rcp-header">
+            <div class="rcp-header-left">
+              <span class="rcp-logo-box">${renderLumoraEmblem(38)}</span>
+              <div>
+                <div style="font-size:11px;font-weight:800;color:#FEF08A;letter-spacing:0.8px;">PHIẾU XÁC NHẬN ĐƠN HÀNG • LUMORA JSC</div>
+                <h1 style="margin:2px 0 0;font-size:22px;font-family:var(--font-serif);color:#FFFFFF;">Đơn hàng #${esc(o.id)}</h1>
+                <div style="font-size:12px;opacity:0.9;margin-top:2px;">Đặt lúc: ${esc(o.date)} • ${esc(o.payLabel)}</div>
+              </div>
             </div>
-            <span class="tag ${st.cls}" style="font-size:12.5px;padding:5px 12px;">${esc(st.label)}</span>
+            <span class="tag ${st.cls}" style="font-size:12.5px;padding:6px 14px;font-weight:800;">${esc(st.label)}</span>
           </div>
 
-          <div class="track-steps">${steps.map((s, i) => {
-            const cls = stepClass(i);
-            return `<div class="track-step ${cls}">${cls === 'done' ? '✓ ' : ''}${s}</div>`;
-          }).join('')}</div>
-
-          ${isPaid ? `<div class="paid-banner">
-            <strong>✅ Đã xác nhận thanh toán thành công!</strong>
-            <div style="font-size:12.5px;margin-top:4px;">LUMORA đang đóng gói đơn hàng #${esc(o.id)} để bàn giao cho đơn vị vận chuyển.${o.paidAt ? ` (Thời gian xác nhận: ${esc(o.paidAt)})` : ''}</div>
-          </div>` : ''}
-
-          ${isTransfer && o.status === 'pending_transfer' ? `<div class="pay-detail-panel" style="margin-bottom:14px;">
-            ${renderTransferCard(SHOP_BANK, o.finalTotal, o.memo || makeTransferMemo(o.id))}
-            <div style="margin-top:10px;display:flex;justify-content:flex-end;">
-              <button type="button" class="btn btn-outline btn-sm" data-action="check-payment-now" data-id="${esc(o.id)}">🔄 Kiểm tra ngay</button>
+          <div class="rcp-body">
+            <div class="rcp-stepper">
+              ${steps.map((s, i) => {
+                const cls = stepClass(i);
+                return `<div class="rcp-step ${cls}">
+                  <span class="rcp-step-num">${cls === 'done' ? '✓' : (i + 1)}</span>
+                  <span>${s}</span>
+                </div>`;
+              }).join('')}
             </div>
-          </div>` : ''}
 
-          <div class="row-2" style="margin-top:12px;">
-            <div style="background:#FAFAFA;border:1px solid #EFEFEF;border-radius:10px;padding:12px;font-size:13px;">
-              <strong style="display:block;margin-bottom:6px;">📍 Thông tin giao hàng</strong>
-              <div><strong>${esc(o.customer.name)}</strong> — ${esc(o.customer.phone)}</div>
-              <div style="color:var(--muted);margin-top:3px;">${esc(o.customer.address)}</div>
-              ${o.customer.note ? `<div style="color:var(--muted);margin-top:3px;">Ghi chú: ${esc(o.customer.note)}</div>` : ''}
+            ${isDelivered ? `<div class="paid-banner" style="background:#ECFDF5;border-color:#34D399;">
+              <strong>🎉 Giao hàng thành công!</strong>
+              <div style="font-size:12.5px;margin-top:3px;">Cảm ơn bạn đã mua sắm tại <strong>LUMORA</strong>. Hãy để lại đánh giá sao và nhận xét cho từng sản phẩm bên dưới nhé!</div>
+            </div>` : (isPaid ? `<div class="paid-banner">
+              <strong>✅ Đã xác nhận thanh toán thành công!</strong>
+              <div style="font-size:12.5px;margin-top:3px;">LUMORA đang đóng gói đơn hàng #${esc(o.id)} để bàn giao cho đơn vị vận chuyển.${o.paidAt ? ` (Xác nhận lúc: ${esc(o.paidAt)})` : ''}</div>
+            </div>` : '')}
+
+            ${isTransfer && o.status === 'pending_transfer' ? `<div class="pay-detail-panel" style="margin-bottom:14px;">
+              ${renderTransferCard(SHOP_BANK, o.finalTotal, o.memo || makeTransferMemo(o.id))}
+              <div style="margin-top:10px;display:flex;justify-content:flex-end;">
+                <button type="button" class="btn btn-outline btn-sm" data-action="check-payment-now" data-id="${esc(o.id)}">🔄 Kiểm tra ngay</button>
+              </div>
+            </div>` : ''}
+
+            <div class="rcp-info-grid">
+              <div class="rcp-info-box">
+                <h4>📍 Thông tin người nhận</h4>
+                <div><strong>${esc(o.customer.name)}</strong> • ${esc(o.customer.phone)}</div>
+                <div style="color:var(--muted);margin-top:2px;">${esc(o.customer.address)}</div>
+                ${o.customer.note ? `<div style="color:var(--muted);margin-top:4px;font-size:12.5px;"><em>Ghi chú: ${esc(o.customer.note)}</em></div>` : ''}
+              </div>
+              <div class="rcp-info-box">
+                <h4>🧾 Thông tin thanh toán</h4>
+                <div>Phương thức: <strong>${esc(o.payLabel)}</strong></div>
+                <div>Mã đơn hàng: <strong>#${esc(o.id)}</strong></div>
+                ${o.couponCode ? `<div>Mã giảm giá: <strong style="color:var(--pine);">${esc(o.couponCode)}</strong></div>` : ''}
+                ${o.auraUsed ? `<div>Dùng Năng lượng Aura: <strong style="color:#B45309;">-${fmt(o.auraUsed)}</strong></div>` : ''}
+              </div>
             </div>
-            <div style="background:#FAFAFA;border:1px solid #EFEFEF;border-radius:10px;padding:12px;font-size:13px;">
-              <strong style="display:block;margin-bottom:6px;">🧾 Chi tiết thanh toán</strong>
-              <div>Ngày đặt: <strong>${esc(o.date)}</strong></div>
-              <div>Phương thức: <strong>${esc(o.payLabel)}</strong></div>
-              ${o.couponCode ? `<div>Mã giảm giá: <strong>${esc(o.couponCode)}</strong></div>` : ''}
-              ${o.auraUsed ? `<div>Đã dùng Aura: <strong>-${fmt(o.auraUsed)}</strong></div>` : ''}
-              <div style="margin-top:4px;font-size:15px;">Tổng thanh toán: <strong style="color:var(--fhs-red);">${fmt(o.finalTotal)}</strong></div>
+
+            <div class="rcp-table-wrap">
+              <table class="rcp-table">
+                <thead>
+                  <tr>
+                    <th>Sản phẩm</th>
+                    <th style="text-align:center;">SL</th>
+                    <th style="text-align:right;">Đơn giá</th>
+                    <th style="text-align:right;">Thành tiền</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${(o.items || []).map(it => `<tr>
+                    <td>
+                      <strong style="color:var(--text-strong);">${esc(it.name)}</strong>
+                      ${it.variantLabel ? `<div style="font-size:11.5px;color:var(--muted);">Phân loại: ${esc(it.variantLabel)}</div>` : ''}
+                    </td>
+                    <td style="text-align:center;font-weight:700;">${it.qty}</td>
+                    <td style="text-align:right;">${fmt(it.price)}</td>
+                    <td style="text-align:right;font-weight:800;color:var(--text-strong);">${fmt(Number(it.price) * Number(it.qty))}</td>
+                  </tr>`).join('')}
+                </tbody>
+              </table>
             </div>
-          </div>
 
-          <div style="margin-top:14px;">
-            <strong style="font-size:13.5px;display:block;margin-bottom:8px;">Danh sách sản phẩm (${o.items.length})</strong>
-            ${o.items.map(it => `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #EAEAEA;font-size:13px;">
-              <span>${esc(it.name)} × <strong>${it.qty}</strong></span>
-              <strong>${fmt(it.price * it.qty)}</strong>
-            </div>`).join('')}
-          </div>
+            <div class="rcp-summary">
+              <div class="rcp-sum-row"><span>Tạm tính hàng hóa</span><strong>${fmt(itemsSubtotal)}</strong></div>
+              ${Number(o.discount) > 0 ? `<div class="rcp-sum-row" style="color:var(--pine);"><span>Giảm giá voucher</span><strong>-${fmt(o.discount)}</strong></div>` : ''}
+              ${Number(o.auraUsed) > 0 ? `<div class="rcp-sum-row" style="color:#B45309;"><span>✨ Trừ Năng lượng Aura</span><strong>-${fmt(o.auraUsed)}</strong></div>` : ''}
+              <div class="rcp-sum-row"><span>Phí vận chuyển</span><strong>${shipFee === 0 ? '<span style="color:var(--pine);">Miễn phí</span>' : fmt(shipFee)}</strong></div>
+              <div class="rcp-sum-row total"><span>Tổng thanh toán</span><span style="color:var(--fhs-red);font-size:20px;">${fmt(o.finalTotal)}</span></div>
+            </div>
 
-          <div class="no-print" style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-red" data-nav="products" data-reset-filter="1">Tiếp tục mua sắm</button>
-            <button type="button" class="btn btn-outline" data-nav="account" data-tab="orders">📦 Xem tất cả đơn hàng</button>
-            <button type="button" class="btn btn-outline" data-action="print-page">🖨️ In phiếu đơn</button>
+            ${isDelivered ? `<div class="rcp-review-section no-print">
+              <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+                <div>
+                  <h3 style="margin:0;font-size:16px;color:var(--text-strong);">⭐ Đánh giá sản phẩm đã mua</h3>
+                  <div style="font-size:12.5px;color:var(--muted);margin-top:2px;">Đánh giá của bạn sẽ được lưu trực tiếp vào trang sản phẩm thực tế.</div>
+                </div>
+              </div>
+              ${(o.items || []).map(it => {
+                const pid = it.id;
+                const savedRev = pid && o.reviewedItems[pid];
+                if (savedRev) {
+                  return `<div class="rcp-review-item" style="background:#F0FDF4;border-color:#86EFAC;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+                      <strong>${esc(it.name)}</strong>
+                      <span class="tag tag-green">✓ Đã lưu đánh giá (${'★'.repeat(savedRev.rating)})</span>
+                    </div>
+                    <div style="font-size:12.5px;color:#166534;margin-top:5px;">"${esc(savedRev.text)}"</div>
+                  </div>`;
+                }
+                return `<form class="rcp-review-item rcp-order-review-form" data-oid="${esc(o.id)}" data-pid="${esc(pid)}">
+                  <div style="font-weight:800;font-size:13.5px;color:var(--text-strong);">${esc(it.name)}</div>
+                  <input type="hidden" name="rating" value="5" />
+                  <div class="rcp-star-row" role="group" aria-label="Chọn số sao">
+                    ${[1, 2, 3, 4, 5].map(n => `<button type="button" class="rcp-star-btn active" data-action="rcp-pick-star" data-star="${n}" aria-label="${n} sao">★</button>`).join('')}
+                  </div>
+                  <div class="field" style="margin-bottom:8px;">
+                    <textarea name="text" rows="2" placeholder="Chia sẻ cảm nhận về chất lượng sản phẩm để giúp các bạn mua sau nhé..."></textarea>
+                  </div>
+                  <div style="display:flex;justify-content:flex-end;">
+                    <button type="submit" class="btn btn-red btn-sm">Gửi đánh giá & Lưu vào sản phẩm</button>
+                  </div>
+                </form>`;
+              }).join('')}
+            </div>` : ''}
+
+            <div class="no-print" style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;">
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-red" data-nav="products" data-reset-filter="1">Tiếp tục mua sắm</button>
+                <button type="button" class="btn btn-outline" data-nav="account" data-tab="orders">📦 Đơn hàng của tôi</button>
+                <button type="button" class="btn btn-outline" data-action="print-page">🖨️ In phiếu đơn</button>
+              </div>
+              ${nextStepLbl ? `<button type="button" class="rcp-sim-btn" data-action="sim-next-step" data-id="${esc(o.id)}" title="Nút giả lập test quy trình đơn hàng">
+                <span>✓</span> <span>Giả lập: ${nextStepLbl}</span>
+              </button>` : `<span class="tag tag-green">✓ Đã hoàn tất cả 4 bước</span>`}
+            </div>
           </div>
         </div>
       </section>`;
@@ -8830,6 +9151,38 @@
         openPolicyModal(actEl.getAttribute('data-policy'));
       } else if (act === 'check-payment-now') {
         checkAndSyncOrderPayment(actEl.getAttribute('data-id'), true);
+      } else if (act === 'sim-next-step') {
+        const oid = actEl.getAttribute('data-id');
+        const o = state.orders.find(x => x.id === oid);
+        if (!o) return;
+        const isTransfer = o.payMethod === 'vietqr';
+        if (isTransfer && o.status === 'pending_transfer') {
+          o.status = 'paid';
+          o.paidAt = nowStr();
+          stopPaymentPolling();
+          toast(`✅ [Giả lập] Đơn #${oid} đã chuyển sang: Đã thanh toán`);
+        } else if (!isTransfer && o.status === 'pending_cod') {
+          o.status = 'shipping';
+          toast(`🚚 [Giả lập] Đơn #${oid} đã chuyển sang: Giao hàng`);
+        } else if (o.status === 'paid') {
+          o.status = 'shipping';
+          toast(`🚚 [Giả lập] Đơn #${oid} đã chuyển sang: Giao hàng`);
+        } else if (o.status === 'shipping') {
+          o.status = 'delivered';
+          toast(`🎉 [Giả lập] Đơn #${oid} đã Hoàn tất nhận hàng! Bạn có thể đánh giá sản phẩm.`);
+        }
+        persist();
+        renderWithScroll(() => { document.getElementById('app').innerHTML = renderReceipt(oid); }, 'preserve');
+      } else if (act === 'rcp-pick-star') {
+        const starVal = Number(actEl.getAttribute('data-star')) || 5;
+        const form = actEl.closest('.rcp-order-review-form');
+        if (form) {
+          const inp = form.querySelector('input[name="rating"]');
+          if (inp) inp.value = String(starVal);
+          form.querySelectorAll('.rcp-star-btn').forEach(b => {
+            b.classList.toggle('active', Number(b.getAttribute('data-star')) <= starVal);
+          });
+        }
       } else if (act === 'toggle-fav') {
         const id = actEl.getAttribute('data-id');
         const idx = state.favorites.indexOf(id);
@@ -9322,6 +9675,30 @@
             <button type="button" class="btn btn-red btn-sm" data-nav="receipt" data-id="${esc(localOrder.id)}">Xem phiếu đơn</button>
           </div>` : ''}
         </div>`;
+      } else if (e.target.classList && e.target.classList.contains('rcp-order-review-form')) {
+        e.preventDefault();
+        const form = e.target;
+        const oid = form.getAttribute('data-oid') || '';
+        const pid = form.getAttribute('data-pid') || '';
+        const rating = Math.max(1, Math.min(5, Number((form.rating && form.rating.value) || 5)));
+        const text = String((form.text && form.text.value) || '').trim();
+        if (!text) {
+          toast('⚠️ Vui lòng nhập nhận xét trước khi gửi đánh giá!');
+          return;
+        }
+        const o = state.orders.find(x => x.id === oid);
+        const u = getCurrentUser();
+        const reviewerName = (u && u.name) || (o && o.customer && o.customer.name) || 'Khách hàng LUMORA';
+        const revObj = { user: reviewerName, rating, text, date: nowStr() };
+        if (!Array.isArray(state.reviewsByProduct[pid])) state.reviewsByProduct[pid] = [];
+        state.reviewsByProduct[pid].unshift(revObj);
+        if (o) {
+          if (!o.reviewedItems || typeof o.reviewedItems !== 'object') o.reviewedItems = {};
+          o.reviewedItems[pid] = revObj;
+        }
+        persist();
+        toast('⭐ Đã lưu đánh giá của bạn trực tiếp vào sản phẩm!');
+        renderWithScroll(() => { document.getElementById('app').innerHTML = renderReceipt(oid); }, 'preserve');
       } else if (e.target.id === 'reviewForm') {
         e.preventDefault();
         const pid = e.target.getAttribute('data-pid');
