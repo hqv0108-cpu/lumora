@@ -1049,7 +1049,7 @@
     }
 
     /* Category Grid */
-    .cat-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+    .cat-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
     .cat-card {
       background: #FAFAFA;
       border: 1px solid #EEEEEE;
@@ -1186,6 +1186,17 @@
       background: #FFF1F2;
       color: var(--fhs-red);
       box-shadow: 0 0 0 2px rgba(201, 33, 39, 0.15);
+    }
+    .variant-btn.out-of-stock {
+      opacity: 0.55;
+      background: #F3F4F6;
+      color: #9CA3AF;
+      border-style: dashed;
+      cursor: not-allowed;
+    }
+    .variant-btn.out-of-stock:hover {
+      border-color: #D1D5DB;
+      color: #9CA3AF;
     }
     .variant-dot {
       width: 13px;
@@ -4275,11 +4286,12 @@
           <div class="mega-menu">
             <div class="mega-grid">
               <div class="mega-col">
-                <h5>5 Danh mục sản phẩm</h5>
+                <h5>6 Danh mục sản phẩm</h5>
                 <button type="button" class="dd-item" data-nav="products" data-reset-filter="1">📚 Tất cả sản phẩm</button>
-                <button type="button" class="dd-item" data-nav="products" data-cat="Bút viết và dụng cụ ghi chép">🖊️ Bút viết và dụng cụ ghi chép</button>
+                <button type="button" class="dd-item" data-nav="products" data-cat="Bút và dụng cụ ghi chép">🖊️ Bút và dụng cụ ghi chép</button>
                 <button type="button" class="dd-item" data-nav="products" data-cat="Sổ, vở và giấy">📄 Sổ, vở và giấy</button>
                 <button type="button" class="dd-item" data-nav="products" data-cat="Dụng cụ học tập">📐 Dụng cụ học tập</button>
+                <button type="button" class="dd-item" data-nav="products" data-cat="Mỹ thuật sáng tạo">🎨 Mỹ thuật sáng tạo</button>
                 <button type="button" class="dd-item" data-nav="products" data-cat="Đồ trang trí và quà tặng">🎀 Đồ trang trí và quà tặng</button>
                 <button type="button" class="dd-item" data-nav="products" data-cat="Combo tiết kiệm">🎁 Combo tiết kiệm</button>
               </div>
@@ -4346,11 +4358,12 @@
           <div class="mega-menu">
             <div class="mega-grid">
               <div class="mega-col">
-                <h5>5 Danh mục</h5>
+                <h5>6 Danh mục</h5>
                 <button type="button" class="dd-item" data-nav="products" data-reset-filter="1">📚 Tất cả sản phẩm</button>
-                <button type="button" class="dd-item" data-nav="products" data-cat="Bút viết và dụng cụ ghi chép">🖊️ Bút viết và dụng cụ ghi chép</button>
+                <button type="button" class="dd-item" data-nav="products" data-cat="Bút và dụng cụ ghi chép">🖊️ Bút và dụng cụ ghi chép</button>
                 <button type="button" class="dd-item" data-nav="products" data-cat="Sổ, vở và giấy">📄 Sổ, vở và giấy</button>
                 <button type="button" class="dd-item" data-nav="products" data-cat="Dụng cụ học tập">📐 Dụng cụ học tập</button>
+                <button type="button" class="dd-item" data-nav="products" data-cat="Mỹ thuật sáng tạo">🎨 Mỹ thuật sáng tạo</button>
                 <button type="button" class="dd-item" data-nav="products" data-cat="Đồ trang trí và quà tặng">🎀 Đồ trang trí và quà tặng</button>
                 <button type="button" class="dd-item" data-nav="products" data-cat="Combo tiết kiệm">🎁 Combo tiết kiệm</button>
               </div>
@@ -4402,9 +4415,10 @@
       <button type="button" class="mob-link" data-nav="about">🏢 Giới thiệu</button>
       <button type="button" class="mob-link" data-nav="products" data-reset-filter="1">📚 Tất cả sản phẩm</button>
       <div class="mob-subcats">
-        <button type="button" class="mob-sublink" data-nav="products" data-cat="Bút viết và dụng cụ ghi chép">🖊️ Bút viết và dụng cụ ghi chép</button>
+        <button type="button" class="mob-sublink" data-nav="products" data-cat="Bút và dụng cụ ghi chép">🖊️ Bút và dụng cụ ghi chép</button>
         <button type="button" class="mob-sublink" data-nav="products" data-cat="Sổ, vở và giấy">📄 Sổ, vở và giấy</button>
         <button type="button" class="mob-sublink" data-nav="products" data-cat="Dụng cụ học tập">📐 Dụng cụ học tập</button>
+        <button type="button" class="mob-sublink" data-nav="products" data-cat="Mỹ thuật sáng tạo">🎨 Mỹ thuật sáng tạo</button>
         <button type="button" class="mob-sublink" data-nav="products" data-cat="Đồ trang trí và quà tặng">🎀 Đồ trang trí và quà tặng</button>
         <button type="button" class="mob-sublink" data-nav="products" data-cat="Combo tiết kiệm">🎁 Combo tiết kiệm</button>
       </div>
@@ -4457,7 +4471,7 @@
           <div class="footer-links">
             <button type="button" data-nav="home">Trang chủ</button>
             <button type="button" data-nav="about">Giới thiệu LUMORA JSC</button>
-            <button type="button" data-nav="products" data-reset-filter="1">Tất cả sản phẩm (5 danh mục)</button>
+            <button type="button" data-nav="products" data-reset-filter="1">Tất cả sản phẩm (6 danh mục)</button>
             <button type="button" data-nav="products" data-tag="flash">⚡ Flash Sale Giáng sinh</button>
             <button type="button" data-nav="products" data-cat="Combo tiết kiệm">🎁 Combo tiết kiệm</button>
             <button type="button" data-nav="products" data-tag="soon">🕒 Sản phẩm sắp ra mắt (2027)</button>
@@ -4799,9 +4813,10 @@
     };
 
     const PRODUCT_CATEGORIES = [
-      { name: 'Bút viết và dụng cụ ghi chép', ico: '🖊️', bg: 'linear-gradient(135deg,#FEF3C7,#FDE68A)' },
+      { name: 'Bút và dụng cụ ghi chép', ico: '🖊️', bg: 'linear-gradient(135deg,#FEF3C7,#FDE68A)' },
       { name: 'Sổ, vở và giấy', ico: '📄', bg: 'linear-gradient(135deg,#DBEAFE,#BFDBFE)' },
       { name: 'Dụng cụ học tập', ico: '📐', bg: 'linear-gradient(135deg,#EDE9FE,#DDD6FE)' },
+      { name: 'Mỹ thuật sáng tạo', ico: '🎨', bg: 'linear-gradient(135deg,#FFEDD5,#FED7AA)' },
       { name: 'Đồ trang trí và quà tặng', ico: '🎀', bg: 'linear-gradient(135deg,#FCE7F3,#FBCFE8)' },
       { name: 'Combo tiết kiệm', ico: '🎁', bg: 'linear-gradient(135deg,#DCFCE7,#BBF7D0)' }
     ];
@@ -4847,114 +4862,108 @@
     }
 
     const CATALOG = [
-      /* ===== 1. BÚT VIẾT VÀ DỤNG CỤ GHI CHÉP ===== */
+      /* ===== 1. BÚT VÀ DỤNG CỤ GHI CHÉP ===== */
       mkProd({
-        id: 'p1', sku: 'TL-079', name: 'Bút Bi Thiên Long (TL-079 / TL-027)', cat: 'Bút viết và dụng cụ ghi chép', art: 'redpen',
-        sold: 1420, rating: 4.9, tags: ['flash', 'promo'], badges: ['hot', 'cheap'],
-        desc: 'Đầu bi 0.5 mm sản xuất tại Thụy Sĩ, mực ra đều, hạn chế tắc/lem nhòe. Thân thon gọn màu pastel, tay cầm có rãnh chống trơn trượt, cơ chế bấm nhạy, thay ruột được.',
-        specs: { brand: 'Thiên Long', origin: 'Việt Nam (Đầu bi Thụy Sĩ)', material: 'Nhựa cao cấp, đầu bi 0.5mm', pack: '1 cây (thay ruột được)', extra: [['Loại sản phẩm', 'Bút bi'], ['Mã sản phẩm', 'TL-079 (TL-027)'], ['Đường kính viên bi', '0.5 mm'], ['Trọng lượng', '9 gram']] },
+        id: 'p1', sku: 'TL-BB01', name: 'Bút bi Thiên Long', cat: 'Bút và dụng cụ ghi chép', art: 'redpen',
+        sold: 1480, rating: 4.9, tags: ['flash', 'promo'], badges: ['hot', 'cheap'],
+        desc: 'Bút bi Thiên Long đầu bi 0.5mm viết êm trơn, mực ra đều không vón cục, thân bấm nhạy bền bỉ — lựa chọn quen thuộc cho học sinh, sinh viên và văn phòng.',
+        specs: { brand: 'Thiên Long', origin: 'Việt Nam', material: 'Nhựa cao cấp, đầu bi 0.5mm', pack: '1 cây', extra: [['Loại sản phẩm', 'Bút bi'], ['Màu mực', 'Đỏ / Xanh / Tím / Đen']] },
         variants: [
-          { label: 'Mực xanh', color: '#2563EB', price: 4500, oldPrice: 5500, stock: 240 },
-          { label: 'Mực đỏ', color: '#DC2626', price: 4500, oldPrice: 5500, stock: 185 },
-          { label: 'Mực đen', color: '#111827', price: 4500, oldPrice: 5500, stock: 210 }
+          { label: 'Màu đỏ', color: '#DC2626', price: 4500, oldPrice: 5000, stock: 185 },
+          { label: 'Màu xanh', color: '#2563EB', price: 4500, oldPrice: 5000, stock: 240 },
+          { label: 'Màu tím', color: '#7C3AED', price: 4500, oldPrice: 5000, stock: 0 },
+          { label: 'Màu đen', color: '#111827', price: 4500, oldPrice: 5000, stock: 210 }
         ],
         reviews: [
-          { user: 'Minh Thư', rating: 5, text: 'Bút viết cực kỳ trơn, mực ra đều không bị vón cục, dùng ghi chép bài học cả buổi không mỏi tay.' },
-          { user: 'Hoàng Nam', rating: 5, text: 'Hàng chuẩn Thiên Long, bấm nhạy, mình mua liền cả 3 màu xanh đỏ đen để ôn thi.' },
-          { user: 'Quỳnh Anh', rating: 5, text: 'Giao nhanh, đóng gói cẩn thận, giá rất hợp lý cho học sinh sinh viên.' }
+          { user: 'Minh Thư', rating: 5, text: 'Bút viết cực kỳ trơn, mực ra đều không bị vón cục, dùng ghi chép cả buổi không mỏi tay.' },
+          { user: 'Hoàng Nam', rating: 5, text: 'Hàng chuẩn Thiên Long, bấm nhạy, mua sẵn màu xanh và đỏ để ôn thi rất tiện.' },
+          { user: 'Quỳnh Anh', rating: 5, text: 'Giao nhanh, đóng gói cẩn thận, giá giảm siêu hời cho sinh viên.' },
+          { user: 'Đức Thịnh', rating: 4, text: 'Mực xanh đậm đẹp, tiếc là màu tím đang tạm hết hàng, chờ shop nhập thêm.' },
+          { user: 'Hải Yến', rating: 5, text: 'Đặt 20 cây cho cả nhóm học tập, cây nào mực cũng ra mượt từ nét đầu tiên.' }
         ]
       }),
       mkProd({
-        id: 'p2', sku: 'TL-HL02', name: 'Bút dạ quang Thiên Long 2 đầu', cat: 'Bút viết và dụng cụ ghi chép', art: 'highlighter',
-        sold: 685, rating: 4.9, tags: ['promo'], badges: ['hot'],
-        desc: 'Mực tươi sáng, phản quang tốt, không làm lem nét chữ khi viết chồng lên, không để lại vết khi qua photocopy. Tuổi thọ 24 tháng.',
-        specs: { brand: 'Thiên Long', origin: 'Việt Nam', material: 'Nhựa PP an toàn, mực gốc nước', pack: '1 cây 2 đầu viết', extra: [['Loại sản phẩm', 'Bút dạ quang'], ['Bề rộng nét viết', 'Đầu nhỏ 0.6 mm, đầu lớn 4 mm'], ['Số đầu bút', '2 đầu'], ['Trọng lượng', '10 gram']] },
+        id: 'p2', sku: 'TL-DQ02', name: 'Bút dạ quang Thiên Long', cat: 'Bút và dụng cụ ghi chép', art: 'highlighter',
+        sold: 710, rating: 4.9, tags: [], badges: ['hot'],
+        desc: 'Bút dạ quang Thiên Long màu sắc tươi sáng, phản quang nổi bật, không làm lem chữ khi tô chồng lên mực bút bi và không để lại vệt khi photocopy.',
+        specs: { brand: 'Thiên Long', origin: 'Việt Nam', material: 'Nhựa PP an toàn, mực gốc nước', pack: '1 cây', extra: [['Loại sản phẩm', 'Bút dạ quang'], ['Màu sắc', 'Vàng / Hồng / Xanh nước biển']] },
         variants: [
-          { label: 'Màu hồng', color: '#F472B6', price: 9000, oldPrice: 10500, stock: 140 },
-          { label: 'Màu xanh lá', color: '#4ADE80', price: 9000, oldPrice: 10500, stock: 125 },
-          { label: 'Màu vàng', color: '#FACC15', price: 9000, oldPrice: 10500, stock: 160 }
+          { label: 'Màu vàng', color: '#FACC15', price: 8000, oldPrice: 8000, stock: 160 },
+          { label: 'Màu hồng', color: '#F472B6', price: 8000, oldPrice: 8000, stock: 140 },
+          { label: 'Màu xanh nước biển', color: '#38BDF8', price: 8000, oldPrice: 8000, stock: 125 }
         ],
         reviews: [
-          { user: 'Ngọc Hân', rating: 5, text: 'Màu highlight tươi nhưng không chói mắt, có 2 đầu vừa gạch chân vừa tô dòng rất tiện.' },
-          { user: 'Tuấn Kiệt', rating: 5, text: 'Quẹt lên chữ bút bi không bị lem mực, photo tài liệu rất sạch.' },
-          { user: 'Lan Phương', rating: 4, text: 'Bút nhẹ, mực đều, đóng gói kỹ không bị khô ngòi.' }
+          { user: 'Ngọc Hân', rating: 5, text: 'Màu dạ quang tươi sáng nhưng không chói mắt, tô gạch đầu dòng rất rõ.' },
+          { user: 'Tuấn Kiệt', rating: 5, text: 'Quẹt lên chữ bút bi không bị lem mực, photo tài liệu vẫn rất sạch.' },
+          { user: 'Lan Phương', rating: 5, text: 'Bút nhẹ, mực đều, đóng gói kỹ không bị khô ngòi.' },
+          { user: 'Bảo Trâm', rating: 4, text: 'Màu xanh nước biển nhìn mát mắt, rất hợp để đánh dấu từ vựng tiếng Anh.' },
+          { user: 'Gia Hưng', rating: 5, text: 'Giá chuẩn 8K hợp lý, dùng cả học kỳ vẫn còn nhiều mực.' }
         ]
       }),
       mkProd({
-        id: 'p3', sku: 'HH-NH05', name: 'Bút máy Hồng Hà nét hoa', cat: 'Bút viết và dụng cụ ghi chép', art: 'redpen',
-        sold: 342, rating: 4.8, tags: ['promo'], badges: ['voucher'],
-        desc: 'Cổ bút thiết kế chống trơn trượt, bơm mực dạng piston tiện lợi, nắp cài mạ kim loại bạc, phù hợp học sinh tiểu học luyện viết chữ đẹp.',
-        specs: { brand: 'Hồng Hà', origin: 'Việt Nam', material: 'Kim loại, sơn tĩnh điện', pack: '1 cây kèm piston bơm mực', extra: [['Loại sản phẩm', 'Bút máy'], ['Kích thước', 'Ngòi 0.5mm và ống mực ϕ 3.4mm']] },
+        id: 'p3', sku: 'STD-100', name: 'Bút chì STAEDTLER 100', cat: 'Bút và dụng cụ ghi chép', art: 'gelbox',
+        sold: 540, rating: 5.0, tags: ['promo'], badges: ['hot', 'voucher'],
+        desc: 'Bút chì STAEDTLER 100 cao cấp chuẩn Đức, ruột chì siêu bền khó gãy nhờ công nghệ kết dính đặc biệt, nét chì đậm mịn, dễ gọt và dễ tẩy sạch.',
+        specs: { brand: 'STAEDTLER', origin: 'CHLB Đức', material: 'Gỗ tự nhiên & bột than chì thuần khiết', pack: '1 cây / 1 hộp (12 cây)', extra: [['Loại sản phẩm', 'Bút chì gỗ kỹ thuật & học tập'], ['Mã dòng', 'STAEDTLER 100']] },
         variants: [
-          { label: 'Màu cam', color: '#F97316', price: 59300, oldPrice: 68000, stock: 58 },
-          { label: 'Màu xanh da trời', color: '#0EA5E9', price: 59300, oldPrice: 68000, stock: 74 },
-          { label: 'Màu đỏ', color: '#DC2626', price: 59300, oldPrice: 68000, stock: 62 }
+          { label: '1 cây', color: '#1E3A8A', price: 18000, oldPrice: 20000, stock: 150 },
+          { label: '1 hộp (12 cây)', color: '#0F172A', price: 180000, oldPrice: 200000, stock: 34 }
+        ],
+        reviews: [
+          { user: 'Khánh Linh', rating: 5, text: 'Chì Đức chính hãng, nét đậm mịn, gọt không hề bị gãy ruột như chì thường.' },
+          { user: 'Gia Bảo', rating: 5, text: 'Dùng phác thảo và tô trắc nghiệm cực thích, tẩy sạch không để lại vết đen.' },
+          { user: 'Trâm Anh', rating: 5, text: 'Shop gói chống sốc kỹ, mua hẳn 1 hộp 12 cây đang giảm giá rất tiết kiệm.' },
+          { user: 'Nhật Hào', rating: 5, text: 'Cầm chắc tay, chất lượng xứng đáng điểm 10 cho dân vẽ kỹ thuật.' },
+          { user: 'Thảo Vy', rating: 5, text: 'Giao nhanh trong 2 ngày, tem mác rõ ràng chuẩn STAEDTLER.' }
+        ]
+      }),
+      mkProd({
+        id: 'p4', sku: 'HH-NH01', name: 'Bút máy Hồng Hà nét hoa', cat: 'Bút và dụng cụ ghi chép', art: 'redpen',
+        sold: 365, rating: 4.9, tags: [], badges: ['voucher'],
+        desc: 'Bút máy Hồng Hà nét hoa thiết kế cổ bút chống trơn trượt, bơm mực dạng piston tiện lợi, ngòi viết êm giúp học sinh luyện nét thanh nét đậm đẹp mắt.',
+        specs: { brand: 'Hồng Hà', origin: 'Việt Nam', material: 'Kim loại sơn tĩnh điện, ngòi thép không gỉ', pack: '1 cây kèm piston bơm mực', extra: [['Loại sản phẩm', 'Bút máy luyện chữ đẹp']] },
+        variants: [
+          { label: 'Bút máy Hồng Hà nét hoa', color: '#DC2626', price: 60000, oldPrice: 60000, stock: 76 }
         ],
         reviews: [
           { user: 'Chị Thảo Vy', rating: 5, text: 'Mua cho bé lớp 3 luyện chữ nét thanh nét đậm rất đẹp, cổ bút cầm chắc không bẩn tay.' },
-          { user: 'Đức Mạnh', rating: 5, text: 'Thân kim loại sơn tĩnh điện cầm đầm tay, piston hút mực êm.' },
-          { user: 'Hải Yến', rating: 5, text: 'Ngòi 0.5mm viết êm không cào giấy, rất đáng tiền.' }
+          { user: 'Đức Mạnh', rating: 5, text: 'Thân kim loại sơn tĩnh điện cầm đầm tay, piston hút mực êm và sạch.' },
+          { user: 'Hải Yến', rating: 5, text: 'Ngòi viết êm không cào giấy, mực ra đều không bị chảy giọt.' },
+          { user: 'Cô Mai Lan', rating: 5, text: 'Dòng này học sinh tiểu học viết rất dễ ra nét thanh đậm rõ ràng.' },
+          { user: 'Quốc Khánh', rating: 4, text: 'Đóng gói đẹp, giao hàng đúng hẹn, rất hài lòng.' }
         ]
       }),
       mkProd({
-        id: 'p4', sku: 'STD-110', name: 'Bút chì đỏ đen STAEDTLER TRADITION 110', cat: 'Bút viết và dụng cụ ghi chép', art: 'gelbox',
-        sold: 518, rating: 5.0, tags: ['promo'], badges: ['hot'],
-        desc: 'Bút chì kỹ thuật và văn phòng cao cấp, ruột chì khó gãy nhờ bột than chì thuần khiết và kỹ thuật siêu kết dính, dễ tẩy, dễ gọt.',
-        specs: { brand: 'STAEDTLER', origin: 'CHLB Đức', material: 'Gỗ cao cấp & bột than chì thuần khiết', pack: '1 cây nguyên bản', extra: [['Loại sản phẩm', 'Bút chì gỗ'], ['Kích thước ruột chì', '2 mm']] },
+        id: 'p5', sku: 'HH-NGOI01', name: 'Ngòi bút máy nét hoa thay thế', cat: 'Bút và dụng cụ ghi chép', art: 'officekit',
+        sold: 195, rating: 4.9, tags: [], badges: ['new'],
+        desc: 'Sản phẩm mới — Ngòi bút máy nét hoa thay thế đính hạt Iridium viết trơn không xước giấy, dễ dàng tạo nét thanh nét đậm và thay lắp nhanh tại nhà.',
+        specs: { brand: 'Hồng Hà', origin: 'Việt Nam', material: 'Thép không gỉ đính hạt Iridium', pack: '1 ngòi thay thế', extra: [['Loại sản phẩm', 'Phụ kiện bút máy'], ['Trạng thái', 'Sản phẩm mới']] },
         variants: [
-          { label: 'Độ cứng HB', color: '#374151', price: 18000, oldPrice: 20000, stock: 130 },
-          { label: 'Độ cứng 2B', color: '#1F2937', price: 18000, oldPrice: 20000, stock: 190 },
-          { label: 'Độ cứng 3B', color: '#0F172A', price: 18000, oldPrice: 20000, stock: 95 }
+          { label: 'Mẫu 1', color: '#D4AF37', price: 7000, oldPrice: 7000, stock: 120 }
         ],
         reviews: [
-          { user: 'Khánh Linh', rating: 5, text: 'Chì Đức chính hãng, nét đậm mịn, gọt không hề bị gãy ruột như loại thường.' },
-          { user: 'Gia Bảo', rating: 5, text: 'Dùng cây 2B tô trắc nghiệm và phác thảo cực thích, tẩy sạch không để lại vết.' },
-          { user: 'Trâm Anh', rating: 5, text: 'Shop gói chống sốc kỹ lắm, nhận bút nguyên vẹn từng cây.' }
+          { user: 'Cô Mai Lan', rating: 5, text: 'Ngòi thay thế viết êm như ngòi zin theo bút, rất tiện cho các bé hay lỡ làm rơi bút.' },
+          { user: 'Minh Quân', rating: 5, text: 'Giá 7K quá rẻ, mua sẵn 5 ngòi để dành cho con dùng cả năm học.' },
+          { user: 'Thúy Hằng', rating: 5, text: 'Dễ tháo lắp tại nhà, nét thanh nét đậm lên rất mượt.' },
+          { user: 'Hoàng Long', rating: 5, text: 'Sản phẩm mới của shop đóng gói cẩn thận trong túi zip chống cong ngòi.' },
+          { user: 'Mẹ Bé Na', rating: 4, text: 'Tương thích tốt với bút máy Hồng Hà nét hoa bé đang dùng.' }
         ]
       }),
       mkProd({
-        id: 'p5', sku: 'PT-A3DX', name: 'Bút chì kim Pentel 120 A3DX', cat: 'Bút viết và dụng cụ ghi chép', art: 'redpen',
-        sold: 276, rating: 4.9, tags: ['promo'], badges: ['voucher'],
-        desc: 'Cơ chế bấm đuôi bút chắc chắn hạn chế gãy ngòi, gần đầu bút có đường gờ chống mỏi tay, tích hợp gôm tẩy có nắp đậy và thanh gài túi áo.',
-        specs: { brand: 'Pentel', origin: 'Nhật Bản', material: 'Nhựa tổng hợp cao cấp', pack: '1 cây kèm gôm đuôi bút', extra: [['Loại sản phẩm', 'Bút chì kim']] },
+        id: 'p6', sku: 'HH-MUC01', name: 'Mực lọ Hồng Hà', cat: 'Bút và dụng cụ ghi chép', art: 'deskholder',
+        sold: 420, rating: 4.9, tags: ['promo'], badges: ['new', 'cheap'],
+        desc: 'Sản phẩm mới — Mực lọ Hồng Hà khô nhanh, không nhòe ra giấy, không lắng cặn giúp bảo vệ ngòi bút máy bền lâu, tương thích mọi dòng bút máy phổ thông.',
+        specs: { brand: 'Hồng Hà', origin: 'Việt Nam', material: 'Mực an toàn không lắng cặn, lọ thủy tinh', pack: '1 lọ', extra: [['Loại sản phẩm', 'Mực bút máy'], ['Trạng thái', 'Sản phẩm mới']] },
         variants: [
-          { label: 'Ngòi 0.3 mm', color: '#0284C7', price: 80000, oldPrice: 92000, stock: 34 },
-          { label: 'Ngòi 0.5 mm', color: '#1E293B', price: 70000, oldPrice: 82000, stock: 68 },
-          { label: 'Ngòi 0.7 mm', color: '#16A34A', price: 75000, oldPrice: 86000, stock: 45 }
+          { label: 'Màu xanh đen', color: '#1E3A8A', price: 7000, oldPrice: 8000, stock: 145 },
+          { label: 'Màu tím đậm', color: '#6D28D9', price: 7000, oldPrice: 8000, stock: 0 }
         ],
         reviews: [
-          { user: 'Thành Đạt', rating: 5, text: 'Dòng Pentel 120 A3DX vẽ kỹ thuật cực chuẩn, bấm ra chì rất chắc chắn.' },
-          { user: 'Bảo Ngọc', rating: 5, text: 'Tay cầm cao su có rãnh chống trơn, viết lâu không bị đau ngón tay.' },
-          { user: 'Nhật Minh', rating: 5, text: 'Ngòi 0.5mm viết chữ nhỏ gọn đẹp, có sẵn gôm sau đuôi tiện lợi.' }
-        ]
-      }),
-      mkSoon({
-        id: 'p6', sku: 'HH-2284', name: 'Bộ ngòi bút máy thay thế (MS 2284)', cat: 'Bút viết và dụng cụ ghi chép', art: 'officekit',
-        releaseDate: 'T1/2027', sold: 0, rating: 5.0,
-        desc: 'Ngòi mài nét hoa đính hạt Iridium viết trơn không xước giấy, dễ dàng tạo nét thanh nét đậm. Tương thích bút máy Hồng Hà 2256, 2261, 2282, 2283.',
-        specs: { brand: 'Văn phòng phẩm Hồng Hà', origin: 'Việt Nam', material: 'Thép không gỉ đính hạt Iridium', pack: '1 bộ ngòi thay thế', extra: [['Loại sản phẩm', 'Phụ kiện bút máy (Không tính vào SL khuyến mãi)'], ['Tương thích', 'Bút máy Hồng Hà 2256, 2261, 2282, 2283']] },
-        variants: [
-          { label: 'Bộ ngòi nét hoa MS 2284', color: '#D4AF37', price: 28000, oldPrice: 28000, stock: 0 }
-        ],
-        reviews: [
-          { user: 'Cô Mai Lan', rating: 5, text: 'Rất mong đợi bộ ngòi 2284 mở bán để đặt kèm cho học sinh luyện chữ.' },
-          { user: 'Minh Quân', rating: 5, text: 'Ngòi Iridium Hồng Hà viết cực êm, đã bấm nhận thông báo mở bán.' },
-          { user: 'Thúy Hằng', rating: 5, text: 'Dễ thay lắp tại nhà, rất tiện cho phụ huynh.' }
-        ]
-      }),
-      mkProd({
-        id: 'p7', sku: 'HH-M60', name: 'Lọ mực bút máy Hồng Hà 60cc', cat: 'Bút viết và dụng cụ ghi chép', art: 'deskholder',
-        sold: 410, rating: 4.9, tags: [], badges: ['new'],
-        desc: 'Mực khô nhanh, không nhòe ra giấy, không lắng cặn giúp bảo vệ ngòi bút bền lâu. Tương thích tất cả các loại bút máy phổ thông.',
-        specs: { brand: 'Hồng Hà', origin: 'Việt Nam', material: 'Mực an toàn không lắng cặn, lọ thủy tinh', pack: '1 lọ 60 ml', extra: [['Loại sản phẩm', 'Phụ kiện bút máy (Không tính vào SL khuyến mãi)'], ['Dung tích', '60 ml'], ['Tương thích', 'Tất cả các loại bút máy phổ thông']] },
-        variants: [
-          { label: 'Mực xanh đen', color: '#1E3A8A', price: 10000, oldPrice: 12000, stock: 150 },
-          { label: 'Mực tím đậm', color: '#6D28D9', price: 10000, oldPrice: 12000, stock: 165 }
-        ],
-        reviews: [
-          { user: 'Thanh Tâm', rating: 5, text: 'Mực tím đậm màu chuẩn đẹp, khô nhanh nên bé viết không bị lem sang tay.' },
-          { user: 'Hữu Phước', rating: 5, text: 'Lọ 60ml dùng lâu lắm, shop bọc chống sốc rất cẩn thận không vỡ.' },
-          { user: 'Diễm My', rating: 5, text: 'Mực trong không có cặn, bảo vệ ngòi bút máy tốt.' }
+          { user: 'Thanh Tâm', rating: 5, text: 'Mực màu chuẩn đẹp, khô nhanh nên bé viết không bị lem sang tay.' },
+          { user: 'Hữu Phước', rating: 5, text: 'Shop bọc chống sốc nhiều lớp rất cẩn thận, nhận lọ thủy tinh nguyên vẹn.' },
+          { user: 'Diễm My', rating: 5, text: 'Mực trong không có cặn, dùng lâu không bị nghẹt ngòi bút.' },
+          { user: 'Ngọc Bích', rating: 5, text: 'Màu xanh đen viết lên vở ô ly nhìn rất sắc nét và sạch sẽ.' },
+          { user: 'Anh Tuấn', rating: 4, text: 'Giá ưu đãi tốt, mong màu tím đậm sớm có hàng trở lại để mua thêm.' }
         ]
       }),
 
@@ -4982,14 +4991,16 @@
           { label: 'Mẫu 2', color: '#16A34A', price: 10000, oldPrice: 10000, stock: 165 },
           { label: 'Mẫu 3', color: '#EA580C', price: 10000, oldPrice: 10000, stock: 150 },
           { label: 'Mẫu 4', color: '#EC4899', price: 10000, oldPrice: 10000, stock: 145 },
-          { label: 'Mẫu 5', color: '#7C3AED', price: 10000, oldPrice: 10000, stock: 140 },
+          { label: 'Mẫu 5', color: '#7C3AED', price: 10000, oldPrice: 10000, stock: 0 },
           { label: 'Mẫu 6', color: '#0284C7', price: 10000, oldPrice: 10000, stock: 135 },
           { label: '10 quyển ngẫu nhiên', color: '#C92127', price: 90000, oldPrice: 100000, stock: 85 }
         ],
         reviews: [
           { user: 'Thu Hà', rating: 5, text: 'Vở Hải Tiến Nino giấy đẹp, dòng kẻ 5 ô ly caro rõ nét, viết bút gel rất êm.' },
           { user: 'Anh Khoa', rating: 5, text: 'Đặt lốc 10 quyển ngẫu nhiên 90K siêu tiết kiệm, bìa mẫu nào cũng dễ thương.' },
-          { user: 'Mỹ Linh', rating: 5, text: 'Giao nhanh, đóng gói phẳng phiu không bị cong góc vở.' }
+          { user: 'Mỹ Linh', rating: 5, text: 'Giao nhanh, đóng gói phẳng phiu không bị cong góc vở.' },
+          { user: 'Thanh Trúc', rating: 5, text: 'Mẫu 1 hình bìa ngoài đời y như ảnh, giấy trắng dịu mắt không chói.' },
+          { user: 'Gia Kiệt', rating: 4, text: 'Vở dày dặn đúng 96 trang, gáy ghim chắc chắn.' }
         ]
       }),
       mkProd({
@@ -5010,17 +5021,19 @@
           ]
         },
         variants: [
-          { label: 'Bìa xanh lá', color: '#16A34A', price: 25000, oldPrice: 25000, stock: 110 },
-          { label: 'Bìa xanh dương', color: '#2563EB', price: 25000, oldPrice: 25000, stock: 105 },
-          { label: 'Bìa hồng', color: '#F472B6', price: 25000, oldPrice: 25000, stock: 120 },
-          { label: 'Bìa tím', color: '#8B5CF6', price: 25000, oldPrice: 25000, stock: 95 },
-          { label: 'Bìa trắng', color: '#E2E8F0', price: 25000, oldPrice: 25000, stock: 115 },
-          { label: '200 trang giấy thêm', color: '#94A3B8', price: 30000, oldPrice: 30000, stock: 140 }
+          { label: 'Bìa xanh lá', color: '#16A34A', price: 22000, oldPrice: 25000, stock: 110 },
+          { label: 'Bìa xanh dương', color: '#2563EB', price: 22000, oldPrice: 25000, stock: 105 },
+          { label: 'Bìa hồng', color: '#F472B6', price: 22000, oldPrice: 25000, stock: 120 },
+          { label: 'Bìa tím', color: '#8B5CF6', price: 22000, oldPrice: 25000, stock: 0 },
+          { label: 'Bìa trắng', color: '#E2E8F0', price: 22000, oldPrice: 25000, stock: 115 },
+          { label: '200 trang giấy thêm', color: '#94A3B8', price: 27000, oldPrice: 30000, stock: 140 }
         ],
         reviews: [
-          { user: 'Phương Thảo', rating: 5, text: 'Sổ còng A5 giá 25K quá hời, giấy 80 g/m² kẻ ngang viết mượt mà.' },
+          { user: 'Phương Thảo', rating: 5, text: 'Sổ còng A5 giá cực hời, giấy 80 g/m² kẻ ngang viết mượt mà không thấm.' },
           { user: 'Quốc Hưng', rating: 5, text: 'Mình mua bìa xanh dương kèm xấp 200 trang giấy thêm dùng ghi chép cả học kỳ.' },
-          { user: 'Khả Hân', rating: 5, text: 'Bìa hồng với bìa tím bên ngoài rất xinh, còng bấm chắc chắn.' }
+          { user: 'Khả Hân', rating: 5, text: 'Bìa hồng bên ngoài rất xinh, còng bấm chắc chắn dễ thay ruột.' },
+          { user: 'Minh Khang', rating: 5, text: 'Khổ 205x140mm bỏ vừa túi tote mang đi học rất gọn.' },
+          { user: 'Yến Nhi', rating: 4, text: 'Đang săn Flash Sale mua được giá 22K quá ưng luôn!' }
         ]
       }),
       mkProd({
@@ -5049,7 +5062,9 @@
         reviews: [
           { user: 'Kiều Oanh', rating: 5, text: 'Giấy note có dòng kẻ ngang ghi chú rất thẳng hàng, mực viết không hề bị nhòe.' },
           { user: 'Đình Trung', rating: 5, text: 'Màu sắc dễ thương, đủ 100 tờ dày dặn.' },
-          { user: 'Hồng Nhung', rating: 5, text: 'Dán sổ tay và bàn làm việc rất tiện.' }
+          { user: 'Hồng Nhung', rating: 5, text: 'Dán sổ tay và màn hình làm việc rất bám chắc, bóc ra không để lại keo.' },
+          { user: 'Tường Vi', rating: 5, text: 'Mình mua đủ 4 màu để phân loại công việc theo mức độ ưu tiên.' },
+          { user: 'Hoàng Phúc', rating: 4, text: 'Nhỏ gọn, giá ổn, giao hàng nhanh.' }
         ]
       }),
       mkProd({
@@ -5070,19 +5085,21 @@
           ]
         },
         variants: [
-          { label: 'A3', color: '#1E3A8A', price: 100000, oldPrice: 100000, stock: 75 },
-          { label: 'A4', color: '#0284C7', price: 80000, oldPrice: 80000, stock: 160 },
-          { label: 'A5', color: '#0EA5E9', price: 54000, oldPrice: 54000, stock: 120 }
+          { label: 'A3', color: '#1E3A8A', price: 90000, oldPrice: 100000, stock: 75 },
+          { label: 'A4', color: '#0284C7', price: 72000, oldPrice: 80000, stock: 160 },
+          { label: 'A5', color: '#0EA5E9', price: 49000, oldPrice: 54000, stock: 120 }
         ],
         reviews: [
           { user: 'Văn phòng Minh Phát', rating: 5, text: 'Giấy IK Copy Thiên Long in 2 mặt liên tục không kẹt máy, bề mặt láng đều màu.' },
           { user: 'Hoài Nam', rating: 5, text: 'Có đủ cả 3 khổ A3, A4, A5 rất tiện đặt chung 1 đơn.' },
-          { user: 'Ngọc Bích', rating: 5, text: 'Chữ in sắc nét không nhòe, đóng gói chống móp góc kỹ.' }
+          { user: 'Ngọc Bích', rating: 5, text: 'Chữ in sắc nét không nhòe, đóng gói chống móp góc kỹ.' },
+          { user: 'Thiên Ân', rating: 5, text: 'Giấy trắng đẹp, không bụi giấy, dùng in đồ án tốt nghiệp rất ưng.' },
+          { user: 'Quang Minh', rating: 5, text: 'Giá giảm 10% tốt hơn mua ngoài tiệm photocopy nhiều.' }
         ]
       }),
       mkProd({
         id: 'p14', sku: 'NOEL-TH54', name: 'Thiệp Noel Mini Gấp Đôi 5.4x9cm Thiệp Giáng Sinh Merry Christmas Dễ Thương Viết Lời Chúc Kèm Theo', cat: 'Sổ, vở và giấy', art: 'noelgift',
-        sold: 840, rating: 5.0, tags: ['flash', 'promo'], badges: ['new', 'hot'],
+        sold: 840, rating: 5.0, tags: ['flash'], badges: ['new', 'hot'],
         desc: 'Sản phẩm mới mùa Giáng sinh — Thiệp Noel mini gấp đôi kích thước 5,4 x 9cm thiết kế Merry Christmas dễ thương, tiện viết lời chúc kèm theo hộp quà tặng.',
         specs: {
           brand: 'LUMORA Noel',
@@ -5105,346 +5122,403 @@
         reviews: [
           { user: 'Ngọc Trâm', rating: 5, text: 'Thiệp gấp đôi 5,4x9cm siêu dễ thương, giá chỉ 7K gắn lên quà Noel cực xinh.' },
           { user: 'Minh Khôi', rating: 5, text: 'Màu in rõ nét, bên trong rộng rãi dễ viết lời chúc.' },
-          { user: 'Thảo Nguyên', rating: 5, text: 'Mình đặt đủ cả 4 mẫu để tặng bạn bè dịp Giáng sinh.' }
+          { user: 'Thảo Nguyên', rating: 5, text: 'Mình đặt đủ cả 4 mẫu để tặng bạn bè dịp Giáng sinh.' },
+          { user: 'Khả Ái', rating: 5, text: 'Giấy dày cứng cáp, viết bút nhũ lên nổi bật lắm.' },
+          { user: 'Bảo Ngọc', rating: 5, text: 'Đóng gói có bìa cứng lót nên thiệp phẳng đẹp không bị gãy nếp.' }
         ]
       }),
 
-      /* ===== 3. DỤNG CỤ HỌC TẬP (DELI) ===== */
+      /* ===== 3. DỤNG CỤ HỌC TẬP ===== */
       mkProd({
-        id: 'p15', sku: 'DL-R30', name: 'Thước kẻ thẳng (30cm) Deli', cat: 'Dụng cụ học tập', art: 'officekit',
-        sold: 740, rating: 4.9, tags: ['promo'], badges: ['hot', 'cheap'],
-        desc: 'Thước kẻ thẳng Deli 30cm chia vạch milimet sắc nét, bền màu không bong tróc với 3 tùy chọn chất liệu nhựa trong suốt, nhựa dẻo pastel và nhôm kim loại bạc.',
-        specs: { brand: 'Deli', origin: 'Trung Quốc (Chính hãng Deli)', material: 'Nhựa trong suốt / Nhựa dẻo pastel / Nhôm kim loại bạc', pack: '1 chiếc 30cm', extra: [['Loại sản phẩm', 'Thước kẻ thẳng'], ['Kích thước', '30 cm'], ['Tồn kho ước lượng', 'Nhựa trong suốt: 120 | Nhựa dẻo pastel: 85 | Nhôm bạc: 42']] },
+        id: 'p15', sku: 'DL-TK01', name: 'Thước kẻ trong suốt Deli', cat: 'Dụng cụ học tập', art: 'officekit',
+        sold: 760, rating: 4.9, tags: ['promo'], badges: ['hot', 'cheap'],
+        desc: 'Thước kẻ trong suốt chính hãng Deli làm từ nhựa PS cao cấp khó trầy xước, vạch chia milimet in sắc nét không phai, dễ dàng căn thẳng khi kẻ bảng và vẽ hình.',
+        specs: { brand: 'Deli', origin: 'Trung Quốc (Chính hãng Deli)', material: 'Nhựa PS trong suốt cao cấp', pack: '1 chiếc', extra: [['Loại sản phẩm', 'Thước kẻ thẳng'], ['Kích thước', '20 cm / 30 cm / 50 cm']] },
         variants: [
-          { label: 'Thước thẳng 30cm nhựa trong suốt', color: '#94A3B8', price: 8000, oldPrice: 8000, stock: 120 },
-          { label: 'Thước thẳng 30cm nhựa dẻo pastel', color: '#F472B6', price: 10800, oldPrice: 12000, stock: 85 },
-          { label: 'Thước thẳng 30cm nhôm kim loại bạc', color: '#64748B', price: 21250, oldPrice: 25000, stock: 42 }
+          { label: '20 cm', color: '#94A3B8', price: 9000, oldPrice: 10000, stock: 130 },
+          { label: '30 cm', color: '#64748B', price: 18000, oldPrice: 20000, stock: 95 },
+          { label: '50 cm', color: '#334155', price: 36000, oldPrice: 40000, stock: 0 }
         ],
         reviews: [
-          { user: 'Gia Huy', rating: 5, text: 'Thước nhôm bạc Deli cầm rất chắc tay, kẻ đường thẳng cực chuẩn không bị trượt.' },
-          { user: 'Yến Nhi', rating: 5, text: 'Loại nhựa dẻo pastel uốn cong không gãy, màu dễ thương lắm.' },
-          { user: 'Đức Anh', rating: 5, text: 'Vạch chia rõ nét, giá ưu đãi quá hời.' }
+          { user: 'Gia Huy', rating: 5, text: 'Thước trong suốt nhìn xuyên trang giấy rất rõ, kẻ đường thẳng cực chuẩn.' },
+          { user: 'Yến Nhi', rating: 5, text: 'Loại 20cm bỏ vừa gọn trong hộp bút, vạch chia rõ từng milimet.' },
+          { user: 'Đức Anh', rating: 5, text: 'Nhựa dày dặn cứng cáp, không bị cong vênh.' },
+          { user: 'Hoàng Mai', rating: 4, text: 'Mua cây 30cm kẻ bảng rất nhanh, chờ cây 50cm có hàng lại để mua thêm.' },
+          { user: 'Tuấn Anh', rating: 5, text: 'Đóng gói có nẹp bìa cứng chống gãy thước, giao nhanh.' }
         ]
       }),
       mkProd({
-        id: 'p16', sku: 'DL-P180', name: 'Thước đo góc (180 độ) Deli', cat: 'Dụng cụ học tập', art: 'officekit',
-        sold: 465, rating: 4.9, tags: ['promo'], badges: ['cheap'],
-        desc: 'Thước đo góc 180 độ chính hãng Deli in vạch chia 2 chiều dễ đọc, hỗ trợ tối ưu môn Hình học và vẽ kỹ thuật.',
-        specs: { brand: 'Deli', origin: 'Trung Quốc (Chính hãng Deli)', material: 'Nhựa trong suốt / Nhựa xanh pastel mờ / Nhôm kim loại bạc', pack: '1 chiếc 180 độ', extra: [['Loại sản phẩm', 'Thước đo góc'], ['Góc đo', '180 độ'], ['Tồn kho ước lượng', 'Nhựa trong suốt: 110 | Xanh pastel: 76 | Nhôm bạc: 28']] },
+        id: 'p16', sku: 'DL-DG180', name: 'Thước đo góc 180 độ trong suốt Deli', cat: 'Dụng cụ học tập', art: 'officekit',
+        sold: 490, rating: 4.9, tags: [], badges: ['cheap'],
+        desc: 'Thước đo góc 180 độ trong suốt Deli chia vạch 2 chiều rõ ràng, hỗ trợ tối đa học sinh học môn Hình học và vẽ kỹ thuật chính xác.',
+        specs: { brand: 'Deli', origin: 'Trung Quốc (Chính hãng Deli)', material: 'Nhựa trong suốt cao cấp', pack: '1 chiếc', extra: [['Loại sản phẩm', 'Thước đo góc'], ['Góc đo', '180 độ']] },
         variants: [
-          { label: 'Thước đo góc nhựa trong suốt', color: '#94A3B8', price: 7000, oldPrice: 7000, stock: 110 },
-          { label: 'Thước đo góc nhựa xanh pastel mờ', color: '#38BDF8', price: 10800, oldPrice: 12000, stock: 76 },
-          { label: 'Thước đo góc nhôm kim loại bạc', color: '#64748B', price: 29750, oldPrice: 35000, stock: 28 }
+          { label: 'Tiêu chuẩn 180 độ', color: '#38BDF8', price: 9000, oldPrice: 9000, stock: 115 }
         ],
         reviews: [
           { user: 'Hồng Anh', rating: 5, text: 'Vạch độ in đậm rõ, nhìn xuyên giấy rất dễ căn đỉnh góc.' },
-          { user: 'Quang Vinh', rating: 5, text: 'Bản nhôm kim loại dùng bền cả mấy năm cấp 2 cấp 3.' },
-          { user: 'Thanh Trúc', rating: 5, text: 'Màu xanh pastel mờ cực xinh, cầm mịn tay.' }
+          { user: 'Quang Vinh', rating: 5, text: 'Nhựa trong veo, vạch chia 2 chiều đọc số đo cực nhanh.' },
+          { user: 'Thanh Trúc', rating: 5, text: 'Giá 9K quá hợp lý cho hàng Deli chính hãng.' },
+          { user: 'Minh Trí', rating: 5, text: 'Dùng đo góc bài tập hình học chính xác từng độ.' },
+          { user: 'Thúy Vi', rating: 4, text: 'Giao đủ hàng, không trầy xước.' }
         ]
       }),
       mkProd({
-        id: 'p17', sku: 'DL-CP01', name: 'Compa học sinh Deli', cat: 'Dụng cụ học tập', art: 'officekit',
-        sold: 398, rating: 4.9, tags: ['promo'], badges: ['voucher'],
-        desc: 'Compa học sinh Deli khớp xoay chắc chắn không bị lệch bán kính khi quay vòng tròn, kèm hộp bảo vệ đầu nhọn an toàn.',
-        specs: { brand: 'Deli', origin: 'Trung Quốc (Chính hãng Deli)', material: 'Kim loại / Nhựa pastel', pack: '1 bộ trong hộp bảo vệ', extra: [['Loại sản phẩm', 'Compa học sinh'], ['Tồn kho ước lượng', 'Kim loại truyền thống: 55 | Nhựa pastel: 68 | Đen nhám precision: 24']] },
+        id: 'p17', sku: 'DL-CP2B', name: 'Bộ compa bấm chì 2B Deli', cat: 'Dụng cụ học tập', art: 'officekit',
+        sold: 415, rating: 4.9, tags: ['flash', 'promo'], badges: ['hot', 'voucher'],
+        desc: 'Bộ compa bấm chì 2B Deli tích hợp ngòi chì bấm tiện lợi không cần gọt, khớp xoay chắc chắn giữ chuẩn bán kính, đựng trong hộp nhựa bảo vệ an toàn.',
+        specs: { brand: 'Deli', origin: 'Trung Quốc (Chính hãng Deli)', material: 'Hợp kim & Nhựa cao cấp, kèm ruột chì 2B', pack: '1 bộ trong hộp đựng', extra: [['Loại sản phẩm', 'Bộ compa bấm chì 2B'], ['Màu sắc', 'Xanh dương / Hồng']] },
         variants: [
-          { label: 'Compa kim loại truyền thống (kèm bút chì)', color: '#94A3B8', price: 25200, oldPrice: 28000, stock: 55 },
-          { label: 'Compa nhựa pastel tích hợp chì bấm', color: '#A78BFA', price: 22000, oldPrice: 22000, stock: 68 },
-          { label: 'Compa kim loại đen nhám precision', color: '#1E293B', price: 38250, oldPrice: 45000, stock: 24 }
+          { label: 'Màu xanh dương', color: '#2563EB', price: 55000, oldPrice: 65000, stock: 62 },
+          { label: 'Màu hồng', color: '#F472B6', price: 55000, oldPrice: 65000, stock: 0 }
         ],
         reviews: [
-          { user: 'Trung Hiếu', rating: 5, text: 'Bản đen nhám precision quay hình tròn mượt và giữ cữ siêu chắc.' },
-          { user: 'Bảo Hân', rating: 5, text: 'Compa chì bấm tiện lắm, không cần gọt bút chì liên tục.' },
-          { user: 'Chị Loan', rating: 5, text: 'Hộp đựng gọn gàng, an toàn cho bé bỏ vào hộp bút.' }
+          { user: 'Trung Hiếu', rating: 5, text: 'Compa chì bấm 2B tiện lắm, quay vòng tròn mượt và giữ cữ siêu chắc.' },
+          { user: 'Bảo Hân', rating: 5, text: 'Không phải gọt bút chì liên tục, bấm nhẹ là ra ngòi vẽ ngay.' },
+          { user: 'Chị Loan', rating: 5, text: 'Hộp đựng gọn gàng, bảo vệ đầu nhọn an toàn cho bé bỏ vào cặp.' },
+          { user: 'Đình Khôi', rating: 5, text: 'Màu xanh dương nhìn rất đẹp và bền, mua trúng đợt giảm còn 55K quá lời.' },
+          { user: 'Ngọc Ánh', rating: 4, text: 'Chất lượng rất tốt, mong shop sớm về thêm màu hồng.' }
         ]
       }),
       mkProd({
-        id: 'p18', sku: 'DL-EK02', name: 'Thước Ê-ke (Bộ 2 chiếc) Deli', cat: 'Dụng cụ học tập', art: 'officekit',
-        sold: 356, rating: 4.8, tags: ['promo'], badges: ['cheap'],
-        desc: 'Bộ 2 thước Ê-ke vuông (45° và 30°/60°) chính hãng Deli với cạnh kẻ mịn thẳng, vạch chia chuẩn từng milimet.',
-        specs: { brand: 'Deli', origin: 'Trung Quốc (Chính hãng Deli)', material: 'Nhựa trong suốt / Nhựa dẻo xanh pastel / Nhôm kim loại đen nhám', pack: 'Bộ 2 chiếc', extra: [['Loại sản phẩm', 'Thước Ê-ke (Bộ 2 chiếc)'], ['Tồn kho ước lượng', 'Nhựa trong suốt: 90 | Xanh pastel: 63 | Nhôm đen nhám: 20']] },
+        id: 'p18', sku: 'DL-4MON', name: 'Bộ Dụng Cụ 4 Món Cute Deli - Eke, Thước kẻ, Đo Độ Trong Suốt Dễ Nhìn Tỉ Lệ Đo Chuẩn Xác Chuyên Dụng Cho Học Sinh', cat: 'Dụng cụ học tập', art: 'officekit',
+        sold: 380, rating: 5.0, tags: [], badges: ['new', 'hot'],
+        desc: 'Sản phẩm mới — Bộ dụng cụ 4 món Cute Deli gồm thước thẳng, 2 thước ê-ke và thước đo độ trong suốt in tỉ lệ sắc nét, thiết kế dễ thương chuyên dụng cho học sinh.',
+        specs: { brand: 'Deli', origin: 'Trung Quốc (Chính hãng Deli)', material: 'Nhựa trong suốt an toàn, in họa tiết cute', pack: 'Bộ 4 món (Thước kẻ + 2 Ê-ke + Đo độ)', extra: [['Loại sản phẩm', 'Bộ thước hình học 4 món'], ['Trạng thái', 'Sản phẩm mới']] },
         variants: [
-          { label: 'Bộ 2 thước Ê-ke nhựa trong suốt', color: '#94A3B8', price: 15000, oldPrice: 15000, stock: 90 },
-          { label: 'Bộ 2 thước Ê-ke nhựa dẻo xanh pastel', color: '#34D399', price: 19800, oldPrice: 22000, stock: 63 },
-          { label: 'Bộ 2 thước Ê-ke nhôm kim loại đen nhám', color: '#111827', price: 46750, oldPrice: 55000, stock: 20 }
+          { label: 'Bộ 4 món trong suốt', color: '#A78BFA', price: 28000, oldPrice: 28000, stock: 84 }
         ],
         reviews: [
-          { user: 'Tiến Dũng', rating: 5, text: 'Bộ nhôm đen nhám nhìn cực kỳ cao cấp, vạch trắng trên nền đen rất dễ đọc.' },
-          { user: 'Hà My', rating: 5, text: 'Loại nhựa dẻo xanh pastel đẹp và bền, bỏ cặp không sợ gãy.' },
-          { user: 'Thiên Ân', rating: 5, text: 'Đóng gói có bìa cứng chống gãy, giao hàng nhanh.' }
+          { user: 'Hà My', rating: 5, text: 'Bộ 4 món đầy đủ thước kẻ, ê-ke, đo độ siêu tiện mà họa tiết lại cute nữa.' },
+          { user: 'Tiến Dũng', rating: 5, text: 'Tỉ lệ chia vạch chuẩn xác, nhựa trong dễ nhìn dòng kẻ vở.' },
+          { user: 'Thiên Ân', rating: 5, text: 'Mua nguyên bộ 28K rẻ hơn mua lẻ từng cây thước nhiều.' },
+          { user: 'Khánh Vy', rating: 5, text: 'Sản phẩm mới cầm chắc tay, có túi đựng gọn gàng.' },
+          { user: 'Mẹ Bé Bo', rating: 5, text: 'Bé nhà mình rất thích bộ này, giao hàng nhanh và gói cẩn thận.' }
         ]
       }),
       mkProd({
-        id: 'p19', sku: 'DL-GM05', name: 'Tẩy (Gôm) học sinh Deli', cat: 'Dụng cụ học tập', art: 'craftpaper',
-        sold: 912, rating: 4.9, tags: ['promo'], badges: ['hot', 'cheap'],
-        desc: 'Tẩy học sinh Deli mềm dẻo, tẩy sạch nét chì nhanh chóng mà không làm rách giấy, ít vụn và an toàn cho sức khỏe.',
-        specs: { brand: 'Deli', origin: 'Trung Quốc (Chính hãng Deli)', material: 'Cao su / Than polymer không lem', pack: '1 cục có bọc giấy', extra: [['Loại sản phẩm', 'Tẩy (Gôm) học sinh'], ['Tồn kho ước lượng', 'Trắng truyền thống: 180 | Pastel: 130 | Đen polymer: 95']] },
+        id: 'p19', sku: 'DL-GOM01', name: 'Gôm Tẩy trắng Deli', cat: 'Dụng cụ học tập', art: 'craftpaper',
+        sold: 940, rating: 4.9, tags: [], badges: ['hot', 'cheap'],
+        desc: 'Gôm tẩy trắng Deli mềm dẻo, tẩy sạch nét chì nhanh chóng mà không làm sờn hay rách giấy, ít vụn và an toàn không chứa chất độc hại.',
+        specs: { brand: 'Deli', origin: 'Trung Quốc (Chính hãng Deli)', material: 'Cao su tổng hợp mềm ít vụn', pack: '1 cục có bọc giấy', extra: [['Loại sản phẩm', 'Gôm tẩy học sinh']] },
         variants: [
-          { label: 'Tẩy cao su trắng truyền thống', color: '#E2E8F0', price: 5000, oldPrice: 5000, stock: 180 },
-          { label: 'Tẩy cao su màu pastel (Xanh / Hồng)', color: '#F9A8D4', price: 7200, oldPrice: 8000, stock: 130 },
-          { label: 'Tẩy đen than polymer (không lem)', color: '#1E293B', price: 10200, oldPrice: 12000, stock: 95 }
+          { label: 'Gôm tẩy trắng', color: '#E2E8F0', price: 6000, oldPrice: 6000, stock: 210 }
         ],
         reviews: [
-          { user: 'Minh Ngọc', rating: 5, text: 'Tẩy đen polymer đỉnh thật sự, tẩy sạch bóng mà vụn gom thành 1 dải không bừa bộn.' },
-          { user: 'Khải Hoàn', rating: 5, text: 'Gôm trắng mềm, dùng với chì 2B rất sạch giấy.' },
-          { user: 'Mai Chi', rating: 5, text: 'Giá rẻ, mua kèm combo tiết kiệm nhiều.' }
+          { user: 'Minh Ngọc', rating: 5, text: 'Gôm rất mềm, tẩy sạch bong nét chì 2B mà không làm rách trang vở.' },
+          { user: 'Khải Hoàn', rating: 5, text: 'Ít vụn, gom gọn dễ dọn bàn học.' },
+          { user: 'Mai Chi', rating: 5, text: 'Giá 6K siêu rẻ, mình hay mua kèm mỗi lần đặt vở.' },
+          { user: 'Hoàng Sơn', rating: 5, text: 'Không có mùi hắc khó chịu, dùng cho bé tiểu học rất yên tâm.' },
+          { user: 'Ngọc Linh', rating: 4, text: 'Tẩy êm, bọc giấy cầm không bị bẩn tay.' }
         ]
       }),
       mkProd({
-        id: 'p20', sku: 'DL-GT06', name: 'Gọt bút chì Deli', cat: 'Dụng cụ học tập', art: 'timer',
-        sold: 524, rating: 4.9, tags: ['promo'], badges: ['voucher'],
-        desc: 'Gọt bút chì Deli lưỡi thép hợp kim sắc bén, gọt mượt không làm gãy ngòi chì với 3 phiên bản nhỏ gọn tiện dụng.',
-        specs: { brand: 'Deli', origin: 'Trung Quốc (Chính hãng Deli)', material: 'Nhôm / Nhựa pastel, lưỡi thép sắc bén', pack: '1 chiếc', extra: [['Loại sản phẩm', 'Gọt bút chì'], ['Tồn kho ước lượng', 'Nhôm 1 lỗ: 105 | Nhựa pastel: 82 | 2 lỗ đen nhám: 48']] },
+        id: 'p20', sku: 'DL-GOT01', name: 'Gọt bút chì Mini Deli màu ngẫu nhiên', cat: 'Dụng cụ học tập', art: 'timer',
+        sold: 530, rating: 4.9, tags: ['promo'], badges: ['voucher'],
+        desc: 'Gọt bút chì Mini Deli nhỏ gọn tiện mang theo trong hộp bút, lưỡi thép sắc bén gọt mượt không gãy ruột chì, tùy chọn 1 lưỡi gọt hoặc 2 lưỡi gọt.',
+        specs: { brand: 'Deli', origin: 'Trung Quốc (Chính hãng Deli)', material: 'Nhựa cao cấp, lưỡi thép không gỉ', pack: '1 chiếc (màu ngẫu nhiên)', extra: [['Loại sản phẩm', 'Gọt bút chì mini'], ['Phân loại', '1 lưỡi gọt / 2 lưỡi gọt']] },
         variants: [
-          { label: 'Gọt bút chì nhôm 1 lỗ', color: '#94A3B8', price: 10000, oldPrice: 10000, stock: 105 },
-          { label: 'Gọt bút chì nhựa pastel có ngăn chứa vụn', color: '#FDA4AF', price: 13500, oldPrice: 15000, stock: 82 },
-          { label: 'Gọt bút chì 2 lỗ màu đen nhám', color: '#1F2937', price: 15300, oldPrice: 18000, stock: 48 }
+          { label: '1 lưỡi gọt', color: '#FDA4AF', price: 6000, oldPrice: 7000, stock: 110 },
+          { label: '2 lưỡi gọt', color: '#34D399', price: 8000, oldPrice: 9000, stock: 78 }
         ],
         reviews: [
-          { user: 'Hoàng Phúc', rating: 5, text: 'Gọt nhôm 1 lỗ nhỏ gọn mà lưỡi cực bén, gọt chì Staedtler rất mượt.' },
-          { user: 'Trúc Linh', rating: 5, text: 'Loại pastel có ngăn đựng vụn giúp bàn học luôn sạch sẽ.' },
-          { user: 'Quốc Anh', rating: 5, text: 'Gọt 2 lỗ dùng được cho cả bút chì thường lẫn chì màu thân to.' }
-        ]
-      }),
-      mkSoon({
-        id: 'p21', sku: 'DL-MGS', name: 'Bộ dụng cụ học toán (Math Geometry Set) Deli', cat: 'Dụng cụ học tập', art: 'officekit',
-        releaseDate: 'T1/2027', sold: 0, rating: 5.0,
-        desc: 'Trọn bộ dụng cụ học toán Deli gồm thước thẳng, ê-ke, thước đo góc, compa và tẩy gọn gàng trong túi vải / hộp nhựa / hộp thiếc cao cấp.',
-        specs: { brand: 'Deli', origin: 'Trung Quốc (Chính hãng Deli)', material: 'Hợp kim & Nhựa cao cấp', pack: '1 bộ đầy đủ dụng cụ hình học', extra: [['Loại sản phẩm', 'Bộ dụng cụ học toán'], ['Quy cách', 'Túi vải khóa kéo hồng pastel / Hộp nhựa cứng xanh dương / Hộp thiếc'], ['Tồn kho ước lượng', 'Túi vải hồng: 32 | Hộp nhựa xanh: 46 | Hộp thiếc: 18']] },
-        variants: [
-          { label: 'Túi vải khóa kéo hồng pastel', color: '#F472B6', price: 58500, oldPrice: 65000, stock: 32 },
-          { label: 'Hộp nhựa cứng xanh dương', color: '#2563EB', price: 55000, oldPrice: 55000, stock: 46 },
-          { label: 'Hộp thiếc cao cấp', color: '#475569', price: 72250, oldPrice: 85000, stock: 18 }
-        ],
-        reviews: [
-          { user: 'Ngọc Ánh', rating: 5, text: 'Bản túi vải hồng pastel nhìn xinh quá, mong shop sớm mở bán!' },
-          { user: 'Minh Trí', rating: 5, text: 'Hộp thiếc đầy đủ thước compa rất gọn, đã đăng ký nhận tin.' },
-          { user: 'Chị Phương', rating: 5, text: 'Mua nguyên set đồng bộ tiện hơn mua lẻ từng món.' }
+          { user: 'Hoàng Phúc', rating: 5, text: 'Gọt nhỏ xinh mà lưỡi cực bén, gọt bút chì Staedtler rất mượt không gãy ngòi.' },
+          { user: 'Trúc Linh', rating: 5, text: 'Loại 2 lưỡi gọt dùng được cho cả chì thân thường lẫn chì màu thân to.' },
+          { user: 'Quốc Anh', rating: 5, text: 'Màu pastel giao ngẫu nhiên nhưng màu nào cũng dễ thương.' },
+          { user: 'Thanh Thảo', rating: 5, text: 'Có hộp chứa vụn nhỏ gọn, không làm rơi vãi ra bàn.' },
+          { user: 'Gia Minh', rating: 4, text: 'Giá hạt dẻ lại còn được giảm giá, rất đáng mua.' }
         ]
       }),
 
-      /* ===== 4. ĐỒ TRANG TRÍ VÀ QUÀ TẶNG ===== */
+      /* ===== 4. MỸ THUẬT SÁNG TẠO ===== */
       mkProd({
-        id: 'p22', sku: 'DC-STK01', name: 'Sticker, nhãn dán (Sticker Cortis)', cat: 'Đồ trang trí và quà tặng', art: 'craftpaper',
-        sold: 635, rating: 4.9, tags: ['promo'], badges: ['hot', 'voucher'],
-        desc: 'Thiết kế nhỏ gọn dùng dán sổ tay, ốp điện thoại, chống nước nhẹ, có combo tiết kiệm nhiều tờ.',
-        specs: { brand: 'Cortis Decor', origin: 'Việt Nam', material: 'Decal chống nước nhẹ, cắt sẵn', pack: 'Theo phân loại (1 / 5 / 10 tờ)', extra: [['Loại sản phẩm', 'Sticker, nhãn dán'], ['Khuyến mãi', 'Giảm 20%']] },
+        id: 'p31', sku: 'MT-SAP16', name: 'Bút màu sáp 16 màu colokit Thiên Long', cat: 'Mỹ thuật sáng tạo', art: 'watercolor',
+        sold: 620, rating: 4.9, tags: [], badges: ['hot'],
+        desc: 'Bút màu sáp 16 màu Colokit Thiên Long sắc màu tươi sáng, tô mịn đều không đóng cặn, chất liệu an toàn không độc hại đạt chuẩn cho bé thỏa sức sáng tạo.',
+        specs: { brand: 'Colokit / Thiên Long', origin: 'Việt Nam', material: 'Sáp màu an toàn, không độc hại', pack: 'Hộp 16 màu', extra: [['Loại sản phẩm', 'Bút màu sáp'], ['Số lượng màu', '16 màu']] },
         variants: [
-          { label: 'Sticker Cortis – 5x5cm (1 tờ)', color: '#F59E0B', price: 12000, oldPrice: 15000, stock: 190 },
-          { label: 'Sticker Cortis – 7x10cm (5 tờ)', color: '#EC4899', price: 36000, oldPrice: 45000, stock: 115 },
-          { label: 'Sticker Cortis – 10x15cm (10 tờ)', color: '#8B5CF6', price: 60000, oldPrice: 75000, stock: 74 }
+          { label: 'Hộp 16 màu', color: '#F97316', price: 42000, oldPrice: 42000, stock: 96 }
         ],
         reviews: [
-          { user: 'Tường Vi', rating: 5, text: 'Sticker in sắc nét, bóc dán sổ tay và ốp lưng siêu bám, chống nước nhẹ tốt.' },
-          { user: 'Gia Linh', rating: 5, text: 'Combo 10 tờ nhiều hình cute lắm, giảm 20% quá hời.' },
-          { user: 'Hải Yến', rating: 5, text: 'Cắt bế sẵn chuẩn đẹp, không bị rách khi bóc.' }
+          { user: 'Mẹ Bé Bông', rating: 5, text: 'Màu lên đậm và mịn, bé tô không cần đè mạnh tay vẫn rất tươi.' },
+          { user: 'Thanh Bình', rating: 5, text: 'Bút sáp Colokit Thiên Long có giấy bọc thân nên bé cầm không bị dính màu ra tay.' },
+          { user: 'Lan Anh', rating: 5, text: 'Hộp 16 màu cơ bản đầy đủ cho bé tập tô ở trường mầm non và tiểu học.' },
+          { user: 'Hoàng Nam', rating: 5, text: 'Không có mùi hôi sáp, chất liệu an toàn rất yên tâm.' },
+          { user: 'Diễm Quỳnh', rating: 4, text: 'Đóng gói chắc chắn, hộp không bị móp méo khi giao tới.' }
         ]
       }),
       mkProd({
-        id: 'p23', sku: 'DC-WT02', name: 'Washi tape băng keo giấy trang trí', cat: 'Đồ trang trí và quà tặng', art: 'watercolor',
-        sold: 512, rating: 4.9, tags: [], badges: ['hot'],
-        desc: 'Băng keo giấy dễ xé, dùng trang trí sổ tay, bullet journal, thiệp và gói quà.',
-        specs: { brand: 'LUMORA Decor', origin: 'Nhập khẩu', material: 'Giấy washi Nhật dễ xé tay', pack: '1 cuộn', extra: [['Loại sản phẩm', 'Băng keo trang trí (Washi tape)'], ['Kích thước', 'Vintage: 20mm × 5m | Hoạt hình: 15mm × 10m | Hoa lá: 10mm × 5m']] },
+        id: 'p32', sku: 'MT-SD12', name: 'Bút sáp dầu 12 màu Colokit Doremon Thiên Long', cat: 'Mỹ thuật sáng tạo', art: 'watercolor',
+        sold: 540, rating: 4.9, tags: ['promo'], badges: ['hot', 'cheap'],
+        desc: 'Bút sáp dầu 12 màu Colokit phiên bản Doremon dễ thương, chất sáp mềm mịn dễ pha trộn chuyển sắc, độ bám giấy cao và ít gãy vụn.',
+        specs: { brand: 'Colokit / Thiên Long', origin: 'Việt Nam', material: 'Sáp dầu cao cấp an toàn', pack: 'Hộp 12 màu Doremon', extra: [['Loại sản phẩm', 'Bút sáp dầu'], ['Phiên bản', 'Doremon']] },
         variants: [
-          { label: 'Washi Tape vintage (20mm × 5m)', color: '#B45309', price: 28000, oldPrice: 28000, stock: 88 },
-          { label: 'Washi Tape hoạt hình (15mm × 10m)', color: '#EC4899', price: 35000, oldPrice: 35000, stock: 75 },
-          { label: 'Washi Tape hoa lá (10mm × 5m)', color: '#16A34A', price: 22000, oldPrice: 22000, stock: 104 }
+          { label: 'Hộp 12 màu Doremon', color: '#0284C7', price: 19000, oldPrice: 22000, stock: 118 }
         ],
         reviews: [
-          { user: 'Khánh Vy', rating: 5, text: 'Cuộn hoạt hình dài tận 10m dán mãi không hết, màu in tươi tắn.' },
-          { user: 'Ngọc Mai', rating: 5, text: 'Washi vintage phối với sổ Dotgrid nhìn cực nghệ.' },
-          { user: 'Thảo Vy', rating: 5, text: 'Dễ xé bằng tay, dán sai bóc ra dán lại không làm rách giấy.' }
+          { user: 'Ngọc Diệp', rating: 5, text: 'Sáp dầu mềm mịn, tán màu chuyển sắc rất đẹp cho bài vẽ mỹ thuật.' },
+          { user: 'Gia Khang', rating: 5, text: 'Vỏ hộp in hình Doremon siêu dễ thương, bé nhận được thích mê.' },
+          { user: 'Thảo My', rating: 5, text: 'Màu tươi, bám giấy tốt, giá giảm còn 19K quá rẻ.' },
+          { user: 'Hữu Tín', rating: 5, text: 'Ít rơi vụn sáp hơn các loại rẻ tiền ngoài chợ.' },
+          { user: 'Phương Linh', rating: 4, text: 'Giao hàng nhanh, hàng chính hãng Thiên Long chuẩn xịn.' }
         ]
       }),
       mkProd({
-        id: 'p24', sku: 'DC-TH03', name: 'Thiệp chúc mừng sinh nhật kèm phong bì', cat: 'Đồ trang trí và quà tặng', art: 'noelgift',
-        sold: 488, rating: 4.9, tags: [], badges: ['cheap'],
-        desc: 'Họa tiết dễ thương, giấy dày dặn kèm bao thư đồng màu để gửi lời chúc dịp sinh nhật.',
-        specs: { brand: 'LUMORA Gift', origin: 'Việt Nam', material: 'Giấy mỹ thuật dày dặn', pack: '1 thiệp + 1 phong bì đồng bộ', extra: [['Loại sản phẩm', 'Thiệp chúc mừng'], ['Quy cách', 'Kèm phong bì đồng bộ']] },
+        id: 'p33', sku: 'MT-CO5', name: 'Bộ 5 cọ vẽ màu nước colokit Thiên Long', cat: 'Mỹ thuật sáng tạo', art: 'highlighter',
+        sold: 410, rating: 4.9, tags: [], badges: ['voucher'],
+        desc: 'Bộ 5 cọ vẽ màu nước Colokit Thiên Long đa dạng kích cỡ đầu cọ từ nét mảnh đến tô mảng lớn, lông cọ mềm giữ nước tốt và ít rụng lông.',
+        specs: { brand: 'Colokit / Thiên Long', origin: 'Việt Nam', material: 'Lông cọ tổng hợp mềm mịn, cán nhẹ dễ cầm', pack: 'Bộ 5 cây cọ nhiều size', extra: [['Loại sản phẩm', 'Cọ vẽ màu nước'], ['Số lượng', '5 cây']] },
         variants: [
-          { label: 'Thiệp màu hồng', color: '#F472B6', price: 15000, oldPrice: 15000, stock: 120 },
-          { label: 'Thiệp màu đỏ', color: '#DC2626', price: 15000, oldPrice: 15000, stock: 110 },
-          { label: 'Thiệp màu xanh', color: '#3B82F6', price: 15000, oldPrice: 15000, stock: 98 }
+          { label: 'Bộ 5 cây cọ vẽ', color: '#16A34A', price: 40000, oldPrice: 40000, stock: 74 }
         ],
         reviews: [
-          { user: 'Bích Ngọc', rating: 5, text: 'Thiệp giấy dày, màu hồng pastel kèm phong bì đồng màu siêu lịch sự.' },
-          { user: 'Hoàng Long', rating: 5, text: 'Viết lời chúc bên trong không bị lem mực, rất hài lòng.' },
-          { user: 'Huyền Trang', rating: 5, text: 'Đóng gói có bọc chống cong, giao nhanh.' }
+          { user: 'Họa sĩ nhí Bin', rating: 5, text: 'Đủ 5 đầu cọ lớn nhỏ từ tỉa nét đến tô nền, rất tiện dụng.' },
+          { user: 'Nhã Phương', rating: 5, text: 'Lông cọ mềm, ngậm nước tốt và rửa màu rất nhanh sạch.' },
+          { user: 'Hải Đăng', rating: 5, text: 'Dùng vẽ màu nước lẫn màu poster đều ổn, không bị tòe lông.' },
+          { user: 'Minh Châu', rating: 4, text: 'Cán cọ nhẹ vừa tay học sinh, giá hợp lý.' },
+          { user: 'Thúy An', rating: 5, text: 'Mua kèm bộ màu nước rất khớp, đóng gói cẩn thận.' }
         ]
       }),
       mkProd({
-        id: 'p25', sku: 'DC-GG04', name: 'Mẫu giấy gói quà và ruy băng đồng bộ', cat: 'Đồ trang trí và quà tặng', art: 'craftpaper',
-        sold: 425, rating: 4.9, tags: ['promo'], badges: ['voucher'],
-        desc: 'Trọn bộ giấy gói quà họa tiết thẩm mỹ phối sẵn ruy băng đồng bộ màu sắc.',
-        specs: { brand: 'LUMORA Gift', origin: 'Việt Nam', material: 'Giấy gói dày + dây ruy băng lụa/satin', pack: '1 Set giấy gói & ruy băng', extra: [['Loại sản phẩm', 'Giấy gói quà & Ruy băng'], ['Kích thước', 'Terrazzo: 60×90cm (ruy băng 25mm) | Rừng Thông: 70×100cm (38mm) | Sọc Đỏ Đô: 50×70cm (15mm)'], ['Khuyến mãi', 'Giảm 15%']] },
+        id: 'p34', sku: 'MT-SN12', name: 'Bộ 12 cây sáp nặn, dụng cụ tạo hình Thiên Long', cat: 'Mỹ thuật sáng tạo', art: 'craftpaper',
+        sold: 375, rating: 4.9, tags: ['promo'], badges: ['voucher'],
+        desc: 'Bộ 12 cây sáp nặn Thiên Long mềm dẻo không dính tay, kèm bộ khuôn và dụng cụ tạo hình sinh động giúp bé phát triển tư duy sáng tạo và khéo léo.',
+        specs: { brand: 'Thiên Long', origin: 'Việt Nam', material: 'Đất nặn an toàn không độc hại, không dính tay', pack: '12 màu sáp nặn + dụng cụ tạo hình', extra: [['Loại sản phẩm', 'Sáp nặn sáng tạo'], ['Số màu', '12 màu']] },
         variants: [
-          { label: 'Set Terrazzo Kem (60×90cm)', color: '#D97706', price: 34000, oldPrice: 40000, stock: 72 },
-          { label: 'Set Rừng Thông (70×100cm)', color: '#166534', price: 51000, oldPrice: 60000, stock: 64 },
-          { label: 'Set Sọc Đỏ Đô (50×70cm)', color: '#991B1B', price: 25500, oldPrice: 30000, stock: 90 }
+          { label: 'Bộ 12 cây kèm dụng cụ', color: '#EC4899', price: 65000, oldPrice: 75000, stock: 64 }
         ],
         reviews: [
-          { user: 'Minh Châu', rating: 5, text: 'Set Rừng Thông khổ lớn gói quà Noel cực kỳ sang, ruy băng dày đẹp.' },
-          { user: 'Thanh Sơn', rating: 5, text: 'Phối màu sẵn đỡ phải chọn lẻ, giấy dày gấp nếp rất vuông vức.' },
-          { user: 'Kim Ngân', rating: 5, text: 'Set Terrazzo Kem lên ảnh tặng bạn bè ai cũng hỏi mua ở đâu.' }
+          { user: 'Chị Phương', rating: 5, text: 'Đất nặn mềm dẻo, không bị khô cứng và không dính màu ra tay bé.' },
+          { user: 'Mẹ Bé Kem', rating: 5, text: 'Có sẵn nhiều khuôn tạo hình nên bé chơi say mê cả buổi chiều.' },
+          { user: 'Hoài An', rating: 5, text: '12 màu tươi sáng, phối trộn ra thêm nhiều màu mới rất đẹp.' },
+          { user: 'Đức Huy', rating: 5, text: 'Mùi dịu nhẹ an toàn, hàng Thiên Long thì luôn yên tâm.' },
+          { user: 'Kim Oanh', rating: 5, text: 'Được giảm giá còn 65K, giao nhanh đóng gói đẹp.' }
         ]
       }),
       mkProd({
-        id: 'p26', sku: 'DC-MK05', name: 'Móc khóa thú bông hình quái vật dễ thương', cat: 'Đồ trang trí và quà tặng', art: 'canvasbag',
-        sold: 389, rating: 5.0, tags: [], badges: ['new'],
-        desc: 'Tạo hình quái vật ngộ nghĩnh, lông mềm êm tay, có dây bi bạc chắc chắn treo balo, túi xách.',
-        specs: { brand: 'LUMORA Decor', origin: 'Nhập khẩu', material: 'Lông mềm mịn, móc bi bạc', pack: '1 móc khóa', extra: [['Loại sản phẩm', 'Móc khóa thú bông']] },
+        id: 'p35', sku: 'MT-GG50', name: 'Bộ 50 màu nước dạng nén GIORGIONE kết hợp màu nhũ phiên bản hộp thiết', cat: 'Mỹ thuật sáng tạo', art: 'watercolor',
+        sold: 285, rating: 5.0, tags: ['flash', 'promo'], badges: ['new', 'hot'],
+        desc: 'Sản phẩm mới — Bộ 50 màu nước dạng nén GIORGIONE hộp thiếc sang trọng kết hợp bảng màu nhũ lấp lánh, sắc tố đậm mịn dễ loang màu cho tranh minh họa & vẽ phong cảnh.',
+        specs: { brand: 'GIORGIONE', origin: 'Nhập khẩu chính hãng', material: 'Màu nước nén + Màu nhũ ánh kim, hộp thiếc bền đẹp', pack: '1 hộp thiếc 50 màu', extra: [['Loại sản phẩm', 'Màu nước dạng nén'], ['Trạng thái', 'Sản phẩm mới']] },
         variants: [
-          { label: 'Màu đen', color: '#1E293B', price: 45000, oldPrice: 45000, stock: 66 },
-          { label: 'Màu đỏ', color: '#DC2626', price: 45000, oldPrice: 45000, stock: 58 },
-          { label: 'Màu xanh mint', color: '#34D399', price: 49000, oldPrice: 49000, stock: 45 }
+          { label: 'Hộp thiếc 50 màu + màu nhũ', color: '#7C3AED', price: 220000, oldPrice: 250000, stock: 38 }
         ],
         reviews: [
-          { user: 'Khả Ái', rating: 5, text: 'Bé quái vật xanh mint lông mịn lắm, treo balo đi học cực nổi bật.' },
-          { user: 'Tấn Phát', rating: 5, text: 'Móc bi bạc chắc chắn, mua tặng bạn gái rất ưng.' },
-          { user: 'Bảo Trân', rating: 5, text: 'Hình dáng ngộ nghĩnh giống hệt mô tả, không bị rụng lông.' }
+          { user: 'Khánh Huyền', rating: 5, text: 'Bảng 50 màu quá đã luôn, có cả màu nhũ ánh kim vẽ thiệp Noel cực lấp lánh!' },
+          { user: 'Ngọc Lan', rating: 5, text: 'Hộp thiếc chắc chắn có sẵn khay pha màu ở nắp rất tiện mang đi vẽ ngoài trời.' },
+          { user: 'Minh Tú', rating: 5, text: 'Chất màu mịn, độ loang đẹp và màu lên rất trong.' },
+          { user: 'Quốc Trung', rating: 5, text: 'Sản phẩm mới lại đang giảm 12%, quá xứng đáng để đầu tư.' },
+          { user: 'Phương Uyên', rating: 5, text: 'Shop bọc xốp chống sốc kỹ, hộp thiếc nguyên vẹn không móp góc nào.' }
         ]
       }),
       mkProd({
-        id: 'p27', sku: 'DC-TQ06', name: 'Túi quà giấy có quai họa tiết hiện đại', cat: 'Đồ trang trí và quà tặng', art: 'noelgift',
-        sold: 615, rating: 4.9, tags: ['promo'], badges: ['hot', 'voucher'],
-        desc: 'Túi giấy cứng cáp họa tiết hiện đại, đi kèm quai vải/quai bện/quai satin và charm trang trí.',
-        specs: { brand: 'LUMORA Gift', origin: 'Việt Nam', material: 'Giấy Ivory cứng cáp + quai vải/satin', pack: '1 túi quà có quai', extra: [['Loại sản phẩm', 'Túi đựng quà'], ['Khuyến mãi', 'Giảm 25%']] },
+        id: 'p36', sku: 'MT-SK12', name: 'Màu nước SAKURA Koi watercolor 12 màu nhũ', cat: 'Mỹ thuật sáng tạo', art: 'watercolor',
+        sold: 210, rating: 5.0, tags: [], badges: ['new', 'voucher'],
+        desc: 'Sản phẩm mới — Màu nước SAKURA Koi 12 màu nhũ cao cấp chuẩn Nhật Bản, ánh nhũ mịn sang trọng, nổi bật trên cả giấy trắng lẫn giấy đen.',
+        specs: { brand: 'SAKURA Koi', origin: 'Nhật Bản', material: 'Màu nước nhũ ánh kim cao cấp', pack: 'Hộp 12 màu nhũ', extra: [['Loại sản phẩm', 'Màu nước nhũ cao cấp'], ['Trạng thái', 'Sản phẩm mới']] },
         variants: [
-          { label: 'Cherry Pop & Nơ Caro Đỏ', color: '#DC2626', price: 24000, oldPrice: 32000, stock: 92 },
-          { label: 'Sóng Màu Groovy & Hoa Cười', color: '#F59E0B', price: 21000, oldPrice: 28000, stock: 105 },
-          { label: 'Caro Mint Y2K Nơ Hồng', color: '#10B981', price: 27000, oldPrice: 36000, stock: 84 }
+          { label: 'Bộ 12 màu nhũ', color: '#D4AF37', price: 212000, oldPrice: 212000, stock: 42 }
         ],
         reviews: [
-          { user: 'Ngọc Diệp', rating: 5, text: 'Túi giấy cứng cáp lắm, đựng sổ tay + hộp bút làm quà Noel cực vừa vặn.' },
-          { user: 'Thủy Tiên', rating: 5, text: 'Mẫu Cherry Pop nơ caro đỏ siêu nổi bật, giảm 25% quá rẻ.' },
-          { user: 'Quang Minh', rating: 5, text: 'Quai chắc chắn, đáy túi gia cố tốt.' }
-        ]
-      }),
-      mkProd({
-        id: 'p28', sku: 'DC-LED07', name: 'Dây đèn LED đom đóm kèm kẹp gỗ ảnh', cat: 'Đồ trang trí và quà tặng', art: 'timer',
-        sold: 720, rating: 5.0, tags: ['flash', 'promo'], badges: ['hot', 'voucher'],
-        desc: 'Dây đồng mảnh kèm bóng LED đom đóm và bộ kẹp gỗ treo ảnh trang trí phòng ngủ, bàn học.',
-        specs: { brand: 'LUMORA Decor', origin: 'Nhập khẩu', material: 'Dây đồng mảnh, bóng LED tiết kiệm, kẹp gỗ tự nhiên', pack: '1 dây đèn + bộ kẹp gỗ', extra: [['Loại sản phẩm', 'Đèn LED trang trí'], ['Nguồn điện', 'Pin tiểu'], ['Khuyến mãi', 'Giảm 20%']] },
-        variants: [
-          { label: 'Dây 2m – Vàng ấm (20 LED · 10 kẹp gỗ)', color: '#F59E0B', price: 44000, oldPrice: 55000, stock: 95 },
-          { label: 'Dây 5m – Vàng ấm (50 LED · 20 kẹp gỗ)', color: '#D97706', price: 76000, oldPrice: 95000, stock: 74 },
-          { label: 'Dây 5m – Nhiều màu RGB (50 LED · 20 kẹp gỗ)', color: '#8B5CF6', price: 84000, oldPrice: 105000, stock: 58 }
-        ],
-        reviews: [
-          { user: 'Linh Chi', rating: 5, text: 'Ánh sáng vàng ấm treo góc học tập mùa Noel siêu chill luôn!' },
-          { user: 'Hoàng Anh', rating: 5, text: 'Dây 5m kèm đủ 20 kẹp gỗ treo ảnh polaroid rất chắc.' },
-          { user: 'Phương Uyên', rating: 5, text: 'Dùng pin tiểu tiện treo mọi nơi không cần ổ điện gần tường.' }
+          { user: 'Ánh Tuyết', rating: 5, text: 'Hạt nhũ của SAKURA Koi siêu mịn, vẽ lên giấy đen nhìn lung linh lắm.' },
+          { user: 'Mỹ Duyên', rating: 5, text: 'Màu chuẩn chính hãng, dễ lấy màu chỉ cần chấm nhẹ cọ ướt.' },
+          { user: 'Hải Nam', rating: 5, text: 'Hộp nhỏ gọn thiết kế tinh tế, mua làm quà tặng bạn thích vẽ rất ưng.' },
+          { user: 'Trúc Quỳnh', rating: 5, text: 'Dùng nhấn sáng cho tranh màu nước cực kỳ xuất sắc.' },
+          { user: 'Thanh Sơn', rating: 5, text: 'Đóng gói kỹ, giao đúng mẫu mới của shop.' }
         ]
       }),
       mkSoon({
-        id: 'cs_mt1', sku: 'DC-DN08', name: 'Đèn ngủ silicon cảm ứng hình thú', cat: 'Đồ trang trí và quà tặng', art: 'timer',
+        id: 'p37', sku: 'MT-LUNA24', name: 'Chì màu nước cao cấp STAEDTLER LUNA WATER COLOUR 138 10 thân 3 cạnh 24 màu - Tặng kèm chổi lông', cat: 'Mỹ thuật sáng tạo', art: 'gelbox',
         releaseDate: 'T1/2027', sold: 0, rating: 5.0,
-        desc: 'Thân đèn silicon mềm dẻo có thể bóp nhẹ, cảm ứng chạm đổi chế độ sáng, ánh sáng vàng ấm dịu mắt an toàn cho phòng ngủ.',
-        specs: { brand: 'LUMORA Decor', origin: 'Nhập khẩu', material: 'Silicon mềm an toàn', pack: '1 đèn + cáp sạc', extra: [['Loại sản phẩm', 'Đèn ngủ trang trí'], ['Ánh sáng', 'Vàng ấm dịu mắt']] },
+        desc: 'Sản phẩm sắp ra mắt — Chì màu nước STAEDTLER LUNA 138 10 thân tam giác công thái học chống mỏi tay, 24 màu sắc rực rỡ tan mượt trong nước, tặng kèm chổi lông.',
+        specs: { brand: 'STAEDTLER', origin: 'CHLB Đức', material: 'Gỗ cao cấp, ruột chì màu nước tan mịn', pack: 'Hộp 24 màu + Chổi lông tặng kèm', extra: [['Loại sản phẩm', 'Chì màu nước cao cấp'], ['Trạng thái', 'Sắp ra mắt']] },
         variants: [
-          { label: 'Vịt vàng kem', color: '#FACC15', price: 185000, oldPrice: 185000, stock: 0 },
-          { label: 'Thỏ ngủ hồng phấn', color: '#F9A8D4', price: 199000, oldPrice: 199000, stock: 0 },
-          { label: 'Mèo cười trắng sữa', color: '#E2E8F0', price: 195000, oldPrice: 195000, stock: 0 }
+          { label: 'Hộp 24 màu tặng kèm chổi lông', color: '#0F766E', price: 180000, oldPrice: 180000, stock: 0 }
         ],
         reviews: [
-          { user: 'Hà Linh', rating: 5, text: 'Mẫu vịt vàng kem dễ thương quá, hóng T1/2027 mở bán để đặt ngay!' },
-          { user: 'Đức Minh', rating: 5, text: 'Làm quà tặng sinh nhật cực hợp lý.' },
-          { user: 'Thanh Thảo', rating: 5, text: 'Đã bấm nhận thông báo mở bán từ shop.' }
-        ]
-      }),
-      mkSoon({
-        id: 'cs_mt2', sku: 'DC-HL09', name: 'Bình gốm mini kèm hoa len handmade', cat: 'Đồ trang trí và quà tặng', art: 'deskholder',
-        releaseDate: 'T1/2027', sold: 0, rating: 5.0,
-        desc: 'Kết hợp bình gốm tạo hình hiện đại cùng hoa len handmade bền màu, thích hợp decor bàn làm việc và quà tặng tinh tế.',
-        specs: { brand: 'LUMORA Handmade', origin: 'Việt Nam', material: 'Bình gốm sứ mini & Hoa len móc thủ công', pack: '1 bình gốm + cành hoa len', extra: [['Loại sản phẩm', 'Bình hoa trang trí bàn học / quà tặng']] },
-        variants: [
-          { label: 'Hoa tulip hồng (Bình gốm kem gợn sóng)', color: '#F472B6', price: 145000, oldPrice: 145000, stock: 0 },
-          { label: 'Hoa hướng dương (Bình gốm mint sọc dọc)', color: '#F59E0B', price: 135000, oldPrice: 135000, stock: 0 },
-          { label: 'Hoa cúc trắng (Bình gốm caro pastel)', color: '#94A3B8', price: 155000, oldPrice: 155000, stock: 0 }
-        ],
-        reviews: [
-          { user: 'Ánh Tuyết', rating: 5, text: 'Hoa len móc thủ công bền màu, để bàn học xinh xắn lắm.' },
-          { user: 'Mỹ Duyên', rating: 5, text: 'Thích mẫu Tulip hồng bình kem gợn sóng quá đi!' },
-          { user: 'Khánh Huyền', rating: 5, text: 'Mong shop mở bán sớm dịp đầu năm mới.' }
-        ]
-      }),
-      mkSoon({
-        id: 'cs_mt3', sku: 'DC-NT10', name: 'Nến thơm sáp đậu nành hũ thủy tinh nắp gỗ', cat: 'Đồ trang trí và quà tặng', art: 'noelgift',
-        releaseDate: 'T2/2027', sold: 0, rating: 5.0,
-        desc: 'Sáp đậu nành tự nhiên cháy sạch ít khói, tỏa hương tinh dầu dịu nhẹ giúp thư giãn và khử mùi không gian phòng.',
-        specs: { brand: 'LUMORA Aroma', origin: 'Việt Nam', material: 'Sáp đậu nành tự nhiên & tinh dầu', pack: 'Hũ thủy tinh kèm nắp gỗ đậy kín', extra: [['Loại sản phẩm', 'Nến thơm thư giãn']] },
-        variants: [
-          { label: 'Hương Vani & Gỗ Tuyết Tùng (Hũ kem sữa)', color: '#D97706', price: 149000, oldPrice: 149000, stock: 0 },
-          { label: 'Hương Hoa Oải Hương (Hũ tím pastel)', color: '#8B5CF6', price: 159000, oldPrice: 159000, stock: 0 },
-          { label: 'Hương Cam Ngọt & Quế (Hũ hổ phách)', color: '#B45309', price: 169000, oldPrice: 169000, stock: 0 }
-        ],
-        reviews: [
-          { user: 'Phương Anh', rating: 5, text: 'Rất mê mùi Vani & Gỗ Tuyết Tùng, hóng ngày ra mắt!' },
-          { user: 'Quốc Khánh', rating: 5, text: 'Sáp đậu nành lành tính và hũ có nắp gỗ nhìn rất thẩm mỹ.' },
-          { user: 'Tuyết Nhi', rating: 5, text: 'Phù hợp làm quà Valentine T2/2027 luôn.' }
+          { user: 'Hoàng Anh', rating: 5, text: 'Dòng STAEDTLER LUNA thân 3 cạnh cầm cực êm tay, hóng ngày mở bán quá!' },
+          { user: 'Linh Chi', rating: 5, text: 'Có tặng kèm chổi lông luôn, đã bấm đăng ký nhận thông báo từ shop.' },
+          { user: 'Minh Quân', rating: 5, text: '24 màu nước tan mịn vẽ vừa khô vừa ướt rất linh hoạt.' },
+          { user: 'Ngọc Trâm', rating: 5, text: 'Giá dự kiến 180K cho bản 24 màu chính hãng Đức là rất tốt.' },
+          { user: 'Gia Linh', rating: 5, text: 'Mong shop mở bán sớm dịp đầu năm 2027 để đặt ngay!' }
         ]
       }),
 
-      /* ===== 5. COMBO TIẾT KIỆM ===== */
+      /* ===== 5. ĐỒ TRANG TRÍ VÀ QUÀ TẶNG ===== */
+      mkProd({
+        id: 'p22', sku: 'DC-CRT100', name: 'Set 100 tấm nhãn dán, stickers CORTIS', cat: 'Đồ trang trí và quà tặng', art: 'craftpaper',
+        sold: 680, rating: 4.9, tags: ['promo'], badges: ['hot', 'voucher'],
+        desc: 'Set 100 tấm nhãn dán stickers CORTIS in màu sắc nét, chống nước nhẹ, cắt sẵn tiện bóc dán trang trí sổ tay, laptop, ốp điện thoại và quà tặng.',
+        specs: { brand: 'CORTIS Decor', origin: 'Việt Nam', material: 'Decal in sắc nét, chống nước nhẹ', pack: 'Set 100 tấm nhãn dán', extra: [['Loại sản phẩm', 'Sticker, nhãn dán'], ['Mẫu ảnh', 'Martin / Juhoon / Keonho / Seonghyeon / James']] },
+        variants: [
+          { label: 'Mẫu ảnh Martin', color: '#EF4444', price: 17000, oldPrice: 20000, stock: 92 },
+          { label: 'Mẫu ảnh Juhoon', color: '#F59E0B', price: 17000, oldPrice: 20000, stock: 84 },
+          { label: 'Mẫu ảnh Keonho', color: '#8B5CF6', price: 17000, oldPrice: 20000, stock: 0 },
+          { label: 'Mẫu ảnh Seonghyeon', color: '#0EA5E9', price: 17000, oldPrice: 20000, stock: 76 },
+          { label: 'Mẫu ảnh James', color: '#10B981', price: 17000, oldPrice: 20000, stock: 88 }
+        ],
+        reviews: [
+          { user: 'Tường Vi', rating: 5, text: '100 tấm siêu nhiều hình xinh, in sắc nét bóc dán sổ tay cực bám.' },
+          { user: 'Gia Linh', rating: 5, text: 'Mình đặt mẫu Martin và James, hình ngoài đời nét căng luôn!' },
+          { user: 'Hải Yến', rating: 5, text: 'Giá giảm còn 17K mà tận 100 tấm, quá hời.' },
+          { user: 'Bảo Trân', rating: 4, text: 'Tiếc là mẫu Keonho vừa hết hàng, mong shop restock sớm.' },
+          { user: 'Phương Anh', rating: 5, text: 'Sticker chống nước nhẹ, dán ốp điện thoại dùng lâu không bị bong.' }
+        ]
+      }),
+      mkProd({
+        id: 'p23', sku: 'DC-TH3D', name: 'Set 5 cái thiệp sinh nhật nến 3D sáng tạo', cat: 'Đồ trang trí và quà tặng', art: 'noelgift',
+        sold: 465, rating: 4.9, tags: [], badges: ['hot'],
+        desc: 'Set 5 thiệp chúc mừng sinh nhật tạo hình nến 3D sáng tạo nổi bật, giấy mỹ thuật dày dặn giúp món quà sinh nhật thêm ấn tượng và tinh tế.',
+        specs: { brand: 'LUMORA Gift', origin: 'Việt Nam', material: 'Giấy mỹ thuật dày dặn tạo hình 3D', pack: 'Set 5 cái thiệp', extra: [['Loại sản phẩm', 'Thiệp sinh nhật 3D'], ['Màu sắc', 'Xanh / Hồng']] },
+        variants: [
+          { label: 'Màu xanh', color: '#3B82F6', price: 50000, oldPrice: 50000, stock: 68 },
+          { label: 'Màu hồng', color: '#F472B6', price: 50000, oldPrice: 50000, stock: 72 }
+        ],
+        reviews: [
+          { user: 'Bích Ngọc', rating: 5, text: 'Thiệp mở ra phần nến 3D dựng lên siêu đẹp và sáng tạo!' },
+          { user: 'Hoàng Long', rating: 5, text: 'Mua set 5 cái màu xanh để sẵn trong năm tặng sinh nhật bạn bè rất tiện.' },
+          { user: 'Huyền Trang', rating: 5, text: 'Màu hồng pastel dễ thương, giấy dày viết bút không bị thấm.' },
+          { user: 'Khánh Vy', rating: 5, text: 'Đóng gói chống cong cực kỳ cẩn thận.' },
+          { user: 'Minh Khôi', rating: 5, text: 'Bạn mình nhận thiệp khen mãi vì kiểu dáng độc lạ.' }
+        ]
+      }),
+      mkProd({
+        id: 'p24', sku: 'DC-GG2', name: 'Combo 2 giấy gói quà Full Set Kèm Ruy Băng, Băng Keo, Gói Quà Sang Trọng, Quà Kỉ Niệm', cat: 'Đồ trang trí và quà tặng', art: 'craftpaper',
+        sold: 440, rating: 4.9, tags: ['promo'], badges: ['voucher'],
+        desc: 'Combo 2 tờ giấy gói quà sang trọng đi kèm trọn bộ ruy băng đồng màu và băng keo dán gọn gàng — sẵn sàng gói quà sinh nhật, quà Noel và quà kỉ niệm.',
+        specs: { brand: 'LUMORA Gift', origin: 'Việt Nam', material: 'Giấy gói dày cao cấp + Ruy băng + Băng keo', pack: 'Full Set (2 giấy gói + ruy băng + băng keo)', extra: [['Loại sản phẩm', 'Combo giấy gói quà Full Set'], ['Màu sắc', 'Xanh lá / Xanh dương / Hồng']] },
+        variants: [
+          { label: 'Màu xanh lá', color: '#166534', price: 65000, oldPrice: 75000, stock: 64 },
+          { label: 'Màu xanh dương', color: '#2563EB', price: 65000, oldPrice: 75000, stock: 0 },
+          { label: 'Màu hồng', color: '#EC4899', price: 65000, oldPrice: 75000, stock: 58 }
+        ],
+        reviews: [
+          { user: 'Minh Châu', rating: 5, text: 'Full set có đủ giấy gói, ruy băng lẫn băng keo nên gói quà nhanh cực kỳ.' },
+          { user: 'Thanh Sơn', rating: 5, text: 'Màu xanh lá phối nơ rất hợp không khí Giáng sinh, gói lên nhìn sang hẳn.' },
+          { user: 'Kim Ngân', rating: 5, text: 'Giấy dày gấp nếp vuông vức không bị rách góc.' },
+          { user: 'Ngọc Mai', rating: 5, text: 'Đang giảm còn 65K rất đáng mua, màu hồng ngoài đời cực ngọt.' },
+          { user: 'Quang Huy', rating: 4, text: 'Đóng gói cuộn cẩn thận không bị nhàu giấy.' }
+        ]
+      }),
+      mkProd({
+        id: 'p25', sku: 'DC-MK3D', name: 'Móc Khoá Lốp Xe in 3D - Lốp Không Danh Phận', cat: 'Đồ trang trí và quà tặng', art: 'canvasbag',
+        sold: 510, rating: 5.0, tags: [], badges: ['hot', 'cheap'],
+        desc: 'Móc khóa lốp xe in 3D sắc nét phong cách cá tính độc đáo, chất liệu nhẹ bền kèm khoen móc kim loại chắc chắn treo chìa khóa, balo hoặc túi xách.',
+        specs: { brand: 'LUMORA Decor', origin: 'Việt Nam', material: 'Nhựa in 3D cao cấp + Khoen kim loại', pack: '1 móc khóa', extra: [['Loại sản phẩm', 'Móc khóa in 3D'], ['Màu sắc', 'Hồng / Đen']] },
+        variants: [
+          { label: 'Màu hồng', color: '#F472B6', price: 10326, oldPrice: 10326, stock: 112 },
+          { label: 'Màu đen', color: '#1E293B', price: 10326, oldPrice: 10326, stock: 145 }
+        ],
+        reviews: [
+          { user: 'Khả Ái', rating: 5, text: 'Móc khóa in 3D nhìn siêu ngầu mà giá hơn 10K quá dễ thương!' },
+          { user: 'Tấn Phát', rating: 5, text: 'Màu đen treo chìa khóa xe máy rất chất, đường vân lốp in rõ nét.' },
+          { user: 'Bảo Trân', rating: 5, text: 'Mua cặp 1 hồng 1 đen làm móc khóa đôi với bạn thân cực xinh.' },
+          { user: 'Đức Minh', rating: 5, text: 'Nhẹ nhưng cứng cáp, khoen móc chắc chắn.' },
+          { user: 'Thu Uyên', rating: 5, text: 'Giao nhanh, đúng màu mình chọn.' }
+        ]
+      }),
+      mkProd({
+        id: 'p26', sku: 'DC-TQNOEL', name: 'Túi quà Noel Giáng Sinh túi giấy Merry Christmas đựng quà tặng 24/12 kèm ruy băng vàng', cat: 'Đồ trang trí và quà tặng', art: 'noelgift',
+        sold: 730, rating: 5.0, tags: ['flash', 'promo'], badges: ['new', 'hot'],
+        desc: 'Sản phẩm mới — Túi quà Noel Giáng Sinh bằng giấy cứng cáp in họa tiết Merry Christmas rực rỡ, đi kèm nơ ruy băng vàng sang trọng dành riêng cho mùa quà tặng 24/12.',
+        specs: { brand: 'LUMORA Noel', origin: 'Việt Nam', material: 'Giấy Ivory cứng cáp + Dây ruy băng vàng', pack: '1 túi quà kèm ruy băng vàng', extra: [['Loại sản phẩm', 'Túi quà Noel Giáng Sinh'], ['Trạng thái', 'Sản phẩm mới']] },
+        variants: [
+          { label: 'Túi quà Noel kèm ruy băng vàng', color: '#C92127', price: 14000, oldPrice: 16000, stock: 140 }
+        ],
+        reviews: [
+          { user: 'Ngọc Diệp', rating: 5, text: 'Túi giấy dày dặn lắm, kèm ruy băng vàng buộc lên nhìn đúng chuẩn quà Noel 24/12!' },
+          { user: 'Thủy Tiên', rating: 5, text: 'Đựng sổ còng A5 + hộp bút + thiệp mini vừa khít luôn.' },
+          { user: 'Quang Minh', rating: 5, text: 'Màu đỏ Giáng sinh nổi bật, giá Flash Sale chỉ 14K siêu hời.' },
+          { user: 'Linh Chi', rating: 5, text: 'Đáy túi gia cố chắc chắn, đựng quà nặng không lo rách.' },
+          { user: 'Phương Thảo', rating: 5, text: 'Mình đặt liền 10 túi tặng đồng nghiệp dịp Noel, ai cũng khen đẹp.' }
+        ]
+      }),
+      mkSoon({
+        id: 'p27', sku: 'DC-NT150', name: 'Nến thơm decor 150g sáp đậu nành hũ thuỷ tinh mờ nắp gỗ', cat: 'Đồ trang trí và quà tặng', art: 'noelgift',
+        releaseDate: 'T1/2027', sold: 0, rating: 5.0,
+        desc: 'Sản phẩm sắp ra mắt — Nến thơm decor 150g làm từ sáp đậu nành thiên nhiên cháy sạch ít khói, hũ thủy tinh mờ phối nắp gỗ tối giản với 2 tầng hương thư giãn Sweet daydream & Clean zen.',
+        specs: { brand: 'LUMORA Aroma', origin: 'Việt Nam', material: 'Sáp đậu nành 150g, hũ thủy tinh mờ nắp gỗ', pack: '1 hũ 150g', extra: [['Loại sản phẩm', 'Nến thơm decor'], ['Mùi hương', 'Sweet daydream / Clean zen'], ['Trạng thái', 'Sắp ra mắt']] },
+        variants: [
+          { label: 'Sweet daydream', color: '#F472B6', price: 159000, oldPrice: 159000, stock: 0 },
+          { label: 'Clean zen', color: '#0F766E', price: 159000, oldPrice: 159000, stock: 0 }
+        ],
+        reviews: [
+          { user: 'Phương Anh', rating: 5, text: 'Nhìn thiết kế hũ thủy tinh mờ nắp gỗ sang quá, hóng mùi Sweet daydream mở bán!' },
+          { user: 'Quốc Khánh', rating: 5, text: 'Sáp đậu nành 150g đốt được lâu và lành tính cho phòng ngủ.' },
+          { user: 'Tuyết Nhi', rating: 5, text: 'Đã bấm nhận thông báo mở bán cho mùi Clean zen, nghe tên đã thấy thư giãn.' },
+          { user: 'Hà Linh', rating: 5, text: 'Rất phù hợp để decor góc học tập và làm quà tặng đầu năm.' },
+          { user: 'Minh Thư', rating: 5, text: 'Mong shop sớm lên kệ bản 150g này nhé!' }
+        ]
+      }),
+
+      /* ===== 6. COMBO TIẾT KIỆM ===== */
       mkProd({
         id: 'p43', sku: 'CB-NOEL26', name: 'Combo Hộp Quà Giáng Sinh LUMORA Noel 2026', cat: 'Combo tiết kiệm', art: 'noelgift',
         sold: 568, rating: 5.0, tags: ['flash', 'promo', 'combo'], badges: ['hot', 'voucher'],
-        desc: 'Hộp quà Giáng sinh buộc nơ vàng kim sẵn kèm sổ còng A5, bộ bút viết, dây đèn LED đom đóm và thiệp Noel chúc mừng — tiết kiệm đến 30%.',
+        desc: 'Hộp quà Giáng sinh buộc nơ vàng kim sẵn kèm sổ còng A5, bộ bút viết, túi quà và thiệp Noel chúc mừng — tiết kiệm đến 30%.',
         specs: { brand: 'LUMORA Gift', origin: 'Việt Nam', material: 'Hộp quà cứng + Văn phòng phẩm chọn lọc', pack: 'Hộp quà buộc nơ kèm thiệp Noel', extra: [['Tiết kiệm', 'Đến 30% so với mua lẻ'], ['Phù hợp', 'Quà tặng Giáng sinh, Secret Santa']] },
         variants: [
           { label: 'Hộp Quà Ấm Áp (5 món)', color: '#C92127', price: 129000, oldPrice: 185000, stock: 64 },
-          { label: 'Hộp Quà Rực Rỡ (8 món + Đèn LED)', color: '#166534', price: 179000, oldPrice: 255000, stock: 48 },
-          { label: 'Hộp Quà Cao Cấp VIP (10 món)', color: '#D4AF37', price: 249000, oldPrice: 355000, stock: 30 }
+          { label: 'Hộp Quà Rực Rỡ (8 món)', color: '#166534', price: 179000, oldPrice: 255000, stock: 48 },
+          { label: 'Hộp Quà Cao Cấp VIP (10 món)', color: '#D4AF37', price: 249000, oldPrice: 355000, stock: 0 }
         ],
         reviews: [
           { user: 'Minh Tú', rating: 5, text: 'Hộp quà buộc nơ sẵn đẹp xuất sắc, nhận về đem tặng Secret Santa ngay không cần gói lại.' },
           { user: 'Ngọc Lan', rating: 5, text: 'Combo đầy đặn, món nào cũng thiết thực dùng hằng ngày.' },
-          { user: 'Gia Khánh', rating: 5, text: 'Giảm 30% kèm freeship quá tiết kiệm cho mùa Noel.' }
+          { user: 'Gia Khánh', rating: 5, text: 'Giảm 30% kèm freeship quá tiết kiệm cho mùa Noel.' },
+          { user: 'Thảo Nguyên', rating: 5, text: 'Mình đặt bản 8 món tặng bạn gái, bạn cực kỳ thích.' },
+          { user: 'Hoàng Phúc', rating: 5, text: 'Đóng gói có hộp bảo vệ bên ngoài nên hộp quà bên trong đẹp không tì vết.' }
         ]
       }),
       mkProd({
         id: 'p44', sku: 'CB-SV01', name: 'Combo Hành Trang Sinh Viên Tiết Kiệm', cat: 'Combo tiết kiệm', art: 'combo',
-        sold: 412, rating: 4.9, tags: ['promo', 'combo'], badges: ['hot'],
-        desc: 'Trọn bộ vở Hải Tiến, sổ còng A5, bút bi Thiên Long, bút dạ quang và giấy note giúp sinh viên sẵn sàng cho học kỳ mới với giá cực tốt.',
+        sold: 412, rating: 4.9, tags: ['combo'], badges: ['hot'],
+        desc: 'Trọn bộ vở Hải Tiến Nino, sổ còng A5, bút bi Thiên Long, bút dạ quang và giấy note giúp sinh viên sẵn sàng cho học kỳ mới.',
         specs: { brand: 'LUMORA', origin: 'Việt Nam', material: 'Văn phòng phẩm chính hãng Thiên Long & Hải Tiến', pack: '1 Combo tiết kiệm', extra: [['Phù hợp', 'Học sinh THPT & Sinh viên']] },
         variants: [
-          { label: 'Set Cơ Bản (6 món)', color: '#2563EB', price: 95000, oldPrice: 120000, stock: 85 },
-          { label: 'Set Đầy Đủ (10 món)', color: '#0F766E', price: 155000, oldPrice: 199000, stock: 54 }
+          { label: 'Set Cơ Bản (6 món)', color: '#2563EB', price: 95000, oldPrice: 95000, stock: 85 },
+          { label: 'Set Đầy Đủ (10 món)', color: '#0F766E', price: 155000, oldPrice: 155000, stock: 54 }
         ],
         reviews: [
           { user: 'Văn Hùng', rating: 5, text: 'Mua 1 lần đủ đồ dùng cả kỳ học, đỡ mất công chọn từng món lẻ.' },
-          { user: 'Thu Uyên', rating: 5, text: 'Đóng gói gọn đẹp, đúng hàng chính hãng.' },
-          { user: 'Quốc Trung', rating: 5, text: 'Giá mềm, giao nhanh tới ký túc xá trong 2 ngày.' }
+          { user: 'Thu Uyên', rating: 5, text: 'Đóng gói gọn đẹp, đúng hàng chính hãng Thiên Long & Hải Tiến.' },
+          { user: 'Quốc Trung', rating: 5, text: 'Giá mềm, giao nhanh tới ký túc xá trong 2 ngày.' },
+          { user: 'Lan Phương', rating: 5, text: 'Set 10 món đầy đủ từ bút, vở đến giấy note siêu tiện.' },
+          { user: 'Đức Anh', rating: 4, text: 'Hài lòng với chất lượng, sẽ ủng hộ tiếp kỳ sau.' }
         ]
       }),
       mkProd({
         id: 'p45', sku: 'CB-HS02', name: 'Combo Luyện Chữ Đẹp & Học Sinh Tiểu Học', cat: 'Combo tiết kiệm', art: 'exercisebook',
         sold: 326, rating: 4.9, tags: ['promo', 'combo'], badges: ['voucher'],
-        desc: 'Kết hợp bút máy Hồng Hà nét hoa, lọ mực 60cc, bộ 5 vở ô ly 100gsm và bộ thước tẩy Deli giúp bé luyện chữ sạch đẹp ngay từ đầu năm.',
+        desc: 'Kết hợp bút máy Hồng Hà nét hoa, mực lọ Hồng Hà, bộ vở Hải Tiến và bộ dụng cụ thước tẩy Deli giúp bé luyện chữ sạch đẹp ngay từ đầu năm.',
         specs: { brand: 'Hồng Hà × Deli', origin: 'Việt Nam', material: 'An toàn cho học sinh tiểu học', pack: '1 Combo đầy đủ', extra: [['Phù hợp', 'Học sinh cấp 1 luyện chữ']] },
         variants: [
-          { label: 'Set Bút Máy & 5 Vở Ô Ly', color: '#F97316', price: 115000, oldPrice: 145000, stock: 62 },
+          { label: 'Set Bút Máy & Vở', color: '#F97316', price: 115000, oldPrice: 145000, stock: 62 },
           { label: 'Set Toàn Diện (Thêm Thước + Tẩy + Mực)', color: '#16A34A', price: 169000, oldPrice: 215000, stock: 44 }
         ],
         reviews: [
           { user: 'Chị Thanh Huyền', rating: 5, text: 'Bé nhà mình rất thích bộ này, viết chữ rõ nét mà không bị nhòe mực.' },
           { user: 'Anh Tuấn', rating: 5, text: 'Tiết kiệm hơn mua lẻ ở nhà sách gần 40 nghìn.' },
-          { user: 'Cô giáo Lan', rating: 5, text: 'Sản phẩm đồng bộ, phù hợp làm phần thưởng cho học sinh.' }
+          { user: 'Cô giáo Lan', rating: 5, text: 'Sản phẩm đồng bộ, phù hợp làm phần thưởng cho học sinh.' },
+          { user: 'Mẹ Bé Sóc', rating: 5, text: 'Đủ hết những món cô giáo dặn mua đầu học kỳ.' },
+          { user: 'Hữu Phước', rating: 5, text: 'Giao nhanh, lọ mực được quấn chống sốc rất kỹ.' }
         ]
       }),
       mkProd({
-        id: 'p46', sku: 'CB-BJ03', name: 'Combo Decor Bàn Học & Bullet Journal', cat: 'Combo tiết kiệm', art: 'watercolor',
+        id: 'p46', sku: 'CB-BJ03', name: 'Combo Decor Bàn Học & Mỹ Thuật Sáng Tạo', cat: 'Combo tiết kiệm', art: 'watercolor',
         sold: 384, rating: 5.0, tags: ['flash', 'promo', 'combo'], badges: ['new', 'voucher'],
-        desc: 'Bộ sưu tập sáng tạo gồm sổ còng Dotgrid A5, bộ sticker Cortis, cuộn washi tape, bút dạ quang và dây đèn LED đom đóm trang trí góc học tập.',
-        specs: { brand: 'LUMORA Creative', origin: 'Việt Nam', material: 'Sổ 100gsm, Decal, Washi, Đèn LED', pack: 'Hộp đóng gói thẩm mỹ', extra: [['Tiết kiệm', 'Giảm đến 28%']] },
+        desc: 'Bộ sưu tập sáng tạo gồm sổ còng A5, set sticker CORTIS, bút dạ quang, màu sáp Colokit và cọ vẽ giúp bạn tự do trang trí góc học tập.',
+        specs: { brand: 'LUMORA Creative', origin: 'Việt Nam', material: 'Sổ 80gsm, Decal, Bút màu Colokit', pack: 'Hộp đóng gói thẩm mỹ', extra: [['Tiết kiệm', 'Giảm đến 28%']] },
         variants: [
           { label: 'Set Pastel Ngọt Ngào', color: '#EC4899', price: 119000, oldPrice: 165000, stock: 58 },
           { label: 'Set Vintage Ấm Cúng', color: '#B45309', price: 139000, oldPrice: 189000, stock: 46 }
         ],
         reviews: [
           { user: 'Thảo My', rating: 5, text: 'Tone màu phối sẵn hài hòa lắm, trang trí sổ cả tuần không chán.' },
-          { user: 'Ngọc Châu', rating: 5, text: 'Kèm đèn LED và washi tape siêu xinh, rất đáng mua.' },
-          { user: 'Hải Nam', rating: 5, text: 'Đặt tặng sinh nhật bạn thân, bạn khen quá trời.' }
+          { user: 'Ngọc Châu', rating: 5, text: 'Kèm sticker và màu vẽ siêu xinh, rất đáng mua.' },
+          { user: 'Hải Nam', rating: 5, text: 'Đặt tặng sinh nhật bạn thân, bạn khen quá trời.' },
+          { user: 'Quỳnh Anh', rating: 5, text: 'Hộp đóng gói chỉn chu, giảm 28% quá tiết kiệm.' },
+          { user: 'Bảo Hân', rating: 5, text: 'Set Pastel Ngọt Ngào nhìn ngoài đời còn đẹp hơn tưởng tượng!' }
         ]
       })
     ];
@@ -6995,7 +7069,7 @@
           <div class="fhs-xmas-chips">
             <button type="button" class="fhs-xmas-chip" data-nav="products" data-cat="Đồ trang trí và quà tặng">🎀 Đồ trang trí & Quà tặng</button>
             <button type="button" class="fhs-xmas-chip" data-nav="products" data-cat="Combo tiết kiệm">🎁 Hộp quà Combo Noel</button>
-            <button type="button" class="fhs-xmas-chip" data-nav="detail" data-id="p28">✨ Dây đèn LED đom đóm</button>
+            <button type="button" class="fhs-xmas-chip" data-nav="detail" data-id="p26">🎁 Túi quà Noel Giáng Sinh</button>
             <button type="button" class="fhs-xmas-chip" data-nav="detail" data-id="p14">💌 Thiệp Noel Mini</button>
           </div>
           <div class="prod-grid">${xmasProds.map(p => renderProductCard(p, false)).join('')}</div>
@@ -7293,11 +7367,14 @@
                   </span>
                 </div>
                 <div class="variant-options">
-                  ${(p.variants || []).map(v => `<button type="button" class="variant-btn ${detailState.variantId === v.id ? 'selected' : ''}" data-action="select-variant" data-vid="${esc(v.id)}">
-                    <span class="variant-dot" style="background:${v.color};"></span>
-                    <span>${esc(v.label)}</span>
-                    <span style="color:var(--fhs-red);font-size:11.5px;">${fmt(v.price)}</span>
-                  </button>`).join('')}
+                  ${(p.variants || []).map(v => {
+                    const isOut = !p.comingSoon && (Number(v.stock) || 0) <= 0;
+                    return `<button type="button" class="variant-btn ${detailState.variantId === v.id ? 'selected' : ''} ${isOut ? 'out-of-stock' : ''}" data-action="select-variant" data-vid="${esc(v.id)}" ${isOut ? 'disabled' : ''}>
+                      <span class="variant-dot" style="background:${v.color};"></span>
+                      <span>${esc(v.label)}</span>
+                      ${isOut ? '<span style="color:#DC2626;font-size:11px;font-weight:800;">(Hết hàng)</span>' : `<span style="color:var(--fhs-red);font-size:11.5px;">${fmt(v.price)}</span>`}
+                    </button>`;
+                  }).join('')}
                 </div>
                 ${detailState.err ? `<div style="margin-top:8px;font-size:12px;font-weight:700;color:#DC2626;">⚠️ ${esc(detailState.err)}</div>` : ''}
               </div>
@@ -8762,6 +8839,12 @@
         }
       } else if (act === 'select-variant') {
         const vid = actEl.getAttribute('data-vid') || '';
+        const pCur = CATALOG.find(x => x.id === detailState.pid);
+        const vCur = findVariant(pCur, vid);
+        if (pCur && !pCur.comingSoon && vCur && (Number(vCur.stock) || 0) <= 0) {
+          toast('⚠️ Mẫu mã này hiện đã hết hàng, vui lòng chọn mẫu khác!');
+          return;
+        }
         detailState.variantId = vid;
         detailState.thumbKey = vid;
         detailState.err = '';
@@ -8790,6 +8873,12 @@
           detailState.err = 'Vui lòng chọn loại / kiểu cách hàng hóa trước khi tiếp tục.';
           renderWithScroll(() => { document.getElementById('app').innerHTML = renderDetail(p.id); }, 'target', '.variant-box');
           toast('⚠️ Vui lòng chọn mẫu mã sản phẩm!');
+          return;
+        }
+        if ((Number(v.stock) || 0) <= 0) {
+          detailState.err = 'Mẫu mã này hiện đã hết hàng. Vui lòng chọn mẫu mã khác.';
+          renderWithScroll(() => { document.getElementById('app').innerHTML = renderDetail(p.id); }, 'target', '.variant-box');
+          toast('⚠️ Mẫu mã này hiện đã hết hàng!');
           return;
         }
         const addQty = Math.max(1, Math.min(v.stock || 1, detailState.qty || 1));
