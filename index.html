@@ -5,7 +5,7 @@
   <title>LUMORA — Thắp sáng tri thức • Khơi nguồn sáng tạo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=Playfair+Display:ital,wght@0,700;0,800;1,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=Nunito:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
   <style>
     /* ============================================================
        LUMORA x FAHASA STYLE — NOEL 2026 EDITION
@@ -3656,6 +3656,556 @@
       .header-main .brand-name { font-size: 20px; }
       .noel-ornament.o2, .noel-ornament.o3 { display: none; }
     }
+
+    /* ============================================================
+       LUMORA — MODERN KOREAN NOEL 2026 (BO TRÒN • CHỮ TO • THOÁNG)
+       ============================================================ */
+    :root {
+      --fhs-red: #D63649;
+      --fhs-red-dark: #B52437;
+      --fhs-orange: #E88B4A;
+      --navy: #1E293B;
+      --gold: #E6B85C;
+      --gold-light: #F7E1AC;
+      --pine: #275B43;
+      --bg: #FAF6F0;
+      --surface: #FFFFFF;
+      --text: #373330;
+      --text-strong: #1F1B18;
+      --muted: #766F68;
+      --border: #ECE5DA;
+      --radius: 20px;
+      --shadow: 0 6px 24px rgba(55, 42, 30, 0.05);
+      --shadow-hover: 0 12px 30px rgba(55, 42, 30, 0.09);
+      --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      --font-serif: 'Nunito', 'Be Vietnam Pro', system-ui, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.55;
+    }
+    .container {
+      max-width: 1280px;
+      padding: 0 18px;
+    }
+
+    /* Top bar & đèn Noel tinh gọn, dịu mắt */
+    .top-promo-strip {
+      background: linear-gradient(90deg, #D63649 0%, #B83A4E 50%, #275B43 100%);
+      animation: none;
+      padding: 9px 14px;
+      font-size: 13.5px;
+      border-bottom: 0;
+      text-shadow: none;
+    }
+    .xmas-lights {
+      background: #245742;
+      padding: 5px 0 6px;
+      gap: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .xmas-lights::before { top: 4px; background: rgba(247, 225, 172, 0.3); }
+    .xmas-lights .bulb { width: 8px; height: 9px; opacity: 0.9; }
+    #snowCanvas { opacity: 0.52; }
+
+    /* Header nền trắng kem hiện đại, thoáng mắt */
+    .site-header {
+      box-shadow: 0 6px 24px rgba(55, 42, 30, 0.06);
+    }
+    .header-main {
+      background: rgba(255, 253, 249, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #EFE7DC;
+    }
+    .header-main-inner {
+      min-height: 82px;
+      padding: 14px 0;
+      gap: 18px;
+    }
+    .header-candy-line,
+    .header-noel-sheen,
+    #headerCatDd,
+    .hotline-mini {
+      display: none !important;
+    }
+    .noel-ornament { opacity: 0.45; }
+    .noel-flake { color: rgba(214, 54, 73, 0.2); text-shadow: none; }
+
+    .header-main .brand-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      border: 2px solid #F2D7A0;
+      box-shadow: 0 4px 14px rgba(214, 54, 73, 0.14);
+    }
+    .header-main .brand-name {
+      font-family: var(--font-serif);
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      background: none;
+      -webkit-background-clip: border-box;
+      -webkit-text-fill-color: var(--fhs-red);
+      color: var(--fhs-red);
+      filter: none;
+    }
+    .header-main .brand-slogan {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: none;
+      letter-spacing: 0;
+      opacity: 1;
+    }
+
+    .search-wrap { max-width: 580px; }
+    .header-main .search-box {
+      background: #FAF6F0;
+      border: 1.5px solid #E5DDD0;
+      border-radius: 999px;
+      padding: 5px 6px 5px 18px;
+      box-shadow: none;
+    }
+    .header-main .search-box:focus-within {
+      background: #FFFFFF;
+      border-color: var(--fhs-red);
+      box-shadow: 0 0 0 4px rgba(214, 54, 73, 0.1);
+    }
+    .header-main .search-box input {
+      font-size: 14.5px;
+      color: var(--text-strong);
+      padding: 7px 10px 7px 0;
+    }
+    .header-main .search-box button {
+      border-radius: 999px;
+      background: var(--fhs-red);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 9px 22px;
+      box-shadow: 0 4px 12px rgba(214, 54, 73, 0.22);
+    }
+    .header-main .search-box button:hover {
+      background: var(--fhs-red-dark);
+      color: #FFFFFF;
+    }
+
+    .top-actions { gap: 10px; }
+    .header-main .fhs-icon-btn {
+      color: var(--text-strong);
+      background: #FAF6F0;
+      border: 1px solid #ECE5DA;
+      border-radius: 16px;
+      padding: 8px 14px;
+      gap: 3px;
+    }
+    .header-main .fhs-icon-btn:hover {
+      color: var(--fhs-red);
+      background: #FFF1F3;
+      border-color: #F6C5CC;
+    }
+    .fhs-icon-btn .ico-lbl { font-size: 12.5px; font-weight: 700; }
+    .header-main .badge {
+      background: var(--fhs-red);
+      color: #FFFFFF;
+      border-color: #FFFFFF;
+      font-size: 12px;
+      padding: 1px 6px;
+      min-width: 20px;
+    }
+
+    /* Thanh menu chính xanh thông sage Noel + nút 3 sọc */
+    .navbar {
+      background: #245742;
+      border-bottom: 0;
+    }
+    .navbar-inner {
+      min-height: 52px;
+      gap: 4px;
+      padding: 4px 0;
+      flex-wrap: nowrap;
+    }
+    .navbar .nav-link {
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: 999px;
+      margin: 2px 0;
+      color: #FBF8F3;
+    }
+    .navbar .nav-link:hover,
+    .navbar .nav-link.active {
+      background: rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+    }
+    .navbar .nav-link.active::after { display: none; }
+    .navbar .hot-tag {
+      background: #F6C453;
+      color: #4A2C00;
+      font-size: 12px;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .navbar .nav-aura-btn {
+      border-radius: 999px;
+      padding: 6px 14px 6px 8px;
+      font-size: 13.5px;
+      border: 1.5px solid var(--gold-light);
+      background: rgba(15, 23, 42, 0.42);
+      color: #FEF08A;
+      animation: none;
+      box-shadow: none;
+    }
+    .navbar .nav-aura-btn:hover,
+    .navbar .nav-aura-btn.active {
+      background: rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      box-shadow: none;
+    }
+
+    /* Nút 3 sọc đặt ngay trước chữ "Trang chủ" */
+    .navbar .mobile-menu-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 38px;
+      padding: 0 12px;
+      margin-right: 6px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      flex-shrink: 0;
+      transition: background 0.18s;
+    }
+    .navbar .mobile-menu-btn:hover { background: rgba(255, 255, 255, 0.22); }
+    .mob-bars {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 4px;
+      width: 18px;
+    }
+    .mob-bars span {
+      display: block;
+      width: 100%;
+      height: 2.2px;
+      border-radius: 99px;
+      background: #FFFFFF;
+    }
+    .mob-btn-lbl { display: none; }
+
+    /* Ngăn kéo Menu trượt hiện đại (Mobile Drawer) */
+    .mob-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 27, 24, 0.42);
+      backdrop-filter: blur(3px);
+      z-index: 140;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .mob-drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .mob-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: min(320px, 86vw);
+      background: var(--bg);
+      z-index: 145;
+      border-radius: 0 24px 24px 0;
+      box-shadow: 14px 0 38px rgba(31, 27, 24, 0.18);
+      transform: translateX(-105%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .mob-drawer.open { transform: translateX(0); }
+    .mob-drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px;
+      background: linear-gradient(125deg, #D63649 0%, #275B43 100%);
+      color: #FFFFFF;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 800;
+    }
+    .mob-drawer-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 0;
+      background: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .mob-drawer-body {
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .mob-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      border: 1px solid #EFE7DC;
+      background: #FFFFFF;
+      color: var(--text-strong);
+      font-size: 15.5px;
+      font-weight: 700;
+      padding: 13px 16px;
+      border-radius: 16px;
+      text-align: left;
+    }
+    .mob-link:hover { background: #FFF1F3; color: var(--fhs-red); border-color: #F6C5CC; }
+    .mob-subcats {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 4px 0 4px 12px;
+      border-left: 2px solid #E2D9CC;
+      margin: 0 0 2px 14px;
+    }
+    .mob-sublink {
+      border: 0;
+      background: transparent;
+      color: #564F49;
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 9px 12px;
+      border-radius: 12px;
+      text-align: left;
+    }
+    .mob-sublink:hover { background: #FFFFFF; color: var(--fhs-red); }
+    .mob-aura-cta {
+      margin-top: 8px;
+      border: 1.5px solid var(--gold-light);
+      background: linear-gradient(135deg, #275B43 0%, #D63649 100%);
+      color: #FFFBEB;
+      font-size: 15.5px;
+      font-weight: 800;
+      padding: 14px 18px;
+      border-radius: 999px;
+    }
+
+    /* Dropdown & Mega Menu bo tròn mềm */
+    .dropdown-menu, .mega-menu {
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 16px 38px rgba(40, 30, 20, 0.12);
+      padding: 10px;
+    }
+    .dd-item {
+      font-size: 14.5px;
+      padding: 10px 14px;
+      border-radius: 12px;
+    }
+    .dd-item:hover { background: #FFF1F3; color: var(--fhs-red); }
+
+    /* Nút bấm, Tag, Pill, Form to rõ & bo tròn */
+    .btn { border-radius: 999px; font-size: 14.5px; padding: 10px 20px; }
+    .btn-sm { font-size: 13px; padding: 7px 14px; border-radius: 999px; }
+    .btn-fhs-more { border-radius: 999px; font-size: 14.5px; padding: 11px 38px; }
+    .tag { font-size: 12px; padding: 4px 11px; }
+    .filter-pill { font-size: 13.5px; padding: 8px 16px; }
+    .fhs-tab-btn { font-size: 14.5px; padding: 10px 18px; }
+    .field label { font-size: 13.5px; }
+    .field input, .field select, .field textarea {
+      font-size: 14.5px;
+      border-radius: 14px;
+      padding: 11px 14px;
+      border-color: #E2D9CC;
+    }
+
+    /* Khối nội dung, Hero, Flash Sale & Góc Noel bo góc 22px */
+    .fhs-block, .card, .acc-top-card, .acc-panel, .acc-sidebar, .modal-box {
+      border-radius: 22px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .fhs-block { padding: 22px; margin-top: 22px; }
+    .fhs-block-title {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 800;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+    .section-title { font-family: var(--font-serif); font-size: 23px; font-weight: 800; }
+    .section-sub { font-size: 14px; }
+
+    .hero-carousel, .hero-sub-card, .fhs-mini-banner, .fhs-flash-block,
+    .fhs-xmas-zone, .fhs-luxury-zone, .aura-hero-banner, .aura-min-card,
+    .aura-choice-card, .aura-day-card, .aura-task-box, .promo-hub-banner {
+      border-radius: 22px;
+    }
+    .hero-carousel { border: 1px solid rgba(255, 255, 255, 0.45); }
+    .hero-slide.s1 { background: linear-gradient(125deg, #D63649 0%, #B83A4E 55%, #275B43 100%); }
+    .hero-slide.s2 { background: linear-gradient(125deg, #275B43 0%, #3E7E60 58%, #C94D5C 100%); }
+    .hero-slide.s3 { background: linear-gradient(125deg, #334168 0%, #644A82 54%, #D63649 100%); }
+    .hero-slide h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(24px, 2.9vw, 35px);
+      font-weight: 800;
+      line-height: 1.24;
+    }
+    .hero-slide p { font-size: 15px; line-height: 1.6; }
+    .hero-pill { font-size: 12.5px; padding: 6px 14px; }
+    .hero-sub-card.sub-1 { background: linear-gradient(135deg, #E25163 0%, #F0935A 100%); }
+    .hero-sub-card.sub-2 { background: linear-gradient(135deg, #275B43 0%, #1F4037 100%); border: 0; }
+    .hero-sub-card h3 { font-size: 17px; font-weight: 800; }
+    .hero-sub-card p { font-size: 13.5px; }
+    .fhs-mini-banner { border-radius: 18px; padding: 14px 16px; border: 1px solid var(--border); }
+    .fhs-mini-banner strong { font-size: 14.5px; }
+    .fhs-mini-banner span { font-size: 12.5px; }
+
+    .fhs-flash-block {
+      padding: 20px;
+      background: linear-gradient(135deg, #E2485B 0%, #EE7A5A 100%);
+      box-shadow: 0 10px 26px rgba(214, 54, 73, 0.16);
+    }
+    .fhs-flash-head { border-radius: 16px; padding: 14px 18px; }
+    .fhs-flash-logo {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-style: normal;
+      font-weight: 900;
+      background: none;
+      -webkit-background-clip: border-box;
+      -webkit-text-fill-color: var(--fhs-red);
+      color: var(--fhs-red);
+    }
+    .fhs-xmas-zone {
+      padding: 24px 22px;
+      background: linear-gradient(135deg, #215740 0%, #347657 52%, #B83A4E 100%);
+      border: 1.5px solid rgba(247, 225, 172, 0.5);
+    }
+    .fhs-xmas-title { font-family: var(--font-serif); font-weight: 800; }
+    .fhs-xmas-chip { font-size: 13px; padding: 7px 14px; }
+    .cat-grid { gap: 14px; }
+    .cat-card { border-radius: 20px; padding: 18px 12px; border: 1px solid var(--border); }
+    .cat-card strong { font-size: 14px; }
+    .cat-card small { font-size: 12.5px; }
+    .voucher-card { border-radius: 18px; border: 1.5px solid #F2CFB1; }
+
+    /* Thẻ sản phẩm thoáng hơn, bớt rối mắt, chữ to rõ */
+    .prod-grid { gap: 20px; }
+    .prod-card {
+      border-radius: 20px;
+      border: 1px solid #EFE7DC;
+      box-shadow: 0 4px 16px rgba(55, 42, 30, 0.04);
+    }
+    .prod-card:hover {
+      border-color: #F3BEC5;
+      box-shadow: var(--shadow-hover);
+    }
+    .prod-badges-bar { display: none; }
+    .fav-btn {
+      width: 34px;
+      height: 34px;
+      top: 10px;
+      left: 10px;
+      font-size: 15px;
+      border: 1px solid #EFE7DC;
+    }
+    .prod-disc-corner, .prod-soon-badge {
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      top: 10px;
+      right: 10px;
+    }
+    .prod-body { padding: 14px 16px 16px; }
+    .prod-name {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.42;
+      min-height: 43px;
+      margin-bottom: 10px;
+    }
+    .prod-price-now { font-size: 18px; font-weight: 800; color: var(--fhs-red); }
+    .prod-price-old { font-size: 13px; }
+    .fhs-progress { height: 20px; background: #FFE8EC; border: 0; }
+    .fhs-progress > b { font-size: 12px; line-height: 20px; }
+    .prod-stock-line { font-size: 12px; margin-bottom: 6px; }
+    .prod-stock-line .var-cnt { font-size: 12px; border-radius: 999px; padding: 2px 9px; }
+    .prod-rating-row { font-size: 12.5px; }
+    .prod-card-actions { gap: 8px; }
+    .prod-cart-icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      font-size: 16px;
+    }
+    .prod-buy-btn {
+      height: 40px;
+      border-radius: 999px;
+      font-size: 14px;
+      box-shadow: none;
+    }
+
+    /* Newsletter, Footer, Tài khoản, Chat */
+    .fhs-newsletter {
+      background: linear-gradient(90deg, #D63649 0%, #275B43 100%);
+      border-radius: 26px 26px 0 0;
+      padding: 26px 0;
+      margin-top: 32px;
+    }
+    .fhs-news-form { border-radius: 999px; padding: 5px 6px 5px 14px; }
+    .fhs-news-form input { font-size: 14.5px; }
+    .fhs-news-form button { border-radius: 999px; font-size: 14px; padding: 10px 22px; }
+    .footer-col h4 { font-size: 14.5px; }
+    .footer-links button { font-size: 13.5px; padding: 3px 0; }
+    .footer-bottom { font-size: 13px; }
+    .acc-side-btn { font-size: 14px; padding: 12px 18px; }
+    .specs-table { font-size: 14.5px; }
+    .toast { border-radius: 14px; font-size: 13.5px; }
+    .chat-fab { font-size: 14px; padding: 12px 20px; }
+    .chat-panel { border-radius: 20px; }
+    .chat-msg { font-size: 13.5px; }
+
+    /* Tablet & khung xem trước chia đôi (681px–960px): giữ đủ ☰ + 5 mục trên 1 hàng thoáng đẹp */
+    @media (max-width: 960px) and (min-width: 681px) {
+      .navbar-inner { gap: 2px; }
+      .navbar .nav-link { font-size: 13.5px; padding: 8px 10px; }
+      .navbar .nav-aura-btn { font-size: 13px; padding: 5px 11px 5px 6px; }
+      .navbar .mobile-menu-btn { padding: 0 10px; margin-right: 4px; }
+    }
+    @media (max-width: 680px) {
+      .navbar .nav-link,
+      .navbar .dropdown-wrap {
+        display: none;
+      }
+      .navbar-inner { min-height: 50px; padding: 6px 0; justify-content: space-between; }
+      .mob-btn-lbl { display: inline; }
+      .navbar .nav-aura-btn { display: inline-flex; font-size: 13px; padding: 5px 11px 5px 6px; }
+      .header-main-inner { gap: 10px; padding: 12px 0; }
+      .header-main .brand-icon { width: 42px; height: 42px; border-radius: 13px; }
+      .header-main .brand-name { font-size: 21px; }
+      .header-main .brand-slogan { display: none; }
+      .header-main .fhs-icon-btn { padding: 7px 9px; border-radius: 12px; }
+      .header-main .fhs-icon-btn .ico-lbl { display: none; }
+      .prod-grid { gap: 12px; }
+      .prod-body { padding: 11px 12px 12px; }
+      .prod-name { font-size: 13.5px; min-height: 38px; }
+      .prod-price-now { font-size: 15.5px; }
+      .prod-buy-btn { height: 36px; font-size: 13px; padding: 0 8px; }
+      .prod-cart-icon-btn { width: 36px; height: 36px; }
+    }
   </style>
 </head>
 <body>
@@ -3776,30 +4326,24 @@
           <div class="dropdown-wrap" id="accDropdown">
             <button type="button" class="fhs-icon-btn" data-action="toggle-dd" data-target="accDropdown" aria-label="Tài khoản">
               <span class="ico-wrap">👤</span>
-              <span class="ico-lbl" id="accHeaderLbl">Lumer</span>
+              <span class="ico-lbl" id="accHeaderLbl">Tài khoản</span>
             </button>
             <div class="dropdown-menu" id="accDropdownMenu">
-            <div style="padding:8px 12px;border-bottom:1px solid #F1F5F9;margin-bottom:4px;">
-              <div style="font-size:12.5px;font-weight:800;color:var(--text-strong);">Lumer</div>
-              <div style="font-size:11px;color:var(--fhs-red);font-weight:700;">Chế độ trải nghiệm • LUMORA</div>
+              <button type="button" class="dd-item" data-nav="account" data-tab="overview">🔐 Đăng nhập / Đăng ký</button>
             </div>
-            <button type="button" class="dd-item" data-nav="account" data-tab="overview">🏠 Tổng quan tài khoản</button>
-            <button type="button" class="dd-item" data-nav="account" data-tab="orders">📦 Lịch sử mua hàng</button>
-            <button type="button" class="dd-item" data-nav="account" data-tab="referral">👥 Giới thiệu bạn bè</button>
-            <button type="button" class="dd-item" data-nav="account" data-tab="aura">✨ Năng lượng Aura</button>
-            <button type="button" class="dd-item" data-nav="account" data-tab="favorites">❤️ Sản phẩm yêu thích</button>
-            <button type="button" class="dd-item" data-action="open-track-modal">🔎 Tra cứu đơn hàng</button>
-            <button type="button" class="dd-item" style="color:var(--fhs-red);" data-action="acc-logout">🚪 Đăng xuất</button></div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Core Horizontal Menu Bar (Exact Order: Trang chủ | Giới thiệu | Sản phẩm...) -->
+    <!-- Core Horizontal Menu Bar (☰ + 5 mục chính) -->
     <nav class="navbar" aria-label="Menu chính">
       <div class="container navbar-inner">
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Mở menu">
+          <span class="mob-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="mob-btn-lbl">Menu</span>
+        </button>
         <button type="button" class="nav-link" data-nav="home" data-nav-key="home">Trang chủ</button>
-        <button type="button" class="nav-link" data-nav="about" data-nav-key="about">Giới thiệu</button>
         <div class="dropdown-wrap" id="prodDropdown">
           <button type="button" class="nav-link" data-action="toggle-dd" data-target="prodDropdown" data-nav-key="products">Sản phẩm ▾</button>
           <div class="mega-menu">
@@ -3823,11 +4367,9 @@
             </div>
           </div>
         </div>
-        <button type="button" class="nav-link" data-nav="products" data-cat="Combo tiết kiệm" data-nav-key="combo">🎁 Combo</button>
         <button type="button" class="nav-link" data-nav="products" data-tag="promo" data-nav-key="promo">Khuyến mãi <span class="hot-tag">HOT</span></button>
         <button type="button" class="nav-link" data-action="open-track-modal">📦 Tra cứu đơn</button>
-        <button type="button" class="nav-link" data-nav="contact" data-nav-key="contact">Liên hệ</button>
-        <button type="button" class="nav-aura-btn active" data-nav="aura-hub" data-nav-key="aura" aria-label="Năng lượng Aura">
+        <button type="button" class="nav-aura-btn" data-nav="aura-hub" data-nav-key="aura" aria-label="Năng lượng Aura">
           <span class="nav-aura-logo" aria-hidden="true">
             <svg width="22" height="22" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
               <defs>
@@ -3843,11 +4385,36 @@
             </svg>
           </span>
           <span class="">Năng lượng Aura</span>
-          <span class="nav-aura-bal" id="navAuraBal" style="display: inline-block;">500</span>
+          <span class="nav-aura-bal" id="navAuraBal" style="display: none;">0</span>
         </button>
       </div>
     </nav>
   </header>
+
+  <!-- Modern Slide-out Mobile Drawer -->
+  <div class="mob-drawer-backdrop" id="mobDrawerBackdrop"></div>
+  <aside class="mob-drawer" id="mobDrawer" aria-label="Menu di động">
+    <div class="mob-drawer-head">
+      <span>🎄 Menu LUMORA</span>
+      <button type="button" class="mob-drawer-close" id="mobDrawerClose" aria-label="Đóng menu">✕</button>
+    </div>
+    <div class="mob-drawer-body">
+      <button type="button" class="mob-link" data-nav="home">🏠 Trang chủ</button>
+      <button type="button" class="mob-link" data-nav="about">🏢 Giới thiệu</button>
+      <button type="button" class="mob-link" data-nav="products" data-reset-filter="1">📚 Tất cả sản phẩm</button>
+      <div class="mob-subcats">
+        <button type="button" class="mob-sublink" data-nav="products" data-cat="Bút viết và dụng cụ ghi chép">🖊️ Bút viết và dụng cụ ghi chép</button>
+        <button type="button" class="mob-sublink" data-nav="products" data-cat="Sổ, vở và giấy">📄 Sổ, vở và giấy</button>
+        <button type="button" class="mob-sublink" data-nav="products" data-cat="Dụng cụ học tập">📐 Dụng cụ học tập</button>
+        <button type="button" class="mob-sublink" data-nav="products" data-cat="Đồ trang trí và quà tặng">🎀 Đồ trang trí và quà tặng</button>
+        <button type="button" class="mob-sublink" data-nav="products" data-cat="Combo tiết kiệm">🎁 Combo tiết kiệm</button>
+      </div>
+      <button type="button" class="mob-link" data-nav="products" data-tag="promo">🔥 Khuyến mãi <span class="hot-tag">HOT</span></button>
+      <button type="button" class="mob-link" data-action="open-track-modal">📦 Tra cứu đơn hàng</button>
+      <button type="button" class="mob-link" data-nav="contact">☎️ Liên hệ</button>
+      <button type="button" class="mob-aura-cta" data-nav="aura-hub">✨ Sảnh Năng lượng Aura</button>
+    </div>
+  </aside>
 
   <!-- Main SPA View Container -->
   <main class="container" id="app"></main>
@@ -4881,9 +5448,9 @@
               }
             ],
             aura: {
-              balance: 500,
-              spins: 2,
-              gamePlays: 2,
+              balance: 0,
+              spins: 0,
+              gamePlays: 0,
               lastLoginSpinDate: '',
               checkinDates: [],
               gameLastRewardDate: '',
@@ -4893,16 +5460,7 @@
               taskOrdersToday: 0,
               claimedWheelTasks: [],
               claimedGameTasks: [],
-              history: [
-                {
-                  id: 'ah_welcome',
-                  date: nowStr(),
-                  delta: 500,
-                  spinDelta: 0,
-                  reason: 'Quà chào mừng tài khoản trải nghiệm LUMORA',
-                  balanceAfter: 500
-                }
-              ]
+              history: []
             }
           }
         ]
@@ -5055,6 +5613,11 @@
       document.querySelectorAll('.dropdown-wrap.open').forEach(x => x.classList.remove('open'));
       const sug = document.getElementById('searchSuggest');
       if (sug) sug.classList.remove('open');
+      const md = document.getElementById('mobDrawer');
+      const mdb = document.getElementById('mobDrawerBackdrop');
+      if (md) md.classList.remove('open');
+      if (mdb) mdb.classList.remove('open');
+      document.body.style.overflow = '';
     }
 
     function openPolicyModal(key) {
@@ -5242,10 +5805,7 @@
         if (hdrLbl) hdrLbl.textContent = 'Tài khoản';
         if (navAuraBal) navAuraBal.style.display = 'none';
         if (ddMenu) {
-          ddMenu.innerHTML = `<button type="button" class="dd-item" data-nav="account" data-tab="overview">🔐 Đăng nhập / Đăng ký</button>
-            <button type="button" class="dd-item" data-action="acc-demo-login">⚡ Trải nghiệm nhanh (Lumer)</button>
-            <button type="button" class="dd-item" data-nav="aura-hub">✨ Sảnh Năng lượng Aura</button>
-            <button type="button" class="dd-item" data-action="open-track-modal">🔎 Tra cứu đơn hàng</button>`;
+          ddMenu.innerHTML = `<button type="button" class="dd-item" data-nav="account" data-tab="overview">🔐 Đăng nhập / Đăng ký</button>`;
         }
       }
     }
@@ -5482,16 +6042,16 @@
        7. AURA ENERGY SYSTEM (CHECK-IN, LUCKY WHEEL, CATCH MINI-GAME)
        ============================================================ */
     const AURA_WHEEL_SLICES = [
-      { label: '+100', reward: 100, bg: '#FEF3C7', fg: '#92400E', weight: 22 },
-      { label: 'Chúc may mắn', reward: 0, bg: '#FFFFFF', fg: '#64748B', weight: 16 },
-      { label: '+200', reward: 200, bg: '#FEE2E2', fg: '#991B1B', weight: 16 },
-      { label: 'Chúc may mắn', reward: 0, bg: '#F8FAFC', fg: '#64748B', weight: 15 },
-      { label: '+500', reward: 500, bg: '#DCFCE7', fg: '#166534', weight: 8 },
-      { label: 'Chúc may mắn', reward: 0, bg: '#FFFFFF', fg: '#64748B', weight: 12 },
-      { label: '+1.000', reward: 1000, bg: '#DBEAFE', fg: '#1E40AF', weight: 4 },
-      { label: 'Chúc may mắn', reward: 0, bg: '#F8FAFC', fg: '#64748B', weight: 5 },
-      { label: '+10.000', reward: 10000, bg: '#C92127', fg: '#FEF08A', weight: 0.8 },
-      { label: 'Chúc may mắn', reward: 0, bg: '#FFFFFF', fg: '#64748B', weight: 1.2 }
+      { label: '+100', reward: 100, bg: '#FEF3C7', fg: '#92400E', weight: 12 },
+      { label: 'Chúc may mắn lần sau', reward: 0, bg: '#FFFFFF', fg: '#64748B', weight: 20 },
+      { label: '+200', reward: 200, bg: '#FEE2E2', fg: '#991B1B', weight: 6 },
+      { label: 'Chúc may mắn lần sau', reward: 0, bg: '#F8FAFC', fg: '#64748B', weight: 18 },
+      { label: '+500', reward: 500, bg: '#DCFCE7', fg: '#166534', weight: 2.5 },
+      { label: 'Chúc may mắn lần sau', reward: 0, bg: '#FFFFFF', fg: '#64748B', weight: 16 },
+      { label: '+1.000', reward: 1000, bg: '#DBEAFE', fg: '#1E40AF', weight: 1.2 },
+      { label: 'Chúc may mắn lần sau', reward: 0, bg: '#F8FAFC', fg: '#64748B', weight: 13 },
+      { label: '+10.000', reward: 10000, bg: '#C92127', fg: '#FEF08A', weight: 0.3 },
+      { label: 'Chúc may mắn lần sau', reward: 0, bg: '#FFFFFF', fg: '#64748B', weight: 11 }
     ];
 
     let wheelAngle = 0;
@@ -5510,7 +6070,7 @@
       const today = getTodayKey();
       if (!u.aura || typeof u.aura !== 'object') {
         u.aura = {
-          balance: 0, spins: 1, gamePlays: 2, lastLoginSpinDate: '', checkinDates: [],
+          balance: 0, spins: 0, gamePlays: 0, lastLoginSpinDate: '', checkinDates: [],
           gameLastRewardDate: '', gameBestScore: 0, taskDay: today, taskViewedToday: false,
           taskOrdersToday: 0, claimedWheelTasks: [], claimedGameTasks: [], history: []
         };
@@ -5520,17 +6080,29 @@
       if (!Array.isArray(a.history)) a.history = [];
       if (!Array.isArray(a.claimedWheelTasks)) a.claimedWheelTasks = [];
       if (!Array.isArray(a.claimedGameTasks)) a.claimedGameTasks = [];
-      if (typeof a.spins !== 'number') a.spins = 1;
-      if (typeof a.gamePlays !== 'number') a.gamePlays = 2;
+      if (typeof a.balance !== 'number') a.balance = 0;
+      if (typeof a.spins !== 'number') a.spins = 0;
+      if (typeof a.gamePlays !== 'number') a.gamePlays = 0;
       if (a.taskDay !== today) {
         a.taskDay = today;
         a.taskViewedToday = false;
         a.taskOrdersToday = 0;
         a.claimedWheelTasks = [];
         a.claimedGameTasks = [];
-        if (a.gamePlays < 2) a.gamePlays = 2;
       }
       return a;
+    }
+
+    function resetAuraOnLogin(u) {
+      const a = ensureAuraData(u);
+      if (!a) return;
+      a.balance = 0;
+      a.spins = 0;
+      a.gamePlays = 0;
+      a.history = [];
+      a.claimedWheelTasks = [];
+      a.claimedGameTasks = [];
+      state.useAura = false;
     }
 
     function addAuraPoints(u, delta, reason) {
@@ -5583,14 +6155,7 @@
     }
 
     function grantDailyLoginSpin(u) {
-      const a = ensureAuraData(u);
-      if (!a) return false;
-      const today = getTodayKey();
-      if (a.lastLoginSpinDate !== today) {
-        a.lastLoginSpinDate = today;
-        addAuraSpins(u, 1, 'Tặng +1 lượt quay khi đăng nhập hôm nay');
-        return true;
-      }
+      ensureAuraData(u);
       return false;
     }
 
@@ -5634,14 +6199,6 @@
       const checkedToday = (aura.checkinDates || []).includes(todayKey);
       const unitLbl = kind === 'game' ? 'lượt chơi' : 'lượt quay';
       const list = [
-        {
-          id: `${kind}_login`,
-          title: '🔑 Đăng nhập tài khoản hôm nay',
-          reward: 1,
-          completed: true,
-          claimed: claimed.includes(`${kind}_login`),
-          ctaNav: ''
-        },
         {
           id: `${kind}_view`,
           title: '❤️ Xem hoặc thả tim 1 sản phẩm',
@@ -5687,9 +6244,12 @@
         const midRad = (midDeg - 90) * Math.PI / 180;
         const tx = (cx + r * 0.64 * Math.cos(midRad)).toFixed(2);
         const ty = (cy + r * 0.64 * Math.sin(midRad)).toFixed(2);
-        const fs = s.reward > 0 ? '12.5' : '9.2';
         parts += `<path d="M ${cx} ${cy} L ${x0} ${y0} A ${r} ${r} 0 0 1 ${x1} ${y1} Z" fill="${s.bg}" stroke="#D4AF37" stroke-width="1.4"/>`;
-        parts += `<text x="${tx}" y="${ty}" fill="${s.fg}" font-size="${fs}" font-weight="800" text-anchor="middle" dominant-baseline="middle" transform="rotate(${midDeg.toFixed(1)} ${tx} ${ty})">${esc(s.label)}</text>`;
+        if (s.reward === 0) {
+          parts += `<text x="${tx}" y="${ty}" fill="${s.fg}" font-size="8.2" font-weight="800" text-anchor="middle" dominant-baseline="middle" transform="rotate(${midDeg.toFixed(1)} ${tx} ${ty})"><tspan x="${tx}" dy="-0.55em">Chúc may mắn</tspan><tspan x="${tx}" dy="1.15em">lần sau</tspan></text>`;
+        } else {
+          parts += `<text x="${tx}" y="${ty}" fill="${s.fg}" font-size="12.5" font-weight="800" text-anchor="middle" dominant-baseline="middle" transform="rotate(${midDeg.toFixed(1)} ${tx} ${ty})">${esc(s.label)}</text>`;
+        }
       }
       return `<svg viewBox="0 0 320 320" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vòng quay may mắn 10 ô LUMORA">${parts}<circle cx="160" cy="160" r="154" fill="none" stroke="#F3D37A" stroke-width="3"/></svg>`;
     }
@@ -5903,10 +6463,10 @@
       function finishAuraGame() {
         stopAuraGame();
         const sc = auraGameState ? auraGameState.score : 0;
-        const earned = Math.min(300, Math.floor(sc / 2) * 5);
+        const earned = Math.floor(sc / 10);
         if (sc > (aura.gameBestScore || 0)) aura.gameBestScore = sc;
         if (earned > 0) {
-          addAuraPoints(u, earned, `Chơi game Hứng quà Noel (Đạt ${sc} điểm)`);
+          addAuraPoints(u, earned, `Chơi game Hứng quà Noel (Đạt ${sc} điểm • 10 điểm = 1 Aura)`);
         } else {
           persist();
         }
@@ -5918,7 +6478,7 @@
           overlay.style.display = 'flex';
           overlay.innerHTML = `<div style="font-size:38px;margin-bottom:6px;">🎄✨</div>
             <h3 style="margin:0 0 6px;color:#FEF08A;">Hết giờ! Bạn đạt ${sc} điểm</h3>
-            <p style="margin:0 0 14px;font-size:13.5px;color:#E2E8F0;">${earned > 0 ? `Quy đổi thành công <strong style="color:#FEF08A;">+${earned} Aura (= ${fmt(earned)})</strong> vào ví của bạn!` : 'Cố gắng hứng nhiều sao và hộp quà Noel hơn ở lượt tiếp theo nhé!'}</p>
+            <p style="margin:0 0 14px;font-size:13.5px;color:#E2E8F0;">${earned > 0 ? `Quy đổi theo tỷ lệ <strong>10 điểm = 1 Aura</strong>: nhận <strong style="color:#FEF08A;">+${earned} Aura (= ${fmt(earned)})</strong> vào ví của bạn!` : 'Tỷ lệ quy đổi là <strong>10 điểm = 1 Aura</strong>. Hãy đạt từ 10 điểm trở lên ở lượt tiếp theo để nhận Aura nhé!'}</p>
             <button type="button" class="btn btn-gold" data-action="aura-game-start" ${(aura.gamePlays || 0) <= 0 ? 'disabled' : ''}>
               ${(aura.gamePlays || 0) > 0 ? `🎮 Chơi lại (Còn ${aura.gamePlays} lượt)` : 'Hết lượt chơi hôm nay'}
             </button>`;
@@ -6152,7 +6712,7 @@
                   <tr><td>⭐ Ngôi sao vàng</td><td style="color:var(--pine);">+10 điểm</td></tr>
                   <tr><td>💣 Bom than đen</td><td style="color:var(--fhs-red);">-15 điểm</td></tr>
                 </table>
-                <div style="font-size:11.5px;color:var(--muted);margin-top:8px;">Quy đổi tự động sau khi kết thúc ván (tối đa <strong>+300 Aura / ván</strong>).</div>
+                <div style="font-size:11.5px;color:var(--muted);margin-top:8px;">Cách tính điểm: <strong>10 điểm = 1 Aura</strong> cho mỗi lượt chơi (quy đổi tự động sau khi kết thúc ván).</div>
               </div>
               ${renderAuraTaskBoxHtml('game', aura)}
             </div>
@@ -6294,7 +6854,7 @@
                   <div class="hero-emblem-card">
                     <div style="font-size:46px;">🎡🎁</div>
                     <div style="font-weight:800;color:#FEF08A;margin-top:6px;">Quay mỗi ngày</div>
-                    <div style="font-size:11.5px;color:#E2E8F0;margin-top:3px;">Tặng lượt khi đăng nhập</div>
+                    <div style="font-size:11.5px;color:#E2E8F0;margin-top:3px;">Làm nhiệm vụ nhận lượt</div>
                   </div>
                 </div>
               </div>
@@ -7096,7 +7656,7 @@
           </form>`}
 
           <div style="margin-top:14px;padding-top:14px;border-top:1px dashed #E5E7EB;text-align:center;">
-            <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">Hoặc dùng ngay tài khoản trải nghiệm có sẵn <strong>500 Aura & 2 lượt quay</strong>:</div>
+            <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">Hoặc trải nghiệm nhanh với tài khoản khách (Lumer):</div>
             <button type="button" class="btn btn-gold" style="width:100%;" data-action="acc-demo-login">⚡ Trải nghiệm ngay (Tài khoản Lumer)</button>
           </div>
         </div>
@@ -8240,9 +8800,10 @@
         if (demo) {
           state.currentUserId = demo.id;
           accountAuthErr = '';
-          const gotSpin = grantDailyLoginSpin(demo);
+          resetAuraOnLogin(demo);
           persist();
-          toast(gotSpin ? `Chào mừng ${demo.name}! Tặng +1 lượt quay Vòng quay may mắn hôm nay 🎡` : `Chào mừng ${demo.name} đến với LUMORA!`);
+          updateBadges();
+          toast(`Chào mừng ${demo.name} đến với LUMORA!`);
           navigate('account', { tab: 'aura' });
         }
       } else if (act === 'acc-logout') {
@@ -8568,9 +9129,10 @@
         }
         state.currentUserId = found.id;
         accountAuthErr = '';
-        const gotSpin = grantDailyLoginSpin(found);
+        resetAuraOnLogin(found);
         persist();
-        toast(gotSpin ? `Chào mừng ${found.name}! Tặng +1 lượt quay Vòng quay may mắn hôm nay 🎡` : `Chào mừng ${found.name} quay trở lại LUMORA!`);
+        updateBadges();
+        toast(`Chào mừng ${found.name} quay trở lại LUMORA!`);
         navigate('account', { tab: 'aura' });
       } else if (e.target.id === 'accRegisterForm') {
         e.preventDefault();
@@ -8602,9 +9164,10 @@
         state.users.push(newUser);
         state.currentUserId = newUser.id;
         accountAuthErr = '';
-        grantDailyLoginSpin(newUser);
+        resetAuraOnLogin(newUser);
         persist();
-        toast(`🎉 Đăng ký thành công! Tặng +1 lượt quay Vòng quay may mắn hôm nay 🎡`);
+        updateBadges();
+        toast(`🎉 Đăng ký thành công! Chào mừng ${newUser.name} đến với LUMORA!`);
         navigate('account', { tab: 'aura' });
       } else if (e.target.id === 'accProfileForm') {
         e.preventDefault();
@@ -8741,6 +9304,33 @@
       }
       navigate(parsed.page, bootOpts);
     })();
+
+    /* Mobile Drawer Controls */
+    const mobBtn = document.getElementById('mobileMenuBtn');
+    const mobDrawer = document.getElementById('mobDrawer');
+    const mobBackdrop = document.getElementById('mobDrawerBackdrop');
+    const mobClose = document.getElementById('mobDrawerClose');
+
+    function toggleMobDrawer(open) {
+      if (!mobDrawer || !mobBackdrop) return;
+      mobDrawer.classList.toggle('open', open);
+      mobBackdrop.classList.toggle('open', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    }
+
+    if (mobBtn) mobBtn.addEventListener('click', () => toggleMobDrawer(true));
+    if (mobClose) mobClose.addEventListener('click', () => toggleMobDrawer(false));
+    if (mobBackdrop) mobBackdrop.addEventListener('click', () => toggleMobDrawer(false));
+    if (mobDrawer) {
+      mobDrawer.addEventListener('click', (e) => {
+        if (e.target.closest('button[data-nav], button[data-action]')) {
+          toggleMobDrawer(false);
+        }
+      });
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') toggleMobDrawer(false);
+    });
   })();
   </script>
 
