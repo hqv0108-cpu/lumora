@@ -3812,7 +3812,7 @@
       background: var(--fhs-red);
       color: #FFFFFF;
       border-color: #FFFFFF;
-      font-size: 12px;
+      font-size: 11.5px;
       padding: 1px 6px;
       min-width: 20px;
     }
@@ -3845,7 +3845,7 @@
     .navbar .hot-tag {
       background: #F6C453;
       color: #4A2C00;
-      font-size: 12px;
+      font-size: 11px;
       padding: 2px 7px;
       border-radius: 999px;
     }
@@ -4140,7 +4140,7 @@
     .prod-price-now { font-size: 18px; font-weight: 800; color: var(--fhs-red); }
     .prod-price-old { font-size: 13px; }
     .fhs-progress { height: 20px; background: #FFE8EC; border: 0; }
-    .fhs-progress > b { font-size: 12px; line-height: 20px; }
+    .fhs-progress > b { font-size: 11.5px; line-height: 20px; }
     .prod-stock-line { font-size: 12px; margin-bottom: 6px; }
     .prod-stock-line .var-cnt { font-size: 12px; border-radius: 999px; padding: 2px 9px; }
     .prod-rating-row { font-size: 12.5px; }
@@ -4178,21 +4178,17 @@
     .chat-panel { border-radius: 20px; }
     .chat-msg { font-size: 13.5px; }
 
-    /* Tablet & khung xem trước chia đôi (681px–960px): giữ đủ ☰ + 5 mục trên 1 hàng thoáng đẹp */
-    @media (max-width: 960px) and (min-width: 681px) {
-      .navbar-inner { gap: 2px; }
-      .navbar .nav-link { font-size: 13.5px; padding: 8px 10px; }
-      .navbar .nav-aura-btn { font-size: 13px; padding: 5px 11px 5px 6px; }
-      .navbar .mobile-menu-btn { padding: 0 10px; margin-right: 4px; }
-    }
-    @media (max-width: 680px) {
+    /* Mobile & Tablet: gọn đẹp chỉ giữ nút 3 sọc + nhãn Menu */
+    @media (max-width: 960px) {
       .navbar .nav-link,
-      .navbar .dropdown-wrap {
+      .navbar .dropdown-wrap,
+      .navbar .nav-aura-btn {
         display: none;
       }
-      .navbar-inner { min-height: 50px; padding: 6px 0; justify-content: space-between; }
+      .navbar-inner { min-height: 50px; padding: 6px 0; justify-content: flex-start; }
       .mob-btn-lbl { display: inline; }
-      .navbar .nav-aura-btn { display: inline-flex; font-size: 13px; padding: 5px 11px 5px 6px; }
+    }
+    @media (max-width: 680px) {
       .header-main-inner { gap: 10px; padding: 12px 0; }
       .header-main .brand-icon { width: 42px; height: 42px; border-radius: 13px; }
       .header-main .brand-name { font-size: 21px; }
@@ -4336,7 +4332,7 @@
       </div>
     </div>
 
-    <!-- Core Horizontal Menu Bar (☰ + 5 mục chính) -->
+    <!-- Core Horizontal Menu Bar (Exact Order: Trang chủ | Giới thiệu | Sản phẩm...) -->
     <nav class="navbar" aria-label="Menu chính">
       <div class="container navbar-inner">
         <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Mở menu">
@@ -4344,6 +4340,7 @@
           <span class="mob-btn-lbl">Menu</span>
         </button>
         <button type="button" class="nav-link" data-nav="home" data-nav-key="home">Trang chủ</button>
+        <button type="button" class="nav-link" data-nav="about" data-nav-key="about">Giới thiệu</button>
         <div class="dropdown-wrap" id="prodDropdown">
           <button type="button" class="nav-link" data-action="toggle-dd" data-target="prodDropdown" data-nav-key="products">Sản phẩm ▾</button>
           <div class="mega-menu">
@@ -4367,8 +4364,10 @@
             </div>
           </div>
         </div>
+        <button type="button" class="nav-link" data-nav="products" data-cat="Combo tiết kiệm" data-nav-key="combo">🎁 Combo</button>
         <button type="button" class="nav-link" data-nav="products" data-tag="promo" data-nav-key="promo">Khuyến mãi <span class="hot-tag">HOT</span></button>
         <button type="button" class="nav-link" data-action="open-track-modal">📦 Tra cứu đơn</button>
+        <button type="button" class="nav-link" data-nav="contact" data-nav-key="contact">Liên hệ</button>
         <button type="button" class="nav-aura-btn" data-nav="aura-hub" data-nav-key="aura" aria-label="Năng lượng Aura">
           <span class="nav-aura-logo" aria-hidden="true">
             <svg width="22" height="22" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
@@ -5448,9 +5447,9 @@
               }
             ],
             aura: {
-              balance: 0,
-              spins: 0,
-              gamePlays: 0,
+              balance: 500,
+              spins: 2,
+              gamePlays: 2,
               lastLoginSpinDate: '',
               checkinDates: [],
               gameLastRewardDate: '',
@@ -5460,7 +5459,16 @@
               taskOrdersToday: 0,
               claimedWheelTasks: [],
               claimedGameTasks: [],
-              history: []
+              history: [
+                {
+                  id: 'ah_welcome',
+                  date: nowStr(),
+                  delta: 500,
+                  spinDelta: 0,
+                  reason: 'Quà chào mừng tài khoản trải nghiệm LUMORA',
+                  balanceAfter: 500
+                }
+              ]
             }
           }
         ]
@@ -5547,7 +5555,7 @@
     let currentRoute = { page: 'home', opts: {} };
     let prodFilter = { cat: '', tag: '', sort: 'default', q: '' };
     let detailState = { pid: '', variantId: '', thumbKey: 'overview', qty: 1, err: '' };
-    let checkoutDraft = { orderCode: '', name: '', phone: '', address: '', note: '', payMethod: '', err: '' };
+    let checkoutDraft = { orderCode: '', name: '', phone: '', email: '', province: '', ward: '', detailAddress: '', note: '', payMethod: '', err: '', selectedAddrId: '', loadedForUserId: '' };
     let couponPickerOpen = false;
     let heroIdx = 0;
     let heroTimer = null;
@@ -5671,23 +5679,19 @@
     }
 
     function renderTransferCard(bank, amount, memo) {
-      const qrMain = buildVietQrUrl(amount, memo);
+      const qrMain = `https://img.vietqr.io/image/${SHOP_BANK.bankBin}-${SHOP_BANK.accountNo}-qr_only.png?amount=${Math.max(0, Math.round(Number(amount) || 0))}&addInfo=${encodeURIComponent(memo || 'LUMORA')}&accountName=${encodeURIComponent(SHOP_BANK.accountName)}`;
       const qrBackup = buildVietQrBackupUrl(amount, memo);
       return `<div class="vietqr-grid">
         <div class="qr-box">
           <img src="${qrMain}" data-qr-fallback="1" data-qr-backup="${qrBackup}" alt="Mã thanh toán VietQR" />
         </div>
         <div>
-          <div style="font-size:13px;font-weight:800;color:var(--fhs-red);margin-bottom:6px;">📱 Quét mã VietQR bằng App Ngân hàng / Ví điện tử</div>
           <table class="bank-table">
             <tr><td>Số tài khoản</td><td>${esc(bank.accountNo)}</td></tr>
             <tr><td>Chủ tài khoản</td><td>${esc(bank.accountName)}</td></tr>
             <tr><td>Số tiền</td><td style="color:var(--fhs-red);">${fmt(amount)}</td></tr>
             <tr><td>Nội dung CK</td><td><code style="background:#FFF1F2;color:#991B1B;padding:2px 6px;border-radius:5px;font-weight:800;">${esc(memo)}</code></td></tr>
           </table>
-          <div style="font-size:11.5px;color:var(--muted);margin-top:8px;">
-            Giữ nguyên số tiền và nội dung chuyển khoản để hệ thống tự động đối soát trong 5–15 giây.
-          </div>
         </div>
       </div>`;
     }
@@ -6042,16 +6046,16 @@
        7. AURA ENERGY SYSTEM (CHECK-IN, LUCKY WHEEL, CATCH MINI-GAME)
        ============================================================ */
     const AURA_WHEEL_SLICES = [
-      { label: '+100', reward: 100, bg: '#FEF3C7', fg: '#92400E', weight: 12 },
-      { label: 'Chúc may mắn lần sau', reward: 0, bg: '#FFFFFF', fg: '#64748B', weight: 20 },
-      { label: '+200', reward: 200, bg: '#FEE2E2', fg: '#991B1B', weight: 6 },
-      { label: 'Chúc may mắn lần sau', reward: 0, bg: '#F8FAFC', fg: '#64748B', weight: 18 },
-      { label: '+500', reward: 500, bg: '#DCFCE7', fg: '#166534', weight: 2.5 },
-      { label: 'Chúc may mắn lần sau', reward: 0, bg: '#FFFFFF', fg: '#64748B', weight: 16 },
-      { label: '+1.000', reward: 1000, bg: '#DBEAFE', fg: '#1E40AF', weight: 1.2 },
-      { label: 'Chúc may mắn lần sau', reward: 0, bg: '#F8FAFC', fg: '#64748B', weight: 13 },
-      { label: '+10.000', reward: 10000, bg: '#C92127', fg: '#FEF08A', weight: 0.3 },
-      { label: 'Chúc may mắn lần sau', reward: 0, bg: '#FFFFFF', fg: '#64748B', weight: 11 }
+      { label: '+100', reward: 100, bg: '#FEF3C7', fg: '#92400E', weight: 22 },
+      { label: 'Chúc may mắn', reward: 0, bg: '#FFFFFF', fg: '#64748B', weight: 16 },
+      { label: '+200', reward: 200, bg: '#FEE2E2', fg: '#991B1B', weight: 16 },
+      { label: 'Chúc may mắn', reward: 0, bg: '#F8FAFC', fg: '#64748B', weight: 15 },
+      { label: '+500', reward: 500, bg: '#DCFCE7', fg: '#166534', weight: 8 },
+      { label: 'Chúc may mắn', reward: 0, bg: '#FFFFFF', fg: '#64748B', weight: 12 },
+      { label: '+1.000', reward: 1000, bg: '#DBEAFE', fg: '#1E40AF', weight: 4 },
+      { label: 'Chúc may mắn', reward: 0, bg: '#F8FAFC', fg: '#64748B', weight: 5 },
+      { label: '+10.000', reward: 10000, bg: '#C92127', fg: '#FEF08A', weight: 0.8 },
+      { label: 'Chúc may mắn', reward: 0, bg: '#FFFFFF', fg: '#64748B', weight: 1.2 }
     ];
 
     let wheelAngle = 0;
@@ -6070,7 +6074,7 @@
       const today = getTodayKey();
       if (!u.aura || typeof u.aura !== 'object') {
         u.aura = {
-          balance: 0, spins: 0, gamePlays: 0, lastLoginSpinDate: '', checkinDates: [],
+          balance: 0, spins: 1, gamePlays: 2, lastLoginSpinDate: '', checkinDates: [],
           gameLastRewardDate: '', gameBestScore: 0, taskDay: today, taskViewedToday: false,
           taskOrdersToday: 0, claimedWheelTasks: [], claimedGameTasks: [], history: []
         };
@@ -6080,29 +6084,17 @@
       if (!Array.isArray(a.history)) a.history = [];
       if (!Array.isArray(a.claimedWheelTasks)) a.claimedWheelTasks = [];
       if (!Array.isArray(a.claimedGameTasks)) a.claimedGameTasks = [];
-      if (typeof a.balance !== 'number') a.balance = 0;
-      if (typeof a.spins !== 'number') a.spins = 0;
-      if (typeof a.gamePlays !== 'number') a.gamePlays = 0;
+      if (typeof a.spins !== 'number') a.spins = 1;
+      if (typeof a.gamePlays !== 'number') a.gamePlays = 2;
       if (a.taskDay !== today) {
         a.taskDay = today;
         a.taskViewedToday = false;
         a.taskOrdersToday = 0;
         a.claimedWheelTasks = [];
         a.claimedGameTasks = [];
+        if (a.gamePlays < 2) a.gamePlays = 2;
       }
       return a;
-    }
-
-    function resetAuraOnLogin(u) {
-      const a = ensureAuraData(u);
-      if (!a) return;
-      a.balance = 0;
-      a.spins = 0;
-      a.gamePlays = 0;
-      a.history = [];
-      a.claimedWheelTasks = [];
-      a.claimedGameTasks = [];
-      state.useAura = false;
     }
 
     function addAuraPoints(u, delta, reason) {
@@ -6155,7 +6147,14 @@
     }
 
     function grantDailyLoginSpin(u) {
-      ensureAuraData(u);
+      const a = ensureAuraData(u);
+      if (!a) return false;
+      const today = getTodayKey();
+      if (a.lastLoginSpinDate !== today) {
+        a.lastLoginSpinDate = today;
+        addAuraSpins(u, 1, 'Tặng +1 lượt quay khi đăng nhập hôm nay');
+        return true;
+      }
       return false;
     }
 
@@ -6199,6 +6198,14 @@
       const checkedToday = (aura.checkinDates || []).includes(todayKey);
       const unitLbl = kind === 'game' ? 'lượt chơi' : 'lượt quay';
       const list = [
+        {
+          id: `${kind}_login`,
+          title: '🔑 Đăng nhập tài khoản hôm nay',
+          reward: 1,
+          completed: true,
+          claimed: claimed.includes(`${kind}_login`),
+          ctaNav: ''
+        },
         {
           id: `${kind}_view`,
           title: '❤️ Xem hoặc thả tim 1 sản phẩm',
@@ -6244,12 +6251,9 @@
         const midRad = (midDeg - 90) * Math.PI / 180;
         const tx = (cx + r * 0.64 * Math.cos(midRad)).toFixed(2);
         const ty = (cy + r * 0.64 * Math.sin(midRad)).toFixed(2);
+        const fs = s.reward > 0 ? '12.5' : '9.2';
         parts += `<path d="M ${cx} ${cy} L ${x0} ${y0} A ${r} ${r} 0 0 1 ${x1} ${y1} Z" fill="${s.bg}" stroke="#D4AF37" stroke-width="1.4"/>`;
-        if (s.reward === 0) {
-          parts += `<text x="${tx}" y="${ty}" fill="${s.fg}" font-size="8.2" font-weight="800" text-anchor="middle" dominant-baseline="middle" transform="rotate(${midDeg.toFixed(1)} ${tx} ${ty})"><tspan x="${tx}" dy="-0.55em">Chúc may mắn</tspan><tspan x="${tx}" dy="1.15em">lần sau</tspan></text>`;
-        } else {
-          parts += `<text x="${tx}" y="${ty}" fill="${s.fg}" font-size="12.5" font-weight="800" text-anchor="middle" dominant-baseline="middle" transform="rotate(${midDeg.toFixed(1)} ${tx} ${ty})">${esc(s.label)}</text>`;
-        }
+        parts += `<text x="${tx}" y="${ty}" fill="${s.fg}" font-size="${fs}" font-weight="800" text-anchor="middle" dominant-baseline="middle" transform="rotate(${midDeg.toFixed(1)} ${tx} ${ty})">${esc(s.label)}</text>`;
       }
       return `<svg viewBox="0 0 320 320" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vòng quay may mắn 10 ô LUMORA">${parts}<circle cx="160" cy="160" r="154" fill="none" stroke="#F3D37A" stroke-width="3"/></svg>`;
     }
@@ -6463,10 +6467,10 @@
       function finishAuraGame() {
         stopAuraGame();
         const sc = auraGameState ? auraGameState.score : 0;
-        const earned = Math.floor(sc / 10);
+        const earned = Math.min(300, Math.floor(sc / 2) * 5);
         if (sc > (aura.gameBestScore || 0)) aura.gameBestScore = sc;
         if (earned > 0) {
-          addAuraPoints(u, earned, `Chơi game Hứng quà Noel (Đạt ${sc} điểm • 10 điểm = 1 Aura)`);
+          addAuraPoints(u, earned, `Chơi game Hứng quà Noel (Đạt ${sc} điểm)`);
         } else {
           persist();
         }
@@ -6478,7 +6482,7 @@
           overlay.style.display = 'flex';
           overlay.innerHTML = `<div style="font-size:38px;margin-bottom:6px;">🎄✨</div>
             <h3 style="margin:0 0 6px;color:#FEF08A;">Hết giờ! Bạn đạt ${sc} điểm</h3>
-            <p style="margin:0 0 14px;font-size:13.5px;color:#E2E8F0;">${earned > 0 ? `Quy đổi theo tỷ lệ <strong>10 điểm = 1 Aura</strong>: nhận <strong style="color:#FEF08A;">+${earned} Aura (= ${fmt(earned)})</strong> vào ví của bạn!` : 'Tỷ lệ quy đổi là <strong>10 điểm = 1 Aura</strong>. Hãy đạt từ 10 điểm trở lên ở lượt tiếp theo để nhận Aura nhé!'}</p>
+            <p style="margin:0 0 14px;font-size:13.5px;color:#E2E8F0;">${earned > 0 ? `Quy đổi thành công <strong style="color:#FEF08A;">+${earned} Aura (= ${fmt(earned)})</strong> vào ví của bạn!` : 'Cố gắng hứng nhiều sao và hộp quà Noel hơn ở lượt tiếp theo nhé!'}</p>
             <button type="button" class="btn btn-gold" data-action="aura-game-start" ${(aura.gamePlays || 0) <= 0 ? 'disabled' : ''}>
               ${(aura.gamePlays || 0) > 0 ? `🎮 Chơi lại (Còn ${aura.gamePlays} lượt)` : 'Hết lượt chơi hôm nay'}
             </button>`;
@@ -6712,7 +6716,7 @@
                   <tr><td>⭐ Ngôi sao vàng</td><td style="color:var(--pine);">+10 điểm</td></tr>
                   <tr><td>💣 Bom than đen</td><td style="color:var(--fhs-red);">-15 điểm</td></tr>
                 </table>
-                <div style="font-size:11.5px;color:var(--muted);margin-top:8px;">Cách tính điểm: <strong>10 điểm = 1 Aura</strong> cho mỗi lượt chơi (quy đổi tự động sau khi kết thúc ván).</div>
+                <div style="font-size:11.5px;color:var(--muted);margin-top:8px;">Quy đổi tự động sau khi kết thúc ván (tối đa <strong>+300 Aura / ván</strong>).</div>
               </div>
               ${renderAuraTaskBoxHtml('game', aura)}
             </div>
@@ -6854,7 +6858,7 @@
                   <div class="hero-emblem-card">
                     <div style="font-size:46px;">🎡🎁</div>
                     <div style="font-weight:800;color:#FEF08A;margin-top:6px;">Quay mỗi ngày</div>
-                    <div style="font-size:11.5px;color:#E2E8F0;margin-top:3px;">Làm nhiệm vụ nhận lượt</div>
+                    <div style="font-size:11.5px;color:#E2E8F0;margin-top:3px;">Tặng lượt khi đăng nhập</div>
                   </div>
                 </div>
               </div>
@@ -7386,26 +7390,85 @@
       </section>`;
     }
 
+    function formatFullAddress(a) {
+      if (!a) return '';
+      if (a.detailAddress || a.ward || a.province) {
+        return [a.detailAddress, a.ward, a.province].filter(Boolean).join(', ');
+      }
+      return a.address || '';
+    }
+
+    function applyAddressToDraft(addr, user) {
+      if (!addr) return;
+      checkoutDraft.selectedAddrId = addr.id || '';
+      checkoutDraft.name = addr.name || (user && user.name) || '';
+      checkoutDraft.phone = addr.phone || (user && user.phone) || '';
+      checkoutDraft.email = addr.email || (user && user.email) || '';
+      checkoutDraft.province = addr.province || '';
+      checkoutDraft.ward = addr.ward || '';
+      checkoutDraft.detailAddress = addr.detailAddress || (!addr.province && !addr.ward ? (addr.address || '') : '');
+    }
+
     function saveCheckoutInputs() {
       const form = document.getElementById('checkoutForm');
       if (!form) return;
       if (form.name) checkoutDraft.name = form.name.value;
       if (form.phone) checkoutDraft.phone = form.phone.value;
-      if (form.address) checkoutDraft.address = form.address.value;
+      if (form.email) checkoutDraft.email = form.email.value;
+      if (form.province) checkoutDraft.province = form.province.value;
+      if (form.ward) checkoutDraft.ward = form.ward.value;
+      if (form.detailAddress) checkoutDraft.detailAddress = form.detailAddress.value;
       if (form.note) checkoutDraft.note = form.note.value;
     }
 
     function renderCheckout() {
+      const u = getCurrentUser();
+      if (!u) {
+        return `<section class="section">
+          <div class="card" style="max-width:520px;margin:20px auto;text-align:center;padding:34px 22px;">
+            <div style="font-size:44px;margin-bottom:10px;">🔐</div>
+            <h2 style="margin:0 0 8px;">Vui lòng đăng nhập để thanh toán</h2>
+            <p style="color:var(--muted);font-size:14px;margin:0 0 18px;">Bạn cần đăng nhập tài khoản thành viên hoặc chọn chế độ khách để mua hàng và thanh toán đơn hàng.</p>
+            <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-red" data-nav="account" data-tab="overview">🔐 Đăng nhập / Đăng ký</button>
+              <button type="button" class="btn btn-gold" data-action="acc-demo-login">⚡ Vào chế độ khách</button>
+            </div>
+          </div>
+        </section>`;
+      }
+
       const t = calcTotals();
       if (!t.items.length) return renderCart();
       if (!checkoutDraft.orderCode) checkoutDraft.orderCode = generateOrderCode();
 
-      const u = getCurrentUser();
-      if (u && !checkoutDraft.name) {
-        const defAddr = (u.addresses || []).find(a => a.isDefault) || (u.addresses || [])[0];
-        checkoutDraft.name = (defAddr && defAddr.name) || u.name || '';
-        checkoutDraft.phone = (defAddr && defAddr.phone) || u.phone || '';
-        checkoutDraft.address = (defAddr && defAddr.address) || '';
+      const reg = isRegisteredUser(u);
+      const userAddrs = Array.isArray(u.addresses) ? u.addresses : [];
+      if (checkoutDraft.loadedForUserId !== u.id) {
+        checkoutDraft.loadedForUserId = u.id;
+        checkoutDraft.err = '';
+        if (reg) {
+          const defAddr = userAddrs.find(a => a.isDefault) || userAddrs[0];
+          if (defAddr) {
+            applyAddressToDraft(defAddr, u);
+          } else {
+            checkoutDraft.selectedAddrId = '';
+            checkoutDraft.name = u.name || '';
+            checkoutDraft.phone = u.phone || '';
+            checkoutDraft.email = u.email || '';
+            checkoutDraft.province = '';
+            checkoutDraft.ward = '';
+            checkoutDraft.detailAddress = '';
+          }
+        } else {
+          // Chế độ khách: người dùng tự nhập mới
+          checkoutDraft.selectedAddrId = '';
+          checkoutDraft.name = '';
+          checkoutDraft.phone = '';
+          checkoutDraft.email = '';
+          checkoutDraft.province = '';
+          checkoutDraft.ward = '';
+          checkoutDraft.detailAddress = '';
+        }
       }
       const memo = makeTransferMemo(checkoutDraft.orderCode);
 
@@ -7417,14 +7480,28 @@
 
         <form id="checkoutForm" class="cart-layout" novalidate>
           <div class="card">
-            <h3 style="margin:0 0 12px;font-size:15.5px;">1. Thông tin người nhận</h3>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+              <h3 style="margin:0;font-size:15.5px;">1. Thông tin người nhận</h3>
+              ${reg ? `<button type="button" class="btn btn-outline btn-sm" data-nav="account" data-tab="addresses">📍 Quản lý sổ địa chỉ</button>` : '<span class="tag tag-amber">Chế độ khách — Nhập thông tin giao hàng</span>'}
+            </div>
+            ${reg && userAddrs.length ? `<div style="background:#FFFDF7;border:1.5px solid #FDE68A;border-radius:12px;padding:10px 12px;margin-bottom:14px;">
+              <div style="font-size:12.5px;font-weight:800;color:#92400E;margin-bottom:6px;">📍 Chọn từ sổ địa chỉ đã lưu (${userAddrs.length})</div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                ${userAddrs.map(a => `<button type="button" class="btn ${checkoutDraft.selectedAddrId === a.id ? 'btn-red' : 'btn-outline'} btn-sm" data-action="checkout-pick-addr" data-id="${esc(a.id)}">${esc(a.label)}${a.isDefault ? ' (Mặc định)' : ''}</button>`).join('')}
+              </div>
+            </div>` : ''}
             ${checkoutDraft.err ? `<div class="form-err">⚠️ ${esc(checkoutDraft.err)}</div>` : ''}
             <div class="row-2">
               <div class="field"><label>Họ và tên *</label><input type="text" name="name" value="${esc(checkoutDraft.name)}" placeholder="VD: Nguyễn Văn An" /></div>
               <div class="field"><label>Số điện thoại *</label><input type="tel" name="phone" value="${esc(checkoutDraft.phone)}" placeholder="VD: 0905123456" /></div>
             </div>
-            <div class="field"><label>Địa chỉ giao hàng chi tiết *</label><input type="text" name="address" value="${esc(checkoutDraft.address)}" placeholder="Số nhà, tên đường, phường/xã, tỉnh/thành phố" /></div>
-            <div class="field"><label>Ghi chú giao hàng (không bắt buộc)</label><textarea name="note" rows="2" placeholder="VD: Giao giờ hành chính, gọi trước khi giao...">${esc(checkoutDraft.note)}</textarea></div>
+            <div class="field"><label>Email (không bắt buộc)</label><input type="email" name="email" value="${esc(checkoutDraft.email)}" placeholder="VD: email@gmail.com" /></div>
+            <div class="row-2">
+              <div class="field"><label>Tỉnh / Thành phố *</label><input type="text" name="province" value="${esc(checkoutDraft.province)}" placeholder="VD: Gia Lai" /></div>
+              <div class="field"><label>Phường / Xã *</label><input type="text" name="ward" value="${esc(checkoutDraft.ward)}" placeholder="VD: Phường Quy Nhơn" /></div>
+            </div>
+            <div class="field"><label>Số nhà / Địa chỉ chi tiết *</label><input type="text" name="detailAddress" value="${esc(checkoutDraft.detailAddress)}" placeholder="VD: 123 Nguyễn Thái Học" /></div>
+            <div class="field"><label>Ghi chú (không bắt buộc)</label><textarea name="note" rows="2" placeholder="VD: Giao giờ hành chính, gọi trước khi giao...">${esc(checkoutDraft.note)}</textarea></div>
 
             <h3 style="margin:18px 0 10px;font-size:15.5px;">2. Chọn phương thức thanh toán *</h3>
             <div class="pay-grid">
@@ -7656,7 +7733,7 @@
           </form>`}
 
           <div style="margin-top:14px;padding-top:14px;border-top:1px dashed #E5E7EB;text-align:center;">
-            <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">Hoặc trải nghiệm nhanh với tài khoản khách (Lumer):</div>
+            <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">Hoặc dùng ngay tài khoản trải nghiệm có sẵn <strong>500 Aura & 2 lượt quay</strong>:</div>
             <button type="button" class="btn btn-gold" style="width:100%;" data-action="acc-demo-login">⚡ Trải nghiệm ngay (Tài khoản Lumer)</button>
           </div>
         </div>
@@ -7867,8 +7944,8 @@
           ${addrs.map(a => `<div style="border:1.5px solid ${a.isDefault ? 'var(--fhs-red)' : '#EAEAEA'};border-radius:10px;padding:12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
             <div>
               <strong>${esc(a.label)}</strong> ${a.isDefault ? '<span class="tag tag-red">Mặc định</span>' : ''}
-              <div style="font-size:13px;margin-top:3px;">${esc(a.name)} ${a.phone ? `• ${esc(a.phone)}` : ''}</div>
-              <div style="font-size:12.5px;color:var(--muted);">${esc(a.address)}</div>
+              <div style="font-size:13px;margin-top:3px;">${esc(a.name)} ${a.phone ? `• ${esc(a.phone)}` : ''} ${a.email ? `• ${esc(a.email)}` : ''}</div>
+              <div style="font-size:12.5px;color:var(--muted);">${esc(formatFullAddress(a))}</div>
             </div>
             <div style="display:flex;gap:6px;">
               ${!a.isDefault ? `<button type="button" class="btn btn-outline btn-sm" data-action="acc-addr-default" data-id="${esc(a.id)}">Đặt mặc định</button>` : ''}
@@ -7878,13 +7955,18 @@
           <form id="accAddrForm" style="margin-top:14px;padding-top:14px;border-top:1px dashed #E5E7EB;" novalidate>
             <strong style="font-size:13.5px;display:block;margin-bottom:10px;">+ Thêm địa chỉ mới</strong>
             <div class="row-2">
-              <div class="field"><label>Nhãn địa chỉ</label><input type="text" name="label" placeholder="VD: Nhà riêng / Trường học" /></div>
-              <div class="field"><label>Người nhận</label><input type="text" name="name" placeholder="Họ và tên" /></div>
+              <div class="field"><label>Nhãn địa chỉ *</label><input type="text" name="label" placeholder="VD: Nhà riêng / Trường học" /></div>
+              <div class="field"><label>Họ và tên *</label><input type="text" name="name" placeholder="Họ và tên người nhận" /></div>
             </div>
             <div class="row-2">
-              <div class="field"><label>Số điện thoại</label><input type="tel" name="phone" placeholder="0905123456" /></div>
-              <div class="field"><label>Địa chỉ cụ thể</label><input type="text" name="address" placeholder="Số nhà, đường, phường/xã, tỉnh..." /></div>
+              <div class="field"><label>Số điện thoại *</label><input type="tel" name="phone" placeholder="0905123456" /></div>
+              <div class="field"><label>Email (không bắt buộc)</label><input type="email" name="email" placeholder="email@gmail.com" /></div>
             </div>
+            <div class="row-2">
+              <div class="field"><label>Tỉnh / Thành phố *</label><input type="text" name="province" placeholder="VD: Gia Lai" /></div>
+              <div class="field"><label>Phường / Xã *</label><input type="text" name="ward" placeholder="VD: Phường Quy Nhơn" /></div>
+            </div>
+            <div class="field"><label>Số nhà / Địa chỉ chi tiết *</label><input type="text" name="detailAddress" placeholder="VD: 123 Nguyễn Thái Học" /></div>
             <button type="submit" class="btn btn-red btn-sm">Thêm địa chỉ</button>
           </form>
         </div>`;
@@ -8520,6 +8602,11 @@
       if (navEl) {
         e.preventDefault();
         const targetPage = navEl.getAttribute('data-nav');
+        if (targetPage === 'checkout' && !getCurrentUser()) {
+          toast('Vui lòng đăng nhập tài khoản hoặc chế độ khách để thanh toán!');
+          navigate('account', { tab: 'overview' });
+          return;
+        }
         const targetTab = navEl.getAttribute('data-tab') || '';
         const explicitScroll = navEl.getAttribute('data-scroll') || '';
         const inMainApp = Boolean(navEl.closest('#app'));
@@ -8800,11 +8887,22 @@
         if (demo) {
           state.currentUserId = demo.id;
           accountAuthErr = '';
-          resetAuraOnLogin(demo);
+          const gotSpin = grantDailyLoginSpin(demo);
           persist();
-          updateBadges();
-          toast(`Chào mừng ${demo.name} đến với LUMORA!`);
+          toast(gotSpin ? `Chào mừng ${demo.name}! Tặng +1 lượt quay Vòng quay may mắn hôm nay 🎡` : `Chào mừng ${demo.name} đến với LUMORA!`);
           navigate('account', { tab: 'aura' });
+        }
+      } else if (act === 'checkout-pick-addr') {
+        const u = getCurrentUser();
+        const aid = actEl.getAttribute('data-id');
+        if (u && Array.isArray(u.addresses)) {
+          const foundAddr = u.addresses.find(a => a.id === aid);
+          if (foundAddr) {
+            saveCheckoutInputs();
+            applyAddressToDraft(foundAddr, u);
+            checkoutDraft.err = '';
+            renderWithScroll(() => { document.getElementById('app').innerHTML = renderCheckout(); }, 'preserve');
+          }
         }
       } else if (act === 'acc-logout') {
         state.currentUserId = null;
@@ -9129,10 +9227,9 @@
         }
         state.currentUserId = found.id;
         accountAuthErr = '';
-        resetAuraOnLogin(found);
+        const gotSpin = grantDailyLoginSpin(found);
         persist();
-        updateBadges();
-        toast(`Chào mừng ${found.name} quay trở lại LUMORA!`);
+        toast(gotSpin ? `Chào mừng ${found.name}! Tặng +1 lượt quay Vòng quay may mắn hôm nay 🎡` : `Chào mừng ${found.name} quay trở lại LUMORA!`);
         navigate('account', { tab: 'aura' });
       } else if (e.target.id === 'accRegisterForm') {
         e.preventDefault();
@@ -9164,10 +9261,9 @@
         state.users.push(newUser);
         state.currentUserId = newUser.id;
         accountAuthErr = '';
-        resetAuraOnLogin(newUser);
+        grantDailyLoginSpin(newUser);
         persist();
-        updateBadges();
-        toast(`🎉 Đăng ký thành công! Chào mừng ${newUser.name} đến với LUMORA!`);
+        toast(`🎉 Đăng ký thành công! Tặng +1 lượt quay Vòng quay may mắn hôm nay 🎡`);
         navigate('account', { tab: 'aura' });
       } else if (e.target.id === 'accProfileForm') {
         e.preventDefault();
@@ -9196,13 +9292,23 @@
         const label = (e.target.label.value || '').trim();
         const name = (e.target.name.value || '').trim();
         const phone = (e.target.phone.value || '').trim();
-        const address = (e.target.address.value || '').trim();
-        if (!label || !name || !address || !isValidVnPhone(phone)) {
-          toast('Vui lòng nhập đầy đủ nhãn, tên, SĐT hợp lệ và địa chỉ.');
+        const email = (e.target.email ? e.target.email.value : '').trim();
+        const province = (e.target.province ? e.target.province.value : '').trim();
+        const ward = (e.target.ward ? e.target.ward.value : '').trim();
+        const detailAddress = (e.target.detailAddress ? e.target.detailAddress.value : '').trim();
+        if (!label || !name || !province || !ward || !detailAddress || !isValidVnPhone(phone)) {
+          toast('Vui lòng nhập đầy đủ nhãn, họ tên, SĐT hợp lệ, Tỉnh, Phường và Số nhà/Địa chỉ chi tiết.');
           return;
         }
         if (!Array.isArray(u.addresses)) u.addresses = [];
-        u.addresses.push({ id: 'addr_' + Date.now(), label, name, phone, address, isDefault: u.addresses.length === 0 });
+        const fullAddr = [detailAddress, ward, province].filter(Boolean).join(', ');
+        u.addresses.push({
+          id: 'addr_' + Date.now(),
+          label, name, phone, email, province, ward, detailAddress,
+          address: fullAddr,
+          isDefault: u.addresses.length === 0
+        });
+        checkoutDraft.loadedForUserId = '';
         persist();
         toast('Đã thêm địa chỉ giao hàng mới!');
         renderWithScroll(() => { document.getElementById('app').innerHTML = renderAccount('addresses'); }, 'preserve');
@@ -9220,16 +9326,26 @@
         renderWithScroll(() => { document.getElementById('app').innerHTML = renderAccount('warranty'); }, 'preserve');
       } else if (e.target.id === 'checkoutForm') {
         e.preventDefault();
+        const curU = getCurrentUser();
+        if (!curU) {
+          toast('Vui lòng đăng nhập tài khoản hoặc chế độ khách để thanh toán!');
+          navigate('account', { tab: 'overview' });
+          return;
+        }
         saveCheckoutInputs();
         const t = calcTotals();
         if (!t.items.length) return;
-        const name = checkoutDraft.name.trim();
-        const phone = checkoutDraft.phone.trim();
-        const address = checkoutDraft.address.trim();
-        const note = checkoutDraft.note.trim();
+        const name = (checkoutDraft.name || '').trim();
+        const phone = (checkoutDraft.phone || '').trim();
+        const email = (checkoutDraft.email || '').trim();
+        const province = (checkoutDraft.province || '').trim();
+        const ward = (checkoutDraft.ward || '').trim();
+        const detailAddress = (checkoutDraft.detailAddress || '').trim();
+        const address = [detailAddress, ward, province].filter(Boolean).join(', ');
+        const note = (checkoutDraft.note || '').trim();
 
-        if (!name || !address) {
-          checkoutDraft.err = 'Vui lòng nhập đầy đủ họ tên người nhận và địa chỉ giao hàng.';
+        if (!name || !province || !ward || !detailAddress) {
+          checkoutDraft.err = 'Vui lòng nhập đầy đủ họ tên, Tỉnh/Thành phố, Phường/Xã và Số nhà/Địa chỉ chi tiết.';
           navigate('checkout', { scrollMode: 'target', scrollTarget: '.form-err' });
           return;
         }
@@ -9246,7 +9362,6 @@
 
         const orderId = checkoutDraft.orderCode || generateOrderCode();
         const isTransfer = checkoutDraft.payMethod === 'vietqr';
-        const curU = getCurrentUser();
         const orderObj = {
           id: orderId,
           userId: state.currentUserId || null,
@@ -9261,9 +9376,18 @@
           shipFee: t.shipFee,
           finalTotal: t.finalTotal,
           couponCode: t.coupon ? t.coupon.code : '',
-          customer: { name, phone, address, note },
+          customer: { name, phone, email, province, ward, detailAddress, address, note },
           items: t.items.map(i => ({ name: `${i.name} (${i.variantLabel})`, sku: i.sku, qty: i.qty, price: i.price }))
         };
+
+        if (isRegisteredUser(curU) && (!Array.isArray(curU.addresses) || curU.addresses.length === 0)) {
+          curU.addresses = [{
+            id: 'addr_' + Date.now(),
+            label: 'Địa chỉ mặc định',
+            name, phone, email, province, ward, detailAddress, address,
+            isDefault: true
+          }];
+        }
 
         if (curU && t.auraUsed > 0) {
           addAuraPoints(curU, -t.auraUsed, `Dùng Năng lượng Aura cho đơn hàng #${orderId}`);
@@ -9278,7 +9402,7 @@
         state.couponCode = '';
         state.useAura = false;
         couponPickerOpen = false;
-        checkoutDraft = { orderCode: '', name: '', phone: '', address: '', note: '', payMethod: '', err: '' };
+        checkoutDraft = { orderCode: '', name: '', phone: '', email: '', province: '', ward: '', detailAddress: '', note: '', payMethod: '', err: '', selectedAddrId: '', loadedForUserId: '' };
         persist();
 
         sendOrderToGoogleSheet(orderObj);
@@ -9335,3 +9459,4 @@
   </script>
 
 </body></html>
+Đang hiển thị index.html.
