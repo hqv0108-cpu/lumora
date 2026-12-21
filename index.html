@@ -5769,11 +5769,11 @@
 
     function orderStatusInfo(status) {
       const map = {
-        pending_transfer: { label: 'Chờ thanh toán VietQR', cls: 'tag-amber', step: 2 },
-        pending_cod: { label: 'Chờ xác nhận (COD)', cls: 'tag-blue', step: 2 },
+        pending_transfer: { label: 'Chờ xác nhận thanh toán', cls: 'tag-red', step: 2 },
+        pending_cod: { label: 'Đang ở bước Xác nhận (COD)', cls: 'tag-blue', step: 2 },
         paid: { label: 'Đã thanh toán', cls: 'tag-green', step: 2 },
-        shipping: { label: 'Đang giao hàng', cls: 'tag-blue', step: 3 },
-        delivered: { label: 'Hoàn tất giao hàng', cls: 'tag-green', step: 4 }
+        shipping: { label: 'Giao hàng', cls: 'tag-blue', step: 3 },
+        delivered: { label: 'Hoàn tất nhận hàng', cls: 'tag-green', step: 4 }
       };
       return map[status] || { label: 'Đang xử lý', cls: 'tag-slate', step: 1 };
     }
@@ -7699,8 +7699,20 @@
       const isPaid = ['paid', 'shipping', 'delivered'].includes(o.status);
       const isTransfer = o.payMethod === 'vietqr';
       const steps = isTransfer
-        ? ['Đặt hàng', isPaid ? 'Đã thanh toán' : 'Chờ VietQR', 'Đang giao', 'Hoàn tất']
-        : ['Đặt hàng', 'Chờ xác nhận', 'Đang giao', 'Hoàn tất'];
+        ? ['Đặt hàng', 'Xác nhận thanh toán', 'Giao hàng', 'Hoàn tất nhận hàng']
+        : ['Đặt hàng', 'Xác nhận', 'Giao hàng', 'Hoàn tất nhận hàng'];
+
+      function stepClass(idx) {
+        const stepNum = idx + 1;
+        if (stepNum === 1) return 'done'; // Luôn hiện xanh ở mục Đặt hàng
+        if (stepNum === 2) {
+          if (isTransfer) return isPaid ? 'done' : 'current'; // QR: đỏ khi chưa CK, xanh khi đã CK
+          return (o.status === 'shipping' || o.status === 'delivered') ? 'done' : 'current'; // COD: đang ở bước Xác nhận
+        }
+        if (stepNum < st.step) return 'done';
+        if (stepNum === st.step) return 'current';
+        return '';
+      }
 
       return `<section class="section" style="max-width:860px;margin:16px auto 0;">
         <div class="card">
@@ -7712,7 +7724,10 @@
             <span class="tag ${st.cls}" style="font-size:12.5px;padding:5px 12px;">${esc(st.label)}</span>
           </div>
 
-          <div class="track-steps">${steps.map((s, i) => `<div class="track-step ${i + 1 < st.step ? 'done' : i + 1 === st.step ? 'current' : ''}">${i + 1 < st.step ? '✓ ' : ''}${s}</div>`).join('')}</div>
+          <div class="track-steps">${steps.map((s, i) => {
+            const cls = stepClass(i);
+            return `<div class="track-step ${cls}">${cls === 'done' ? '✓ ' : ''}${s}</div>`;
+          }).join('')}</div>
 
           ${isPaid ? `<div class="paid-banner">
             <strong>✅ Đã xác nhận thanh toán thành công!</strong>
@@ -7721,8 +7736,7 @@
 
           ${isTransfer && o.status === 'pending_transfer' ? `<div class="pay-detail-panel" style="margin-bottom:14px;">
             ${renderTransferCard(SHOP_BANK, o.finalTotal, o.memo || makeTransferMemo(o.id))}
-            <div class="live-sync-bar">
-              <span><span class="pulse-dot"></span>Đang tự động kiểm tra giao dịch VietQR mỗi 5 giây...</span>
+            <div style="margin-top:10px;display:flex;justify-content:flex-end;">
               <button type="button" class="btn btn-outline btn-sm" data-action="check-payment-now" data-id="${esc(o.id)}">🔄 Kiểm tra ngay</button>
             </div>
           </div>` : ''}
