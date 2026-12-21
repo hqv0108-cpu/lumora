@@ -4594,6 +4594,87 @@
       transform: translateY(-2px) scale(1.03);
       box-shadow: 0 12px 26px rgba(250, 204, 21, 0.45);
     }
+
+    /* ============================================================
+       PRODUCT CARD BESTSELLER BADGE, GALLERY ARROWS & DIRECT QTY INPUT
+       ============================================================ */
+    .prod-bestseller-badge {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      background: linear-gradient(135deg, #DC2626 0%, #EA580C 100%);
+      color: #FFFFFF;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      line-height: 1.2;
+      z-index: 3;
+      box-shadow: 0 3px 10px rgba(220, 38, 38, 0.32);
+      letter-spacing: 0.15px;
+      pointer-events: none;
+    }
+    .detail-gallery-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      background: rgba(15, 23, 42, 0.55);
+      color: #FFFFFF;
+      font-size: 20px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 4;
+      backdrop-filter: blur(3px);
+      transition: background 0.18s, transform 0.15s;
+    }
+    .detail-gallery-nav:hover {
+      background: var(--fhs-red);
+      transform: translateY(-50%) scale(1.08);
+    }
+    .detail-gallery-nav.prev { left: 10px; }
+    .detail-gallery-nav.next { right: 10px; }
+    .detail-gallery-counter {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(15, 23, 42, 0.65);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      z-index: 4;
+      pointer-events: none;
+    }
+    .qty-direct-input {
+      width: 56px;
+      height: 32px;
+      border: 0;
+      border-left: 1px solid #E5E7EB;
+      border-right: 1px solid #E5E7EB;
+      text-align: center;
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--text-strong);
+      background: #FFFFFF;
+      outline: none;
+      -moz-appearance: textfield;
+    }
+    .qty-direct-input::-webkit-outer-spin-button,
+    .qty-direct-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    .qty-direct-input:focus {
+      background: #FFF5F5;
+      color: var(--fhs-red);
+    }
   </style>
 </head>
 <body>
@@ -7284,17 +7365,13 @@
       }, 5200);
     }
 
+    const BESTSELLER_COVER_IDS = new Set(['p1', 'p3', 'p8', 'p10', 'p15', 'p18', 'p31', 'p35', 'p22', 'p26', 'p43']);
+
     function renderProductCard(p, showProgress) {
       const isFav = state.favorites.includes(p.id);
       const disc = getProductMaxDisc(p);
       const totalStock = getProductTotalStock(p);
-      const badgeMap = {
-        hot: '<span class="mbadge hot">BÁN CHẠY</span>',
-        new: '<span class="mbadge new">HÀNG MỚI</span>',
-        voucher: '<span class="mbadge voucher">VOUCHER</span>',
-        cheap: '<span class="mbadge cheap">GIÁ TỐT</span>'
-      };
-      const badgesHtml = (p.badges || []).slice(0, 2).map(b => badgeMap[b] || '').join('');
+      const isBestsellerCover = !p.comingSoon && BESTSELLER_COVER_IDS.has(p.id);
       const pct = Math.min(92, Math.max(24, Math.round((p.sold % 85) + 18)));
 
       return `<article class="prod-card ${p.comingSoon ? 'is-soon' : ''}">
@@ -7304,7 +7381,7 @@
           ${p.comingSoon
             ? `<span class="prod-soon-badge">🕒 Sắp ra mắt ${esc(p.releaseDate || '')}</span>`
             : (disc > 0 ? `<span class="prod-disc-corner">-${disc}%</span>` : '')}
-          ${badgesHtml ? `<div class="prod-badges-bar">${badgesHtml}</div>` : ''}
+          ${isBestsellerCover ? `<span class="prod-bestseller-badge">🔥 Sản phẩm bán chạy</span>` : ''}
         </div>
         <div class="prod-body">
           <h3 class="prod-name" data-nav="detail" data-id="${esc(p.id)}">${esc(p.name)}</h3>
@@ -7316,7 +7393,6 @@
           ${showProgress && !p.comingSoon ? `<div class="fhs-progress"><span style="width:${pct}%;"></span><b>🔥 Đã bán ${p.sold}</b></div>` : ''}
           <div class="prod-stock-line">
             <span>${p.comingSoon ? 'Dự kiến mở bán ' + esc(p.releaseDate || '2027') : `Còn ${totalStock} SP`}</span>
-            <span class="var-cnt">${(p.variants || []).length} phân loại</span>
           </div>
           <div class="prod-foot">
             <div class="prod-rating-row">
@@ -7717,6 +7793,10 @@
       </section>`;
     }
 
+    function getDetailGalleryKeys(p) {
+      return ['overview'].concat((p && Array.isArray(p.variants) ? p.variants : []).map(v => v.id));
+    }
+
     function renderDetail(id) {
       const p = CATALOG.find(x => x.id === id) || CATALOG[0];
       if (!p) return renderHome();
@@ -7732,6 +7812,9 @@
       const userReviews = Array.isArray(state.reviewsByProduct[p.id]) ? state.reviewsByProduct[p.id] : [];
       const allReviews = userReviews.concat(p.reviews || []);
       const related = CATALOG.filter(x => x.cat === p.cat && x.id !== p.id).slice(0, 4);
+      const galleryKeys = getDetailGalleryKeys(p);
+      const curGalIdx = Math.max(0, galleryKeys.indexOf(detailState.thumbKey || 'overview'));
+      const maxQty = selVar ? Math.max(1, Number(selVar.stock) || 1) : Math.max(1, getProductTotalStock(p));
 
       const specRows = [
         ['Danh mục', p.cat],
@@ -7755,13 +7838,18 @@
               <div class="detail-gallery-main">
                 ${renderProductMedia(p, previewVar || selVar)}
                 ${p.comingSoon ? `<span class="prod-soon-badge">🕒 Sắp ra mắt ${esc(p.releaseDate || '')}</span>` : (disc > 0 ? `<span class="prod-disc-corner">-${disc}%</span>` : '')}
+                ${galleryKeys.length > 1 ? `
+                  <button type="button" class="detail-gallery-nav prev" data-action="gallery-prev" aria-label="Ảnh trước">‹</button>
+                  <button type="button" class="detail-gallery-nav next" data-action="gallery-next" aria-label="Ảnh tiếp theo">›</button>
+                  <span class="detail-gallery-counter">${curGalIdx + 1} / ${galleryKeys.length}</span>
+                ` : ''}
               </div>
               <div class="detail-thumbs">
                 <button type="button" class="detail-thumb-btn ${detailState.thumbKey === 'overview' ? 'active' : ''}" data-action="select-thumb" data-key="overview">
                   <div class="detail-thumb-img">${renderProductMedia(p, null)}</div>
                   <span class="detail-thumb-lbl">Tổng quan</span>
                 </button>
-                ${(p.variants || []).slice(0, 3).map(v => `<button type="button" class="detail-thumb-btn ${detailState.thumbKey === v.id ? 'active' : ''}" data-action="select-variant" data-vid="${esc(v.id)}">
+                ${(p.variants || []).map(v => `<button type="button" class="detail-thumb-btn ${detailState.thumbKey === v.id ? 'active' : ''}" data-action="select-thumb" data-key="${esc(v.id)}">
                   <div class="detail-thumb-img">${renderProductMedia(p, v)}</div>
                   <span class="detail-thumb-lbl">${esc(v.label)}</span>
                 </button>`).join('')}
@@ -7797,7 +7885,6 @@
                   ${(p.variants || []).map(v => {
                     const isOut = !p.comingSoon && (Number(v.stock) || 0) <= 0;
                     return `<button type="button" class="variant-btn ${detailState.variantId === v.id ? 'selected' : ''} ${isOut ? 'out-of-stock' : ''}" data-action="select-variant" data-vid="${esc(v.id)}" ${isOut ? 'disabled' : ''}>
-                      <span class="variant-dot" style="background:${v.color};"></span>
                       <span>${esc(v.label)}</span>
                       ${isOut ? '<span style="color:#DC2626;font-size:11px;font-weight:800;">(Hết hàng)</span>' : `<span style="color:var(--fhs-red);font-size:11.5px;">${fmt(v.price)}</span>`}
                     </button>`;
@@ -7806,11 +7893,11 @@
                 ${detailState.err ? `<div style="margin-top:8px;font-size:12px;font-weight:700;color:#DC2626;">⚠️ ${esc(detailState.err)}</div>` : ''}
               </div>
 
-              ${!p.comingSoon ? `<div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+              ${!p.comingSoon ? `<div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap;">
                 <strong style="font-size:13px;">Số lượng:</strong>
-                <div style="display:inline-flex;align-items:center;border:1.5px solid #D4D4D4;border-radius:8px;overflow:hidden;">
+                <div style="display:inline-flex;align-items:center;border:1.5px solid #D4D4D4;border-radius:10px;overflow:hidden;background:#FFFFFF;">
                   <button type="button" class="btn btn-outline btn-sm" style="border:0;border-radius:0;padding:6px 12px;" data-action="detail-qty" data-delta="-1">−</button>
-                  <span style="padding:0 14px;font-weight:800;font-size:14px;">${detailState.qty}</span>
+                  <input type="number" id="detailQtyInput" class="qty-direct-input" min="1" max="${maxQty}" inputmode="numeric" value="${detailState.qty}" aria-label="Nhập số lượng" />
                   <button type="button" class="btn btn-outline btn-sm" style="border:0;border-radius:0;padding:6px 12px;" data-action="detail-qty" data-delta="1">+</button>
                 </div>
                 <span style="font-size:12px;color:var(--muted);">Tồn kho: ${selVar ? selVar.stock : getProductTotalStock(p)}</span>
@@ -7839,33 +7926,28 @@
           </table>
         </div>
 
+        ${related.length ? `<div class="fhs-block">
+          <div class="fhs-block-head"><h2 class="fhs-block-title">✨ Sản phẩm tương tự</h2></div>
+          <div class="prod-grid">${related.map(x => renderProductCard(x, false)).join('')}</div>
+        </div>` : ''}
+
         <div class="fhs-block">
           <div class="fhs-block-head"><h2 class="fhs-block-title">⭐ Đánh giá khách hàng (${allReviews.length})</h2></div>
-          <div class="review-grid" style="margin-bottom:16px;">
+          <div class="review-grid" style="margin-bottom:14px;">
             ${allReviews.map(r => `<div class="review-card">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
                 <strong style="font-size:13px;">${esc(r.user)}</strong>
                 <span style="color:#F59E0B;font-size:12px;">${'★'.repeat(Math.max(1, Math.min(5, Number(r.rating) || 5)))}</span>
               </div>
               <div style="font-size:12.5px;color:#4B5563;line-height:1.5;">${esc(r.text)}</div>
+              ${r.date ? `<div style="font-size:11px;color:var(--muted);margin-top:4px;">${esc(r.date)}</div>` : ''}
             </div>`).join('')}
           </div>
-          <form id="reviewForm" data-pid="${esc(p.id)}" style="background:#FAFAFA;border:1px solid #EAEAEA;border-radius:10px;padding:14px;">
-            <strong style="font-size:13.5px;display:block;margin-bottom:10px;">Viết đánh giá của bạn</strong>
-            <div id="reviewErr"></div>
-            <div class="row-2">
-              <div class="field"><label>Tên của bạn</label><input type="text" name="user" placeholder="VD: Minh Anh" value="${esc(getCurrentUser() ? getCurrentUser().name : '')}" /></div>
-              <div class="field"><label>Đánh giá</label><select name="rating"><option value="5">5 sao — Rất hài lòng</option><option value="4">4 sao — Hài lòng</option><option value="3">3 sao — Bình thường</option></select></div>
-            </div>
-            <div class="field"><label>Nhận xét</label><textarea name="text" rows="2" placeholder="Chia sẻ cảm nhận về chất lượng sản phẩm..."></textarea></div>
-            <button type="submit" class="btn btn-red btn-sm">Gửi đánh giá</button>
-          </form>
+          <div style="background:#FAF8F5;border:1px dashed #D6CFC5;border-radius:14px;padding:12px 16px;font-size:13px;color:var(--muted);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+            <span>🔒 Chỉ khách hàng đã mua và <strong>hoàn tất nhận hàng</strong> mới có thể đánh giá sản phẩm trong mục <strong>Đơn hàng của tôi</strong>.</span>
+            <button type="button" class="btn btn-outline btn-sm" data-nav="account" data-tab="orders">📦 Đơn hàng của tôi</button>
+          </div>
         </div>
-
-        ${related.length ? `<div class="fhs-block">
-          <div class="fhs-block-head"><h2 class="fhs-block-title">✨ Sản phẩm tương tự</h2></div>
-          <div class="prod-grid">${related.map(x => renderProductCard(x, false)).join('')}</div>
-        </div>` : ''}
       </section>`;
     }
 
@@ -7901,9 +7983,9 @@
                 <div style="font-size:12px;color:var(--muted);margin-top:2px;">Phân loại: <strong>${esc(it.variantLabel)}</strong></div>
                 <div style="font-size:13.5px;font-weight:800;color:var(--fhs-red);margin-top:4px;">${fmt(it.price)}</div>
               </div>
-              <div style="display:inline-flex;align-items:center;border:1px solid #D4D4D4;border-radius:8px;overflow:hidden;">
+              <div style="display:inline-flex;align-items:center;border:1px solid #D4D4D4;border-radius:10px;overflow:hidden;background:#FFFFFF;">
                 <button type="button" class="btn btn-outline btn-sm" style="border:0;border-radius:0;" data-action="cart-qty" data-key="${esc(it.cartKey)}" data-delta="-1">−</button>
-                <span style="padding:0 12px;font-weight:800;font-size:13px;">${it.qty}</span>
+                <input type="number" class="qty-direct-input cart-qty-input" data-key="${esc(it.cartKey)}" min="1" max="${it.stock || 99}" inputmode="numeric" value="${it.qty}" aria-label="Nhập số lượng" />
                 <button type="button" class="btn btn-outline btn-sm" style="border:0;border-radius:0;" data-action="cart-qty" data-key="${esc(it.cartKey)}" data-delta="1">+</button>
               </div>
               <div style="min-width:92px;text-align:right;font-weight:800;color:var(--text-strong);">${fmt(it.lineTotal)}</div>
@@ -8254,7 +8336,8 @@
                 </div>
               </div>
               ${(o.items || []).map(it => {
-                const pid = it.id;
+                const matchedProd = CATALOG.find(x => x.id === it.id || (it.sku && x.sku === it.sku));
+                const pid = (matchedProd && matchedProd.id) || it.id || '';
                 const savedRev = pid && o.reviewedItems[pid];
                 if (savedRev) {
                   return `<div class="rcp-review-item" style="background:#F0FDF4;border-color:#86EFAC;">
@@ -9404,6 +9487,17 @@
         if (currentRoute.page === 'detail') {
           renderWithScroll(() => { document.getElementById('app').innerHTML = renderDetail(detailState.pid); }, 'preserve');
         }
+      } else if (act === 'gallery-prev' || act === 'gallery-next') {
+        const pCur = CATALOG.find(x => x.id === detailState.pid);
+        if (!pCur) return;
+        const keys = getDetailGalleryKeys(pCur);
+        if (keys.length <= 1) return;
+        const idx = Math.max(0, keys.indexOf(detailState.thumbKey || 'overview'));
+        const nextIdx = act === 'gallery-next' ? (idx + 1) % keys.length : (idx - 1 + keys.length) % keys.length;
+        detailState.thumbKey = keys[nextIdx];
+        if (currentRoute.page === 'detail') {
+          renderWithScroll(() => { document.getElementById('app').innerHTML = renderDetail(detailState.pid); }, 'preserve');
+        }
       } else if (act === 'select-variant') {
         const vid = actEl.getAttribute('data-vid') || '';
         const pCur = CATALOG.find(x => x.id === detailState.pid);
@@ -9447,6 +9541,11 @@
           renderWithScroll(() => { document.getElementById('app').innerHTML = renderDetail(p.id); }, 'target', '.variant-box');
           toast('⚠️ Mẫu mã này hiện đã hết hàng!');
           return;
+        }
+        const qtyInp = document.getElementById('detailQtyInput');
+        if (qtyInp && qtyInp.value !== '') {
+          const parsed = parseInt(qtyInp.value, 10);
+          if (!isNaN(parsed)) detailState.qty = Math.max(1, Math.min(v.stock || 1, parsed));
         }
         const addQty = Math.max(1, Math.min(v.stock || 1, detailState.qty || 1));
         const cartKey = `${p.id}__${v.id}`;
@@ -9784,6 +9883,33 @@
         e.target.value = '';
         return;
       }
+      if (e.target.id === 'detailQtyInput') {
+        const p = CATALOG.find(x => x.id === detailState.pid);
+        const v = findVariant(p, detailState.variantId);
+        const maxQ = v ? Math.max(1, Number(v.stock) || 1) : Math.max(1, getProductTotalStock(p));
+        let val = parseInt(e.target.value, 10);
+        if (isNaN(val) || val < 1) val = 1;
+        if (val > maxQ) { val = maxQ; toast(`Số lượng tối đa hiện có là ${maxQ} sản phẩm.`); }
+        detailState.qty = val;
+        e.target.value = String(val);
+        return;
+      }
+      if (e.target.classList && e.target.classList.contains('cart-qty-input')) {
+        const key = e.target.getAttribute('data-key');
+        const found = state.cart.find(c => (c.cartKey || `${c.id}__${c.variantId}`) === key);
+        const p = found ? CATALOG.find(x => x.id === found.id) : null;
+        const v = p ? (findVariant(p, found.variantId) || p.variants[0]) : null;
+        if (found && v) {
+          const maxQ = Math.max(1, Number(v.stock) || 1);
+          let val = parseInt(e.target.value, 10);
+          if (isNaN(val) || val < 1) val = 1;
+          if (val > maxQ) { val = maxQ; toast(`Số lượng tối đa trong kho là ${maxQ}.`); }
+          found.qty = val;
+          persist();
+          navigate('cart', { scrollMode: 'preserve' });
+        }
+        return;
+      }
       if (e.target.id === 'sortSelect') {
         prodFilter.sort = e.target.value;
         navigate('products', { scrollMode: 'preserve', replaceHistory: true });
@@ -9796,6 +9922,16 @@
     });
 
     document.addEventListener('input', (e) => {
+      if (e.target.id === 'detailQtyInput') {
+        const parsed = parseInt(e.target.value, 10);
+        if (!isNaN(parsed) && parsed >= 1) {
+          const p = CATALOG.find(x => x.id === detailState.pid);
+          const v = findVariant(p, detailState.variantId);
+          const maxQ = v ? Math.max(1, Number(v.stock) || 1) : Math.max(1, getProductTotalStock(p));
+          detailState.qty = Math.min(maxQ, parsed);
+        }
+        return;
+      }
       if (e.target.id === 'searchInput') {
         const q = e.target.value.trim().toLowerCase();
         const box = document.getElementById('searchSuggest');
@@ -10096,7 +10232,7 @@
           finalTotal: t.finalTotal,
           couponCode: t.coupon ? t.coupon.code : '',
           customer: { name, phone, email, province, ward, detailAddress, address, note },
-          items: t.items.map(i => ({ name: `${i.name} (${i.variantLabel})`, sku: i.sku, qty: i.qty, price: i.price }))
+          items: t.items.map(i => ({ id: i.id, name: `${i.name} (${i.variantLabel})`, variantLabel: i.variantLabel, sku: i.sku, qty: i.qty, price: i.price }))
         };
 
         if (isRegisteredUser(curU) && (!Array.isArray(curU.addresses) || curU.addresses.length === 0)) {
