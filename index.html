@@ -4677,30 +4677,35 @@
     }
 
     /* ============================================================
-       FULL LOGO BANNER & HARMONIOUS CHAMPAGNE-NOEL HEADER PALETTE
+       FULL LOGO ON CLEAN WHITE HEADER (ENLARGED, NO CREAM BG)
        ============================================================ */
     .header-main {
-      background: linear-gradient(90deg, #F8EED8 0%, #FDF9F0 42%, #FAF2E1 100%);
-      border-bottom: 1.5px solid #E8D5B0;
+      background: #FFFFFF;
+      border-bottom: 1px solid #EFEFEF;
+    }
+    .header-main-inner {
+      min-height: 86px;
+      padding: 10px 0;
     }
     .header-main .search-box {
-      background: #FFFFFF;
-      border: 1.5px solid #E3CFA8;
-      box-shadow: 0 3px 12px rgba(154, 114, 52, 0.08);
+      background: #F8FAFC;
+      border: 1.5px solid #E2E8F0;
+      box-shadow: none;
     }
     .header-main .search-box:focus-within {
-      border-color: #C92127;
-      box-shadow: 0 0 0 4px rgba(201, 33, 39, 0.12);
+      background: #FFFFFF;
+      border-color: var(--fhs-red);
+      box-shadow: 0 0 0 4px rgba(214, 54, 73, 0.1);
     }
     .header-main .fhs-icon-btn {
-      background: rgba(255, 255, 255, 0.82);
-      border: 1px solid #E6D4B2;
-      color: #4A3728;
+      background: #F8FAFC;
+      border: 1px solid #EAEAEA;
+      color: var(--text-strong);
     }
     .header-main .fhs-icon-btn:hover {
-      background: #FFF1F2;
-      border-color: #F2B5BC;
-      color: #C92127;
+      background: #FFF1F3;
+      border-color: #F6C5CC;
+      color: var(--fhs-red);
     }
     .brand.brand-full-logo {
       padding: 0;
@@ -4713,40 +4718,41 @@
     .brand-logo-wrap {
       display: inline-flex;
       align-items: center;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1.5px solid #E5C890;
-      background: #F4E4C1;
-      box-shadow: 0 4px 14px rgba(164, 120, 48, 0.16);
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      border-radius: 0;
+      overflow: visible;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+      transition: transform 0.18s ease;
     }
     .brand.brand-full-logo:hover .brand-logo-wrap {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 18px rgba(201, 33, 39, 0.18);
+      transform: scale(1.02);
+      box-shadow: none;
     }
     .brand-logo-img {
-      height: 58px;
+      height: 70px;
       width: auto;
-      max-width: 230px;
+      max-width: 280px;
       object-fit: contain;
       display: block;
     }
     .footer-logo-wrap {
-      border-radius: 12px;
-      border-color: #E8D5B0;
-      box-shadow: 0 3px 10px rgba(164, 120, 48, 0.12);
+      border-radius: 0;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
     }
     .footer-logo-img {
-      height: 48px;
-      max-width: 200px;
+      height: 58px;
+      max-width: 240px;
     }
     @media (max-width: 680px) {
       .brand-logo-img {
-        height: 44px;
-        max-width: 175px;
+        height: 50px;
+        max-width: 200px;
       }
       .footer-logo-img {
-        height: 42px;
+        height: 46px;
       }
     }
   </style>
