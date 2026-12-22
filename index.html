@@ -8369,6 +8369,526 @@
     @media (max-width: 900px) {
       .aura-act-grid { grid-template-columns: 1fr; }
     }
+
+    /* ============================================================
+       V29 UPGRADE: PHÓNG TO LOGO HEADER X2 (KHÔNG TĂNG CHIỀU CAO)
+       + TRANG GIỚI THIỆU HIỆN ĐẠI ĐỒNG BỘ TÔNG NOEL LUMORA
+       ============================================================ */
+    /* 1. Logo chính trên thanh Header phóng to x2 không làm đổi chiều cao hay xô lệch bố cục */
+    .header-main,
+    .header-main-inner,
+    .brand.brand-full-logo,
+    .brand.brand-full-logo:hover,
+    .brand.brand-full-logo:active,
+    .brand.brand-full-logo:focus,
+    .brand-logo-wrap {
+      overflow: visible !important;
+    }
+    .brand.brand-full-logo {
+      position: relative;
+      z-index: 20;
+    }
+    .header-main .brand-logo-img,
+    .header-main .brand.brand-full-logo:hover .brand-logo-img,
+    .header-main .brand.brand-full-logo:active .brand-logo-img,
+    .header-main .brand.brand-full-logo:focus .brand-logo-img,
+    .header-main .brand-logo-img.logo-trimmed,
+    .header-main .brand.brand-full-logo:hover .brand-logo-img.logo-trimmed,
+    .header-main .brand.brand-full-logo:active .brand-logo-img.logo-trimmed,
+    .header-main .brand.brand-full-logo:focus .brand-logo-img.logo-trimmed {
+      height: 56px !important;
+      width: auto !important;
+      max-width: 240px !important;
+      object-fit: contain !important;
+      display: block;
+      position: relative;
+      z-index: 20;
+      transform: scale(2) !important;
+      transform-origin: left center !important;
+    }
+    @media (max-width: 1024px) {
+      .header-main .brand-logo-img,
+      .header-main .brand.brand-full-logo:hover .brand-logo-img,
+      .header-main .brand-logo-img.logo-trimmed,
+      .header-main .brand.brand-full-logo:hover .brand-logo-img.logo-trimmed {
+        height: 48px !important;
+        transform: scale(1.7) !important;
+        transform-origin: left center !important;
+      }
+    }
+    @media (max-width: 768px) {
+      .header-main .brand-logo-img,
+      .header-main .brand.brand-full-logo:hover .brand-logo-img,
+      .header-main .brand-logo-img.logo-trimmed,
+      .header-main .brand.brand-full-logo:hover .brand-logo-img.logo-trimmed {
+        height: 42px !important;
+        max-width: 150px !important;
+        transform: scale(1.35) !important;
+        transform-origin: left center !important;
+        position: relative;
+        z-index: 20;
+      }
+    }
+
+    /* 2. TRANG GIỚI THIỆU (#gioi-thieu / #about) — TỪ TỔNG QUAN DOANH NGHIỆP TRỞ XUỐNG */
+    .about-sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #EFE7DC;
+    }
+    .about-sec-title {
+      margin: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--font-serif);
+      font-size: clamp(18px, 2.1vw, 22px);
+      font-weight: 800;
+      color: #1b4d3e;
+      line-height: 1.3;
+    }
+    .about-sec-title-ico {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #1b4d3e 0%, #143d30 100%);
+      color: #FEF08A;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(27, 77, 62, 0.2);
+    }
+    .about-sec-title-ico svg.lucide {
+      width: 18px;
+      height: 18px;
+      color: #FEF08A;
+    }
+    .about-sec-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #F0FDF4;
+      border: 1px solid #BBF7D0;
+      color: #1b4d3e;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    /* 2.1 Tổng quan doanh nghiệp — lưới 2 cột có icon SVG */
+    .about-overview-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .about-ov-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: #FAF8F5;
+      border: 1px solid #ECE5DA;
+      border-radius: 16px;
+      padding: 14px 16px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+    .about-ov-item:hover {
+      background: #FFFFFF;
+      border-color: #1b4d3e;
+      box-shadow: 0 6px 18px rgba(27, 77, 62, 0.08);
+    }
+    .about-ov-ico {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: #ECFDF5;
+      border: 1px solid #BBF7D0;
+      color: #1b4d3e;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .about-ov-ico svg.lucide {
+      width: 18px;
+      height: 18px;
+      color: #1b4d3e;
+    }
+    .about-ov-lbl {
+      font-size: 12px;
+      font-weight: 800;
+      color: #766F68;
+      text-transform: uppercase;
+      letter-spacing: 0.35px;
+      margin-bottom: 3px;
+    }
+    .about-ov-val {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-strong);
+      line-height: 1.55;
+    }
+
+    /* 2.2 Tầm nhìn & Sứ mệnh — 2 thẻ cạnh nhau viền nhấn xanh thông / vàng kim */
+    .about-vm-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .about-vm-card {
+      background: #FFFFFF;
+      border-radius: 20px;
+      padding: 22px 22px 20px;
+      border: 1px solid #ECE5DA;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .about-vm-card.is-vision {
+      border-top: 4px solid #1b4d3e;
+      background: linear-gradient(180deg, #F4FBF7 0%, #FFFFFF 45%);
+    }
+    .about-vm-card.is-mission {
+      border-top: 4px solid #D4AF37;
+      background: linear-gradient(180deg, #FFFDF5 0%, #FFFFFF 45%);
+    }
+    .about-vm-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .about-vm-ico {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .about-vm-card.is-vision .about-vm-ico {
+      background: #1b4d3e;
+      color: #FEF08A;
+    }
+    .about-vm-card.is-mission .about-vm-ico {
+      background: linear-gradient(135deg, #D4AF37 0%, #B45309 100%);
+      color: #FFFFFF;
+    }
+    .about-vm-ico svg.lucide {
+      width: 20px;
+      height: 20px;
+      color: currentColor;
+    }
+    .about-vm-card h3 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-strong);
+    }
+    .about-vm-card p {
+      margin: 0;
+      font-size: 14px;
+      color: #44403C;
+      line-height: 1.7;
+    }
+
+    /* 2.3 5 Giá trị cốt lõi — 5 thẻ ngang đánh số 01-05 cách điệu */
+    .about-core-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .about-core-card {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FAF8F5 100%);
+      border: 1px solid #ECE5DA;
+      border-radius: 18px;
+      padding: 18px 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .about-core-card:hover {
+      transform: translateY(-4px);
+      border-color: #D4AF37;
+      box-shadow: 0 12px 26px rgba(27, 77, 62, 0.1);
+    }
+    .about-core-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .about-core-num {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 900;
+      line-height: 1;
+      color: #D4AF37;
+      letter-spacing: -0.5px;
+    }
+    .about-core-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: #ECFDF5;
+      color: #1b4d3e;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .about-core-ico svg.lucide {
+      width: 17px;
+      height: 17px;
+      color: #1b4d3e;
+    }
+    .about-core-card h4 {
+      margin: 2px 0 0;
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 800;
+      color: #1b4d3e;
+    }
+    .about-core-card p {
+      margin: 0;
+      font-size: 13px;
+      color: #57534E;
+      line-height: 1.55;
+    }
+
+    /* 2.4 Câu chuyện thương hiệu — Quote card nổi bật viền trái vàng kim / đỏ */
+    .about-story-card {
+      margin-top: 20px;
+      background: linear-gradient(135deg, #FFFDF8 0%, #FFFFFF 60%, #FFF5F5 100%);
+      border: 1px solid #ECE5DA;
+      border-left: 5px solid #C0262D;
+      border-radius: 20px;
+      padding: 24px 26px;
+      box-shadow: 0 8px 24px rgba(55, 42, 30, 0.06);
+      position: relative;
+      overflow: hidden;
+    }
+    .about-story-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 5px;
+      height: 46%;
+      background: #D4AF37;
+    }
+    .about-story-quote {
+      margin: 0 0 14px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: #FAF6F0;
+      border: 1px dashed #E6B85C;
+      font-family: var(--font-serif);
+      font-size: clamp(16px, 2vw, 19.5px);
+      font-weight: 800;
+      font-style: italic;
+      color: #1b4d3e;
+      line-height: 1.55;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .about-story-quote-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: #C0262D;
+      color: #FEF08A;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .about-story-quote-ico svg.lucide {
+      width: 17px;
+      height: 17px;
+      color: #FEF08A;
+    }
+    .about-story-desc {
+      margin: 0;
+      font-size: 14.5px;
+      color: #44403C;
+      line-height: 1.72;
+    }
+
+    /* 2.5 Cam kết của LUMORA — lưới 3 cột gồm 5 thẻ nhỏ có dấu tích SVG xanh lá */
+    .about-commit-grid-5 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .about-commit-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: #FAF8F5;
+      border: 1px solid #ECE5DA;
+      border-radius: 16px;
+      padding: 15px 16px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+    .about-commit-card:hover {
+      background: #FFFFFF;
+      border-color: #86EFAC;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.08);
+    }
+    .about-commit-check {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: #DCFCE7;
+      border: 1px solid #86EFAC;
+      color: #16A34A;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .about-commit-check svg.lucide {
+      width: 18px;
+      height: 18px;
+      color: #16A34A;
+    }
+    .about-commit-card strong {
+      display: block;
+      font-size: 14.5px;
+      color: var(--text-strong);
+      margin-bottom: 3px;
+    }
+    .about-commit-card p {
+      margin: 0;
+      font-size: 13px;
+      color: #57534E;
+      line-height: 1.55;
+    }
+
+    /* 2.6 Đối tác & Nguồn cung ứng + Thông tin liên hệ (2 cột) */
+    .about-partner-contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .about-info-card {
+      background: #FFFFFF;
+      border: 1px solid #ECE5DA;
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .about-contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .about-contact-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: #FAF8F5;
+      border: 1px solid #EFE7DC;
+      font-size: 13.5px;
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .about-contact-row-ico {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: #ECFDF5;
+      color: #1b4d3e;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .about-contact-row-ico svg.lucide {
+      width: 15px;
+      height: 15px;
+      color: #1b4d3e;
+    }
+    .about-contact-row a {
+      color: #C0262D;
+      font-weight: 800;
+    }
+    .about-contact-row a:hover { text-decoration: underline; }
+
+    /* 2.7 Banner CTA cuối trang Giới thiệu */
+    .about-cta-banner {
+      margin-top: 22px;
+      border-radius: 22px;
+      padding: 28px 26px;
+      text-align: center;
+      color: #FFFFFF;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(254, 240, 138, 0.24), transparent 44%),
+        radial-gradient(circle at 82% 80%, rgba(214, 54, 73, 0.32), transparent 46%),
+        linear-gradient(125deg, #1b4d3e 0%, #143d30 52%, #7f1d1d 100%);
+      border: 1.5px solid rgba(243, 211, 122, 0.6);
+      box-shadow: 0 12px 30px rgba(27, 77, 62, 0.22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .about-cta-banner h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(21px, 2.6vw, 28px);
+      font-weight: 900;
+      color: #FFFBEB;
+    }
+    .about-cta-banner p {
+      margin: 0;
+      font-size: 14px;
+      color: #E2E8F0;
+      max-width: 560px;
+    }
+
+    @media (max-width: 1024px) {
+      .about-core-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .about-commit-grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 768px) {
+      .about-overview-grid,
+      .about-vm-grid,
+      .about-partner-contact-grid,
+      .about-commit-grid-5 {
+        grid-template-columns: 1fr;
+      }
+      .about-core-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .about-story-card {
+        padding: 18px 16px;
+      }
+    }
+    @media (max-width: 460px) {
+      .about-core-grid {
+        grid-template-columns: 1fr;
+      }
+    }
 </style>
 </head>
 <body>
@@ -14808,10 +15328,39 @@
     }
 
     function renderAbout() {
+      const overviewItems = [
+        { ico: 'building-2', label: 'Tên công ty', value: 'CÔNG TY CỔ PHẦN THƯƠNG MẠI VÀ VĂN PHÒNG PHẨM LUMORA' },
+        { ico: 'globe', label: 'Tên tiếng Anh', value: 'LUMORA OFFICE SUPPLIES JOINT STOCK COMPANY' },
+        { ico: 'award', label: 'Thương hiệu / Viết tắt', value: 'LUMORA • LUMORA JSC' },
+        { ico: 'sparkles', label: 'Khẩu hiệu', value: 'Thắp sáng tri thức – Khơi nguồn sáng tạo.' },
+        { ico: 'briefcase', label: 'Lĩnh vực kinh doanh', value: 'Thương mại và phân phối văn phòng phẩm.' },
+        { ico: 'layers', label: 'Mô hình kinh doanh', value: 'Nhập hàng từ các nhà sản xuất, nhà cung cấp và đối tác phân phối để kinh doanh, bán lẻ và phân phối lại cho khách hàng.' },
+        { ico: 'shopping-bag', label: 'Hình thức kinh doanh', value: 'Kinh doanh trực tuyến thông qua website thương mại điện tử.' },
+        { ico: 'package', label: 'Sản phẩm kinh doanh', value: 'Giấy in, giấy photocopy, sổ tay, vở viết, bút các loại, dụng cụ học tập, dụng cụ văn phòng, giấy thủ công, giấy màu và các sản phẩm phục vụ học tập, làm việc.' }
+      ];
+
+      const coreValues = [
+        { num: '01', ico: 'shield-check', title: 'Uy tín', desc: 'Xây dựng niềm tin với khách hàng và đối tác thông qua sự minh bạch trong kinh doanh.' },
+        { num: '02', ico: 'award', title: 'Chất lượng', desc: 'Ưu tiên lựa chọn sản phẩm có nguồn gốc rõ ràng, đáp ứng tốt yêu cầu sử dụng.' },
+        { num: '03', ico: 'users', title: 'Hợp tác', desc: 'Phát triển mối quan hệ lâu dài, bền vững với các nhà sản xuất và nhà cung cấp.' },
+        { num: '04', ico: 'heart', title: 'Tận tâm', desc: 'Luôn đặt nhu cầu và sự hài lòng của khách hàng lên hàng đầu.' },
+        { num: '05', ico: 'zap', title: 'Tiện lợi', desc: 'Không ngừng cải thiện quy trình mua sắm và dịch vụ phân phối trực tuyến.' }
+      ];
+
+      const commitments = [
+        { title: 'Nguồn hàng rõ ràng', desc: 'Ưu tiên hợp tác với các nhà sản xuất và nhà cung cấp uy tín, nguồn gốc minh bạch.' },
+        { title: 'Sản phẩm đúng mô tả', desc: 'Cung cấp thông tin sản phẩm rõ ràng, chính xác và trung thực.' },
+        { title: 'Giá cả hợp lý', desc: 'Xây dựng mức giá cạnh tranh, phù hợp với nhiều đối tượng khách hàng.' },
+        { title: 'Đóng gói cẩn thận', desc: 'Kiểm tra và đóng gói sản phẩm phù hợp trước khi bàn giao cho đơn vị vận chuyển.' },
+        { title: 'Dịch vụ tận tâm', desc: 'Hỗ trợ khách hàng trong suốt quá trình tìm hiểu, đặt hàng và tiếp nhận sản phẩm.' }
+      ];
+
       return `<section class="section">
         <div class="about-breadcrumb">
           <button type="button" data-nav="home">Trang chủ</button><span>›</span><strong>Giới thiệu LUMORA JSC</strong>
         </div>
+
+        <!-- Hero Banner trang Giới thiệu (giữ nguyên) -->
         <div class="about-hero">
           <div>
             <div class="hero-pill">${li('building-2', 'lu-sm')} VỀ CHÚNG TÔI • LUMORA JSC</div>
@@ -14826,14 +15375,159 @@
           </div>
         </div>
 
+        <!-- 1. Tổng quan doanh nghiệp -->
         <div class="fhs-block">
-          <div class="fhs-block-head"><h2 class="fhs-block-title">${li('shield-check')} Cam kết chất lượng LUMORA</h2></div>
-          <div class="about-commit-list">
-            <div class="about-commit-item"><span class="about-commit-ico">${li('badge-check')}</span><div><strong>100% hàng chính hãng</strong><div style="color:var(--muted);margin-top:2px;">Nguồn gốc rõ ràng, hóa đơn minh bạch từ các thương hiệu văn phòng phẩm hàng đầu.</div></div></div>
-            <div class="about-commit-item"><span class="about-commit-ico">${li('tag')}</span><div><strong>Giá niêm yết cạnh tranh</strong><div style="color:var(--muted);margin-top:2px;">Nhiều combo tiết kiệm, kho voucher và hệ thống tích điểm Năng lượng Aura giảm thêm 30%.</div></div></div>
-            <div class="about-commit-item"><span class="about-commit-ico">${li('credit-card')}</span><div><strong>Thanh toán an toàn, hiện đại</strong><div style="color:var(--muted);margin-top:2px;">Hỗ trợ cả COD kiểm tra hàng lẫn VietQR tự động đối soát tức thì.</div></div></div>
-            <div class="about-commit-item"><span class="about-commit-ico">${li('refresh-cw')}</span><div><strong>Đổi trả linh hoạt 7 ngày</strong><div style="color:var(--muted);margin-top:2px;">Đội ngũ chăm sóc khách hàng hỗ trợ nhanh qua Hotline & Chat 24/7.</div></div></div>
+          <div class="about-sec-head">
+            <h2 class="about-sec-title">
+              <span class="about-sec-title-ico">${li('building-2')}</span>
+              <span>Tổng quan doanh nghiệp</span>
+            </h2>
+            <span class="about-sec-pill">${li('sparkles', 'lu-sm')} Hồ sơ LUMORA JSC</span>
           </div>
+          <div class="about-overview-grid">
+            ${overviewItems.map(it => `<div class="about-ov-item">
+              <span class="about-ov-ico">${li(it.ico)}</span>
+              <div style="min-width:0;">
+                <div class="about-ov-lbl">${esc(it.label)}</div>
+                <div class="about-ov-val">${esc(it.value)}</div>
+              </div>
+            </div>`).join('')}
+          </div>
+        </div>
+
+        <!-- 2. Tầm nhìn & Sứ mệnh -->
+        <div class="about-vm-grid">
+          <article class="about-vm-card is-vision">
+            <div class="about-vm-head">
+              <span class="about-vm-ico">${li('compass')}</span>
+              <div>
+                <div style="font-size:11px;font-weight:800;color:#1b4d3e;letter-spacing:0.5px;text-transform:uppercase;">Định hướng dài hạn</div>
+                <h3>Tầm nhìn</h3>
+              </div>
+            </div>
+            <p>Trở thành doanh nghiệp thương mại và phân phối văn phòng phẩm trực tuyến uy tín tại Việt Nam, xây dựng mạng lưới hợp tác bền vững với các nhà sản xuất và nhà cung cấp, đồng thời mang đến cho khách hàng những sản phẩm chất lượng với trải nghiệm mua sắm tiện lợi.</p>
+          </article>
+
+          <article class="about-vm-card is-mission">
+            <div class="about-vm-head">
+              <span class="about-vm-ico">${li('target')}</span>
+              <div>
+                <div style="font-size:11px;font-weight:800;color:#B45309;letter-spacing:0.5px;text-transform:uppercase;">Sứ mệnh phục vụ</div>
+                <h3>Sứ mệnh</h3>
+              </div>
+            </div>
+            <p>Kết nối nguồn cung văn phòng phẩm chất lượng với nhu cầu của người tiêu dùng thông qua hoạt động lựa chọn, nhập hàng và phân phối đa dạng sản phẩm. LUMORA cam kết giải pháp mua sắm tiện lợi, giá cả hợp lý và dịch vụ tận tâm, góp phần hỗ trợ học tập, làm việc và phát triển sáng tạo.</p>
+          </article>
+        </div>
+
+        <!-- 3. 5 Giá trị cốt lõi -->
+        <div class="fhs-block">
+          <div class="about-sec-head">
+            <h2 class="about-sec-title">
+              <span class="about-sec-title-ico">${li('star')}</span>
+              <span>5 Giá trị cốt lõi</span>
+            </h2>
+            <span class="about-sec-pill">${li('shield-check', 'lu-sm')} Nền tảng phát triển</span>
+          </div>
+          <div class="about-core-grid">
+            ${coreValues.map(v => `<article class="about-core-card">
+              <div class="about-core-top">
+                <span class="about-core-num">${v.num}</span>
+                <span class="about-core-ico">${li(v.ico)}</span>
+              </div>
+              <h4>${esc(v.title)}</h4>
+              <p>${esc(v.desc)}</p>
+            </article>`).join('')}
+          </div>
+        </div>
+
+        <!-- 4. Câu chuyện thương hiệu -->
+        <div class="about-story-card">
+          <div class="about-sec-head" style="margin-bottom:14px;">
+            <h2 class="about-sec-title">
+              <span class="about-sec-title-ico" style="background:linear-gradient(135deg,#C0262D,#991B1B);">${li('book-open')}</span>
+              <span>Câu chuyện thương hiệu</span>
+            </h2>
+            <span class="about-sec-pill" style="background:#FFF1F2;border-color:#FECDD3;color:#C0262D;">${li('sparkles', 'lu-sm')} LUMORA Story</span>
+          </div>
+          <blockquote class="about-story-quote">
+            <span class="about-story-quote-ico">${li('quote')}</span>
+            <span>“Phía sau mỗi cây bút là một ý tưởng, phía sau mỗi trang giấy là một hành trình học tập và phía sau mỗi cuốn sổ là những kế hoạch cho tương lai.”</span>
+          </blockquote>
+          <p class="about-story-desc">Thay vì trực tiếp sản xuất, LUMORA tập trung tìm kiếm, lựa chọn và hợp tác với các nhà sản xuất, nhà cung cấp uy tín nhằm mang đến danh mục phong phú cùng hình thức mua sắm hiện đại. Với LUMORA, giá trị cốt lõi nằm ở sự tin tưởng, kết nối và trải nghiệm mà thương hiệu trao gửi.</p>
+        </div>
+
+        <!-- 5. Cam kết của LUMORA -->
+        <div class="fhs-block">
+          <div class="about-sec-head">
+            <h2 class="about-sec-title">
+              <span class="about-sec-title-ico">${li('shield-check')}</span>
+              <span>Cam kết của LUMORA</span>
+            </h2>
+            <span class="about-sec-pill">${li('check-circle-2', 'lu-sm')} 5 Tiêu chuẩn phục vụ</span>
+          </div>
+          <div class="about-commit-grid-5">
+            ${commitments.map(c => `<div class="about-commit-card">
+              <span class="about-commit-check">${li('check-circle-2')}</span>
+              <div>
+                <strong>${esc(c.title)}</strong>
+                <p>${esc(c.desc)}</p>
+              </div>
+            </div>`).join('')}
+          </div>
+        </div>
+
+        <!-- 6. Đối tác & Nguồn cung ứng + Thông tin liên hệ doanh nghiệp -->
+        <div class="about-partner-contact-grid">
+          <article class="about-info-card">
+            <div class="about-sec-head" style="margin-bottom:4px;">
+              <h2 class="about-sec-title">
+                <span class="about-sec-title-ico">${li('truck')}</span>
+                <span>Đối tác &amp; Nguồn cung ứng</span>
+              </h2>
+            </div>
+            <p style="margin:0;font-size:14px;color:#44403C;line-height:1.72;">LUMORA hướng đến xây dựng mạng lưới hợp tác lâu dài, minh bạch và cùng phát triển với các nhà sản xuất, nhà cung cấp văn phòng phẩm trong và ngoài nước nhằm mang đến nguồn hàng ổn định và danh mục phong phú.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;">
+              <span class="about-sec-pill">${li('badge-check', 'lu-sm')} Nguồn cung ổn định</span>
+              <span class="about-sec-pill">${li('package-open', 'lu-sm')} Danh mục đa dạng</span>
+              <span class="about-sec-pill">${li('users', 'lu-sm')} Hợp tác minh bạch</span>
+            </div>
+          </article>
+
+          <article class="about-info-card">
+            <div class="about-sec-head" style="margin-bottom:4px;">
+              <h2 class="about-sec-title">
+                <span class="about-sec-title-ico" style="background:linear-gradient(135deg,#C0262D,#991B1B);">${li('phone')}</span>
+                <span>Thông tin liên hệ doanh nghiệp</span>
+              </h2>
+            </div>
+            <div class="about-contact-list">
+              <div class="about-contact-row">
+                <span class="about-contact-row-ico">${li('map-pin')}</span>
+                <div><strong>Địa chỉ:</strong> ${esc(COMPANY_INFO.address)}</div>
+              </div>
+              <div class="about-contact-row">
+                <span class="about-contact-row-ico">${li('phone')}</span>
+                <div><strong>Hotline:</strong> <a href="${esc(COMPANY_INFO.hotlineHref)}">${esc(COMPANY_INFO.hotline)}</a></div>
+              </div>
+              <div class="about-contact-row">
+                <span class="about-contact-row-ico">${li('mail')}</span>
+                <div><strong>Email:</strong> <a href="mailto:${esc(COMPANY_INFO.email)}">${esc(COMPANY_INFO.email)}</a></div>
+              </div>
+              <div class="about-contact-row">
+                <span class="about-contact-row-ico">${li('clock')}</span>
+                <div><strong>Thời gian hỗ trợ:</strong> ${esc(COMPANY_INFO.hours)}</div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- 7. Banner CTA cuối trang -->
+        <div class="about-cta-banner">
+          <span class="hero-pill" style="margin-bottom:0;">${li('sparkles', 'lu-sm')} LUMORA STATIONERY • NOEL 2026</span>
+          <h2>Sẵn sàng khám phá cùng LUMORA?</h2>
+          <p>Khám phá danh mục văn phòng phẩm chính hãng, dụng cụ học tập và combo quà tặng Giáng sinh được tuyển chọn kỹ lưỡng dành cho bạn.</p>
+          <button type="button" class="btn btn-gold" style="padding:12px 28px;font-size:15px;font-weight:800;" data-nav="products" data-reset-filter="1">${li('shopping-bag', 'lu-md')} Khám phá sản phẩm ${li('arrow-right', 'lu-sm')}</button>
         </div>
       </section>`;
     }
@@ -17551,4 +18245,4 @@
   </script>
 
 </body></html>
-Đang hiển thị index-v28.html.
+Đang hiển thị index-v29.html.
