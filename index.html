@@ -5514,26 +5514,7 @@
       color: var(--fhs-red);
       font-weight: 800;
     }
-    .gold-perk-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-    .gold-perk-badge.is-top3 {
-      background: #FFF1F3;
-      color: #B52437;
-      border: 1px solid #F6C5CC;
-    }
-    .gold-perk-badge.is-other {
-      background: #ECFDF5;
-      color: #166534;
-      border: 1px solid #BBF7D0;
-    }
+
 
     /* Danh sách Top 4–5 gọn gàng bên dưới */
     .gold-list-wrap {
@@ -5649,6 +5630,202 @@
       .gold-list-name {
         white-space: normal;
       }
+    }
+
+    /* ============================================================
+       V10 UPGRADE: HIGHLIGHT TIÊU ĐỀ TRANG CHỦ + AVATAR HEADER
+       + BẢNG VÀNG ĐỘNG (BẠN) + MODAL YÊU CẦU ĐĂNG NHẬP
+       ============================================================ */
+    /* 1. Đồng bộ Avatar người dùng trên Header */
+    .hdr-avatar-circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.8px solid #E6B85C;
+      background: #FFF1F2;
+      box-shadow: 0 2px 6px rgba(180, 130, 42, 0.25);
+      flex-shrink: 0;
+      line-height: 1;
+    }
+    .hdr-avatar-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* 2. Bảng vàng khách hàng — làm nổi bật vị trí của người đang đăng nhập */
+    .gold-avatar img,
+    .gold-list-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+    .gold-avatar,
+    .gold-list-avatar {
+      overflow: hidden;
+    }
+    .gold-podium-card.is-me {
+      box-shadow: 0 0 0 2.5px rgba(214, 54, 73, 0.35), 0 12px 28px rgba(214, 54, 73, 0.16);
+    }
+    .gold-list-row.is-me {
+      background: #FFF5F6;
+      border: 1.5px solid #F3BEC5;
+    }
+    .gold-me-tag {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+      margin-left: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #D63649 0%, #B52437 100%);
+      color: #FFFBEB;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    /* 3. Highlight đồng bộ toàn bộ Tiêu đề Section trên Trang chủ */
+    .fhs-block .fhs-block-head .fhs-block-title,
+    .fhs-ribbon-head.rose .fhs-block-title,
+    .top-month-head .fhs-block-title {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--font-serif);
+      font-size: clamp(19px, 2.2vw, 23px);
+      font-weight: 900;
+      letter-spacing: 0.25px;
+      padding-bottom: 6px;
+      background: linear-gradient(95deg, #B52437 0%, #D63649 48%, #245742 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 4px rgba(181, 36, 55, 0.14));
+    }
+    .fhs-block .fhs-block-head .fhs-block-title::after,
+    .fhs-ribbon-head.rose .fhs-block-title::after,
+    .top-month-head .fhs-block-title::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 68px;
+      height: 3.5px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #D63649 0%, #E6B85C 55%, #245742 100%);
+      box-shadow: 0 2px 6px rgba(214, 54, 73, 0.28);
+    }
+    .top-month-head .fhs-block-title {
+      background: linear-gradient(95deg, #9A3412 0%, #DC2626 52%, #B45309 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .top-month-head .fhs-block-title::after {
+      background: linear-gradient(90deg, #F59E0B 0%, #DC2626 60%, #9A3412 100%);
+    }
+
+    /* Highlight tiêu đề trên nền tối / dải ruy-băng Noel (Không gian Noel, Sắp ra mắt, Bảng vàng) */
+    .fhs-xmas-zone .fhs-xmas-title,
+    .fhs-luxury-zone .fhs-xmas-title,
+    .gold-board-head .gold-board-title {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-serif);
+      font-size: clamp(20px, 2.5vw, 26px);
+      font-weight: 900;
+      letter-spacing: 0.3px;
+      padding-bottom: 6px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FEF08A 55%, #E6B85C 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 6px rgba(15, 23, 42, 0.35));
+    }
+    .fhs-xmas-zone .fhs-xmas-title::after,
+    .fhs-luxury-zone .fhs-xmas-title::after,
+    .gold-board-head .gold-board-title::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 74px;
+      height: 3.5px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #FEF08A 0%, #E6B85C 65%, rgba(254, 240, 138, 0.2) 100%);
+      box-shadow: 0 0 10px rgba(254, 240, 138, 0.55);
+    }
+
+    /* Highlight tiêu đề FLASH SALE GIÁNG SINH */
+    .fhs-flash-head .fhs-flash-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 15px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #D63649 0%, #EA580C 60%, #B52437 100%);
+      -webkit-background-clip: border-box;
+      -webkit-text-fill-color: #FFFFFF;
+      color: #FFFFFF;
+      font-family: var(--font-serif);
+      font-size: clamp(16px, 2vw, 20px);
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      border: 1.5px solid #F7E1AC;
+      box-shadow: 0 4px 14px rgba(214, 54, 73, 0.32);
+    }
+
+    /* 4. Modal yêu cầu đăng nhập (Guest Mode) */
+    .auth-gate-modal {
+      position: relative;
+      text-align: center;
+      padding: 12px 8px 6px;
+    }
+    .auth-gate-close {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+    }
+    .auth-gate-ico {
+      width: 62px;
+      height: 62px;
+      margin: 0 auto 12px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #FFF1F3 0%, #FEF3C7 100%);
+      border: 2px solid #F2D7A0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      box-shadow: 0 6px 18px rgba(214, 54, 73, 0.14);
+    }
+    .auth-gate-title {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 900;
+      color: var(--text-strong);
+      line-height: 1.3;
+    }
+    .auth-gate-desc {
+      margin: 0 0 18px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .auth-gate-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
   </style>
 </head>
@@ -5779,7 +5956,7 @@
 
           <div class="dropdown-wrap" id="accDropdown">
             <button type="button" class="fhs-icon-btn" data-action="toggle-dd" data-target="accDropdown" aria-label="Tài khoản">
-              <span class="ico-wrap">👤</span>
+              <span class="ico-wrap" id="accHeaderAvatar">👤</span>
               <span class="ico-lbl" id="accHeaderLbl">Tài khoản</span>
             </button>
             <div class="dropdown-menu" id="accDropdownMenu">
@@ -7260,7 +7437,9 @@
     if (!Array.isArray(state.viewedProducts)) state.viewedProducts = [];
     if (!Array.isArray(state.claimedPromoMissions)) state.claimedPromoMissions = [];
     if (typeof state.useAura !== 'boolean') state.useAura = false;
-    state.currentUserId = null; // Mặc định chưa đăng nhập khi mở trang
+    if (state.currentUserId && !state.users.some(u => u.id === state.currentUserId)) {
+      state.currentUserId = null;
+    }
 
     function persist() { safeStorage.set(STORE_KEY, JSON.stringify(state)); }
     function getCurrentUser() {
@@ -7575,15 +7754,60 @@
         </div>`;
     }
 
+    function syncHeaderAvatar(u) {
+      const avSlot = document.getElementById('accHeaderAvatar');
+      if (!avSlot) return;
+      if (!u) {
+        avSlot.innerHTML = '👤';
+        return;
+      }
+      const av = u.avatar ? String(u.avatar) : '';
+      if (av.startsWith('data:image/') || av.startsWith('http')) {
+        avSlot.innerHTML = `<span class="hdr-avatar-circle"><img src="${esc(av)}" alt="${esc(u.name)}" class="hdr-avatar-img" data-avatar-fallback="1" /></span>`;
+        return;
+      }
+      const preset = AVATAR_PRESETS.find(p => p.id === av);
+      if (preset) {
+        avSlot.innerHTML = `<span class="hdr-avatar-circle" style="background:${preset.bg};font-size:13px;">${preset.ico}</span>`;
+        return;
+      }
+      avSlot.innerHTML = `<span class="hdr-avatar-circle">${renderLumoraMascot(22)}</span>`;
+    }
+
+    function openLoginRequiredModal(featureText) {
+      closeOverlays();
+      const desc = featureText
+        ? `Bạn cần đăng nhập tài khoản LUMORA để <strong>${esc(featureText)}</strong>.`
+        : 'Bạn cần đăng nhập tài khoản LUMORA để tiếp tục thực hiện thao tác này.';
+      openModal(`<div class="auth-gate-modal">
+        <button type="button" class="modal-close auth-gate-close" data-action="close-overlays" aria-label="Đóng">✕</button>
+        <div class="auth-gate-ico" aria-hidden="true">🔐</div>
+        <h3 class="auth-gate-title">Vui lòng đăng nhập để sử dụng tính năng này</h3>
+        <p class="auth-gate-desc">${desc}</p>
+        <div class="auth-gate-actions">
+          <button type="button" class="btn btn-red" data-action="goto-auth" data-mode="login">🔐 Đăng nhập ngay</button>
+          <button type="button" class="btn btn-outline" data-action="goto-auth" data-mode="register">✨ Đăng ký tài khoản</button>
+        </div>
+      </div>`);
+    }
+
+    function requireLogin(featureText) {
+      if (getCurrentUser()) return true;
+      openLoginRequiredModal(featureText);
+      return false;
+    }
+
     function updateBadges() {
-      const totalQty = state.cart.reduce((s, c) => s + (Number(c.qty) || 0), 0);
+      const u = getCurrentUser();
+      const totalQty = u ? state.cart.reduce((s, c) => s + (Number(c.qty) || 0), 0) : 0;
+      const favCount = u ? state.favorites.length : 0;
       const cartEl = document.getElementById('cartBadge');
       const favEl = document.getElementById('favBadge');
       if (cartEl) cartEl.textContent = String(totalQty);
-      if (favEl) favEl.textContent = String(state.favorites.length);
+      if (favEl) favEl.textContent = String(favCount);
       renderNotifications();
+      syncHeaderAvatar(u);
 
-      const u = getCurrentUser();
       const hdrLbl = document.getElementById('accHeaderLbl');
       const ddMenu = document.getElementById('accDropdownMenu');
       const navAuraBal = document.getElementById('navAuraBal');
@@ -7596,9 +7820,12 @@
           navAuraBal.style.display = 'inline-block';
         }
         if (ddMenu) {
-          ddMenu.innerHTML = `<div style="padding:8px 12px;border-bottom:1px solid #F1F5F9;margin-bottom:4px;">
-              <div style="font-size:12.5px;font-weight:800;color:var(--text-strong);">${esc(u.name)}</div>
-              <div style="font-size:11px;color:var(--fhs-red);font-weight:700;">${isRegisteredUser(u) ? 'Thành viên LUMORA' : 'Chế độ trải nghiệm • LUMORA'}</div>
+          ddMenu.innerHTML = `<div style="padding:8px 12px;border-bottom:1px solid #F1F5F9;margin-bottom:4px;display:flex;align-items:center;gap:9px;">
+              <div style="width:34px;height:34px;border-radius:50%;overflow:hidden;border:1.5px solid #E6B85C;flex-shrink:0;background:#FFF1F2;">${renderUserAvatar(u, 34)}</div>
+              <div style="min-width:0;">
+                <div style="font-size:12.5px;font-weight:800;color:var(--text-strong);">${esc(u.name)}</div>
+                <div style="font-size:11px;color:var(--fhs-red);font-weight:700;">${isRegisteredUser(u) ? 'Thành viên LUMORA' : 'Chế độ trải nghiệm • LUMORA'}</div>
+              </div>
             </div>
             <button type="button" class="dd-item" data-nav="account" data-tab="overview">🏠 Tổng quan tài khoản</button>
             <button type="button" class="dd-item" data-nav="account" data-tab="orders">📦 Lịch sử mua hàng</button>
@@ -7612,7 +7839,8 @@
         if (hdrLbl) hdrLbl.textContent = 'Tài khoản';
         if (navAuraBal) navAuraBal.style.display = 'none';
         if (ddMenu) {
-          ddMenu.innerHTML = `<button type="button" class="dd-item" data-nav="account" data-tab="overview">🔐 Đăng nhập / Đăng ký</button>`;
+          ddMenu.innerHTML = `<button type="button" class="dd-item" data-action="goto-auth" data-mode="login">🔐 Đăng nhập</button>
+            <button type="button" class="dd-item" data-action="goto-auth" data-mode="register">✨ Đăng ký tài khoản</button>`;
         }
       }
     }
@@ -8668,7 +8896,7 @@
     }
 
     /* ============================================================
-       BẢNG VÀNG KHÁCH HÀNG — DỮ LIỆU MẪU (DỄ CHỈNH SỬA / KẾT NỐI)
+       BẢNG VÀNG KHÁCH HÀNG — XẾP HẠNG ĐỘNG (KẾT HỢP TÀI KHOẢN ĐANG ĐĂNG NHẬP)
        Chỉ gồm: tên tài khoản (accountName), số đơn (orders), tổng tiền (totalSpent)
        ============================================================ */
     const TOP_CUSTOMERS_MONTH = [
@@ -8679,22 +8907,49 @@
       { accountName: 'Võ Khánh Linh', orders: 5, totalSpent: 645000 }
     ];
 
-    function getGoldBoardPerk(rank) {
-      if (rank >= 1 && rank <= 3) return { icon: '🎁', text: 'Nhận Voucher 50K', cls: 'is-top3' };
-      return { icon: '🎟️', text: 'Nhận Voucher 20K', cls: 'is-other' };
-    }
-
     function getCustomerInitials(name) {
       const parts = String(name || 'L').trim().split(/\s+/).filter(Boolean);
       if (parts.length >= 2) return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
       return (parts[0] || 'L').slice(0, 2).toUpperCase();
     }
 
-    function renderGoldBoardSection() {
-      const sorted = (Array.isArray(TOP_CUSTOMERS_MONTH) ? TOP_CUSTOMERS_MONTH : [])
-        .slice()
-        .sort((a, b) => (Number(b.totalSpent) || 0) - (Number(a.totalSpent) || 0))
+    function getDynamicGoldBoardTop5() {
+      const pool = (Array.isArray(TOP_CUSTOMERS_MONTH) ? TOP_CUSTOMERS_MONTH : []).map(item => ({
+        accountName: String(item.accountName || '').trim(),
+        orders: Number(item.orders) || 0,
+        totalSpent: Number(item.totalSpent) || 0,
+        isCurrentUser: false,
+        userObj: null
+      }));
+
+      const curU = getCurrentUser();
+      if (curU && String(curU.name || '').trim()) {
+        const curStats = getMemberStats(curU);
+        const normCurName = String(curU.name).trim().toLowerCase();
+        const filtered = pool.filter(x => x.accountName.toLowerCase() !== normCurName);
+        filtered.push({
+          accountName: String(curU.name).trim(),
+          orders: curStats.myOrders.length,
+          totalSpent: Number(curStats.totalSpent) || 0,
+          isCurrentUser: true,
+          userObj: curU
+        });
+        return filtered
+          .sort((a, b) => {
+            if (b.totalSpent !== a.totalSpent) return b.totalSpent - a.totalSpent;
+            if (b.orders !== a.orders) return b.orders - a.orders;
+            return (b.isCurrentUser ? 1 : 0) - (a.isCurrentUser ? 1 : 0);
+          })
+          .slice(0, 5);
+      }
+
+      return pool
+        .sort((a, b) => (b.totalSpent - a.totalSpent) || (b.orders - a.orders))
         .slice(0, 5);
+    }
+
+    function renderGoldBoardSection() {
+      const sorted = getDynamicGoldBoardTop5();
       if (!sorted.length) return '';
 
       const top3 = sorted.slice(0, 3);
@@ -8708,7 +8963,7 @@
             <div style="display:flex;align-items:center;gap:12px;">
               <span class="fhs-ribbon-ico gold-board-ico" aria-hidden="true">🏆</span>
               <div>
-                <h2 class="fhs-block-title gold-board-title">🏆 BẢNG VÀNG KHÁCH HÀNG</h2>
+                <h2 class="fhs-block-title gold-board-title sec-title-gold">🏆 BẢNG VÀNG KHÁCH HÀNG</h2>
                 <div class="gold-board-sub">Top khách hàng mua sắm nhiều nhất tháng</div>
               </div>
             </div>
@@ -8720,18 +8975,19 @@
             <div class="gold-podium-grid">
               ${top3.map((c, idx) => {
                 const rank = idx + 1;
-                const perk = getGoldBoardPerk(rank);
-                return `<article class="gold-podium-card rank-${rank}">
+                const avatarHtml = c.isCurrentUser && c.userObj && c.userObj.avatar
+                  ? renderUserAvatar(c.userObj, rank === 1 ? 64 : 56)
+                  : esc(getCustomerInitials(c.accountName));
+                return `<article class="gold-podium-card rank-${rank}${c.isCurrentUser ? ' is-me' : ''}">
                   ${rank === 1 ? '<span class="gold-crown" aria-hidden="true">👑</span>' : ''}
                   <div class="gold-rank-pill rank-${rank}">${medals[idx]}</div>
-                  <div class="gold-avatar rank-${rank}" aria-hidden="true">${esc(getCustomerInitials(c.accountName))}</div>
-                  <h3 class="gold-cust-name">${esc(c.accountName)}</h3>
+                  <div class="gold-avatar rank-${rank}" aria-hidden="true">${avatarHtml}</div>
+                  <h3 class="gold-cust-name">${esc(c.accountName)}${c.isCurrentUser ? ' <span class="gold-me-tag">Bạn</span>' : ''}</h3>
                   <div class="gold-cust-metric">
                     <strong>${Number(c.orders || 0)} đơn</strong>
                     <span class="gold-metric-sep">–</span>
                     <span class="gold-cust-spent">${fmt(c.totalSpent)}</span>
                   </div>
-                  <div class="gold-perk-badge ${perk.cls}">${perk.icon} ${esc(perk.text)}</div>
                 </article>`;
               }).join('')}
             </div>
@@ -8741,16 +8997,17 @@
               <div class="gold-list">
                 ${rest.map((c, idx) => {
                   const rank = idx + 4;
-                  const perk = getGoldBoardPerk(rank);
-                  return `<div class="gold-list-row">
+                  const avatarHtml = c.isCurrentUser && c.userObj && c.userObj.avatar
+                    ? renderUserAvatar(c.userObj, 36)
+                    : esc(getCustomerInitials(c.accountName));
+                  return `<div class="gold-list-row${c.isCurrentUser ? ' is-me' : ''}">
                     <div class="gold-list-left">
                       <span class="gold-list-rank">#${rank}</span>
-                      <span class="gold-list-avatar" aria-hidden="true">${esc(getCustomerInitials(c.accountName))}</span>
-                      <strong class="gold-list-name">${esc(c.accountName)}</strong>
+                      <span class="gold-list-avatar" aria-hidden="true">${avatarHtml}</span>
+                      <strong class="gold-list-name">${esc(c.accountName)}${c.isCurrentUser ? ' <span class="gold-me-tag">Bạn</span>' : ''}</strong>
                     </div>
                     <div class="gold-list-right">
                       <span class="gold-list-metric"><b>${Number(c.orders || 0)} đơn</b> – <span class="gold-cust-spent">${fmt(c.totalSpent)}</span></span>
-                      <span class="gold-perk-badge ${perk.cls}">${perk.icon} ${esc(perk.text)}</span>
                     </div>
                   </div>`;
                 }).join('')}
@@ -10526,11 +10783,15 @@
             }
             app.innerHTML = renderDetail(cleanOpts.id);
           }
-          else if (targetPage === 'cart') app.innerHTML = renderCart();
-          else if (targetPage === 'checkout') app.innerHTML = renderCheckout();
+          else if (targetPage === 'cart') app.innerHTML = getCurrentUser() ? renderCart() : renderAccountAuth('overview');
+          else if (targetPage === 'checkout') app.innerHTML = getCurrentUser() ? renderCheckout() : renderAccountAuth('overview');
           else if (targetPage === 'receipt') {
-            app.innerHTML = renderReceipt(cleanOpts.id);
-            startPaymentPolling(cleanOpts.id);
+            if (!getCurrentUser()) {
+              app.innerHTML = renderAccountAuth('overview');
+            } else {
+              app.innerHTML = renderReceipt(cleanOpts.id);
+              startPaymentPolling(cleanOpts.id);
+            }
           }
           else if (targetPage === 'account') app.innerHTML = renderAccount(cleanOpts.tab);
           else if (targetPage === 'aura-hub') app.innerHTML = renderAuraHubPage();
@@ -10740,7 +11001,7 @@
       if (img && img.tagName === 'IMG' && img.getAttribute('data-avatar-fallback') === '1') {
         img.removeAttribute('data-avatar-fallback');
         const wrap = img.parentElement;
-        if (wrap) wrap.innerHTML = renderLumoraMascot(52);
+        if (wrap) wrap.innerHTML = renderLumoraMascot(wrap.classList.contains('hdr-avatar-circle') ? 22 : 52);
         return;
       }
       if (img && img.tagName === 'IMG' && img.getAttribute('data-prod-img') === '1') {
@@ -10785,12 +11046,31 @@
         }
         e.preventDefault();
         const targetPage = navEl.getAttribute('data-nav');
-        if (targetPage === 'checkout' && !getCurrentUser()) {
-          toast('Vui lòng đăng nhập tài khoản hoặc chế độ khách để thanh toán!');
-          navigate('account', { tab: 'overview' });
-          return;
-        }
         const targetTab = navEl.getAttribute('data-tab') || '';
+
+        if (!getCurrentUser()) {
+          if (targetPage === 'cart') { openLoginRequiredModal('xem và quản lý giỏ hàng'); return; }
+          if (targetPage === 'checkout') { openLoginRequiredModal('tiến hành thanh toán'); return; }
+          if (targetPage === 'receipt') { openLoginRequiredModal('xem thông tin đơn hàng'); return; }
+          if (['aura-hub', 'aura-checkin', 'aura-wheel', 'aura-game'].includes(targetPage)) {
+            openLoginRequiredModal('tham gia Năng lượng Aura');
+            return;
+          }
+          if (targetPage === 'account' && targetTab && targetTab !== 'overview') {
+            const tabLabels = {
+              favorites: 'xem danh sách Yêu thích',
+              orders: 'xem lịch sử đơn hàng',
+              vouchers: 'xem kho mã giảm giá',
+              profile: 'thay đổi thông tin tài khoản',
+              addresses: 'quản lý sổ địa chỉ giao hàng',
+              aura: 'sử dụng Năng lượng Aura',
+              referral: 'giới thiệu bạn bè',
+              warranty: 'tra cứu đổi trả & bảo hành'
+            };
+            openLoginRequiredModal(tabLabels[targetTab] || 'truy cập mục tài khoản này');
+            return;
+          }
+        }
         const explicitScroll = navEl.getAttribute('data-scroll') || '';
         const inMainApp = Boolean(navEl.closest('#app'));
         let scrollMode = explicitScroll || 'top';
@@ -10827,6 +11107,59 @@
         return;
       }
       const act = actEl.getAttribute('data-action');
+
+      if (act === 'goto-auth') {
+        accountAuthMode = actEl.getAttribute('data-mode') || 'login';
+        accountAuthErr = '';
+        closeOverlays();
+        navigate('account', { tab: 'overview' });
+        return;
+      }
+
+      const GUEST_BLOCKED_ACTIONS = {
+        'toggle-fav': 'thêm sản phẩm vào Yêu thích',
+        'quick-pick-variant': 'thêm sản phẩm vào giỏ hàng',
+        'quick-buy-variant': 'mua ngay sản phẩm',
+        'add-cart-detail': 'thêm sản phẩm vào giỏ hàng',
+        'buy-now-detail': 'mua ngay sản phẩm',
+        'cart-qty': 'cập nhật giỏ hàng',
+        'cart-rm': 'xóa sản phẩm khỏi giỏ hàng',
+        'toggle-use-aura': 'sử dụng Năng lượng Aura',
+        'apply-voucher-home': 'lưu mã giảm giá',
+        'claim-promo-mission': 'nhận mã nhiệm vụ',
+        'use-promo-code': 'áp dụng mã giảm giá',
+        'toggle-coupon-picker': 'chọn mã giảm giá',
+        'open-coupon-picker': 'chọn mã giảm giá',
+        'pick-coupon': 'áp dụng mã giảm giá',
+        'apply-coupon': 'áp dụng mã giảm giá',
+        'clear-coupon': 'gỡ mã giảm giá',
+        'open-track-modal': 'tra cứu đơn hàng',
+        'view-order-qr': 'xem mã QR đơn hàng',
+        'check-payment-now': 'kiểm tra thanh toán đơn hàng',
+        'sim-next-step': 'cập nhật trạng thái đơn hàng',
+        'rcp-pick-star': 'đánh giá sản phẩm',
+        'notify-soon': 'đăng ký nhận thông báo mở bán',
+        'checkout-pick-addr': 'chọn địa chỉ giao hàng',
+        'acc-toggle-phone': 'quản lý thông tin tài khoản',
+        'acc-order-filter': 'xem đơn hàng của bạn',
+        'acc-create-ref-voucher': 'tạo mã giới thiệu',
+        'acc-copy-ref': 'sao chép mã giới thiệu',
+        'acc-use-voucher': 'sử dụng mã giảm giá',
+        'acc-remove-voucher': 'quản lý mã giảm giá',
+        'acc-addr-default': 'cập nhật địa chỉ giao hàng',
+        'acc-addr-del': 'xóa địa chỉ giao hàng',
+        'acc-avatar-trigger': 'thay đổi ảnh đại diện',
+        'acc-avatar-preset': 'thay đổi ảnh đại diện',
+        'acc-avatar-reset': 'khôi phục ảnh đại diện',
+        'aura-checkin-claim': 'điểm danh Năng lượng Aura',
+        'aura-wheel-spin': 'quay Vòng quay may mắn',
+        'aura-game-start': 'chơi Mini Game nhận Aura',
+        'aura-claim-task': 'nhận thưởng nhiệm vụ Aura'
+      };
+      if (!getCurrentUser() && GUEST_BLOCKED_ACTIONS[act]) {
+        openLoginRequiredModal(GUEST_BLOCKED_ACTIONS[act]);
+        return;
+      }
 
       if (act === 'toggle-dd') {
         const id = actEl.getAttribute('data-target');
@@ -11241,17 +11574,19 @@
         const inp = document.getElementById('accAvatarInput');
         if (inp) inp.click();
       } else if (act === 'acc-avatar-preset') {
+        if (!requireLogin('đổi ảnh đại diện')) return;
         const u = getCurrentUser();
-        if (!u) return;
         u.avatar = actEl.getAttribute('data-preset') || '';
         persist();
+        updateBadges();
         toast('Đã cập nhật ảnh đại diện thành công!');
         renderWithScroll(() => { document.getElementById('app').innerHTML = renderAccount('profile'); }, 'preserve');
       } else if (act === 'acc-avatar-reset') {
+        if (!requireLogin('đổi ảnh đại diện')) return;
         const u = getCurrentUser();
-        if (!u) return;
         u.avatar = '';
         persist();
+        updateBadges();
         toast('Đã khôi phục ảnh đại diện mặc định.');
         renderWithScroll(() => { document.getElementById('app').innerHTML = renderAccount('profile'); }, 'preserve');
       } else if (act === 'aura-checkin-claim') {
@@ -11328,7 +11663,8 @@
               ctx.drawImage(img, sx, sy, side, side, 0, 0, size, size);
               u.avatar = canvas.toDataURL('image/jpeg', 0.84);
               persist();
-              toast('📷 Đã thay đổi ảnh đại diện thành công!');
+              updateBadges();
+              toast('📷 Đã thay đổi ảnh đại diện và đồng bộ lên thanh Header!');
               if (currentRoute.page === 'account') {
                 renderWithScroll(() => { document.getElementById('app').innerHTML = renderAccount('profile'); }, 'preserve');
               }
@@ -11427,6 +11763,7 @@
         if (inp) { sendChat(inp.value); inp.value = ''; }
       } else if (e.target.id === 'trackForm') {
         e.preventDefault();
+        if (!requireLogin('tra cứu đơn hàng')) return;
         const code = (document.getElementById('trackInput')?.value || '').trim().toUpperCase();
         const res = document.getElementById('trackResult');
         if (!code) { res.innerHTML = '<span style="color:var(--fhs-red);">Vui lòng nhập mã đơn hàng.</span>'; return; }
@@ -11474,6 +11811,7 @@
         </div>`;
       } else if (e.target.classList && e.target.classList.contains('rcp-order-review-form')) {
         e.preventDefault();
+        if (!requireLogin('đánh giá sản phẩm')) return;
         const form = e.target;
         const oid = form.getAttribute('data-oid') || '';
         const pid = form.getAttribute('data-pid') || '';
@@ -11583,8 +11921,8 @@
         navigate('account', { tab: 'aura' });
       } else if (e.target.id === 'accProfileForm') {
         e.preventDefault();
+        if (!requireLogin('cập nhật thông tin tài khoản')) return;
         const u = getCurrentUser();
-        if (!u) return;
         const reg = isRegisteredUser(u);
         const name = (e.target.name.value || '').trim();
         const phone = e.target.phone ? (e.target.phone.value || '').trim() : '';
@@ -11603,8 +11941,8 @@
         renderWithScroll(() => { document.getElementById('app').innerHTML = renderAccount('profile'); }, 'preserve');
       } else if (e.target.id === 'accAddrForm') {
         e.preventDefault();
+        if (!requireLogin('thêm địa chỉ giao hàng')) return;
         const u = getCurrentUser();
-        if (!u) return;
         const label = (e.target.label.value || '').trim();
         const name = (e.target.name.value || '').trim();
         const phone = (e.target.phone.value || '').trim();
@@ -11642,12 +11980,8 @@
         renderWithScroll(() => { document.getElementById('app').innerHTML = renderAccount('warranty'); }, 'preserve');
       } else if (e.target.id === 'checkoutForm') {
         e.preventDefault();
+        if (!requireLogin('thanh toán đơn hàng')) return;
         const curU = getCurrentUser();
-        if (!curU) {
-          toast('Vui lòng đăng nhập tài khoản hoặc chế độ khách để thanh toán!');
-          navigate('account', { tab: 'overview' });
-          return;
-        }
         saveCheckoutInputs();
         const t = calcTotals();
         if (!t.items.length) return;
@@ -11733,6 +12067,7 @@
        ============================================================ */
     applyBrandLogos();
     applyNoelState();
+    updateBadges();
     (function bootFromHash() {
       const parsed = parseRouteFromHash(window.location.hash);
       const bootOpts = Object.assign({}, parsed.opts, {
@@ -11801,4 +12136,4 @@
   </script>
 
 </body></html>
-Đang hiển thị index-v9.html.
+Đang hiển thị index-v10.html.
