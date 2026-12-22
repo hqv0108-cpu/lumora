@@ -10760,6 +10760,189 @@
         min-width: 190px;
       }
     }
+
+    /* ============================================================
+       V38 UPGRADE:
+       1. Banner ngang dài thay thế Mô tả nổi bật ở trang chi tiết SP
+       2. Lịch sử Năng lượng Aura giới hạn 6 dòng (390px) + scrollbar mảnh đẹp
+       3. Trang Liên hệ nền kem ngà ấm áp hài hòa với form bên phải
+       4. Ghi chú form Đăng nhập / Đăng ký (Chỉ cần Họ tên hoặc SĐT)
+       5. Tối ưu 60fps tuyệt đối cho Game Hứng Quà Noel (tắt tuyết nền & blur/shadow nặng, GPU popup)
+       ============================================================ */
+
+    /* 1. Product Detail horizontal banner */
+    .detail-promo-banner {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+      object-fit: cover;
+      margin-top: 16px;
+    }
+
+    /* 2. Aura History 6-row scroll container with slim scrollbar */
+    .aura-history-scroll {
+      max-height: 390px;
+      overflow-y: auto;
+      padding-right: 6px;
+      scrollbar-width: thin;
+      scrollbar-color: #cbd5e1 transparent;
+    }
+    .aura-history-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .aura-history-scroll::-webkit-scrollbar-track {
+      background: transparent;
+      border-radius: 999px;
+    }
+    .aura-history-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 999px;
+    }
+    .aura-history-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* 3. Contact Page — Warm Ivory Cream Light Theme matching right form */
+    .contact-lux-card.contact-light-card {
+      background: linear-gradient(145deg, #fdfaf3 0%, #f4f1ea 100%) !important;
+      border: 1px solid rgba(18, 55, 42, 0.12) !important;
+      border-radius: 20px !important;
+      box-shadow: 0 6px 24px rgba(55, 42, 30, 0.06) !important;
+      color: #1f2937 !important;
+    }
+    .contact-light-decor {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .contact-light-card .contact-lux-inner {
+      position: relative;
+      z-index: 2;
+    }
+    .contact-light-card .contact-lux-logo {
+      background: #ffffff !important;
+      border: 1px solid rgba(184, 134, 11, 0.28) !important;
+      box-shadow: 0 3px 10px rgba(18, 55, 42, 0.08) !important;
+    }
+    .contact-light-card .contact-lux-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(18, 55, 42, 0.08);
+      border: 1px solid rgba(18, 55, 42, 0.14);
+      color: #12372a !important;
+      font-size: 11px;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+    .contact-light-card .contact-lux-title {
+      color: #12372a !important;
+    }
+    .contact-light-card .contact-lux-sub {
+      color: #4b5563 !important;
+    }
+    .contact-light-card .contact-glass-item {
+      background: #ffffff !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      border: 1px solid #e5e7eb !important;
+      border-radius: 14px !important;
+      box-shadow: 0 2px 8px rgba(18, 55, 42, 0.04) !important;
+      color: #1f2937 !important;
+    }
+    .contact-light-card .contact-glass-item.is-link:hover {
+      background: #ffffff !important;
+      border-color: rgba(18, 55, 42, 0.28) !important;
+      box-shadow: 0 6px 16px rgba(18, 55, 42, 0.09) !important;
+      transform: translateY(-2px);
+    }
+    .contact-light-card .contact-gold-ico {
+      background: rgba(184, 134, 11, 0.1) !important;
+      border: 1px solid rgba(184, 134, 11, 0.24) !important;
+      color: #b8860b !important;
+    }
+    .contact-light-card .contact-gold-ico svg.lu-svg {
+      color: #b8860b !important;
+      stroke: #b8860b !important;
+    }
+    .contact-light-card .contact-glass-lbl {
+      color: #64748b !important;
+      opacity: 1 !important;
+    }
+    .contact-light-card .contact-glass-body strong {
+      color: #12372a !important;
+    }
+    .contact-light-card .contact-gold-val {
+      color: #c0262d !important;
+    }
+    .contact-light-card .contact-social-block {
+      border-top: 1px solid rgba(18, 55, 42, 0.12) !important;
+    }
+    .contact-light-card .contact-social-title {
+      color: #12372a !important;
+    }
+    .contact-light-card .contact-soc-btn {
+      background: #ffffff !important;
+      border: 1px solid #e5e7eb !important;
+      color: #12372a !important;
+      box-shadow: 0 2px 6px rgba(18, 55, 42, 0.04) !important;
+    }
+    .contact-light-card .contact-soc-btn:hover {
+      background: #ffffff !important;
+      border-color: rgba(18, 55, 42, 0.3) !important;
+      box-shadow: 0 7px 16px rgba(18, 55, 42, 0.11) !important;
+      transform: translateY(-2px);
+    }
+
+    /* 4. Auth form flexible hint pill */
+    .auth-flex-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      border-radius: 10px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    /* 5. Game Hứng Quà Noel — 60fps pure GPU compositing, zero blur/shadow/snow lag */
+    body.aura-game-playing #snowOverlay {
+      display: none !important;
+    }
+    .aura-game-stage.aura-game-stage-noel {
+      box-shadow: none !important;
+      filter: none !important;
+      backdrop-filter: none !important;
+    }
+    .aura-game-sleigh,
+    .aura-sleigh-svg {
+      box-shadow: none !important;
+      filter: none !important;
+      backdrop-filter: none !important;
+    }
+    .aura-game-pop {
+      animation: none !important;
+    }
+    .aura-game-pop-inner {
+      display: inline-block;
+      will-change: transform, opacity;
+      animation: auraPopGpuRise 0.44s ease-out forwards;
+    }
+    @keyframes auraPopGpuRise {
+      0% { opacity: 1; transform: translate3d(0, 0, 0); }
+      100% { opacity: 0; transform: translate3d(0, -24px, 0); }
+    }
 </style>
 </head>
 <body>
@@ -12256,6 +12439,19 @@
       'Còn hàng': ['In stock', '有货'],
       'Hết hàng': ['Out of stock', '缺货'],
       'Chờ xác nhận': ['Pending', '待确认'],
+      // V38 Auth (Name or Phone) & Aura History & Contact
+      'Chỉ cần nhập Họ tên hoặc SĐT': ['Only Full Name or Phone Number is required', '只需填写姓名或手机号任意一项'],
+      'Vui lòng nhập ít nhất Họ và tên hoặc Số điện thoại!': ['Please enter at least your Full Name or Phone Number!', '请至少填写姓名或手机号其中一项！'],
+      'Số điện thoại này đã được đăng ký!': ['This phone number is already registered!', '该手机号已被注册！'],
+      'Họ tên này đã được đăng ký!': ['This full name is already registered!', '该姓名已被注册！'],
+      'Email này đã được đăng ký!': ['This email address is already registered!', '该电子邮箱已被注册！'],
+      'Đăng ký thành công!': ['Registration successful!', '注册成功！'],
+      'Mật khẩu phải có ít nhất 4 ký tự.': ['Password must be at least 4 characters.', '密码至少需要4位字符。'],
+      'Mật khẩu (không bắt buộc)': ['Password (optional)', '密码（选填）'],
+      'Mật khẩu (nếu có)': ['Password (if set)', '密码（如有）'],
+      'Sai mật khẩu. Vui lòng kiểm tra lại.': ['Incorrect password. Please try again.', '密码错误，请重新检查。'],
+      'Không tìm thấy tài khoản khớp với Họ tên hoặc Số điện thoại đã nhập.': ['No account found matching the entered Full Name or Phone Number.', '未找到与您输入的姓名或手机号匹配的账户。'],
+      'Hết giờ!': ['Time\'s up!', '时间到！'],
     };
 
     const I18N_PATTERNS = [
@@ -13916,11 +14112,94 @@
     if (!Array.isArray(state.viewedProducts)) state.viewedProducts = [];
     if (!Array.isArray(state.claimedPromoMissions)) state.claimedPromoMissions = [];
     if (typeof state.useAura !== 'boolean') state.useAura = false;
+    const USERS_STORAGE_KEY = 'lumora_users';
+    const CURRENT_USER_STORAGE_KEY = 'lumora_current_user';
+
+    function normUserName(val) {
+      return String(val || '').trim().replace(/\s+/g, ' ').toLowerCase();
+    }
+    function normUserPhone(val) {
+      return String(val || '').replace(/[\s.-]+/g, '').trim();
+    }
+    function enrichUserNormFields(u) {
+      if (!u || typeof u !== 'object') return u;
+      const rawName = (u.rawName != null ? String(u.rawName) : (u.name && u.name !== u.phone ? String(u.name) : '')).trim();
+      const rawPhone = String(u.phone || '').trim();
+      u.rawName = rawName;
+      u.normName = normUserName(rawName);
+      u.normPhone = normUserPhone(rawPhone);
+      if (!u.name) u.name = rawName || rawPhone || 'Thành viên LUMORA';
+      return u;
+    }
+    function syncUsersToAuthStorage() {
+      try {
+        const list = (state.users || []).map(enrichUserNormFields);
+        safeStorage.set(USERS_STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+    function saveCurrentUserSession(userObj) {
+      if (userObj && userObj.id) {
+        enrichUserNormFields(userObj);
+        state.currentUserId = userObj.id;
+        try {
+          safeStorage.set(CURRENT_USER_STORAGE_KEY, JSON.stringify({
+            id: userObj.id,
+            name: userObj.name,
+            rawName: userObj.rawName || '',
+            normName: userObj.normName || '',
+            phone: userObj.phone || '',
+            normPhone: userObj.normPhone || '',
+            email: userObj.email || ''
+          }));
+        } catch (e) {}
+      } else {
+        state.currentUserId = null;
+        try { delete ramStorage[CURRENT_USER_STORAGE_KEY]; } catch (e) {}
+        try { window.localStorage.removeItem(CURRENT_USER_STORAGE_KEY); } catch (e) {}
+      }
+    }
+    function hydrateAuthFromLocalStorage() {
+      const savedUsers = safeJsonParse(safeStorage.get(USERS_STORAGE_KEY), null);
+      if (Array.isArray(savedUsers)) {
+        savedUsers.forEach(su => {
+          if (!su || !su.id) return;
+          enrichUserNormFields(su);
+          const idx = state.users.findIndex(x => x.id === su.id);
+          if (idx === -1) state.users.push(su);
+          else {
+            state.users[idx] = Object.assign({}, su, state.users[idx]);
+            enrichUserNormFields(state.users[idx]);
+          }
+        });
+      }
+      state.users.forEach(enrichUserNormFields);
+      syncUsersToAuthStorage();
+
+      const savedCur = safeJsonParse(safeStorage.get(CURRENT_USER_STORAGE_KEY), null);
+      if (savedCur && savedCur.id) {
+        let matched = state.users.find(u => u.id === savedCur.id);
+        if (!matched && savedCur.normPhone) matched = state.users.find(u => u.normPhone && u.normPhone === savedCur.normPhone);
+        if (!matched && savedCur.normName) matched = state.users.find(u => u.normName && u.normName === savedCur.normName);
+        if (matched) state.currentUserId = matched.id;
+      } else if (state.currentUserId) {
+        const curObj = state.users.find(u => u.id === state.currentUserId);
+        if (curObj) saveCurrentUserSession(curObj);
+        else state.currentUserId = null;
+      }
+    }
+    hydrateAuthFromLocalStorage();
+
     if (state.currentUserId && !state.users.some(u => u.id === state.currentUserId)) {
-      state.currentUserId = null;
+      saveCurrentUserSession(null);
     }
 
-    function persist() { safeStorage.set(STORE_KEY, JSON.stringify(state)); }
+    function persist() {
+      state.users.forEach(enrichUserNormFields);
+      safeStorage.set(STORE_KEY, JSON.stringify(state));
+      syncUsersToAuthStorage();
+      const curU = state.currentUserId ? state.users.find(u => u.id === state.currentUserId) : null;
+      if (curU) saveCurrentUserSession(curU);
+    }
     function getCurrentUser() {
       if (!state.currentUserId) return null;
       return state.users.find(u => u.id === state.currentUserId) || null;
@@ -16058,10 +16337,37 @@
       if (layer) layer.textContent = '';
     }
 
+    const auraStageMetrics = { left: 0, width: 460, height: 390 };
+
+    function updateAuraGameStageMetrics() {
+      const stage = document.getElementById('auraGameStage');
+      if (!stage) return auraStageMetrics;
+      const r = stage.getBoundingClientRect();
+      auraStageMetrics.left = r.left;
+      auraStageMetrics.width = Math.max(280, r.width || 460);
+      auraStageMetrics.height = Math.max(300, r.height || 390);
+      if (auraGameState) {
+        auraGameState.W = auraStageMetrics.width;
+        auraGameState.H = auraStageMetrics.height;
+        auraGameState.playerX = Math.max(52, Math.min(auraGameState.W - 52, auraGameState.playerX));
+        if (auraGameState.targetX != null) {
+          auraGameState.targetX = Math.max(52, Math.min(auraGameState.W - 52, auraGameState.targetX));
+        }
+      }
+      return auraStageMetrics;
+    }
+    window.addEventListener('resize', updateAuraGameStageMetrics, { passive: true });
+    window.addEventListener('scroll', () => {
+      if (auraGameActive) {
+        const stage = document.getElementById('auraGameStage');
+        if (stage) auraStageMetrics.left = stage.getBoundingClientRect().left;
+      }
+    }, { passive: true });
+
     function stopAuraGame() {
       auraGameActive = false;
       document.body.classList.remove('aura-game-playing');
-      if (auraGameRaf) { cancelAnimationFrame(auraGameRaf); auraGameRaf = null; }
+      if (auraGameRaf !== null) { cancelAnimationFrame(auraGameRaf); auraGameRaf = null; }
       if (auraGameTimer) { clearInterval(auraGameTimer); auraGameTimer = null; }
       if (auraGameState && Array.isArray(auraGameState.items)) {
         for (let i = 0; i < auraGameState.items.length; i++) {
@@ -16073,11 +16379,10 @@
       clearAuraGameDomItems();
     }
 
-    function positionAuraSleigh(x, tiltDeg) {
-      const sleighEl = document.getElementById('auraGameSleigh');
+    function positionAuraSleigh(x, tiltDeg, cachedEl) {
+      const sleighEl = cachedEl || document.getElementById('auraGameSleigh');
       if (!sleighEl) return;
-      const halfW = 52;
-      const leftPx = x - halfW;
+      const leftPx = x - 52;
       const tilt = Math.max(-5, Math.min(5, Number(tiltDeg) || 0));
       sleighEl.style.transform = `translate3d(${leftPx.toFixed(1)}px, 0, 0) rotate(${tilt.toFixed(2)}deg)`;
     }
@@ -16085,52 +16390,55 @@
     function initAuraGameCanvas() {
       const stage = document.getElementById('auraGameStage');
       if (!stage) return;
-      const rect = stage.getBoundingClientRect();
-      const stageW = Math.max(280, rect.width || 460);
-      positionAuraSleigh(stageW / 2, 0);
+      const m = updateAuraGameStageMetrics();
+      positionAuraSleigh(m.width / 2, 0);
 
       if (stage.dataset.gameBound === '1') return;
       stage.dataset.gameBound = '1';
 
-      const moveToClientX = (clientX) => {
+      const setPointerTargetX = (clientX) => {
         if (!auraGameActive || !auraGameState) return;
-        const r = stage.getBoundingClientRect();
-        const w = Math.max(280, r.width);
-        auraGameState.W = w;
-        const rawX = clientX - r.left;
-        const clampedX = Math.max(52, Math.min(w - 52, rawX));
-        const dx = clampedX - auraGameState.playerX;
-        if (Math.abs(dx) > 0.6) {
-          auraGameState.targetTilt = Math.max(-5, Math.min(5, dx * 0.45));
-        }
-        auraGameState.playerX = clampedX;
+        const w = auraStageMetrics.width;
+        const rawX = clientX - auraStageMetrics.left;
+        auraGameState.targetX = Math.max(52, Math.min(w - 52, rawX));
       };
-
-      stage.addEventListener('pointermove', (e) => {
-        if (!auraGameActive) return;
-        moveToClientX(e.clientX);
-      }, { passive: true });
 
       stage.addEventListener('pointerdown', (e) => {
         if (!auraGameActive) return;
-        moveToClientX(e.clientX);
+        const r = stage.getBoundingClientRect();
+        auraStageMetrics.left = r.left;
+        setPointerTargetX(e.clientX);
+      }, { passive: true });
+
+      stage.addEventListener('pointermove', (e) => {
+        if (!auraGameActive) return;
+        setPointerTargetX(e.clientX);
+      }, { passive: true });
+
+      stage.addEventListener('touchstart', (e) => {
+        if (!auraGameActive || !e.touches[0]) return;
+        const r = stage.getBoundingClientRect();
+        auraStageMetrics.left = r.left;
+        setPointerTargetX(e.touches[0].clientX);
       }, { passive: true });
 
       stage.addEventListener('touchmove', (e) => {
         if (!auraGameActive || !e.touches[0]) return;
-        e.preventDefault();
-        moveToClientX(e.touches[0].clientX);
-      }, { passive: false });
+        setPointerTargetX(e.touches[0].clientX);
+      }, { passive: true });
     }
 
     function spawnGameFloatPop(layer, x, y, pts) {
       if (!layer) return;
       const pop = document.createElement('div');
       pop.className = 'aura-game-pop ' + (pts > 0 ? 'is-plus' : 'is-minus');
-      pop.textContent = pts > 0 ? `+${pts}` : `${pts}`;
       pop.style.transform = `translate3d(${(x - 16).toFixed(1)}px, ${(y - 12).toFixed(1)}px, 0)`;
+      const inner = document.createElement('span');
+      inner.className = 'aura-game-pop-inner';
+      inner.textContent = pts > 0 ? `+${pts}` : `${pts}`;
+      pop.appendChild(inner);
       layer.appendChild(pop);
-      setTimeout(() => { if (pop.parentNode) pop.parentNode.removeChild(pop); }, 480);
+      setTimeout(() => { if (pop.parentNode) pop.parentNode.removeChild(pop); }, 460);
     }
 
     function startAuraGame() {
@@ -16141,6 +16449,7 @@
         toast('Bạn đã hết lượt chơi! Hoàn thành nhiệm vụ bên cạnh để nhận thêm lượt.');
         return;
       }
+      // Hủy sạch vòng lặp rAF cũ & DOM trước khi bắt đầu ván mới
       stopAuraGame();
       aura.gamePlays = Math.max(0, aura.gamePlays - 1);
       persist();
@@ -16148,6 +16457,7 @@
       const stage = document.getElementById('auraGameStage');
       const itemsLayer = document.getElementById('auraGameItemsLayer');
       const overlay = document.getElementById('auraGameOverlay');
+      const sleighEl = document.getElementById('auraGameSleigh');
       if (!stage || !itemsLayer) return;
       initAuraGameCanvas();
       if (overlay) overlay.style.display = 'none';
@@ -16155,9 +16465,9 @@
       const topPlays = document.getElementById('auraTopPlays');
       if (topPlays) { topPlays.innerHTML = `${li('gamepad-2', 'lu-sm')} ${aura.gamePlays} lượt chơi`; refreshIcons(); }
 
-      const rect = stage.getBoundingClientRect();
-      const W = Math.max(280, rect.width || 460);
-      const H = Math.max(300, rect.height || 390);
+      const m = updateAuraGameStageMetrics();
+      const W = m.width;
+      const H = m.height;
 
       auraGameState = {
         score: 0,
@@ -16165,16 +16475,17 @@
         W,
         H,
         playerX: W / 2,
+        targetX: null,
         tilt: 0,
         targetTilt: 0,
         items: [],
         spawnAcc: 0,
-        lastTs: 0,
+        lastTime: 0,
         lastSecDisplay: 30
       };
       auraGameActive = true;
       document.body.classList.add('aura-game-playing');
-      positionAuraSleigh(auraGameState.playerX, 0);
+      positionAuraSleigh(auraGameState.playerX, 0, sleighEl);
 
       const hudScore = document.getElementById('auraGameScore');
       const hudTime = document.getElementById('auraGameTime');
@@ -16182,11 +16493,13 @@
       if (hudScore) hudScore.textContent = '0';
       if (hudTime) hudTime.textContent = '30s';
 
-      const loop = (ts) => {
+      const MAX_FALLING_ITEMS = 12;
+
+      const loop = (now) => {
         if (!auraGameActive || !auraGameState) return;
         const st = auraGameState;
-        const dt = st.lastTs ? Math.min(0.05, Math.max(0.001, (ts - st.lastTs) / 1000)) : 0.016;
-        st.lastTs = ts;
+        const dt = st.lastTime ? Math.min(Math.max(0.001, (now - st.lastTime) / 1000), 0.05) : 0.016;
+        st.lastTime = now;
 
         // Đếm ngược thời gian chính xác bằng deltaTime
         st.timeLeft = Math.max(0, st.timeLeft - dt);
@@ -16200,49 +16513,57 @@
           return;
         }
 
-        // Di chuyển bằng phím mũi tên / A-D theo deltaTime (mượt 60Hz/120Hz)
-        const keySpeed = 430;
-        let movingDir = 0;
-        if (auraGameKeys.left) { st.playerX = Math.max(52, st.playerX - keySpeed * dt); movingDir -= 1; }
-        if (auraGameKeys.right) { st.playerX = Math.min(st.W - 52, st.playerX + keySpeed * dt); movingDir += 1; }
-        if (movingDir !== 0) {
-          st.targetTilt = movingDir * 5;
-        } else {
-          st.targetTilt *= Math.max(0, 1 - dt * 10);
+        // Cập nhật vị trí xe trượt tuyết trong rAF (từ phím mũi tên hoặc pointer/touch targetX)
+        const prevX = st.playerX;
+        const keySpeed = 440;
+        if (auraGameKeys.left) {
+          st.targetX = null;
+          st.playerX = Math.max(52, st.playerX - keySpeed * dt);
+        } else if (auraGameKeys.right) {
+          st.targetX = null;
+          st.playerX = Math.min(st.W - 52, st.playerX + keySpeed * dt);
+        } else if (st.targetX !== null) {
+          const diff = st.targetX - st.playerX;
+          st.playerX += diff * Math.min(1, dt * 24);
+          if (Math.abs(diff) < 0.4) st.playerX = st.targetX;
         }
-        st.tilt += (st.targetTilt - st.tilt) * Math.min(1, dt * 14);
-        positionAuraSleigh(st.playerX, st.tilt);
 
-        // Sinh vật phẩm rơi đều theo deltaTime
+        const vx = (st.playerX - prevX) / dt;
+        const desiredTilt = Math.abs(vx) > 20 ? Math.max(-5, Math.min(5, vx / 95)) : 0;
+        st.tilt += (desiredTilt - st.tilt) * Math.min(1, dt * 14);
+        positionAuraSleigh(st.playerX, st.tilt, sleighEl);
+
+        // Sinh vật phẩm rơi đều & giới hạn tối đa <= 12 vật phẩm cùng lúc
         st.spawnAcc += dt;
         if (st.spawnAcc >= 0.46) {
           st.spawnAcc = 0;
-          const r = Math.random();
-          let type = { kind: 'star', pts: 10, vy: 155 + Math.random() * 85 };
-          if (r > 0.8) type = { kind: 'bomb', pts: -15, vy: 195 + Math.random() * 95 };
-          else if (r > 0.62) type = { kind: 'gift', pts: 25, vy: 178 + Math.random() * 90 };
-          else if (r > 0.5) type = { kind: 'spark', pts: 40, vy: 215 + Math.random() * 85 };
+          if (st.items.length < MAX_FALLING_ITEMS) {
+            const r = Math.random();
+            let type = { kind: 'star', pts: 10, vy: 155 + Math.random() * 85 };
+            if (r > 0.8) type = { kind: 'bomb', pts: -15, vy: 195 + Math.random() * 95 };
+            else if (r > 0.62) type = { kind: 'gift', pts: 25, vy: 178 + Math.random() * 90 };
+            else if (r > 0.5) type = { kind: 'spark', pts: 40, vy: 215 + Math.random() * 85 };
 
-          const ix = 22 + Math.random() * Math.max(40, st.W - 44);
-          const el = document.createElement('div');
-          el.className = 'aura-falling-item';
-          el.innerHTML = AURA_ITEM_SVGS[type.kind] || AURA_ITEM_SVGS.star;
-          el.style.transform = `translate3d(${(ix - 16).toFixed(1)}px, -32px, 0)`;
-          itemsLayer.appendChild(el);
-          st.items.push({ x: ix, y: -16, ...type, el });
+            const ix = 22 + Math.random() * Math.max(40, st.W - 44);
+            const el = document.createElement('div');
+            el.className = 'aura-falling-item';
+            el.innerHTML = AURA_ITEM_SVGS[type.kind] || AURA_ITEM_SVGS.star;
+            el.style.transform = `translate3d(${(ix - 16).toFixed(1)}px, -32px, 0)`;
+            itemsLayer.appendChild(el);
+            st.items.push({ x: ix, y: -16, ...type, el });
+          }
         }
 
-        // Hitbox khớp chuẩn thùng xe trượt tuyết (chiều rộng 104px, đáy sân chơi)
-        const catchTop = st.H - 74;
-        const catchBottom = st.H - 14;
-        const catchHalfW = 48;
+        // Hitbox chuẩn phần lòng phía trên thùng xe trượt tuyết (chiều rộng 104px, bottom 8px)
+        const catchTop = st.H - 70;
+        const catchBottom = st.H - 26;
+        const catchHalfW = 46;
         const kept = [];
 
         for (let i = 0; i < st.items.length; i++) {
           const it = st.items[i];
           it.y += it.vy * dt;
 
-          // Kiểm tra bắt va chạm chuẩn vùng thùng xe
           if (it.y >= catchTop && it.y <= catchBottom && Math.abs(it.x - st.playerX) <= catchHalfW) {
             st.score = Math.max(0, st.score + it.pts);
             if (hudScore) hudScore.textContent = String(st.score);
@@ -16366,16 +16687,18 @@
             <h3 style="margin:0;font-size:15.5px;display:inline-flex;align-items:center;gap:7px;">${li('history', 'lu-md')} Lịch sử Năng lượng Aura</h3>
             <button type="button" class="btn btn-outline btn-sm" data-nav="cart">${li('shopping-cart', 'lu-sm')} Dùng Aura tại Giỏ hàng →</button>
           </div>
-          ${(aura.history || []).length ? aura.history.slice(0, 12).map(h => `<div class="aura-history-item">
-            <div>
-              <div style="font-weight:700;color:var(--text-strong);">${esc(h.reason)}</div>
-              <div style="font-size:11.5px;color:var(--muted);">${esc(h.date)}</div>
-            </div>
-            <div style="text-align:right;white-space:nowrap;">
-              ${h.delta !== 0 ? `<strong style="color:${h.delta > 0 ? 'var(--pine)' : 'var(--fhs-red)'};">${h.delta > 0 ? '+' : ''}${Number(h.delta).toLocaleString('vi-VN')} Aura</strong>` : `<span class="tag tag-blue">Cập nhật lượt</span>`}
-              <div style="font-size:11px;color:var(--muted);">Số dư: ${Number(h.balanceAfter || 0).toLocaleString('vi-VN')}</div>
-            </div>
-          </div>`).join('') : '<div style="font-size:13px;color:var(--muted);padding:12px 0;">Chưa có giao dịch Năng lượng Aura nào.</div>'}
+          <div class="aura-history-scroll">
+            ${(aura.history || []).length ? (aura.history || []).map(h => `<div class="aura-history-item">
+              <div>
+                <div style="font-weight:700;color:var(--text-strong);">${esc(h.reason)}</div>
+                <div style="font-size:11.5px;color:var(--muted);">${esc(h.date)}</div>
+              </div>
+              <div style="text-align:right;white-space:nowrap;">
+                ${h.delta !== 0 ? `<strong style="color:${h.delta > 0 ? 'var(--pine)' : 'var(--fhs-red)'};">${h.delta > 0 ? '+' : ''}${Number(h.delta).toLocaleString('vi-VN')} Aura</strong>` : `<span class="tag tag-blue">Cập nhật lượt</span>`}
+                <div style="font-size:11px;color:var(--muted);">Số dư: ${Number(h.balanceAfter || 0).toLocaleString('vi-VN')}</div>
+              </div>
+            </div>`).join('') : '<div style="font-size:13px;color:var(--muted);padding:12px 0;">Chưa có giao dịch Năng lượng Aura nào.</div>'}
+          </div>
         </div>
       </section>`;
     }
@@ -17557,10 +17880,7 @@
                 <button type="button" class="btn btn-outline detail-act-fav ${isFav ? 'is-fav' : ''}" data-action="toggle-fav" data-id="${esc(p.id)}" aria-label="${isFav ? 'Đã thích' : 'Yêu thích'}" title="${isFav ? 'Đã thích' : 'Yêu thích'}"><span class="fav-ico">${svgIcon('heart', 16, isFav ? 'lu-fill' : '')}</span><span class="fav-txt"> ${isFav ? 'Đã thích' : 'Yêu thích'}</span></button>
               </div>
 
-              <div style="margin-top:14px;padding:12px;border-radius:10px;background:#F8FAFC;border:1px solid #E2E8F0;font-size:12.5px;color:#475569;line-height:1.6;">
-                <strong style="color:var(--text-strong);display:block;margin-bottom:4px;">Mô tả nổi bật:</strong>
-                ${esc(p.desc)}
-              </div>
+              <img src="images/product-banner.webp" alt="LUMORA Banner" class="detail-promo-banner" style="width:100%;height:auto;display:block;border-radius:12px;object-fit:cover;margin-top:16px;" />
             </div>
           </div>
         </div>
@@ -18121,17 +18441,21 @@
           ${accountAuthErr ? `<div class="form-err ico-inline">${svgIcon('alert-triangle', 16)}<span>${esc(accountAuthErr)}</span></div>` : ''}
 
           ${accountAuthMode === 'login' ? `<form id="accLoginForm" novalidate>
-            <div class="field"><label>Email hoặc Số điện thoại</label><input type="text" name="identity" value="${esc(forgotPwState.identity || '')}" placeholder="VD: lumer@lumora.vn" /></div>
-            <div class="field" style="margin-bottom:6px;"><label>Mật khẩu</label><input type="password" name="password" placeholder="Nhập mật khẩu..." /></div>
+            <div class="auth-flex-hint">${svgIcon('sparkles', 14, 'ico-pine')}<span>Chỉ cần nhập Họ tên hoặc SĐT</span></div>
+            <div class="field"><label>Họ và tên</label><input type="text" name="name" placeholder="VD: Nguyễn Minh Anh" autocomplete="name" /></div>
+            <div class="field"><label>Số điện thoại</label><input type="tel" name="phone" placeholder="VD: 0905123456" autocomplete="tel" /></div>
+            <div class="field"><label>Email (không bắt buộc)</label><input type="text" name="identity" value="${esc(forgotPwState.identity || '')}" placeholder="VD: lumer@lumora.vn" autocomplete="email" /></div>
+            <div class="field" style="margin-bottom:6px;"><label>Mật khẩu (nếu có)</label><input type="password" name="password" placeholder="Nhập mật khẩu..." autocomplete="current-password" /></div>
             <div style="text-align:right;margin:0 0 12px;">
               <button type="button" data-action="open-forgot-pw" style="border:0;background:transparent;padding:2px 0;font-size:12.5px;font-weight:700;color:var(--fhs-red);text-decoration:underline;cursor:pointer;">Quên mật khẩu?</button>
             </div>
             <button type="submit" class="btn btn-red" style="width:100%;">Đăng nhập</button>
           </form>` : `<form id="accRegisterForm" novalidate>
-            <div class="field"><label>Họ và tên *</label><input type="text" name="name" placeholder="VD: Nguyễn Minh Anh" /></div>
-            <div class="field"><label>Số điện thoại *</label><input type="tel" name="phone" placeholder="VD: 0905123456" /></div>
-            <div class="field"><label>Email *</label><input type="email" name="email" placeholder="VD: minhanh@gmail.com" /></div>
-            <div class="field"><label>Mật khẩu (tối thiểu 4 ký tự) *</label><input type="password" name="password" placeholder="Tạo mật khẩu..." /></div>
+            <div class="auth-flex-hint">${svgIcon('sparkles', 14, 'ico-pine')}<span>Chỉ cần nhập Họ tên hoặc SĐT</span></div>
+            <div class="field"><label>Họ và tên</label><input type="text" name="name" placeholder="VD: Nguyễn Minh Anh" autocomplete="name" /></div>
+            <div class="field"><label>Số điện thoại</label><input type="tel" name="phone" placeholder="VD: 0905123456" autocomplete="tel" /></div>
+            <div class="field"><label>Email (không bắt buộc)</label><input type="email" name="email" placeholder="VD: minhanh@gmail.com" autocomplete="email" /></div>
+            <div class="field"><label>Mật khẩu (không bắt buộc)</label><input type="password" name="password" placeholder="Tạo mật khẩu..." autocomplete="new-password" /></div>
             <button type="submit" class="btn btn-red" style="width:100%;">Đăng ký tài khoản</button>
           </form>`}
 
@@ -18315,10 +18639,12 @@
           </div>
 
           <h4 style="margin:4px 0 8px;font-size:14px;display:inline-flex;align-items:center;gap:6px;">${li('history', 'lu-sm')} Lịch sử gần đây</h4>
-          ${(aura.history || []).slice(0, 6).map(h => `<div class="aura-history-item">
-            <div><div style="font-weight:700;">${esc(h.reason)}</div><div style="font-size:11.5px;color:var(--muted);">${esc(h.date)}</div></div>
-            <strong style="color:${h.delta >= 0 ? 'var(--pine)' : 'var(--fhs-red)'};">${h.delta !== 0 ? `${h.delta > 0 ? '+' : ''}${Number(h.delta).toLocaleString('vi-VN')} Aura` : 'Cập nhật lượt'}</strong>
-          </div>`).join('')}
+          <div class="aura-history-scroll">
+            ${(aura.history || []).length ? (aura.history || []).map(h => `<div class="aura-history-item">
+              <div><div style="font-weight:700;">${esc(h.reason)}</div><div style="font-size:11.5px;color:var(--muted);">${esc(h.date)}</div></div>
+              <strong style="color:${h.delta >= 0 ? 'var(--pine)' : 'var(--fhs-red)'};white-space:nowrap;">${h.delta !== 0 ? `${h.delta > 0 ? '+' : ''}${Number(h.delta).toLocaleString('vi-VN')} Aura` : 'Cập nhật lượt'}</strong>
+            </div>`).join('') : '<div style="font-size:13px;color:var(--muted);padding:12px 0;">Chưa có giao dịch Năng lượng Aura nào.</div>'}
+          </div>
         </div>`;
       } else if (activeTab === 'favorites') {
         panelHtml = `<div class="acc-panel">
@@ -19008,63 +19334,43 @@
     }
 
     function renderContact() {
-      const noelBgSrc = (HERO_BANNERS[0] && HERO_BANNERS[0].src) || 'images/banner1.jpg';
       return `<section class="section">
         <div class="about-breadcrumb">
           <button type="button" data-nav="home">Trang chủ</button><span>›</span><strong>Liên hệ &amp; Hỗ trợ</strong>
         </div>
         <div class="about-grid-2 contact-grid-2">
-          <div class="contact-lux-card">
-            <!-- Lớp 1: Ảnh nền Giáng sinh thực tế từ bộ banner LUMORA -->
-            <img src="${noelBgSrc}" alt="" aria-hidden="true" class="contact-lux-bg-img" />
-            <!-- Lớp 2: Overlay xanh thông đậm bán trong suốt giữ chữ sắc nét -->
-            <div class="contact-lux-overlay" aria-hidden="true"></div>
-            <!-- Lớp 3: Dây đèn LED bokeh vàng ấm + cành thông phủ tuyết & quả châu treo rủ -->
-            <div class="noel-banner-lights contact-lux-lights" aria-hidden="true">
-              <span class="nb-bulb"></span><span class="nb-bulb warm"></span><span class="nb-bulb red"></span>
-              <span class="nb-bulb"></span><span class="nb-bulb warm"></span><span class="nb-bulb"></span>
-              <span class="nb-bulb warm"></span><span class="nb-bulb red"></span><span class="nb-bulb"></span>
-            </div>
-            <svg class="contact-lux-decor" viewBox="0 0 600 480" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
-              <defs>
-                <radialGradient id="cGoldBulb" cx="35%" cy="30%" r="65%">
-                  <stop offset="0%" stop-color="#FFFBEB"/>
-                  <stop offset="45%" stop-color="#F5D77A"/>
-                  <stop offset="100%" stop-color="#B45309"/>
-                </radialGradient>
-                <radialGradient id="cRedBulb" cx="35%" cy="30%" r="65%">
-                  <stop offset="0%" stop-color="#FCA5A5"/>
-                  <stop offset="45%" stop-color="#DC2626"/>
-                  <stop offset="100%" stop-color="#7F1D1D"/>
-                </radialGradient>
-              </defs>
-              <!-- Bokeh ánh đèn vàng ấm mờ có chiều sâu -->
-              <circle cx="510" cy="78" r="78" fill="#FDE68A" opacity="0.11"/>
-              <circle cx="465" cy="128" r="24" fill="#FEF08A" opacity="0.14"/>
-              <circle cx="545" cy="165" r="14" fill="#FFFFFF" opacity="0.12"/>
-              <circle cx="95" cy="410" r="64" fill="#D4AF37" opacity="0.08"/>
-              <!-- Cành thông xanh phủ tuyết nhẹ góc trên phải -->
-              <g opacity="0.88">
-                <path d="M430 -8 Q490 22 608 18 L608 -8 Z" fill="#14532D"/>
-                <path d="M460 -4 Q515 36 608 44 L608 6 Z" fill="#1B4D3E"/>
-                <path d="M480 4 Q532 24 598 20" stroke="rgba(255,255,255,0.45)" stroke-width="3" fill="none" stroke-linecap="round"/>
-                <path d="M512 20 Q554 34 602 36" stroke="rgba(255,255,255,0.35)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-                <!-- Quả châu vàng & đỏ treo rủ -->
-                <line x1="518" y1="22" x2="518" y2="74" stroke="#F3D37A" stroke-width="1.4"/>
-                <rect x="513" y="72" width="10" height="5" rx="1.5" fill="#F3D37A"/>
-                <circle cx="518" cy="91" r="15" fill="url(#cRedBulb)" stroke="#F7E1AC" stroke-width="1"/>
-                <ellipse cx="513" cy="85" rx="4" ry="2.5" fill="#FFFFFF" opacity="0.45" transform="rotate(-25 513 85)"/>
-                <line x1="564" y1="26" x2="564" y2="104" stroke="#F3D37A" stroke-width="1.4"/>
-                <rect x="560" y="102" width="8" height="4.5" rx="1.2" fill="#F3D37A"/>
-                <circle cx="564" cy="118" r="12" fill="url(#cGoldBulb)" stroke="#FFFBEB" stroke-width="0.9"/>
-                <ellipse cx="560" cy="113" rx="3.2" ry="2" fill="#FFFFFF" opacity="0.55" transform="rotate(-25 560 113)"/>
+          <div class="contact-lux-card contact-light-card">
+            <!-- Họa tiết Giáng sinh tối giản, nhẹ nhàng ở góc trên phải & góc dưới trái -->
+            <svg class="contact-light-decor" viewBox="0 0 600 520" preserveAspectRatio="none" aria-hidden="true">
+              <!-- Góc trên phải: cành thông phủ tuyết mờ + hoa tuyết mảnh -->
+              <g opacity="0.22">
+                <path d="M440 -6 Q505 26 608 20 L608 -6 Z" fill="#12372a"/>
+                <path d="M476 0 Q536 42 608 52 L608 14 Z" fill="#275B43"/>
+                <path d="M492 10 Q546 28 600 24" stroke="#ffffff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                <circle cx="534" cy="40" r="3.5" fill="#b8860b"/>
+                <circle cx="548" cy="46" r="2.8" fill="#c0262d"/>
+                <circle cx="524" cy="48" r="2.5" fill="#b8860b"/>
               </g>
-              <!-- Cành thông phủ tuyết nhẹ góc trên trái -->
-              <g opacity="0.72">
-                <path d="M-8 -8 L138 -8 Q82 20 -8 34 Z" fill="#14532D"/>
-                <path d="M6 12 Q58 14 106 2" stroke="rgba(255,255,255,0.38)" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+              <g stroke="#b8860b" stroke-width="1.2" stroke-linecap="round" opacity="0.26">
+                <line x1="552" y1="88" x2="552" y2="112"/>
+                <line x1="540" y1="100" x2="564" y2="100"/>
+                <line x1="543.5" y1="91.5" x2="560.5" y2="108.5"/>
+                <line x1="560.5" y1="91.5" x2="543.5" y2="108.5"/>
+              </g>
+              <!-- Góc dưới trái: cành thông mảnh + hoa tuyết tinh tế -->
+              <g opacity="0.16">
+                <path d="M-8 526 L-8 452 Q52 478 134 526 Z" fill="#12372a"/>
+                <path d="M-8 526 L-8 478 Q44 494 94 526 Z" fill="#275B43"/>
+                <path d="M6 488 Q48 500 84 520" stroke="#ffffff" stroke-width="2" fill="none" stroke-linecap="round"/>
+              </g>
+              <g stroke="#12372a" stroke-width="1.1" stroke-linecap="round" opacity="0.18">
+                <line x1="54" y1="432" x2="54" y2="452"/>
+                <line x1="44" y1="442" x2="64" y2="442"/>
+                <line x1="47" y1="435" x2="61" y2="449"/>
+                <line x1="61" y1="435" x2="47" y2="449"/>
               </g>
             </svg>
+
             <div class="contact-lux-inner">
               <div class="contact-lux-head">
                 <div class="contact-lux-logo">${renderLumoraEmblem(46)}</div>
@@ -20325,7 +20631,7 @@
         closeOverlays();
         if (getCurrentUser()) {
           stopAuraGame();
-          state.currentUserId = null;
+          saveCurrentUserSession(null);
           state.useAura = false;
           checkoutDraft.loadedForUserId = '';
           checkoutDraft.selectedAddrId = '';
@@ -20735,7 +21041,7 @@
         }
         const demo = state.users.find(u => u.id === 'u_demo_lumora') || state.users[0];
         if (demo) {
-          state.currentUserId = demo.id;
+          saveCurrentUserSession(demo);
           accountAuthErr = '';
           const gotSpin = grantDailyLoginSpin(demo);
           persist();
@@ -20756,7 +21062,7 @@
         }
       } else if (act === 'acc-logout') {
         stopAuraGame();
-        state.currentUserId = null;
+        saveCurrentUserSession(null);
         state.useAura = false;
         checkoutDraft.loadedForUserId = '';
         checkoutDraft.selectedAddrId = '';
@@ -21274,18 +21580,54 @@
         renderForgotPwModal();
       } else if (e.target.id === 'accLoginForm') {
         e.preventDefault();
-        const idf = (e.target.identity.value || '').trim().toLowerCase();
-        const pw = (e.target.password.value || '').trim();
-        const found = state.users.find(u =>
-          (String(u.email || '').trim().toLowerCase() === idf || (u.phone && String(u.phone).replace(/[\s.-]/g, '') === idf.replace(/[\s.-]/g, '')))
-          && u.password === pw
-        );
-        if (!found) {
-          accountAuthErr = 'Sai thông tin đăng nhập hoặc mật khẩu. Bạn có thể bấm "Trải nghiệm ngay" để dùng thử.';
+        const rawName = (e.target.name ? e.target.name.value : '').trim();
+        const rawPhone = (e.target.phone ? e.target.phone.value : '').trim();
+        const rawIdentity = (e.target.identity ? e.target.identity.value : '').trim();
+        const pw = (e.target.password ? e.target.password.value : '').trim();
+
+        const nName = normUserName(rawName);
+        const nPhone = normUserPhone(rawPhone);
+        const idfLower = rawIdentity.toLowerCase();
+        const idfPhone = normUserPhone(rawIdentity);
+
+        if (!nName && !nPhone && !idfLower) {
+          accountAuthErr = 'Vui lòng nhập ít nhất Họ và tên hoặc Số điện thoại!';
           renderWithScroll(() => { document.getElementById('app').innerHTML = renderAccountAuth('overview'); }, 'preserve');
           return;
         }
-        state.currentUserId = found.id;
+
+        state.users.forEach(enrichUserNormFields);
+        const matchUser = (u) => {
+          const uName = u.normName || normUserName(u.name);
+          const uPhone = u.normPhone || normUserPhone(u.phone);
+          const uEmail = String(u.email || '').trim().toLowerCase();
+          if (nPhone && uPhone && uPhone === nPhone) return true;
+          if (nName && uName && uName === nName) return true;
+          if (idfLower && ((uEmail && uEmail === idfLower) || (idfPhone && uPhone && uPhone === idfPhone) || (uName && uName === normUserName(rawIdentity)))) return true;
+          return false;
+        };
+
+        // Ưu tiên khớp đồng thời cả 2 trường nếu người dùng nhập cả Họ tên và SĐT
+        let found = null;
+        if (nName && nPhone) {
+          found = state.users.find(u => (u.normName === nName) && (u.normPhone === nPhone));
+        }
+        if (!found) {
+          found = state.users.find(matchUser);
+        }
+
+        if (!found) {
+          accountAuthErr = 'Không tìm thấy tài khoản khớp với Họ tên hoặc Số điện thoại đã nhập.';
+          renderWithScroll(() => { document.getElementById('app').innerHTML = renderAccountAuth('overview'); }, 'preserve');
+          return;
+        }
+        if (pw && found.password && found.password !== pw) {
+          accountAuthErr = 'Sai mật khẩu. Vui lòng kiểm tra lại.';
+          renderWithScroll(() => { document.getElementById('app').innerHTML = renderAccountAuth('overview'); }, 'preserve');
+          return;
+        }
+
+        saveCurrentUserSession(found);
         accountAuthErr = '';
         const gotSpin = grantDailyLoginSpin(found);
         persist();
@@ -21293,37 +21635,67 @@
         navigateAfterLogin();
       } else if (e.target.id === 'accRegisterForm') {
         e.preventDefault();
-        const name = (e.target.name.value || '').trim();
-        const phone = (e.target.phone.value || '').trim();
-        const email = (e.target.email.value || '').trim().toLowerCase();
-        const password = (e.target.password.value || '').trim();
-        if (!name || !email || password.length < 4) {
-          accountAuthErr = 'Vui lòng nhập đầy đủ họ tên, email và mật khẩu từ 4 ký tự.';
+        const rawName = (e.target.name ? e.target.name.value : '').trim();
+        const rawPhone = (e.target.phone ? e.target.phone.value : '').trim();
+        const email = (e.target.email ? e.target.email.value : '').trim().toLowerCase();
+        const password = (e.target.password ? e.target.password.value : '').trim();
+
+        const nName = normUserName(rawName);
+        const nPhone = normUserPhone(rawPhone);
+
+        if (!nName && !nPhone) {
+          accountAuthErr = 'Vui lòng nhập ít nhất Họ và tên hoặc Số điện thoại!';
           renderWithScroll(() => { document.getElementById('app').innerHTML = renderAccountAuth('overview'); }, 'preserve');
           return;
         }
-        if (!isValidVnPhone(phone)) {
+        if (rawPhone && !isValidVnPhone(rawPhone)) {
           accountAuthErr = 'Số điện thoại không hợp lệ (nhập 9–11 chữ số, bắt đầu bằng 0 hoặc +84).';
           renderWithScroll(() => { document.getElementById('app').innerHTML = renderAccountAuth('overview'); }, 'preserve');
           return;
         }
-        if (state.users.some(u => String(u.email || '').toLowerCase() === email || String(u.phone || '') === phone)) {
-          accountAuthErr = 'Email hoặc số điện thoại này đã được đăng ký.';
+        if (password && password.length < 4) {
+          accountAuthErr = 'Mật khẩu phải có ít nhất 4 ký tự.';
           renderWithScroll(() => { document.getElementById('app').innerHTML = renderAccountAuth('overview'); }, 'preserve');
           return;
         }
-        const newUser = {
+
+        state.users.forEach(enrichUserNormFields);
+        if (nPhone && state.users.some(u => u.normPhone && u.normPhone === nPhone)) {
+          accountAuthErr = 'Số điện thoại này đã được đăng ký!';
+          renderWithScroll(() => { document.getElementById('app').innerHTML = renderAccountAuth('overview'); }, 'preserve');
+          return;
+        }
+        if (nName && state.users.some(u => u.normName && u.normName === nName)) {
+          accountAuthErr = 'Họ tên này đã được đăng ký!';
+          renderWithScroll(() => { document.getElementById('app').innerHTML = renderAccountAuth('overview'); }, 'preserve');
+          return;
+        }
+        if (email && state.users.some(u => String(u.email || '').trim().toLowerCase() === email)) {
+          accountAuthErr = 'Email này đã được đăng ký!';
+          renderWithScroll(() => { document.getElementById('app').innerHTML = renderAccountAuth('overview'); }, 'preserve');
+          return;
+        }
+
+        const displayName = rawName || rawPhone;
+        const newUser = enrichUserNormFields({
           id: 'u_' + Date.now(),
-          name, phone, email, password,
-          gender: 'Khác', birthday: '',
+          name: displayName,
+          rawName: rawName,
+          normName: nName,
+          phone: rawPhone,
+          normPhone: nPhone,
+          email,
+          password,
+          gender: 'Khác',
+          birthday: '',
           addresses: []
-        };
+        });
         state.users.push(newUser);
-        state.currentUserId = newUser.id;
+        saveCurrentUserSession(newUser);
         accountAuthErr = '';
         grantDailyLoginSpin(newUser);
         persist();
-        toast(`Đăng ký thành công! Tặng +1 lượt quay Vòng quay may mắn hôm nay`);
+        toast('Đăng ký thành công!');
         navigateAfterLogin();
       } else if (e.target.id === 'accProfileForm') {
         e.preventDefault();
@@ -21332,15 +21704,21 @@
         const reg = isRegisteredUser(u);
         const name = (e.target.name.value || '').trim();
         const phone = e.target.phone ? (e.target.phone.value || '').trim() : '';
-        if (!name || (reg && !isValidVnPhone(phone))) {
-          toast(reg ? 'Vui lòng nhập họ tên và số điện thoại hợp lệ.' : 'Vui lòng nhập họ tên hợp lệ.');
+        if (!name && !phone) {
+          toast('Vui lòng nhập ít nhất Họ và tên hoặc Số điện thoại!');
           return;
         }
-        u.name = name;
+        if (phone && !isValidVnPhone(phone)) {
+          toast('Số điện thoại không hợp lệ (nhập 9–11 chữ số, bắt đầu bằng 0 hoặc +84).');
+          return;
+        }
+        u.rawName = name;
+        u.name = name || phone || u.name;
         if (reg) u.phone = phone;
         u.email = (e.target.email.value || '').trim();
         u.gender = e.target.gender.value;
         u.birthday = e.target.birthday.value;
+        enrichUserNormFields(u);
         persist();
         updateBadges();
         toast('Đã cập nhật thông tin tài khoản thành công!');
@@ -21503,6 +21881,7 @@
     /* ============================================================
        15. BOOT
        ============================================================ */
+    document.addEventListener('DOMContentLoaded', () => { hydrateAuthFromLocalStorage(); updateBadges(); });
     applyBrandLogos();
     applyNoelState();
     setLanguage(currentLang, { skipRerender: true });
@@ -21862,4 +22241,4 @@
   </script>
 
 </body></html>
-Đang hiển thị index-v37.html.
+Đang hiển thị index.html.
