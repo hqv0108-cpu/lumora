@@ -10719,6 +10719,47 @@
         height: 61px;
       }
     }
+
+    /* ============================================================
+       V37 UPGRADE: ĐA NGÔN NGỮ VI / EN / CN — CĂN CHỈNH GỌN ĐẸP PC & MOBILE
+       ============================================================ */
+    .lang-option-code {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 26px;
+      padding: 2px 5px;
+      border-radius: 5px;
+      background: #F1F5F9;
+      color: #1b4d3e;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      flex-shrink: 0;
+    }
+    .lang-option-btn.active .lang-option-code {
+      background: #1b4d3e;
+      color: #FEF08A;
+    }
+    .navbar-inner {
+      gap: 2px;
+    }
+    .navbar .nav-link {
+      padding: 8px 11px;
+      font-size: 13.8px;
+      white-space: nowrap;
+    }
+    @media (max-width: 1180px) and (min-width: 961px) {
+      .navbar .nav-link {
+        padding: 7px 8px;
+        font-size: 13px;
+      }
+    }
+    @media (max-width: 768px) {
+      .lang-dropdown-menu {
+        min-width: 190px;
+      }
+    }
 </style>
 </head>
 <body>
@@ -10781,7 +10822,7 @@
         <div class="header-candy-line"></div>
       </div>
       <div class="container header-main-inner">
-        <a href="#trang-chu" class="brand brand-full-logo" data-nav="home" aria-label="LUMORA Trang chủ" title="Về Trang chủ LUMORA">
+        <a href="#trang-chu" class="brand brand-full-logo" data-nav="home" data-i18n-aria="aria_home" data-i18n-title="aria_home" aria-label="LUMORA Trang chủ" title="Về Trang chủ LUMORA">
           <span id="headerLogoSlot" class="brand-logo-wrap">
             <img src="images/logonew.webp" data-logo-fallback="https://raw.githubusercontent.com/hqv0108-cpu/lumora/main/images/logonew.webp" alt="LUMORA - Thắp sáng tri thức • Sáng tạo" class="brand-logo-img">
           </span>
@@ -10818,7 +10859,7 @@
         <div class="search-wrap">
           <form class="search-box" id="searchForm">
             <input type="text" id="searchInput" data-i18n-placeholder="search_placeholder" placeholder="Tìm bút bi đỏ BB-DO-01, giấy A4, sổ tay, combo Noel..." autocomplete="off" class="">
-            <button type="submit" aria-label="Tìm kiếm" class=""><i data-lucide="search" class="lu-ico" aria-hidden="true"></i> <span data-i18n="btn_search">Tìm</span></button>
+            <button type="submit" data-i18n-aria="aria_search" aria-label="Tìm kiếm" class=""><i data-lucide="search" class="lu-ico" aria-hidden="true"></i> <span data-i18n="btn_search">Tìm</span></button>
           </form>
           <div class="search-suggest" id="searchSuggest"></div>
         </div>
@@ -10830,25 +10871,25 @@
           </a>
 
           <div class="dropdown-wrap" id="notifDropdown">
-            <button type="button" class="fhs-icon-btn" data-action="toggle-dd" data-target="notifDropdown" aria-label="Thông báo">
+            <button type="button" class="fhs-icon-btn" data-action="toggle-dd" data-target="notifDropdown" data-i18n-aria="hdr_notif" aria-label="Thông báo">
               <span class="ico-wrap"><i data-lucide="bell" class="lu-ico" aria-hidden="true"></i><span class="badge notif-badge" id="notifBadge">3</span></span>
               <span class="ico-lbl" data-i18n="hdr_notif">Thông báo</span>
             </button>
             <div class="dropdown-menu notif-dropdown-menu" id="notifDropdownMenu"></div>
           </div>
 
-          <button type="button" class="fhs-icon-btn" data-nav="account" data-tab="favorites" aria-label="Yêu thích">
+          <button type="button" class="fhs-icon-btn" data-nav="account" data-tab="favorites" data-i18n-aria="hdr_fav" aria-label="Yêu thích">
             <span class="ico-wrap"><i data-lucide="heart" class="lu-ico" aria-hidden="true"></i><span class="badge" id="favBadge">0</span></span>
             <span class="ico-lbl" data-i18n="hdr_fav">Yêu thích</span>
           </button>
 
-          <button type="button" class="fhs-icon-btn" data-nav="cart" aria-label="Giỏ hàng">
+          <button type="button" class="fhs-icon-btn" data-nav="cart" data-i18n-aria="hdr_cart" aria-label="Giỏ hàng">
             <span class="ico-wrap"><i data-lucide="shopping-cart" class="lu-ico" aria-hidden="true"></i><span class="badge" id="cartBadge">0</span></span>
             <span class="ico-lbl" data-i18n="hdr_cart">Giỏ hàng</span>
           </button>
 
           <div class="dropdown-wrap" id="accDropdown">
-            <button type="button" class="fhs-icon-btn" data-action="toggle-dd" data-target="accDropdown" aria-label="Tài khoản">
+            <button type="button" class="fhs-icon-btn" data-action="toggle-dd" data-target="accDropdown" data-i18n-aria="hdr_account" aria-label="Tài khoản">
               <span class="ico-wrap" id="accHeaderAvatar"><i data-lucide="user" class="lu-ico" aria-hidden="true"></i></span>
               <span class="ico-lbl" id="accHeaderLbl" data-i18n="hdr_account">Tài khoản</span>
             </button>
@@ -10861,9 +10902,9 @@
     </div>
 
     <!-- Core Horizontal Menu Bar (Exact Order: Trang chủ | Giới thiệu | Sản phẩm...) -->
-    <nav class="navbar" aria-label="Menu chính">
+    <nav class="navbar" data-i18n-aria="aria_main_nav" aria-label="Menu chính">
       <div class="container navbar-inner">
-        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Mở menu">
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" data-i18n-aria="aria_open_menu" aria-label="Mở menu">
           <span class="mob-bars" aria-hidden="true"><span></span><span></span><span></span></span>
           <span class="mob-btn-lbl" data-i18n="nav_menu">Menu</span>
         </button>
@@ -10896,29 +10937,32 @@
         <button type="button" class="nav-link" data-nav="products" data-cat="Combo tiết kiệm" data-nav-key="combo"><i data-lucide="gift" class="lu-ico" aria-hidden="true"></i> <span data-i18n="nav_combo">Combo</span></button>
         <button type="button" class="nav-link" data-nav="products" data-tag="promo" data-nav-key="promo"><span data-i18n="nav_promo">Khuyến mãi</span> <span class="hot-tag">HOT</span></button>
         <button type="button" class="nav-link" data-action="open-track-modal"><i data-lucide="package-search" class="lu-ico" aria-hidden="true"></i> <span data-i18n="nav_track">Tra cứu đơn</span></button>
-        <button type="button" class="nav-link" data-nav="blog" data-nav-key="blog"><i data-lucide="book-open" class="lu-ico" aria-hidden="true"></i> <span>Góc học tập</span></button>
+        <button type="button" class="nav-link" data-nav="blog" data-nav-key="blog"><i data-lucide="book-open" class="lu-ico" aria-hidden="true"></i> <span data-i18n="nav_blog">Góc học tập</span></button>
         <button type="button" class="nav-link" data-nav="contact" data-nav-key="contact"><span data-i18n="nav_contact">Liên hệ</span></button>
 
-        <!-- Bộ chọn 3 ngôn ngữ dạng Dropdown có lá cờ SVG -->
+        <!-- Bộ chọn 3 ngôn ngữ dạng Dropdown có lá cờ SVG (VI / EN / CN) -->
         <div class="dropdown-wrap lang-dropdown-wrap" id="langDropdown">
-          <button type="button" class="lang-trigger-btn" id="langTriggerBtn" data-action="toggle-dd" data-target="langDropdown" aria-haspopup="listbox" aria-expanded="false" aria-label="Chọn ngôn ngữ" title="Chọn ngôn ngữ / Language / 语言">
+          <button type="button" class="lang-trigger-btn" id="langTriggerBtn" data-action="toggle-dd" data-target="langDropdown" aria-haspopup="listbox" aria-expanded="false" data-i18n-aria="aria_choose_lang" aria-label="Chọn ngôn ngữ" title="Chọn ngôn ngữ / Language / 语言">
             <span class="lang-flag-slot" id="langCurrentFlag"><svg class="lang-flag-svg" viewBox="0 0 30 20" width="20" height="14" aria-hidden="true"><rect width="30" height="20" fill="#DA251D"/><polygon points="15,4 16.47,8.53 21.24,8.53 17.38,11.33 18.85,15.86 15,13.06 11.15,15.86 12.62,11.33 8.76,8.53 13.53,8.53" fill="#FFCD00"/></svg></span>
             <span class="lang-code-text" id="langCurrentCode">VI</span>
             <span class="lang-chevron" aria-hidden="true"><i data-lucide="chevron-down" class="lu-ico" aria-hidden="true"></i></span>
           </button>
-          <div class="lang-dropdown-menu" id="langDropdownMenu" role="listbox" aria-label="Danh sách ngôn ngữ">
+          <div class="lang-dropdown-menu" id="langDropdownMenu" role="listbox" data-i18n-aria="aria_lang_list" aria-label="Danh sách ngôn ngữ">
             <button type="button" class="lang-option-btn active" role="option" aria-selected="true" data-action="set-lang" data-lang="vi">
               <svg class="lang-flag-svg" viewBox="0 0 30 20" width="20" height="14" aria-hidden="true"><rect width="30" height="20" fill="#DA251D"/><polygon points="15,4 16.47,8.53 21.24,8.53 17.38,11.33 18.85,15.86 15,13.06 11.15,15.86 12.62,11.33 8.76,8.53 13.53,8.53" fill="#FFCD00"/></svg>
+              <span class="lang-option-code">VI</span>
               <span class="lang-option-label">Tiếng Việt</span>
               <span class="lang-option-check" aria-hidden="true"><i data-lucide="check" class="lu-ico" aria-hidden="true"></i></span>
             </button>
             <button type="button" class="lang-option-btn" role="option" aria-selected="false" data-action="set-lang" data-lang="en">
               <svg class="lang-flag-svg" viewBox="0 0 30 20" width="20" height="14" aria-hidden="true"><rect width="30" height="20" fill="#012169"/><path d="M0,0 L30,20 M30,0 L0,20" stroke="#FFFFFF" stroke-width="4"/><path d="M0,0 L30,20 M30,0 L0,20" stroke="#C8102E" stroke-width="2"/><path d="M15,0 V20 M0,10 H30" stroke="#FFFFFF" stroke-width="6.5"/><path d="M15,0 V20 M0,10 H30" stroke="#C8102E" stroke-width="3.8"/></svg>
+              <span class="lang-option-code">EN</span>
               <span class="lang-option-label">English</span>
               <span class="lang-option-check" aria-hidden="true"><i data-lucide="check" class="lu-ico" aria-hidden="true"></i></span>
             </button>
-            <button type="button" class="lang-option-btn" role="option" aria-selected="false" data-action="set-lang" data-lang="zh">
+            <button type="button" class="lang-option-btn" role="option" aria-selected="false" data-action="set-lang" data-lang="cn">
               <svg class="lang-flag-svg" viewBox="0 0 30 20" width="20" height="14" aria-hidden="true"><rect width="30" height="20" fill="#DE2910"/><polygon points="6,3.2 6.88,5.9 9.72,5.9 7.42,7.58 8.3,10.28 6,8.6 3.7,10.28 4.58,7.58 2.28,5.9 5.12,5.9" fill="#FFDE00"/><polygon points="12,2.2 12.35,3.25 13.45,3.25 12.55,3.9 12.9,4.95 12,4.3 11.1,4.95 11.45,3.9 10.55,3.25 11.65,3.25" fill="#FFDE00"/><polygon points="14.2,4.8 14.55,5.85 15.65,5.85 14.75,6.5 15.1,7.55 14.2,6.9 13.3,7.55 13.65,6.5 12.75,5.85 13.85,5.85" fill="#FFDE00"/><polygon points="14.2,8.4 14.55,9.45 15.65,9.45 14.75,10.1 15.1,11.15 14.2,10.5 13.3,11.15 13.65,10.1 12.75,9.45 13.85,9.45" fill="#FFDE00"/><polygon points="12,11.1 12.35,12.15 13.45,12.15 12.55,12.8 12.9,13.85 12,13.2 11.1,13.85 11.45,12.8 10.55,12.15 11.65,12.15" fill="#FFDE00"/></svg>
+              <span class="lang-option-code">CN</span>
               <span class="lang-option-label">中文 (简体)</span>
               <span class="lang-option-check" aria-hidden="true"><i data-lucide="check" class="lu-ico" aria-hidden="true"></i></span>
             </button>
@@ -10931,10 +10975,10 @@
 
   <!-- Modern Slide-out Mobile Drawer -->
   <div class="mob-drawer-backdrop" id="mobDrawerBackdrop"></div>
-  <aside class="mob-drawer" id="mobDrawer" aria-label="Menu di động">
+  <aside class="mob-drawer" id="mobDrawer" data-i18n-aria="aria_mob_nav" aria-label="Menu di động">
     <div class="mob-drawer-head">
       <a href="#trang-chu" data-nav="home" style="color:inherit;text-decoration:none;cursor:pointer;" title="Về Trang chủ LUMORA"><i data-lucide="sparkles" class="lu-ico" aria-hidden="true"></i> Menu LUMORA</a>
-      <button type="button" class="mob-drawer-close" id="mobDrawerClose" aria-label="Đóng menu"><i data-lucide="x" class="lu-ico" aria-hidden="true"></i></button>
+      <button type="button" class="mob-drawer-close" id="mobDrawerClose" data-i18n-aria="aria_close_menu" aria-label="Đóng menu"><i data-lucide="x" class="lu-ico" aria-hidden="true"></i></button>
     </div>
     <div class="mob-drawer-body">
       <button type="button" class="mob-link" data-nav="home"><i data-lucide="home" class="lu-ico" aria-hidden="true"></i> <span data-i18n="nav_home">Trang chủ</span></button>
@@ -10950,7 +10994,7 @@
       </div>
       <button type="button" class="mob-link" data-nav="products" data-tag="promo"><i data-lucide="flame" class="lu-ico" aria-hidden="true"></i> <span data-i18n="nav_promo">Khuyến mãi</span> <span class="hot-tag">HOT</span></button>
       <button type="button" class="mob-link" data-action="open-track-modal"><i data-lucide="package-search" class="lu-ico" aria-hidden="true"></i> <span data-i18n="nav_track_full">Tra cứu đơn hàng</span></button>
-      <button type="button" class="mob-link" data-nav="blog"><i data-lucide="book-open" class="lu-ico" aria-hidden="true"></i> <span>Góc học tập</span></button>
+      <button type="button" class="mob-link" data-nav="blog"><i data-lucide="book-open" class="lu-ico" aria-hidden="true"></i> <span data-i18n="nav_blog">Góc học tập</span></button>
       <button type="button" class="mob-link" data-nav="contact"><i data-lucide="phone" class="lu-ico" aria-hidden="true"></i> <span data-i18n="nav_contact">Liên hệ</span></button>
       <button type="button" class="mob-auth-cta is-login" id="mobAuthBtn" data-action="nav-auth-toggle" aria-label="Đăng nhập">
         <span class="nav-auth-ico" aria-hidden="true"><i data-lucide="log-in" class="lu-ico" aria-hidden="true"></i></span>
@@ -10981,14 +11025,14 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
-          <a href="#trang-chu" class="footer-brand-link" data-nav="home" aria-label="LUMORA Trang chủ" title="Về Trang chủ LUMORA">
+          <a href="#trang-chu" class="footer-brand-link" data-nav="home" data-i18n-aria="aria_home" data-i18n-title="aria_home" aria-label="LUMORA Trang chủ" title="Về Trang chủ LUMORA">
             <span id="footerLogoSlot" class="brand-logo-wrap footer-logo-wrap">
               <img src="images/logonoel.webp" alt="LUMORA Logo" class="footer-logo-img" style="height:56px;width:auto;object-fit:contain;display:block;" onerror="if(!this.dataset.fb1){this.dataset.fb1='1';this.src='logonoel.webp';}else if(!this.dataset.fb2){this.dataset.fb2='1';this.src='images/logonew.webp';}">
             </span>
             <span style="font-size:11px;color:var(--muted);font-weight:700;letter-spacing:0.2px;" data-i18n="ft_company">CÔNG TY CỔ PHẦN VĂN PHÒNG PHẨM LUMORA</span>
           </a>
           <div style="font-size:12.5px;color:#555;line-height:1.75;">
-            <div class="ico-inline"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lu-ico lu-svg" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>123 Nguyễn Thái Học, Phường Quy Nhơn, Tỉnh Gia Lai</span></div>
+            <div class="ico-inline"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lu-ico lu-svg" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span data-no-i18n="1">123 Nguyễn Thái Học, Phường Quy Nhơn, Tỉnh Gia Lai</span></div>
             <div class="ico-inline"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lu-ico lu-svg" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Hotline: <a class="footer-contact-link" href="tel:19004321"><strong>1900 4321</strong></a></span></div>
             <div class="ico-inline"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lu-ico lu-svg" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>Email: <a class="footer-contact-link" href="mailto:lumorashopvietnam@gmail.com"><strong>lumorashopvietnam@gmail.com</strong></a></span></div>
             <div class="ico-inline"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lu-ico lu-svg" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span data-i18n="ft_hours">Hỗ trợ: T2–T7 (08:00–17:30) • CN (08:00–12:00)</span></div>
@@ -11052,7 +11096,7 @@
           <div class="footer-links">
             <button type="button" data-nav="home" data-i18n="nav_home">Trang chủ</button>
             <button type="button" data-nav="about" data-i18n="ft_about">Giới thiệu LUMORA</button>
-            <button type="button" data-nav="blog">Góc học tập (Blog LUMORA)</button>
+            <button type="button" data-nav="blog" data-i18n="ft_blog">Góc học tập (Blog LUMORA)</button>
             <button type="button" data-nav="products" data-reset-filter="1" data-i18n="ft_all_prods">Tất cả sản phẩm (6 danh mục)</button>
             <button type="button" data-nav="products" data-tag="flash" class="ico-inline"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lu-ico lu-svg" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg><span data-i18n="ft_flash">Flash Sale Giáng sinh</span></button>
             <button type="button" data-nav="products" data-cat="Combo tiết kiệm"><i data-lucide="package-open" class="lu-ico" aria-hidden="true"></i> <span data-i18n="cat_combo">Combo tiết kiệm</span></button>
@@ -11103,11 +11147,11 @@
         <div class="footer-bottom-course">
           <span><span data-i18n="ft_course_lbl">Học phần:</span> <strong data-i18n="ft_course_val">Thương mại điện tử</strong></span>
           <span class="footer-bottom-sep" aria-hidden="true">|</span>
-          <span><span data-i18n="ft_lecturer_lbl">Giảng viên:</span> <strong>TS. Vũ Thị Nữ</strong></span>
+          <span><span data-i18n="ft_lecturer_lbl">Giảng viên:</span> <strong data-no-i18n="1">TS. Vũ Thị Nữ</strong></span>
         </div>
 
         <div class="footer-bottom-members-title" data-i18n="ft_members">Thành viên thực hiện</div>
-        <div class="footer-bottom-members">
+        <div class="footer-bottom-members" data-no-i18n="1">
           <span class="footer-bottom-member">Nguyễn Ngọc Hân</span>
           <span class="footer-bottom-member">Lê Nguyễn Bích Hậu</span>
           <span class="footer-bottom-member">Phạm Thị Phương Lan</span>
@@ -11133,25 +11177,25 @@
   <!-- Welcome Popup Quảng cáo Noel 2026 -->
   <div class="welcome-popup-backdrop" id="welcomePopup" role="dialog" aria-modal="true" aria-label="Khuyến mãi Noel LUMORA">
     <div class="welcome-popup-card">
-      <button type="button" class="welcome-popup-close" id="welcomePopupClose" aria-label="Đóng quảng cáo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lu-ico lu-svg" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      <button type="button" class="welcome-popup-close" id="welcomePopupClose" data-i18n-aria="aria_close" aria-label="Đóng quảng cáo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lu-ico lu-svg" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
       <img src="images/logonoel.webp" alt="LUMORA Logo" style="height:54px;width:auto;object-fit:contain;display:block;margin:0 auto 8px;filter:drop-shadow(0 4px 10px rgba(0,0,0,0.28));" onerror="if(!this.dataset.fb1){this.dataset.fb1='1';this.src='logonoel.webp';}else if(!this.dataset.fb2){this.dataset.fb2='1';this.src='images/logonew.webp';}">
       <div class="wp-tag ico-inline"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lu-ico lu-svg" aria-hidden="true"><path d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17Z"/><path d="M12 22v-3"/></svg><span>LUMORA NOEL 2026</span></div>
-      <h2 class="wp-title">ĐẠI TIỆC GIÁNG SINH</h2>
-      <p class="wp-sub">Săn deal văn phòng phẩm • Tích điểm đổi quà</p>
+      <h2 class="wp-title" data-i18n="wp_title">ĐẠI TIỆC GIÁNG SINH</h2>
+      <p class="wp-sub" data-i18n="wp_sub">Săn deal văn phòng phẩm • Tích điểm đổi quà</p>
       <div class="wp-ticket">
-        <small>TẶNG MÃ GIẢM ĐẾN 50K &amp; NHẬN NGAY</small>
+        <small data-i18n="wp_ticket_top">TẶNG MÃ GIẢM ĐẾN 50K &amp; NHẬN NGAY</small>
         <strong>10.000 AURA</strong>
-        <div style="font-size:11.5px;color:#64748B;margin-top:2px;">Nhập mã <b>NOEL2026</b> • Freeship đơn từ 199K</div>
+        <div style="font-size:11.5px;color:#64748B;margin-top:2px;" data-i18n-html="wp_ticket_sub">Nhập mã <b>NOEL2026</b> • Freeship đơn từ 199K</div>
       </div>
       <div class="wp-gift-art" aria-hidden="true" style="display:flex;align-items:center;justify-content:center;gap:14px;"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#86EFAC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17Z"/><path d="M12 22v-3"/></svg><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#FEF08A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FEF08A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg></div>
-      <button type="button" class="wp-cta-btn" id="welcomePopupCta"><span>Săn ngay</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lu-ico lu-svg" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg></button>
+      <button type="button" class="wp-cta-btn" id="welcomePopupCta"><span data-i18n="wp_cta">Săn ngay</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lu-ico lu-svg" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg></button>
     </div>
   </div>
   <div id="toastBox" aria-live="polite"></div>
 
   <!-- Background Music Player -->
   <audio id="lumoraBgMusic" src="images/lumora-bg.mp3" data-fallback-src="https://raw.githubusercontent.com/hqv0108-cpu/lumora/main/images/lumora-bg.mp3" loop autoplay preload="auto"></audio>
-  <button type="button" class="bg-music-btn" id="bgMusicBtn" title="Bật/tắt nhạc nền LUMORA" aria-label="Bật/tắt nhạc nền LUMORA" aria-pressed="false">
+  <button type="button" class="bg-music-btn" id="bgMusicBtn" data-i18n-title="aria_music" data-i18n-aria="aria_music" title="Bật/tắt nhạc nền LUMORA" aria-label="Bật/tắt nhạc nền LUMORA" aria-pressed="false">
     <i data-lucide="volume-x" class="lu-ico" aria-hidden="true"></i>
   </button>
 
@@ -11159,8 +11203,8 @@
   <button type="button" class="chat-fab ico-inline" data-action="toggle-chat"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lu-ico lu-svg" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span data-i18n="chat_fab">Chat LUMORA</span></button>
   <div class="chat-panel" id="chatPanel">
     <div class="chat-head">
-      <span class="chat-head-brand"><img src="images/logonoel.webp" alt="LUMORA Logo" class="chat-head-logo" onerror="if(!this.dataset.fb1){this.dataset.fb1='1';this.src='logonoel.webp';}else if(!this.dataset.fb2){this.dataset.fb2='1';this.src='images/logonew.webp';}"> Trợ lý LUMORA 24/7</span>
-      <button type="button" style="border:0;background:transparent;color:#FFF;font-size:16px;font-weight:800;" data-action="toggle-chat" aria-label="Đóng chat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lu-ico lu-svg" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      <span class="chat-head-brand"><img src="images/logonoel.webp" alt="LUMORA Logo" class="chat-head-logo" onerror="if(!this.dataset.fb1){this.dataset.fb1='1';this.src='logonoel.webp';}else if(!this.dataset.fb2){this.dataset.fb2='1';this.src='images/logonew.webp';}"> <span data-i18n="chat_title">Trợ lý LUMORA 24/7</span></span>
+      <button type="button" style="border:0;background:transparent;color:#FFF;font-size:16px;font-weight:800;" data-action="toggle-chat" data-i18n-aria="aria_close_chat" aria-label="Đóng chat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lu-ico lu-svg" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
     </div>
     <div class="chat-msgs" id="chatMsgs"></div>
     <div class="chat-quick">
@@ -11169,8 +11213,8 @@
       <button type="button" class="coupon-chip ico-inline" data-action="chat-quick" data-q="Chính sách đổi trả"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lu-ico lu-svg" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg><span>Đổi trả</span></button>
     </div>
     <form class="chat-form" id="chatForm">
-      <input type="text" id="chatInput" placeholder="Nhập câu hỏi cho LUMORA..." autocomplete="off">
-      <button type="submit">Gửi</button>
+      <input type="text" id="chatInput" data-i18n-placeholder="chat_placeholder" placeholder="Nhập câu hỏi cho LUMORA..." autocomplete="off">
+      <button type="submit" data-i18n="chat_send">Gửi</button>
     </form>
   </div>
 
@@ -11240,10 +11284,10 @@
     const LANG_META = {
       vi: { code: 'VI', htmlLang: 'vi', label: 'Tiếng Việt', flag: `<svg class="lang-flag-svg" viewBox="0 0 30 20" width="20" height="14" aria-hidden="true"><rect width="30" height="20" fill="#DA251D"/><polygon points="15,4 16.47,8.53 21.24,8.53 17.38,11.33 18.85,15.86 15,13.06 11.15,15.86 12.62,11.33 8.76,8.53 13.53,8.53" fill="#FFCD00"/></svg>` },
       en: { code: 'EN', htmlLang: 'en', label: 'English', flag: `<svg class="lang-flag-svg" viewBox="0 0 30 20" width="20" height="14" aria-hidden="true"><rect width="30" height="20" fill="#012169"/><path d="M0,0 L30,20 M30,0 L0,20" stroke="#FFFFFF" stroke-width="4"/><path d="M0,0 L30,20 M30,0 L0,20" stroke="#C8102E" stroke-width="2"/><path d="M15,0 V20 M0,10 H30" stroke="#FFFFFF" stroke-width="6.5"/><path d="M15,0 V20 M0,10 H30" stroke="#C8102E" stroke-width="3.8"/></svg>` },
-      zh: { code: 'ZH', htmlLang: 'zh-CN', label: '中文 (简体)', flag: `<svg class="lang-flag-svg" viewBox="0 0 30 20" width="20" height="14" aria-hidden="true"><rect width="30" height="20" fill="#DE2910"/><polygon points="6,3.2 6.88,5.9 9.72,5.9 7.42,7.58 8.3,10.28 6,8.6 3.7,10.28 4.58,7.58 2.28,5.9 5.12,5.9" fill="#FFDE00"/><polygon points="12,2.2 12.35,3.25 13.45,3.25 12.55,3.9 12.9,4.95 12,4.3 11.1,4.95 11.45,3.9 10.55,3.25 11.65,3.25" fill="#FFDE00"/><polygon points="14.2,4.8 14.55,5.85 15.65,5.85 14.75,6.5 15.1,7.55 14.2,6.9 13.3,7.55 13.65,6.5 12.75,5.85 13.85,5.85" fill="#FFDE00"/><polygon points="14.2,8.4 14.55,9.45 15.65,9.45 14.75,10.1 15.1,11.15 14.2,10.5 13.3,11.15 13.65,10.1 12.75,9.45 13.85,9.45" fill="#FFDE00"/><polygon points="12,11.1 12.35,12.15 13.45,12.15 12.55,12.8 12.9,13.85 12,13.2 11.1,13.85 11.45,12.8 10.55,12.15 11.65,12.15" fill="#FFDE00"/></svg>` }
+      cn: { code: 'CN', htmlLang: 'zh-CN', label: '中文 (简体)', flag: `<svg class="lang-flag-svg" viewBox="0 0 30 20" width="20" height="14" aria-hidden="true"><rect width="30" height="20" fill="#DE2910"/><polygon points="6,3.2 6.88,5.9 9.72,5.9 7.42,7.58 8.3,10.28 6,8.6 3.7,10.28 4.58,7.58 2.28,5.9 5.12,5.9" fill="#FFDE00"/><polygon points="12,2.2 12.35,3.25 13.45,3.25 12.55,3.9 12.9,4.95 12,4.3 11.1,4.95 11.45,3.9 10.55,3.25 11.65,3.25" fill="#FFDE00"/><polygon points="14.2,4.8 14.55,5.85 15.65,5.85 14.75,6.5 15.1,7.55 14.2,6.9 13.3,7.55 13.65,6.5 12.75,5.85 13.85,5.85" fill="#FFDE00"/><polygon points="14.2,8.4 14.55,9.45 15.65,9.45 14.75,10.1 15.1,11.15 14.2,10.5 13.3,11.15 13.65,10.1 12.75,9.45 13.85,9.45" fill="#FFDE00"/><polygon points="12,11.1 12.35,12.15 13.45,12.15 12.55,12.8 12.9,13.85 12,13.2 11.1,13.85 11.45,12.8 10.55,12.15 11.65,12.15" fill="#FFDE00"/></svg>` }
     };
 
-    const translations = {
+    const I18N = {
       vi: {
         top_promo: '<span class="ico-inline"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lu-ico lu-svg" aria-hidden="true"><path d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17Z"/><path d="M12 22v-3"/></svg><span><strong>GIÁNG SINH RỰC RỠ LUMORA 2026</strong> — Nhập mã <strong>NOEL2026</strong> giảm 20K (đơn từ 100K) • <strong>LUMORA10</strong> giảm 10% • <strong>FREESHIP</strong> đơn từ 199K</span></span>',
         search_placeholder: 'Tìm bút bi đỏ BB-DO-01, giấy A4, sổ tay, combo Noel...',
@@ -11264,6 +11308,7 @@
         nav_promo: 'Khuyến mãi',
         nav_track: 'Tra cứu đơn',
         nav_track_full: 'Tra cứu đơn hàng',
+        nav_blog: 'Góc học tập',
         nav_contact: 'Liên hệ',
         mega_cats: '6 Danh mục',
         mega_shortcuts: 'Lối tắt',
@@ -11278,25 +11323,6 @@
         short_toprated: 'Đánh giá cao',
         short_flash: 'Flash Sale',
         short_soon: 'Sắp ra mắt',
-        hero_s1_pill: 'GIÁNG SINH RỰC RỠ 2026',
-        hero_s1_h1: 'Giáng Sinh Rực Rỡ — <span>Thắp Sáng Tri Thức</span>',
-        hero_s1_p: 'Ưu đãi đến <strong>30%</strong> • Nhập mã <strong>NOEL2026</strong> giảm 20K • Freeship đơn từ 199K.',
-        hero_s1_cta1: 'Săn Sale Noel ngay',
-        hero_s1_cta2: 'Xem Combo Quà tặng',
-        hero_sub1_title: 'Kho Mã Giảm Giá & Nhiệm Vụ',
-        hero_sub1_desc: 'Săn mã giảm đến 50K lưu thẳng vào ví voucher!',
-        hero_sub1_cta: 'Săn mã ngay',
-        hero_sub2_title: 'Vòng Quay & Game Hứng Quà',
-        hero_sub2_desc: 'Nhận Aura miễn phí giảm ngay tiền mặt đơn hàng.',
-        hero_sub2_cta: 'Chơi nhận quà',
-        mini1_t: 'Combo Noel -30%',
-        mini1_s: 'Hộp quà buộc nơ sẵn',
-        mini2_t: 'Săn Mã 50K',
-        mini2_s: 'Nhiệm vụ đổi mã cực dễ',
-        mini3_t: 'Freeship 199K',
-        mini3_s: 'Giao nhanh toàn quốc',
-        mini4_t: 'Đổi trả 7 ngày',
-        mini4_s: '100% hàng chính hãng',
         sec_flash: 'FLASH SALE GIÁNG SINH',
         sec_ends_in: 'Kết thúc sau:',
         btn_view_all: 'Xem tất cả →',
@@ -11330,6 +11356,7 @@
         ft_hours: 'Hỗ trợ: T2–T7 (08:00–17:30) • CN (08:00–12:00)',
         ft_explore: 'Khám phá LUMORA',
         ft_about: 'Giới thiệu LUMORA',
+        ft_blog: 'Góc học tập (Blog LUMORA)',
         ft_all_prods: 'Tất cả sản phẩm (6 danh mục)',
         ft_flash: 'Flash Sale Giáng sinh',
         ft_soon: 'Sản phẩm sắp ra mắt (2027)',
@@ -11345,10 +11372,29 @@
         ft_course_val: 'Thương mại điện tử',
         ft_lecturer_lbl: 'Giảng viên:',
         ft_members: 'Thành viên thực hiện',
-        chat_fab: 'Chat LUMORA'
+        wp_title: 'ĐẠI TIỆC GIÁNG SINH',
+        wp_sub: 'Săn deal văn phòng phẩm • Tích điểm đổi quà',
+        wp_ticket_top: 'TẶNG MÃ GIẢM ĐẾN 50K & NHẬN NGAY',
+        wp_ticket_sub: 'Nhập mã <b>NOEL2026</b> • Freeship đơn từ 199K',
+        wp_cta: 'Săn ngay',
+        chat_fab: 'Chat LUMORA',
+        chat_title: 'Trợ lý LUMORA 24/7',
+        chat_placeholder: 'Nhập câu hỏi cho LUMORA...',
+        chat_send: 'Gửi',
+        aria_home: 'Về Trang chủ LUMORA',
+        aria_search: 'Tìm kiếm',
+        aria_main_nav: 'Menu chính',
+        aria_open_menu: 'Mở menu',
+        aria_mob_nav: 'Menu di động',
+        aria_close_menu: 'Đóng menu',
+        aria_choose_lang: 'Chọn ngôn ngữ',
+        aria_lang_list: 'Danh sách ngôn ngữ',
+        aria_close: 'Đóng',
+        aria_music: 'Bật/tắt nhạc nền LUMORA',
+        aria_close_chat: 'Đóng chat'
       },
       en: {
-        top_promo: '<span class="ico-inline"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lu-ico lu-svg" aria-hidden="true"><path d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17Z"/><path d="M12 22v-3"/></svg><span><strong>LUMORA CHRISTMAS FEST 2026</strong> — Use code <strong>NOEL2026</strong> for 20K off (orders 100K+) • <strong>LUMORA10</strong> 10% off • <strong>FREESHIP</strong> from 199K</span></span>',
+        top_promo: '<span class="ico-inline"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lu-ico lu-svg" aria-hidden="true"><path d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17Z"/><path d="M12 22v-3"/></svg><span><strong>LUMORA CHRISTMAS FEST 2026</strong> — Code <strong>NOEL2026</strong> 20K off (100K+ orders) • <strong>LUMORA10</strong> 10% off • <strong>FREESHIP</strong> from 199K</span></span>',
         search_placeholder: 'Search red pen BB-DO-01, A4 paper, notebooks, Christmas combos...',
         btn_search: 'Search',
         hdr_hotline: 'Hotline:',
@@ -11361,15 +11407,16 @@
         auth_register: 'Create Account',
         nav_menu: 'Menu',
         nav_home: 'Home',
-        nav_about: 'About Us',
+        nav_about: 'About',
         nav_products: 'Products',
         nav_combo: 'Combos',
-        nav_promo: 'Promotions',
+        nav_promo: 'Deals',
         nav_track: 'Track Order',
         nav_track_full: 'Track Your Order',
+        nav_blog: 'Study Corner',
         nav_contact: 'Contact',
         mega_cats: '6 Categories',
-        mega_shortcuts: 'Quick Links',
+        mega_shortcuts: 'Shortcuts',
         cat_all: 'All Products',
         cat_pens: 'Pens & Writing Tools',
         cat_paper: 'Notebooks & Paper',
@@ -11381,25 +11428,6 @@
         short_toprated: 'Top Rated',
         short_flash: 'Flash Sale',
         short_soon: 'Coming Soon',
-        hero_s1_pill: 'BRIGHT CHRISTMAS 2026',
-        hero_s1_h1: 'Merry Christmas — <span>Illuminate Knowledge</span>',
-        hero_s1_p: 'Up to <strong>30% OFF</strong> • Use code <strong>NOEL2026</strong> for 20K off • Freeship from 199K.',
-        hero_s1_cta1: 'Shop Xmas Sale',
-        hero_s1_cta2: 'Explore Gift Combos',
-        hero_sub1_title: 'Voucher Hub & Missions',
-        hero_sub1_desc: 'Unlock up to 50K off straight into your voucher wallet!',
-        hero_sub1_cta: 'Claim Vouchers',
-        hero_sub2_title: 'Lucky Wheel & Gift Game',
-        hero_sub2_desc: 'Earn free Aura points for instant cash discounts.',
-        hero_sub2_cta: 'Play & Win',
-        mini1_t: 'Xmas Combo -30%',
-        mini1_s: 'Ready-wrapped gift boxes',
-        mini2_t: 'Hunt 50K Voucher',
-        mini2_s: 'Easy reward missions',
-        mini3_t: 'Freeship 199K',
-        mini3_s: 'Fast nationwide delivery',
-        mini4_t: '7-Day Returns',
-        mini4_s: '100% authentic goods',
         sec_flash: 'CHRISTMAS FLASH SALE',
         sec_ends_in: 'Ends in:',
         btn_view_all: 'View All →',
@@ -11407,15 +11435,15 @@
         btn_all_prods: 'All Products →',
         unit_prods: 'items',
         sec_xmas: 'Christmas Gifts & Decoration Zone',
-        sec_xmas_sub: 'Fairy LED lights, gift wrap, greeting cards & cozy holiday gift boxes.',
+        sec_xmas_sub: 'Fairy LED lights, gift wrap, Christmas cards & cozy gift boxes.',
         btn_xmas_explore: 'Explore Xmas Zone →',
         sec_trends: 'Shopping Trends',
-        btn_view_more: 'See More →',
+        btn_view_more: 'View More →',
         tab_daily: 'Daily Best Sellers',
-        tab_hot: 'Hot Discounts',
+        tab_hot: 'Hot Deals',
         btn_view_all_prods: 'View All Products',
         sec_vouchers: 'LUMORA Voucher Center',
-        btn_hunt_50k: 'Hunt 50K Voucher →',
+        btn_hunt_50k: '50K Voucher Missions →',
         sec_soon: 'New 2027 Collection — Pre-Notify',
         sec_goldboard: 'TOP CUSTOMERS HONOR BOARD',
         sec_goldboard_sub: 'Top shoppers of the month at LUMORA',
@@ -11433,6 +11461,7 @@
         ft_hours: 'Support: Mon–Sat (08:00–17:30) • Sun (08:00–12:00)',
         ft_explore: 'Explore LUMORA',
         ft_about: 'About LUMORA',
+        ft_blog: 'Study Corner (LUMORA Blog)',
         ft_all_prods: 'All Products (6 Categories)',
         ft_flash: 'Christmas Flash Sale',
         ft_soon: 'Coming Soon (2027)',
@@ -11448,9 +11477,28 @@
         ft_course_val: 'E-Commerce',
         ft_lecturer_lbl: 'Lecturer:',
         ft_members: 'Project Members',
-        chat_fab: 'Chat LUMORA'
+        wp_title: 'CHRISTMAS MEGA SALE',
+        wp_sub: 'Stationery deals • Earn points for rewards',
+        wp_ticket_top: 'UP TO 50K VOUCHERS & INSTANT BONUS',
+        wp_ticket_sub: 'Use code <b>NOEL2026</b> • Freeship from 199K',
+        wp_cta: 'Shop Now',
+        chat_fab: 'Chat LUMORA',
+        chat_title: 'LUMORA 24/7 Assistant',
+        chat_placeholder: 'Ask LUMORA anything...',
+        chat_send: 'Send',
+        aria_home: 'LUMORA Home',
+        aria_search: 'Search',
+        aria_main_nav: 'Main Navigation',
+        aria_open_menu: 'Open Menu',
+        aria_mob_nav: 'Mobile Menu',
+        aria_close_menu: 'Close Menu',
+        aria_choose_lang: 'Choose Language',
+        aria_lang_list: 'Language List',
+        aria_close: 'Close',
+        aria_music: 'Toggle LUMORA Background Music',
+        aria_close_chat: 'Close Chat'
       },
-      zh: {
+      cn: {
         top_promo: '<span class="ico-inline"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lu-ico lu-svg" aria-hidden="true"><path d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17Z"/><path d="M12 22v-3"/></svg><span><strong>LUMORA 2026 圣诞狂欢节</strong> — 输入优惠码 <strong>NOEL2026</strong> 满100K立减20K • <strong>LUMORA10</strong> 享9折 • <strong>FREESHIP</strong> 满199K免运费</span></span>',
         search_placeholder: '搜索红笔 BB-DO-01、A4纸、笔记本、圣诞礼盒...',
         btn_search: '搜索',
@@ -11470,8 +11518,9 @@
         nav_promo: '优惠活动',
         nav_track: '订单查询',
         nav_track_full: '查询订单状态',
+        nav_blog: '学习角',
         nav_contact: '联系我们',
-        mega_cats: '6大产品分类',
+        mega_cats: '6大分类',
         mega_shortcuts: '快捷入口',
         cat_all: '全部产品',
         cat_pens: '笔类与书写工具',
@@ -11484,25 +11533,6 @@
         short_toprated: '高分好评',
         short_flash: '限时闪购',
         short_soon: '即将上市',
-        hero_s1_pill: '2026 璀璨圣诞季',
-        hero_s1_h1: '璀璨圣诞季 — <span>点亮知识之光</span>',
-        hero_s1_p: '全场最高立减 <strong>30%</strong> • 输入 <strong>NOEL2026</strong> 减20K • 满199K免运费。',
-        hero_s1_cta1: '立即抢购圣诞特惠',
-        hero_s1_cta2: '查看圣诞礼盒',
-        hero_sub1_title: '领券中心与任务',
-        hero_sub1_desc: '完成任务领取高达50K优惠券直达卡包！',
-        hero_sub1_cta: '立即领券',
-        hero_sub2_title: '幸运转盘与接礼游戏',
-        hero_sub2_desc: '免费赢取 Aura 积分直接抵扣现金。',
-        hero_sub2_cta: '立即游玩',
-        mini1_t: '圣诞礼盒 -30%',
-        mini1_s: '精美礼盒即买即送',
-        mini2_t: '抢50K神券',
-        mini2_s: '轻松任务兑换好礼',
-        mini3_t: '满199K免邮',
-        mini3_s: '全国快速配送',
-        mini4_t: '7天无忧退换',
-        mini4_s: '100% 正品保障',
         sec_flash: '圣诞限时闪购',
         sec_ends_in: '距结束:',
         btn_view_all: '查看全部 →',
@@ -11536,6 +11566,7 @@
         ft_hours: '服务时间: 周一至周六 (08:00–17:30) • 周日 (08:00–12:00)',
         ft_explore: '探索 LUMORA',
         ft_about: '关于 LUMORA',
+        ft_blog: '学习角 (LUMORA 博客)',
         ft_all_prods: '全部产品 (6大分类)',
         ft_flash: '圣诞限时闪购',
         ft_soon: '即将上市 (2027)',
@@ -11551,26 +11582,885 @@
         ft_course_val: '电子商务',
         ft_lecturer_lbl: '指导老师:',
         ft_members: '项目成员',
-        chat_fab: '在线客服 LUMORA'
+        wp_title: '圣诞狂欢盛典',
+        wp_sub: '精选文具特惠 • 积分兑换好礼',
+        wp_ticket_top: '立领高达50K神券与即时奖励',
+        wp_ticket_sub: '输入优惠码 <b>NOEL2026</b> • 满199K免运费',
+        wp_cta: '立即抢购',
+        chat_fab: '在线客服 LUMORA',
+        chat_title: 'LUMORA 24/7 智能助手',
+        chat_placeholder: '请输入您想咨询的问题...',
+        chat_send: '发送',
+        aria_home: 'LUMORA 首页',
+        aria_search: '搜索',
+        aria_main_nav: '主导航',
+        aria_open_menu: '打开菜单',
+        aria_mob_nav: '移动菜单',
+        aria_close_menu: '关闭菜单',
+        aria_choose_lang: '选择语言',
+        aria_lang_list: '语言列表',
+        aria_close: '关闭',
+        aria_music: '开/关 LUMORA 背景音乐',
+        aria_close_chat: '关闭客服'
       }
     };
+    const translations = I18N;
 
-    let currentLang = safeStorage.get(LANG_STORAGE_KEY) || 'vi';
-    if (!translations[currentLang]) currentLang = 'vi';
+    // Từ điển dịch chuỗi chính xác (VI -> [EN, CN]) phủ toàn bộ UI động, modal, form, toast, game, tài khoản
+    const I18N_EXACT = {
+      'CÔNG TY CỔ PHẦN VĂN PHÒNG PHẨM LUMORA': ['LUMORA STATIONERY JOINT STOCK COMPANY', 'LUMORA 文具股份公司'],
+      'LUMORA OFFICE SUPPLIES JOINT STOCK COMPANY': ['LUMORA STATIONERY JOINT STOCK COMPANY', 'LUMORA 文具股份公司'],
+      'Trang chủ': ['Home', '首页'],
+      'Giới thiệu': ['About Us', '关于我们'],
+      'Giới thiệu LUMORA': ['About LUMORA', '关于 LUMORA'],
+      'Về LUMORA': ['About LUMORA', '关于 LUMORA'],
+      'VỀ CHÚNG TÔI • LUMORA': ['ABOUT US • LUMORA', '关于我们 • LUMORA'],
+      'Sản phẩm': ['Products', '产品'],
+      'Tất cả sản phẩm': ['All Products', '全部产品'],
+      'Tất cả sản phẩm LUMORA': ['All LUMORA Products', 'LUMORA 全部产品'],
+      'Tất cả': ['All', '全部'],
+      'Bút và dụng cụ ghi chép': ['Pens & Writing Tools', '笔类与书写工具'],
+      'Sổ, vở và giấy': ['Notebooks & Paper', '笔记本与纸品'],
+      'Dụng cụ học tập': ['Study Supplies', '学习用品'],
+      'Mỹ thuật sáng tạo': ['Creative Art', '创意美术'],
+      'Đồ trang trí và quà tặng': ['Decor & Gifts', '装饰与礼品'],
+      'Đồ trang trí & Quà tặng': ['Decor & Gifts', '装饰与礼品'],
+      'Combo tiết kiệm': ['Value Combos', '超值组合装'],
+      'Combo Noel': ['Christmas Combos', '圣诞礼盒'],
+      'Hộp quà Combo Noel': ['Christmas Combo Gift Boxes', '圣诞礼盒套装'],
+      'Túi quà Noel Giáng Sinh': ['Christmas Gift Bags', '圣诞礼品袋'],
+      'Thiệp Noel Mini': ['Mini Christmas Cards', '迷你圣诞贺卡'],
+      'Khuyến mãi': ['Promotions', '优惠活动'],
+      'Tra cứu đơn': ['Track Order', '订单查询'],
+      'Tra cứu đơn hàng': ['Track Orders', '订单查询'],
+      'Góc học tập': ['Study Corner', '学习角'],
+      'Liên hệ': ['Contact', '联系我们'],
+      'Liên hệ & Hỗ trợ': ['Contact & Support', '联系与支持'],
+
+      // Search & Header
+      'Gợi ý cho bạn': ['Suggested for you', '为您推荐'],
+      'Ngẫu nhiên': ['Random picks', '随机推荐'],
+      'Không tìm thấy sản phẩm phù hợp.': ['No matching products found.', '未找到匹配的商品。'],
+      'Không tìm thấy sản phẩm phù hợp': ['No matching products found', '未找到匹配的商品'],
+      'Bạn hãy thử từ khóa khác hoặc xem toàn bộ danh mục sản phẩm LUMORA nhé.': ['Try another keyword or browse the full LUMORA catalog.', '请尝试其他关键词或浏览 LUMORA 全部商品分类。'],
+      'Xem tất cả sản phẩm': ['View All Products', '查看全部商品'],
+      '6 Danh mục sản phẩm': ['6 Product Categories', '6大产品分类'],
+      'Nổi bật Noel 2026': ['Christmas 2026 Highlights', '2026 圣诞精选'],
+      'Bán chạy nhất': ['Best Sellers', '最畅销'],
+      'Sắp ra mắt': ['Coming Soon', '即将上市'],
+      'Thành viên LUMORA': ['LUMORA Member', 'LUMORA 会员'],
+      'Chế độ trải nghiệm • LUMORA': ['Guest Experience • LUMORA', '访客体验模式 • LUMORA'],
+      'Đăng nhập / Đăng ký': ['Sign In / Sign Up', '登录 / 注册'],
+      'Đăng nhập': ['Sign In', '登录'],
+      'Đăng xuất': ['Sign Out', '退出登录'],
+      'Đăng ký tài khoản': ['Create Account', '注册账户'],
+      'Đăng ký mới': ['Sign Up', '新用户注册'],
+      'Đăng nhập ngay': ['Sign In Now', '立即登录'],
+      'Đánh dấu đã đọc': ['Mark all as read', '全部标为已读'],
+      'Ưu đãi Giáng Sinh LUMORA 2026': ['LUMORA Christmas 2026 Offers', 'LUMORA 2026 圣诞优惠'],
+      'Nhập mã NOEL2026 giảm ngay 20.000đ cho đơn từ 100K + Freeship từ 199K.': ['Use code NOEL2026 for 20,000đ off orders from 100K + Freeship from 199K.', '输入 NOEL2026 满100K立减20,000đ，满199K免运费。'],
+      'Flash Sale Giáng Sinh đang diễn ra': ['Christmas Flash Sale is Live', '圣诞限时闪购进行中'],
+      'Săn ngay bút bi, sổ còng A5 và hộp quà Noel giảm sâu đến 30%.': ['Grab pens, A5 binder notebooks & Christmas gift boxes up to 30% off.', '立即抢购圆珠笔、A5活页本和圣诞礼盒，最高立减30%。'],
+      'Điểm danh & Vòng quay Năng lượng Aura': ['Daily Check-in & Aura Lucky Wheel', '每日签到与 Aura 幸运转盘'],
+      'Nhận thưởng đến 10.000 Aura mỗi ngày, trừ trực tiếp vào hóa đơn.': ['Win up to 10,000 Aura daily and redeem directly at checkout.', '每日最高赢取 10,000 Aura，结账直接抵扣现金。'],
+
+      // Home & Promo Hub
+      'Giờ': ['Hours', '小时'],
+      'Phút': ['Minutes', '分钟'],
+      'Giây': ['Seconds', '秒'],
+      'PHIÊN BẢN SẮP RA MẮT 2027': ['COMING SOON 2027 EDITION', '2027 即将上市系列'],
+      'Xem toàn bộ →': ['View All →', '查看全部 →'],
+      'Lưu mã': ['Save Code', '领取'],
+      '✓ Đã lưu': ['✓ Saved', '✓ 已领取'],
+      'Vinh danh Tháng 12/2026': ['December 2026 Honors', '2026年12月荣誉榜'],
+      'Bạn': ['You', '您'],
+      'SIÊU HỘI KHUYẾN MÃI LUMORA NOEL 2026': ['LUMORA CHRISTMAS 2026 MEGA SALE', 'LUMORA 2026 圣诞超级大促'],
+      'Săn Deal Hời • Lưu Mã & Làm Nhiệm Vụ Đổi Voucher': ['Hunt Best Deals • Save Codes & Complete Missions for Vouchers', '抢超值好价 • 领优惠码与做任务换礼券'],
+      'Toàn bộ mã đã lưu hoặc nhận từ nhiệm vụ sẽ tự động xuất hiện trong': ['All saved or mission-earned vouchers automatically appear in', '所有已领取或任务获得的优惠码将自动同步至'],
+      'Tài khoản → Mã giảm giá': ['Account → Vouchers', '账户 → 优惠券'],
+      'và': ['and', '与'],
+      'Giỏ hàng': ['Cart', '购物车'],
+      'Voucher Săn Giờ Vàng Giáng Sinh (Lưu trước • Dùng đúng giờ)': ['Golden-Hour Christmas Vouchers (Save early • Use on time)', '圣诞黄金时段神券（提前领取 • 准时使用）'],
+      'Đếm ngược mở khóa': ['Unlock Countdown', '解锁倒计时'],
+      'Đang tính giờ...': ['Calculating timer...', '正在计时...'],
+      'Dùng ngay': ['Use Now', '立即使用'],
+      '✓ Dùng ngay': ['✓ Use Now', '✓ 立即使用'],
+      '✓ Đã lưu (Chưa mở)': ['✓ Saved (Locked)', '✓ 已领（未开启）'],
+      'Lưu mã trước': ['Save Early', '提前领取'],
+      'Kho mã giảm giá lưu nhanh': ['Quick-Save Voucher Center', '快速领券中心'],
+      'Nhiệm vụ tích lũy nhận voucher': ['Spending Missions for Vouchers', '消费任务赢礼券'],
+      'Ngày • Tuần • Tháng': ['Daily • Weekly • Monthly', '每日 • 每周 • 每月'],
+      'Theo ngày': ['Daily', '每日'],
+      'Theo tuần': ['Weekly', '每周'],
+      'Theo tháng': ['Monthly', '每月'],
+      'Tích lũy mua sắm trong ngày đạt 200.000đ': ['Spend 200,000đ today', '当日累计消费满 200,000đ'],
+      'Tổng giá trị đơn hàng đặt trong hôm nay đạt từ 200.000đ.': ['Total value of orders placed today reaches 200,000đ.', '今日下单总金额达到 200,000đ。'],
+      'Giảm 20.000đ (Đơn từ 200K)': ['20,000đ off (Orders from 200K)', '满200K减20,000đ'],
+      'Tích lũy mua sắm trong tuần đạt 1.000.000đ': ['Spend 1,000,000đ this week', '本周累计消费满 1,000,000đ'],
+      'Tổng giá trị đơn hàng đặt trong tuần này đạt từ 1.000.000đ.': ['Total value of orders placed this week reaches 1,000,000đ.', '本周下单总金额达到 1,000,000đ。'],
+      'Giảm 100.000đ (Đơn từ 250K)': ['100,000đ off (Orders from 250K)', '满250K减100,000đ'],
+      'Tích lũy mua sắm trong tháng đạt 2.000.000đ': ['Spend 2,000,000đ this month', '本月累计消费满 2,000,000đ'],
+      'Tổng giá trị đơn hàng đặt trong tháng này đạt từ 2.000.000đ.': ['Total value of orders placed this month reaches 2,000,000đ.', '本月下单总金额达到 2,000,000đ。'],
+      'Giảm 50% (Đơn từ 0đ)': ['50% off (From 0đ)', '无门槛5折'],
+      'Tích lũy 10 đơn hàng bất kỳ trong tháng': ['Complete 10 orders this month', '本月累计下单满10笔'],
+      'Hoàn tất đặt từ 10 đơn hàng bất kỳ trong tháng này.': ['Place at least 10 orders of any value this month.', '本月完成任意金额订单满10笔。'],
+      'Giảm 30% (Đơn ≤ 100K)': ['30% off (Orders ≤ 100K)', '100K以内享7折'],
+      'Nhận mã ngay': ['Claim Code Now', '立即领取'],
+      'Mua sắm ngay →': ['Shop Now →', '去购物 →'],
+      'Giảm 10% toàn bộ giá trị đơn hàng': ['10% off entire order', '全场订单享9折优惠'],
+      'Giảm 20.000đ cho đơn từ 100.000đ': ['20,000đ off orders from 100,000đ', '满100,000đ立减20,000đ'],
+      'Miễn phí vận chuyển toàn quốc': ['Free nationwide shipping', '全国免运费'],
+      'Giảm 20% — Chỉ áp dụng trong 2 ngày 24 & 25/12/2026': ['20% off — Valid Dec 24–25, 2026 only', '8折优惠 — 仅限2026年12月24-25日'],
+      'Giảm 50% (Đơn từ 150K) — 10 suất duy nhất đêm 24/12 (từ 00:00)': ['50% off (150K+ orders) — 10 slots only on Dec 24 (from 00:00)', '满150K享5折 — 12月24日00:00起限量10份'],
+      'Giảm 20.000đ cho đơn từ 200.000đ (Nhiệm vụ ngày)': ['20,000đ off orders from 200,000đ (Daily Mission)', '满200,000đ减20,000đ（每日任务）'],
+      'Giảm 100.000đ cho đơn từ 250.000đ (Nhiệm vụ tuần)': ['100,000đ off orders from 250,000đ (Weekly Mission)', '满250,000đ减100,000đ（每周任务）'],
+      'Giảm 50% cho đơn từ 0đ (Nhiệm vụ tháng)': ['50% off any order from 0đ (Monthly Mission)', '无门槛5折优惠（每月任务）'],
+      'Giảm 30% cho đơn từ 100.000đ trở xuống (Nhiệm vụ tháng)': ['30% off orders up to 100,000đ (Monthly Mission)', '100,000đ以内享7折（每月任务）'],
+      '2 ngày 24–25/12': ['Dec 24–25 only', '仅限12月24-25日'],
+      'Đã kết thúc chương trình': ['Promotion ended', '活动已结束'],
+      'Đã kết thúc đêm 24/12': ['Dec 24 event ended', '12月24日场次已结束'],
+
+      // Products & Product Detail
+      'Mới ra lò': ['Fresh Combos', '新品组合'],
+      'Flash Sale Giáng sinh 2026': ['Christmas 2026 Flash Sale', '2026 圣诞限时闪购'],
+      'Khuyến mãi HOT & Săn Voucher': ['HOT Deals & Voucher Hunt', '热门优惠与领券中心'],
+      'Sản phẩm sắp ra mắt (2027)': ['Coming Soon Products (2027)', '2027 即将上市新品'],
+      'Sản phẩm sắp ra mắt': ['Coming Soon Products', '即将上市新品'],
+      'Sản phẩm gợi ý': ['Recommended Products', '精选推荐商品'],
+      'Sản phẩm bán chạy': ['Best Seller', '热销商品'],
+      'Khám phá thêm': ['Explore More', '探索更多'],
+      'Sắp xếp: Mặc định': ['Sort: Default', '排序：默认'],
+      'Đánh giá cao nhất': ['Highest Rated', '评分最高'],
+      'Giá thấp → cao': ['Price: Low → High', '价格：从低到高'],
+      'Giá cao → thấp': ['Price: High → Low', '价格：从高到低'],
+      '✕ Bỏ lọc': ['✕ Clear Filter', '✕ 清除筛选'],
+      'Dự kiến': ['Expected', '预计'],
+      'Dự kiến mở bán 2027': ['Expected launch 2027', '预计2027年上市'],
+      'Nhận thông báo': ['Notify me', '到货提醒'],
+      'Báo khi mở bán': ['Notify on Launch', '开售提醒'],
+      'Mua ngay': ['Buy Now', '立即购买'],
+      'Thêm vào giỏ hàng': ['Add to Cart', '加入购物车'],
+      'Đăng ký nhận thông báo mở bán': ['Notify Me When Available', '预约开售提醒'],
+      'Yêu thích': ['Wishlist', '收藏'],
+      'Đã thích': ['Saved', '已收藏'],
+      'Tổng quan': ['Overview', '总览'],
+      'Chưa mở bán': ['Not yet launched', '暂未开售'],
+      'Chọn phân loại / mẫu mã:': ['Select variant / option:', '选择规格 / 款式：'],
+      'Chưa chọn phân loại': ['No option selected', '尚未选择规格'],
+      '(Hết hàng)': ['(Out of stock)', '（已售罄）'],
+      'Số lượng:': ['Quantity:', '数量：'],
+      'Mô tả nổi bật:': ['Product Highlights:', '商品亮点描述：'],
+      'Thông số chi tiết': ['Specifications', '详细参数'],
+      'Sản phẩm tương tự': ['Similar Products', '相似商品'],
+      'Danh mục': ['Category', '分类'],
+      'Mã SKU': ['SKU Code', 'SKU 编号'],
+      'Thương hiệu': ['Brand', '品牌'],
+      'Xuất xứ': ['Origin', '产地'],
+      'Chất liệu': ['Material', '材质'],
+      'Quy cách': ['Packaging', '规格包装'],
+      'Việt Nam': ['Vietnam', '越南'],
+      'Tiêu chuẩn an toàn': ['Safety certified', '安全认证标准'],
+      'Chính hãng': ['Authentic', '正品保障'],
+
+      // Cart, Shipping & Checkout
+      'Giỏ hàng của bạn đang trống': ['Your cart is empty', '您的购物车为空'],
+      'Khám phá ngay các mẫu văn phòng phẩm chính hãng & combo Noel tiết kiệm tại LUMORA!': ['Explore authentic stationery & value Christmas combos at LUMORA!', '立即探索 LUMORA 正品文具与超值圣诞组合！'],
+      'Mua sắm ngay': ['Shop Now', '立即购物'],
+      'Săn khuyến mãi HOT': ['Hunt HOT Deals', '抢热门优惠'],
+      '← Tiếp tục mua sắm': ['← Continue Shopping', '← 继续购物'],
+      'Tiếp tục mua sắm': ['Continue Shopping', '继续购物'],
+      'Tóm tắt đơn hàng': ['Order Summary', '订单摘要'],
+      'Tạm tính': ['Subtotal', '商品小计'],
+      'Tạm tính hàng hóa': ['Items Subtotal', '商品总额'],
+      'Giảm giá voucher': ['Voucher Discount', '优惠券抵扣'],
+      'Mã giảm giá': ['Voucher', '优惠码'],
+      'Trừ Năng lượng Aura': ['Aura Energy Discount', 'Aura 积分抵扣'],
+      'Năng lượng Aura': ['Aura Energy', 'Aura 能量'],
+      'Dùng Năng lượng Aura': ['Use Aura Energy', '使用 Aura 能量'],
+      'Ước tính phí ship từ Gia Lai': ['Estimate shipping from Gia Lai', '估算嘉莱省发货运费'],
+      'Phí vận chuyển': ['Shipping Fee', '运费'],
+      '0đ (Miễn phí vận chuyển)': ['0đ (Free Shipping)', '0đ（免运费）'],
+      'Miễn phí': ['Free', '免运费'],
+      'Áp dụng đơn sau giảm từ 199.000đ': ['Applies to orders from 199,000đ after discount', '折后满 199,000đ 自动免运费'],
+      'Miễn phí từ 199.000đ (sau giảm giá)': ['Free from 199,000đ (after discount)', '折后满 199,000đ 免运费'],
+      'Chưa chọn Tỉnh/Thành (tạm tính tối đa)': ['Province not selected (max estimate)', '未选省市（按最高估算）'],
+      'Nội tỉnh Gia Lai': ['Gia Lai (In-province)', '嘉莱省内'],
+      'Tây Nguyên & Nam Trung Bộ': ['Central Highlands & South Central', '西原与南中部'],
+      'Bắc Trung Bộ & Đông Nam Bộ': ['North Central & Southeast', '北中部与东南部'],
+      'Miền Bắc & Miền Tây Nam Bộ': ['Northern & Mekong Delta (Max)', '北部与湄公河三角洲（最高）'],
+      'Tổng cộng': ['Total', '合计'],
+      'Cần thanh toán': ['Amount Due', '应付总额'],
+      'Tổng thanh toán': ['Total Payment', '实付总额'],
+      'Tiến hành thanh toán →': ['Proceed to Checkout →', '去结算 →'],
+      'Áp dụng': ['Apply', '使用'],
+      'Gỡ': ['Remove', '移除'],
+      'Dùng mã': ['Use Code', '使用'],
+      '✓ Đang dùng': ['✓ Applied', '✓ 使用中'],
+      'Chưa đủ ĐK': ['Not eligible', '未满条件'],
+      '▴ Ẩn mã của tôi': ['▴ Hide My Codes', '▴ 收起我的优惠码'],
+      'Thanh toán đơn hàng': ['Checkout', '订单结算'],
+      '← Quay lại giỏ hàng': ['← Back to Cart', '← 返回购物车'],
+      '1. Thông tin người nhận': ['1. Recipient Information', '1. 收货人信息'],
+      'Quản lý sổ địa chỉ': ['Manage Addresses', '管理收货地址'],
+      '+ Nhập địa chỉ giao hàng khác...': ['+ Enter a different shipping address...', '+ 填写其他收货地址...'],
+      'Họ và tên *': ['Full Name *', '姓名 *'],
+      'Họ và tên': ['Full Name', '姓名'],
+      'Số điện thoại *': ['Phone Number *', '手机号码 *'],
+      'Số điện thoại': ['Phone Number', '手机号码'],
+      'Email (không bắt buộc)': ['Email (optional)', '电子邮箱（选填）'],
+      'Tỉnh / Thành phố *': ['Province / City *', '省 / 直辖市 *'],
+      'Phường / Xã *': ['Ward / Commune *', '区 / 坊 / 社 *'],
+      '-- Chọn Tỉnh / Thành phố --': ['-- Select Province / City --', '-- 请选择省 / 市 --'],
+      '-- Chọn Phường / Xã --': ['-- Select Ward / Commune --', '-- 请选择坊 / 社 --'],
+      '-- Vui lòng chọn Tỉnh / TP trước --': ['-- Select Province / City first --', '-- 请先选择省 / 市 --'],
+      'Số nhà / Địa chỉ chi tiết *': ['Street / Detailed Address *', '详细门牌地址 *'],
+      'Ghi chú (không bắt buộc)': ['Delivery Note (optional)', '配送备注（选填）'],
+      '2. Chọn phương thức thanh toán *': ['2. Select Payment Method *', '2. 选择支付方式 *'],
+      'Thanh toán khi nhận hàng (COD)': ['Cash on Delivery (COD)', '货到付款 (COD)'],
+      'Kiểm tra sản phẩm rồi thanh toán tiền mặt trực tiếp cho nhân viên giao hàng.': ['Inspect your items and pay cash directly upon delivery.', '开箱验货后再向快递员现金付款。'],
+      'Tự động duyệt': ['Auto-verified', '自动核验'],
+      'Quét mã VietQR qua ứng dụng Ngân hàng, MoMo hoặc ZaloPay — tự điền số tiền & nội dung.': ['Scan VietQR via Banking app, MoMo or ZaloPay — auto-fills amount & memo.', '使用银行App、MoMo或ZaloPay扫描VietQR，自动填写金额与备注。'],
+      'Quyền lợi khi chọn Thanh toán khi nhận hàng (COD)': ['Benefits of Cash on Delivery (COD)', '货到付款 (COD) 保障'],
+      '✓ Đồng kiểm': ['✓ Open-box Inspection', '✓ 开箱验货'],
+      'Được mở kiểm tra mẫu mã & số lượng trước khi trả tiền.': ['Check item variants and quantity before paying.', '付款前可核对商品款式与数量。'],
+      '✓ Đổi trả 7 ngày': ['✓ 7-Day Returns', '✓ 7天退换'],
+      'Hỗ trợ đổi mới miễn phí nếu lỗi từ nhà sản xuất.': ['Free replacement for manufacturing defects.', '如遇质量问题免费换新。'],
+      '✓ An tâm 100%': ['✓ 100% Peace of Mind', '✓ 100% 安心'],
+      'Không phát sinh phụ phí thu hộ.': ['No extra COD collection fee.', '无任何额外代收手续费。'],
+      'Tạo đơn & Thanh toán VietQR': ['Place Order & Pay via VietQR', '提交订单并扫码支付 VietQR'],
+      '✓ Xác nhận đặt hàng': ['✓ Confirm Order', '✓ 确认下单'],
+      'Vui lòng đăng nhập để thanh toán': ['Please sign in to checkout', '请先登录再结算'],
+      'Bạn cần đăng nhập tài khoản thành viên hoặc chọn chế độ khách để mua hàng và thanh toán đơn hàng.': ['Sign in to your member account or continue in guest mode to place an order.', '请登录会员账号或选择访客模式继续下单结算。'],
+      'Vào chế độ khách': ['Continue as Guest', '进入访客模式'],
+      'Số tài khoản': ['Account No.', '收款账号'],
+      'Chủ tài khoản': ['Account Holder', '收款户名'],
+      'Số tiền': ['Amount', '转账金额'],
+      'Nội dung CK': ['Transfer Memo', '转账备注'],
+      'Ngân hàng': ['Bank', '银行'],
+
+      // Receipt & Order Statuses
+      'PHIẾU XÁC NHẬN ĐƠN HÀNG • LUMORA': ['ORDER CONFIRMATION RECEIPT • LUMORA', '订单确认单 • LUMORA'],
+      'Không tìm thấy phiếu đơn hàng': ['Order receipt not found', '未找到订单凭证'],
+      'Về trang chủ': ['Back to Home', '返回首页'],
+      'Đặt hàng': ['Order Placed', '已下单'],
+      'Xác nhận thanh toán': ['Payment Confirmed', '确认付款'],
+      'Xác nhận': ['Confirmed', '已确认'],
+      'Giao hàng': ['Shipping', '配送中'],
+      'Hoàn tất nhận hàng': ['Delivered', '已签收完成'],
+      'Chờ xác nhận thanh toán': ['Awaiting Payment Confirmation', '等待确认付款'],
+      'Đang ở bước Xác nhận (COD)': ['Pending Confirmation (COD)', '待确认 (COD)'],
+      'Đã thanh toán': ['Paid', '已支付'],
+      'Đang xử lý': ['Processing', '处理中'],
+      'Giao hàng thành công!': ['Delivered Successfully!', '配送已完成！'],
+      'Đã xác nhận thanh toán thành công!': ['Payment Confirmed Successfully!', '付款已确认成功！'],
+      'Kiểm tra ngay': ['Check Now', '立即核验'],
+      'Thông tin người nhận': ['Recipient Information', '收货人信息'],
+      'Thông tin thanh toán': ['Payment Information', '支付信息'],
+      'Phương thức:': ['Method:', '支付方式：'],
+      'Mã đơn hàng:': ['Order ID:', '订单号：'],
+      'Mã giảm giá:': ['Voucher:', '优惠码：'],
+      'Dùng Năng lượng Aura:': ['Aura Redeemed:', '已用 Aura：'],
+      'SL': ['Qty', '数量'],
+      'Đơn giá': ['Unit Price', '单价'],
+      'Thành tiền': ['Subtotal', '小计'],
+      'Đánh giá sản phẩm đã mua': ['Review Purchased Products', '评价已购商品'],
+      'Đánh giá của bạn sẽ được lưu trực tiếp vào trang sản phẩm thực tế.': ['Your review will be published directly on the product page.', '您的评价将直接展示在对应商品详情页。'],
+      'Gửi đánh giá & Lưu vào sản phẩm': ['Submit Review', '提交并保存评价'],
+      'In phiếu đơn': ['Print Receipt', '打印订单'],
+      '✓ Đã hoàn tất cả 4 bước': ['✓ All 4 Steps Completed', '✓ 已完成全部4步'],
+      'Hoàn thành: Xác nhận thanh toán': ['Complete: Payment Confirmed', '完成：确认付款'],
+      'Hoàn thành: Xác nhận': ['Complete: Order Confirmed', '完成：订单确认'],
+      'Hoàn thành: Giao hàng': ['Complete: Shipping', '完成：配送中'],
+      'Hoàn thành: Hoàn tất nhận hàng': ['Complete: Delivered', '完成：已签收'],
+
+      // Account & Order Tracking
+      'Tổng quan tài khoản': ['Account Overview', '账户总览'],
+      'Tổng quan thành viên': ['Member Overview', '会员总览'],
+      'Đơn hàng của tôi': ['My Orders', '我的订单'],
+      'Lịch sử mua hàng': ['Order History', '购买记录'],
+      'Sản phẩm yêu thích': ['Wishlist', '收藏商品'],
+      'Thông tin tài khoản': ['Account Profile', '账户信息'],
+      'Sổ địa chỉ giao hàng': ['Shipping Addresses', '收货地址簿'],
+      'Giới thiệu bạn bè': ['Refer a Friend', '邀请好友'],
+      'Tra cứu đổi trả 7 ngày': ['7-Day Return Lookup', '7天退换查询'],
+      'Mới': ['New', '新'],
+      'NĂNG LƯỢNG AURA': ['AURA ENERGY', 'AURA 能量'],
+      'Vào Sảnh Aura →': ['Open Aura Hub →', '进入 Aura 大厅 →'],
+      'MÃ GIẢM GIÁ CỦA TÔI': ['MY VOUCHERS', '我的优惠券'],
+      'Sẵn sàng dùng tại Giỏ hàng': ['Ready to use in Cart', '可在购物车直接使用'],
+      'Xem kho mã →': ['View My Vouchers →', '查看卡包 →'],
+      'Đơn hàng gần đây': ['Recent Orders', '近期订单'],
+      'Chi tiết': ['Details', '详情'],
+      'Xem chi tiết': ['View Details', '查看详情'],
+      'Xem phiếu đơn': ['View Receipt', '查看订单'],
+      'Bạn chưa có đơn hàng nào.': ['You have no orders yet.', '您还没有任何订单。'],
+      'Bạn chưa có đơn hàng nào. Hãy bắt đầu mua sắm tại LUMORA nhé!': ['You have no orders yet. Start shopping at LUMORA!', '您还没有任何订单，快去 LUMORA 选购好物吧！'],
+      'Chưa có đơn hàng nào trong mục này.': ['No orders in this filter yet.', '该分类下暂无订单。'],
+      'Chờ thanh toán / xác nhận': ['Pending Payment / Confirmation', '待付款 / 待确认'],
+      'Đã thanh toán / Hoàn tất': ['Paid / Completed', '已付款 / 已完成'],
+      'Theo dõi toàn bộ mã đã lưu từ Trang chủ, nhiệm vụ Khuyến mãi và mã Giới thiệu bạn bè.': ['Track all vouchers saved from Home, Promo Missions, and Friend Referrals.', '集中查看首页领取、任务奖励及好友推荐的全部优惠码。'],
+      'Săn thêm mã →': ['Hunt More Codes →', '去领更多券 →'],
+      '✓ Đang áp dụng': ['✓ Currently Applied', '✓ 当前使用中'],
+      'Sao chép': ['Copy', '复制'],
+      'Bạn chưa lưu mã giảm giá nào': ['You have not saved any vouchers yet', '您还没有保存任何优惠码'],
+      'Ghé mục Khuyến mãi HOT để lưu mã nhanh hoặc hoàn thành nhiệm vụ nhận mã giảm đến 50K!': ['Visit HOT Deals to save vouchers or finish missions for up to 50K off!', '前往热门优惠页面一键领券或完成任务最高领50K神券！'],
+      'Đi săn mã giảm giá': ['Hunt Vouchers', '去领优惠券'],
+      'Bạn chưa có sản phẩm yêu thích nào.': ['Your wishlist is empty.', '您还没有收藏任何商品。'],
+      'Ảnh đại diện': ['Profile Avatar', '个人头像'],
+      'Tải ảnh từ thiết bị hoặc chọn biểu tượng Noel có sẵn.': ['Upload from your device or choose a Christmas avatar below.', '从设备上传图片或选择下方圣诞头像。'],
+      'Tải ảnh lên': ['Upload Photo', '上传照片'],
+      '↺ Mặc định': ['↺ Default', '↺ 恢复默认'],
+      'Giới tính': ['Gender', '性别'],
+      'Nam': ['Male', '男'],
+      'Nữ': ['Female', '女'],
+      'Khác': ['Other', '其他'],
+      'Ngày sinh': ['Birthday', '出生日期'],
+      'Lưu thay đổi': ['Save Changes', '保存修改'],
+      'Địa chỉ giao hàng': ['Shipping Address', '收货地址'],
+      'Mặc định': ['Default', '默认'],
+      'Đặt mặc định': ['Set as Default', '设为默认'],
+      'Sửa': ['Edit', '编辑'],
+      'Xóa': ['Delete', '删除'],
+      '+ Thêm địa chỉ mới': ['+ Add New Address', '+ 新增收货地址'],
+      '+ Thêm địa chỉ': ['+ Add Address', '+ 添加地址'],
+      'Hủy sửa': ['Cancel Edit', '取消编辑'],
+      'Hủy': ['Cancel', '取消'],
+      'Nhãn địa chỉ (VD: Nhà riêng, Văn phòng...)': ['Address Label (e.g. Home, Office...)', '地址标签（如：家庭、公司...）'],
+      'Đặt làm địa chỉ mặc định': ['Set as default shipping address', '设为默认收货地址'],
+      'Bạn chưa lưu địa chỉ giao hàng nào. Hãy điền thông tin bên dưới để thêm địa chỉ mặc định (tự động điền khi Thanh toán).': ['No saved shipping addresses yet. Fill in below to add your default address for faster checkout.', '您尚未保存收货地址，请在下方填写以设为默认地址（结账自动填充）。'],
+      'CHƯƠNG TRÌNH GIỚI THIỆU BẠN BÈ': ['REFER A FRIEND PROGRAM', '好友推荐计划'],
+      'Tạo mã chia sẻ': ['Generate Share Code', '生成分享码'],
+      'Nhận voucher 25K': ['Get 25K Voucher', '领取25K礼券'],
+      'Tạo voucher giới thiệu ngay': ['Generate Referral Voucher', '立即生成推荐码'],
+      'Chưa có mã giới thiệu nào. Bấm nút bên trái để tạo mã đầu tiên nhé!': ['No referral codes yet. Click the button on the left to create your first one!', '暂无推荐码，点击左侧按钮立即创建您的第一个推荐码！'],
+      'Tra cứu bảo hành & Đổi trả 7 ngày': ['Warranty & 7-Day Return Lookup', '质保与7天退换查询'],
+      'Nhập mã đơn hàng LUMORA để kiểm tra điều kiện đổi trả miễn phí trong 7 ngày.': ['Enter your LUMORA order ID to check 7-day free return eligibility.', '输入 LUMORA 订单号查询7天免费退换资格。'],
+      'Kiểm tra': ['Check', '查询'],
+      'Đơn hàng của bạn': ['Your Orders', '您的订单'],
+      'Tổng tiền đã mua': ['Total Spent', '累计消费'],
+      'Danh mục tài khoản': ['Account Menu', '账户菜单'],
+      '↑ Đầu trang': ['↑ Back to Top', '↑ 返回顶部'],
+      'Mới nhất lên trên': ['Newest first', '最新优先'],
+      'Email hoặc Số điện thoại': ['Email or Phone Number', '电子邮箱或手机号'],
+      'Email hoặc Số điện thoại *': ['Email or Phone Number *', '电子邮箱或手机号 *'],
+      'Mật khẩu': ['Password', '密码'],
+      'Quên mật khẩu?': ['Forgot password?', '忘记密码？'],
+      'Quên mật khẩu • LUMORA': ['Forgot Password • LUMORA', '找回密码 • LUMORA'],
+      'Mật khẩu (tối thiểu 4 ký tự) *': ['Password (min 4 characters) *', '密码（至少4位字符）*'],
+      'Mật khẩu mới (tối thiểu 4 ký tự) *': ['New Password (min 4 characters) *', '新密码（至少4位字符）*'],
+      'Xác nhận mật khẩu mới *': ['Confirm New Password *', '确认新密码 *'],
+      'Tiếp tục →': ['Continue →', '继续 →'],
+      '← Nhập lại tài khoản': ['← Re-enter Account', '← 重新输入账号'],
+      'Cập nhật mật khẩu': ['Update Password', '更新密码'],
+      'Đặt lại mật khẩu thành công!': ['Password Reset Successful!', '密码重置成功！'],
+      'Quay lại đăng nhập': ['Back to Sign In', '返回登录'],
+      'Trải nghiệm ngay (Tài khoản Lumer)': ['Try Demo Account (Lumer)', '立即体验（Lumer 演示账号）'],
+      'Đăng nhập để quản lý đơn hàng, kho mã giảm giá & tích điểm Năng lượng Aura.': ['Sign in to manage orders, vouchers & earn Aura Energy points.', '登录以管理订单、优惠券并赚取 Aura 能量积分。'],
+      'Vui lòng đăng nhập để sử dụng tính năng này': ['Please sign in to use this feature', '请登录以使用此功能'],
+
+      // Aura Hub, Check-in, Lucky Wheel & Christmas Catch Game
+      'HỆ THỐNG TÍCH ĐIỂM GIÁNG SINH LUMORA': ['LUMORA CHRISTMAS REWARDS HUB', 'LUMORA 圣诞积分系统'],
+      'Sảnh Năng lượng Aura': ['Aura Energy Hub', 'Aura 能量大厅'],
+      'SỐ DƯ AURA': ['AURA BALANCE', 'AURA 余额'],
+      'LƯỢT QUAY': ['SPINS', '抽奖次数'],
+      'LƯỢT CHƠI': ['GAME PLAYS', '游戏次数'],
+      'VÍ NĂNG LƯỢNG AURA • NOEL 2026': ['AURA ENERGY WALLET • NOEL 2026', 'AURA 能量钱包 • 2026 圣诞'],
+      'Mở Sảnh Aura đầy đủ →': ['Open Full Aura Hub →', '进入完整 Aura 大厅 →'],
+      'Điểm danh hằng tuần': ['Weekly Check-in', '每周签到'],
+      'Đã điểm danh': ['Checked in', '已签到'],
+      'Tích lũy chuỗi 7/7 ngày mở hộp quà bí mật Noel.': ['Complete a 7-day streak to unlock the Christmas mystery box.', '连续签到7天解锁圣诞神秘礼盒。'],
+      'Mốc 7/7 ngày mở hộp quà bí mật Noel.': ['7/7 streak unlocks the Christmas mystery gift.', '满7天解锁圣诞神秘大礼。'],
+      'Vòng quay may mắn': ['Lucky Wheel', '幸运大转盘'],
+      'Vòng quay may mắn Giáng sinh': ['Christmas Lucky Wheel', '圣诞幸运大转盘'],
+      '8 ô quà Giáng sinh, cơ hội trúng đến +10.000 Aura.': ['8 Christmas prize slots — win up to +10,000 Aura.', '8个圣诞奖格，最高赢取 +10,000 Aura。'],
+      '8 ô quà Noel, cơ hội trúng +10.000 Aura.': ['8 Christmas slots — win up to +10,000 Aura.', '8个圣诞奖格，最高赢取 +10,000 Aura。'],
+      'Game Hứng Quà Noel': ['Christmas Gift Catch', '接圣诞礼物小游戏'],
+      'Hứng tia sáng & quà đêm đông, đổi tối đa +300 Aura/ván.': ['Catch winter gifts & Aura sparks (10 pts = 1 Aura).', '接住冬夜星光与圣诞礼盒，每10分兑换1 Aura。'],
+      'Hứng tia sáng & quà đêm đông nhận Aura.': ['Catch winter gifts & sparks to earn Aura.', '接住圣诞礼物与星光赢取 Aura。'],
+      'Lịch sử Năng lượng Aura': ['Aura Energy History', 'Aura 能量明细'],
+      'Lịch sử gần đây': ['Recent History', '近期记录'],
+      'Dùng Aura tại Giỏ hàng →': ['Redeem Aura in Cart →', '在购物车抵扣 Aura →'],
+      'Cập nhật lượt': ['Plays Updated', '次数更新'],
+      'Chưa có giao dịch Năng lượng Aura nào.': ['No Aura transactions yet.', '暂无 Aura 能量记录。'],
+      'Quay lại Sảnh Aura': ['Back to Aura Hub', '返回 Aura 大厅'],
+      'Nhiệm vụ nhận lượt chơi hôm nay': ['Today\'s Extra Game Play Missions', '今日领取游戏次数任务'],
+      'Nhiệm vụ nhận lượt quay hôm nay': ['Today\'s Extra Spin Missions', '今日领取抽奖次数任务'],
+      'Làm mới mỗi ngày': ['Resets daily', '每日刷新'],
+      'Điểm danh hằng ngày': ['Daily Check-in', '每日签到'],
+      'Đặt đơn hàng thành công hôm nay': ['Place an order today', '今日成功下单'],
+      'Đã nhận': ['Claimed', '已领取'],
+      'Thực hiện': ['Go', '去完成'],
+      'Đã điểm danh hôm nay': ['Checked in today', '今日已签到'],
+      'Mốc 7/7 nhận thưởng bí mật': ['7/7 Streak Mystery Bonus', '满7天领神秘奖励'],
+      'Đã mở khóa thưởng bí mật 7/7 (+500 Aura)!': ['7/7 Mystery Bonus Unlocked (+500 Aura)!', '已解锁满7天神秘奖励 (+500 Aura)！'],
+      'Hôm nay • Bấm nhận!': ['Today • Claim!', '今天 • 点击领取！'],
+      'Bỏ lỡ': ['Missed', '已错过'],
+      'Sắp tới': ['Upcoming', '即将开放'],
+      'Thứ 2': ['Mon', '周一'],
+      'Thứ 3': ['Tue', '周二'],
+      'Thứ 4': ['Wed', '周三'],
+      'Thứ 5': ['Thu', '周四'],
+      'Thứ 6': ['Fri', '周五'],
+      'Thứ 7': ['Sat', '周六'],
+      'Chủ nhật': ['Sun', '周日'],
+      'VÒNG QUAY ÁNH SÁNG LUMORA NOEL 2026': ['LUMORA NOEL 2026 LUCKY WHEEL', 'LUMORA 2026 圣诞幸运大转盘'],
+      'Thể lệ Vòng quay 8 ô Noel': ['8-Slot Christmas Wheel Rules', '8格圣诞幸运转盘规则'],
+      'Nhấn QUAY để thử vận may nhận đến +10.000 Aura!': ['Press SPIN to win up to +10,000 Aura!', '点击“旋转”试试手气，最高赢 +10,000 Aura！'],
+      'Chúc bạn': ['Better', '祝您'],
+      'may mắn': ['luck', '下次'],
+      'lần sau': ['next time', '好运'],
+      'ĐIỂM HIỆN TẠI': ['SCORE', '当前得分'],
+      'THỜI GIAN': ['TIME', '剩余时间'],
+      'KỶ LỤC': ['BEST', '最高纪录'],
+      'Kéo xe trượt tuyết Ông già Noel bằng chuột, cảm ứng hoặc phím mũi tên trái/phải để hứng quà Noel và tránh bom trong 30 giây!': ['Slide Santa\'s sleigh using mouse, touch, or Left/Right arrow keys to catch Christmas gifts and avoid bombs in 30 seconds!', '用鼠标、触屏或左右方向键滑动圣诞老人雪橇，在30秒内接住礼物并躲避炸弹！'],
+      'Hết lượt chơi hôm nay': ['No plays left today', '今日游戏次数已用完'],
+      'Bảng điểm quy đổi Aura': ['Aura Scoring & Conversion', 'Aura 积分兑换表'],
+      'Tia sáng Aura': ['Aura Spark', 'Aura 星光'],
+      'Hộp quà Noel': ['Christmas Gift Box', '圣诞礼盒'],
+      'Ngôi sao vàng': ['Golden Star', '金色星星'],
+      'Bom than đen': ['Coal Bomb', '黑煤炸弹'],
+      '+40 điểm': ['+40 pts', '+40 分'],
+      '+25 điểm': ['+25 pts', '+25 分'],
+      '+10 điểm': ['+10 pts', '+10 分'],
+      '-15 điểm': ['-15 pts', '-15 分'],
+      'Tỷ lệ quy đổi:': ['Conversion rate:', '兑换比例：'],
+      '10 điểm = 1 Aura': ['10 pts = 1 Aura', '10分 = 1 Aura'],
+      '(tự động cộng sau khi kết thúc ván).': ['(automatically credited after each round).', '（每局结束后自动到账）。'],
+      'Cần đạt tối thiểu 10 điểm để quy đổi thành +1 Aura. Thử lại nhé!': ['Score at least 10 points to earn +1 Aura. Try again!', '需达到至少10分才能兑换 +1 Aura，再试一次吧！'],
+
+      // Contact, About, Blog, Policies
+      'Chúng tôi luôn sẵn sàng tư vấn sản phẩm, báo giá đơn hàng sỉ cho trường học/văn phòng và hỗ trợ tận tâm sau bán hàng.': ['We are ready to assist with product advice, school/office wholesale quotes, and dedicated after-sales support.', '我们随时为您提供商品咨询、学校/企业批量报价及贴心的售后服务。'],
+      'Doanh nghiệp': ['Company', '企业名称'],
+      'Địa chỉ cửa hàng': ['Store & Warehouse Address', '门店与仓库地址'],
+      'Hotline 24/7': ['24/7 Hotline', '24/7 客服热线'],
+      'Email hỗ trợ': ['Support Email', '客服邮箱'],
+      'Giờ mở cửa': ['Business Hours', '营业时间'],
+      'T2–T7 (08:00–17:30) • CN (08:00–12:00)': ['Mon–Sat (08:00–17:30) • Sun (08:00–12:00)', '周一至周六 (08:00–17:30) • 周日 (08:00–12:00)'],
+      'Kết nối trực tiếp với LUMORA': ['Connect Directly with LUMORA', '直接联系 LUMORA'],
+      'Gửi yêu cầu hỗ trợ': ['Send a Support Request', '提交客服咨询'],
+      'Để lại thông tin bên dưới, đội ngũ tư vấn LUMORA sẽ phản hồi nhanh trong giờ làm việc.': ['Leave your message below and the LUMORA team will respond promptly during business hours.', '请在下方留下您的信息，LUMORA 客服团队将在工作时间内快速回复。'],
+      'Nội dung cần hỗ trợ *': ['How can we help? *', '咨询内容 *'],
+      'Gửi tin nhắn': ['Send Message', '发送消息'],
+      'Tổng quan doanh nghiệp': ['Company Overview', '企业概况'],
+      'Hồ sơ LUMORA': ['LUMORA Profile', 'LUMORA 档案'],
+      'Khám phá sản phẩm LUMORA': ['Explore LUMORA Products', '探索 LUMORA 产品'],
+      'Khám phá sản phẩm': ['Explore Products', '探索产品'],
+      'Tên công ty': ['Company Name', '公司名称'],
+      'Tên tiếng Anh': ['English Name', '英文名称'],
+      'Thương hiệu / Viết tắt': ['Brand / Short Name', '品牌 / 简称'],
+      'Khẩu hiệu': ['Slogan', '品牌口号'],
+      'Thắp sáng tri thức – Khơi nguồn sáng tạo.': ['Illuminate Knowledge – Spark Creativity.', '点亮知识 — 激发创意。'],
+      'Lĩnh vực kinh doanh': ['Business Sector', '主营领域'],
+      'Thương mại và phân phối văn phòng phẩm.': ['Stationery trading and distribution.', '文具贸易与分销。'],
+      'Mô hình kinh doanh': ['Business Model', '商业模式'],
+      'Nhập hàng từ các nhà sản xuất, nhà cung cấp và đối tác phân phối để kinh doanh, bán lẻ và phân phối lại cho khách hàng.': ['Sourcing directly from trusted manufacturers and distributors for retail and wholesale customers.', '直接与优质制造商和供应商合作，为零售与企业客户提供正品文具。'],
+      'Hình thức kinh doanh': ['Sales Channel', '经营模式'],
+      'Kinh doanh trực tuyến thông qua website thương mại điện tử.': ['Online retail via e-commerce website.', '通过电子商务网站开展线上销售。'],
+      'Sản phẩm kinh doanh': ['Product Range', '主营产品'],
+      'Giấy in, giấy photocopy, sổ tay, vở viết, bút các loại, dụng cụ học tập, dụng cụ văn phòng, giấy thủ công, giấy màu và các sản phẩm phục vụ học tập, làm việc.': ['Printing paper, notebooks, pens, study tools, office supplies, craft paper, and everyday essentials.', '打印纸、笔记本、各类笔具、学习用品、办公文具、手工彩纸及日常学习办公好物。'],
+      'Định hướng dài hạn': ['Long-term Direction', '长期愿景'],
+      'Tầm nhìn': ['Vision', '企业愿景'],
+      'Trở thành doanh nghiệp thương mại và phân phối văn phòng phẩm trực tuyến uy tín tại Việt Nam, xây dựng mạng lưới hợp tác bền vững với các nhà sản xuất và nhà cung cấp, đồng thời mang đến cho khách hàng những sản phẩm chất lượng với trải nghiệm mua sắm tiện lợi.': ['To become a trusted online stationery retailer in Vietnam, building sustainable partner networks and delivering quality products with seamless shopping experiences.', '致力于成为越南值得信赖的在线文具零售与分销品牌，与优质供应商建立长期合作，为顾客提供高品质商品与便捷购物体验。'],
+      'Sứ mệnh phục vụ': ['Our Mission', '服务使命'],
+      'Sứ mệnh': ['Mission', '企业使命'],
+      'Kết nối nguồn cung văn phòng phẩm chất lượng với nhu cầu của người tiêu dùng thông qua hoạt động lựa chọn, nhập hàng và phân phối đa dạng sản phẩm. LUMORA cam kết giải pháp mua sắm tiện lợi, giá cả hợp lý và dịch vụ tận tâm, góp phần hỗ trợ học tập, làm việc và phát triển sáng tạo.': ['Connecting quality stationery supplies with everyday learners and professionals through curated selection, fair pricing, and dedicated service.', '严选优质文具货源，以便捷的线上购物体验、合理的价格与贴心的服务，陪伴每一次学习、工作与创意之旅。'],
+      '5 Giá trị cốt lõi': ['5 Core Values', '五大核心价值观'],
+      'Nền tảng phát triển': ['Foundation', '发展基石'],
+      'Uy tín': ['Integrity', '诚信'],
+      'Xây dựng niềm tin với khách hàng và đối tác thông qua sự minh bạch trong kinh doanh.': ['Building lasting trust with customers and partners through full transparency.', '以透明诚信的经营赢得客户与合作伙伴的信赖。'],
+      'Chất lượng': ['Quality', '品质'],
+      'Ưu tiên lựa chọn sản phẩm có nguồn gốc rõ ràng, đáp ứng tốt yêu cầu sử dụng.': ['Prioritizing verified, authentic products that perform reliably every day.', '严选来源清晰的正品文具，满足日常高效使用需求。'],
+      'Hợp tác': ['Partnership', '合作'],
+      'Phát triển mối quan hệ lâu dài, bền vững với các nhà sản xuất và nhà cung cấp.': ['Growing sustainable, long-term relationships with trusted suppliers.', '与优质厂商和供应商建立长期共赢的合作关系。'],
+      'Tận tâm': ['Dedication', '贴心'],
+      'Luôn đặt nhu cầu và sự hài lòng của khách hàng lên hàng đầu.': ['Always putting customer needs and satisfaction first.', '始终将客户需求与满意度放在首位。'],
+      'Tiện lợi': ['Convenience', '便捷'],
+      'Không ngừng cải thiện quy trình mua sắm và dịch vụ phân phối trực tuyến.': ['Continuously improving online shopping and delivery speed.', '持续优化线上选购与配送服务流程。'],
+      'Câu chuyện thương hiệu': ['Brand Story', '品牌故事'],
+      '“Phía sau mỗi cây bút là một ý tưởng, phía sau mỗi trang giấy là một hành trình học tập và phía sau mỗi cuốn sổ là những kế hoạch cho tương lai.”': ['“Behind every pen is an idea, behind every sheet of paper is a learning journey, and behind every notebook are plans for the future.”', '“每一支笔背后都是一个灵感，每一页纸背后都是一段学习旅程，每一本笔记本背后都是对未来的规划。”'],
+      'Thay vì trực tiếp sản xuất, LUMORA tập trung tìm kiếm, lựa chọn và hợp tác với các nhà sản xuất, nhà cung cấp uy tín nhằm mang đến danh mục phong phú cùng hình thức mua sắm hiện đại. Với LUMORA, giá trị cốt lõi nằm ở sự tin tưởng, kết nối và trải nghiệm mà thương hiệu trao gửi.': ['Rather than manufacturing directly, LUMORA curates authentic products from reputable makers to offer a rich catalog and modern shopping experience built on trust.', 'LUMORA 专注于甄选并携手知名文具品牌与优质供应商，打造丰富多元的产品矩阵与现代购物体验，用信任与品质陪伴每位用户。'],
+      'Cam kết của LUMORA': ['LUMORA Commitments', 'LUMORA 服务承诺'],
+      '5 Tiêu chuẩn phục vụ': ['5 Service Standards', '五大服务标准'],
+      'Nguồn hàng rõ ràng': ['Verified Origin', '正品溯源'],
+      'Ưu tiên hợp tác với các nhà sản xuất và nhà cung cấp uy tín, nguồn gốc minh bạch.': ['Sourcing only from reputable manufacturers and authorized suppliers.', '优选正规品牌与授权供应商，货源清晰透明。'],
+      'Sản phẩm đúng mô tả': ['True to Description', '如实描述'],
+      'Cung cấp thông tin sản phẩm rõ ràng, chính xác và trung thực.': ['Clear, accurate, and honest product details on every listing.', '每件商品信息清晰、准确、真实呈现。'],
+      'Giá cả hợp lý': ['Fair Pricing', '价格公道'],
+      'Xây dựng mức giá cạnh tranh, phù hợp với nhiều đối tượng khách hàng.': ['Competitive pricing tailored for students, teachers, and offices.', '提供亲民且具竞争力的价格，适合学生与办公群体。'],
+      'Đóng gói cẩn thận': ['Careful Packaging', '细心打包'],
+      'Kiểm tra và đóng gói sản phẩm phù hợp trước khi bàn giao cho đơn vị vận chuyển.': ['Every order is inspected and safely packed before courier handover.', '发货前逐件核验并妥善包装，确保完好送达。'],
+      'Dịch vụ tận tâm': ['Dedicated Support', '贴心服务'],
+      'Hỗ trợ khách hàng trong suốt quá trình tìm hiểu, đặt hàng và tiếp nhận sản phẩm.': ['Responsive assistance from browsing to post-delivery care.', '从选购咨询、下单到售后全程贴心陪伴。'],
+      'Đối tác & Nguồn cung ứng': ['Partners & Supply Chain', '合作伙伴与供应链'],
+      'LUMORA hướng đến xây dựng mạng lưới hợp tác lâu dài, minh bạch và cùng phát triển với các nhà sản xuất, nhà cung cấp văn phòng phẩm trong và ngoài nước nhằm mang đến nguồn hàng ổn định và danh mục phong phú.': ['LUMORA builds transparent, long-term partnerships with domestic and international stationery suppliers to maintain stable stock and rich variety.', 'LUMORA 致力于与国内外优质文具制造商建立长期透明的合作网络，保障稳定货源与丰富品类。'],
+      'Nguồn cung ổn định': ['Stable Supply', '货源稳定'],
+      'Danh mục đa dạng': ['Diverse Catalog', '品类丰富'],
+      'Hợp tác minh bạch': ['Transparent Partners', '合作透明'],
+      'Thông tin liên hệ doanh nghiệp': ['Corporate Contact Details', '企业联系信息'],
+      'Địa chỉ:': ['Address:', '地址：'],
+      'Thời gian hỗ trợ:': ['Support Hours:', '服务时间：'],
+      'Sẵn sàng khám phá cùng LUMORA?': ['Ready to explore with LUMORA?', '准备好与 LUMORA 一起探索了吗？'],
+      'Khám phá danh mục văn phòng phẩm chính hãng, dụng cụ học tập và combo quà tặng Giáng sinh được tuyển chọn kỹ lưỡng dành cho bạn.': ['Discover authentic stationery, study supplies, and curated Christmas gift combos.', '立即探索精选正品文具、学习好物与圣诞礼盒套装。'],
+      'GÓC HỌC TẬP • BLOG LUMORA': ['STUDY CORNER • LUMORA BLOG', '学习角 • LUMORA 博客'],
+      'Cảm hứng học tập, văn phòng phẩm & mùa Giáng sinh 2026': ['Study Inspiration, Stationery & Christmas 2026', '学习灵感、文具攻略与 2026 圣诞季'],
+      'Tổng hợp mẹo ôn thi hiệu quả, cách chọn bút – sổ chuẩn, gợi ý decor bàn học và hướng dẫn gói quà Noel xinh xắn từ đội ngũ LUMORA.': ['Effective exam tips, pen & notebook buying guides, desk decor ideas, and Christmas gift-wrapping tutorials from LUMORA.', '汇集高效备考技巧、选笔选本指南、圣诞书桌布置灵感与精美礼物包装教程。'],
+      'Đóng bài viết': ['Close Article', '关闭文章'],
+      'Chính sách đổi trả 7 ngày': ['7-Day Return Policy', '7天退换货政策'],
+      'Chính sách vận chuyển & Freeship': ['Shipping & Freeship Policy', '配送与免邮政策'],
+      'Hướng dẫn thanh toán tại LUMORA': ['LUMORA Payment Guide', 'LUMORA 支付指南'],
+
+      // Placeholders
+      'Bấm để chọn mã đã lưu hoặc nhập mã...': ['Click to pick a saved code or enter code...', '点击选择已存优惠码或手动输入...'],
+      'Nhập họ và tên người nhận': ['Enter recipient full name', '请输入收货人姓名'],
+      'Nhập số điện thoại liên hệ': ['Enter contact phone number', '请输入联系电话'],
+      'Nhập số điện thoại người nhận': ['Enter recipient phone number', '请输入收货人手机号'],
+      'Nhập địa chỉ email (không bắt buộc)': ['Enter email address (optional)', '请输入电子邮箱（选填）'],
+      'Nhập số nhà, tên đường...': ['House number, street name...', '请输入门牌号、街道地址...'],
+      'Nhập ghi chú giao hàng nếu có...': ['Enter delivery note if any...', '如有配送备注请填写...'],
+      'Nhập họ tên của bạn': ['Enter your full name', '请输入您的姓名'],
+      'Bạn cần tư vấn sản phẩm, đơn hàng hay báo giá sỉ?': ['Need product advice, order help, or wholesale pricing?', '需要商品咨询、订单帮助或批量报价？'],
+      'Chia sẻ cảm nhận về chất lượng sản phẩm để giúp các bạn mua sau nhé...': ['Share your thoughts on product quality to help other shoppers...', '分享您对商品品质的真实体验，帮助其他买家参考...'],
+      'Nhà riêng, Văn phòng, Ký túc xá...': ['Home, Office, Dorm...', '家庭、公司、宿舍...'],
+      'Nhập mật khẩu...': ['Enter password...', '请输入密码...'],
+      'Tạo mật khẩu...': ['Create password...', '请设置密码...'],
+      'Nhập mật khẩu mới...': ['Enter new password...', '请输入新密码...'],
+      'Nhập lại mật khẩu mới...': ['Re-enter new password...', '请再次输入新密码...'],
+      'VD: minhanh@gmail.com hoặc 0905123456': ['e.g. minhanh@gmail.com or 0905123456', '例如：minhanh@gmail.com 或 0905123456'],
+      'VD: 0905123456': ['e.g. 0905123456', '例如：0905123456'],
+      'VD: LM2026xxxx': ['e.g. LM2026xxxx', '例如：LM2026xxxx'],
+      'VD: lumer@lumora.vn': ['e.g. lumer@lumora.vn', '例如：lumer@lumora.vn'],
+      'VD: Nguyễn Minh Anh': ['e.g. Nguyễn Minh Anh', '例如：Nguyễn Minh Anh'],
+
+      // Toasts & Form Errors
+      'Đã đăng xuất thành công': ['Signed out successfully', '已成功退出登录'],
+      '✓ Đã đánh dấu tất cả thông báo là đã đọc.': ['✓ Marked all notifications as read.', '✓ 已将全部通知标为已读。'],
+      'Đã bỏ khỏi yêu thích': ['Removed from wishlist', '已移出收藏夹'],
+      'Đã thêm vào yêu thích': ['Added to wishlist', '已加入收藏夹'],
+      'Vui lòng chọn mẫu mã / kiểu cách sản phẩm trước khi thêm vào giỏ!': ['Please select a product option before adding to cart!', '加入购物车前请先选择商品规格！'],
+      'Vui lòng chọn mẫu mã / kiểu cách sản phẩm để tiến hành mua hàng!': ['Please select a product option to proceed with purchase!', '购买前请先选择商品规格！'],
+      'Mẫu mã này hiện đã hết hàng, vui lòng chọn mẫu khác!': ['This option is out of stock. Please choose another!', '该规格已售罄，请选择其他款式！'],
+      'Vui lòng chọn mẫu mã sản phẩm!': ['Please select a product option!', '请选择商品规格！'],
+      'Mẫu mã này hiện đã hết hàng!': ['This option is currently out of stock!', '该规格暂时缺货！'],
+      'Vui lòng đăng nhập để sử dụng Năng lượng Aura.': ['Please sign in to use Aura Energy.', '请先登录以使用 Aura 能量。'],
+      'Vui lòng đăng nhập để quay vòng quay!': ['Please sign in to spin the wheel!', '请先登录再参与幸运转盘！'],
+      'Bạn đã hết lượt quay! Hãy hoàn thành nhiệm vụ bên cạnh để nhận thêm lượt.': ['Out of spins! Complete the missions beside to earn more spins.', '抽奖次数已用完！完成右侧任务即可领取更多次数。'],
+      'Vui lòng đăng nhập để chơi mini game!': ['Please sign in to play the mini game!', '请先登录再玩小游戏！'],
+      'Bạn đã hết lượt chơi! Hoàn thành nhiệm vụ bên cạnh để nhận thêm lượt.': ['Out of game plays! Complete the missions beside to earn more plays.', '游戏次数已用完！完成右侧任务即可领取更多次数。'],
+      '✓ Đã đặt làm địa chỉ mặc định.': ['✓ Set as default shipping address.', '✓ 已设为默认收货地址。'],
+      'Đã xóa địa chỉ.': ['Address deleted.', '已删除该地址。'],
+      'Đã cập nhật ảnh đại diện thành công!': ['Avatar updated successfully!', '头像更新成功！'],
+      'Đã khôi phục ảnh đại diện mặc định.': ['Default avatar restored.', '已恢复默认头像。'],
+      'Hôm nay bạn đã điểm danh rồi!': ['You have already checked in today!', '您今天已经签到过了！'],
+      'Vui lòng chọn tệp hình ảnh hợp lệ (JPG, PNG, WebP).': ['Please select a valid image file (JPG, PNG, WebP).', '请选择有效的图片文件（JPG、PNG、WebP）。'],
+      'Ảnh vượt quá 10MB, vui lòng chọn ảnh nhỏ hơn.': ['Image exceeds 10MB. Please choose a smaller file.', '图片超过 10MB，请选择更小的文件。'],
+      'Đã thay đổi ảnh đại diện và đồng bộ lên thanh Header!': ['Avatar updated and synced to the Header!', '头像已更新并同步至顶部栏！'],
+      'Không thể xử lý ảnh này, vui lòng thử ảnh khác.': ['Unable to process this image. Please try another.', '无法处理该图片，请更换其他图片。'],
+      'Tệp hình ảnh bị lỗi, vui lòng chọn ảnh khác.': ['Image file is corrupted. Please choose another.', '图片文件已损坏，请重新选择。'],
+      'Không thể đọc tệp ảnh, vui lòng thử lại.': ['Could not read image file. Please try again.', '无法读取图片文件，请重试。'],
+      'Vui lòng nhập địa chỉ email hợp lệ.': ['Please enter a valid email address.', '请输入有效的电子邮箱地址。'],
+      'Đăng ký nhận bản tin khuyến mãi LUMORA thành công!': ['Subscribed to LUMORA promotions successfully!', '订阅 LUMORA 优惠资讯成功！'],
+      'Vui lòng nhập nhận xét trước khi gửi đánh giá!': ['Please write a comment before submitting your review!', '提交评价前请先填写评价内容！'],
+      'Đã lưu đánh giá của bạn trực tiếp vào sản phẩm!': ['Your review has been saved to the product!', '您的评价已成功保存至该商品！'],
+      'Cảm ơn bạn đã gửi đánh giá cho LUMORA!': ['Thank you for submitting your review to LUMORA!', '感谢您向 LUMORA 提交评价！'],
+      'Đã tiếp nhận yêu cầu hỗ trợ! LUMORA sẽ liên hệ lại sớm.': ['Support request received! LUMORA will contact you shortly.', '已收到您的咨询！LUMORA 客服将尽快与您联系。'],
+      '✓ Đặt lại mật khẩu thành công!': ['✓ Password reset successfully!', '✓ 密码重置成功！'],
+      'Đăng ký thành công! Tặng +1 lượt quay Vòng quay may mắn hôm nay': ['Registration successful! +1 free Lucky Wheel spin today', '注册成功！赠送今日 +1 次幸运转盘机会'],
+      'Đã cập nhật thông tin tài khoản thành công!': ['Account profile updated successfully!', '账户信息更新成功！'],
+      'Vui lòng nhập đầy đủ Họ tên, SĐT hợp lệ, Tỉnh/Thành phố, Phường/Xã và Số nhà/Địa chỉ chi tiết.': ['Please fill in Full Name, valid Phone, Province/City, Ward, and Detailed Address.', '请完整填写姓名、有效手机号、省市、坊社及详细地址。'],
+      '✓ Đã cập nhật địa chỉ giao hàng!': ['✓ Shipping address updated!', '✓ 收货地址已更新！'],
+      '✓ Đã thêm địa chỉ giao hàng mới!': ['✓ New shipping address added!', '✓ 已添加新的收货地址！'],
+      'Vui lòng nhập đầy đủ họ tên, Tỉnh/Thành phố, Phường/Xã và Số nhà/Địa chỉ chi tiết.': ['Please fill in Full Name, Province/City, Ward, and Detailed Address.', '请完整填写姓名、省市、坊社及详细地址。'],
+      'Số điện thoại không hợp lệ (nhập 9–11 chữ số, VD: 0905123456).': ['Invalid phone number (enter 9–11 digits, e.g. 0905123456).', '手机号格式不正确（请输入9–11位数字，如 0905123456）。'],
+      'Số điện thoại không hợp lệ (nhập 9–11 chữ số, bắt đầu bằng 0 hoặc +84).': ['Invalid phone number (9–11 digits starting with 0 or +84).', '手机号无效（需以 0 或 +84 开头的 9–11 位数字）。'],
+      'Vui lòng chọn phương thức thanh toán (Thanh toán khi nhận hàng hoặc VietQR).': ['Please choose a payment method (Cash on Delivery or VietQR).', '请选择支付方式（货到付款或 VietQR）。'],
+      'Vui lòng nhập đầy đủ họ tên và nội dung hỗ trợ.': ['Please enter both your name and message.', '请完整填写姓名和咨询内容。'],
+      'Vui lòng nhập đầy đủ tên và nội dung nhận xét.': ['Please enter your name and review comment.', '请完整填写姓名和评价内容。'],
+      'Vui lòng nhập Email hoặc Số điện thoại đã đăng ký.': ['Please enter your registered Email or Phone number.', '请输入已注册的电子邮箱或手机号。'],
+      'Không tìm thấy tài khoản với Email hoặc Số điện thoại này trong hệ thống.': ['No account found with this Email or Phone number.', '系统中未找到该邮箱或手机号对应的账户。'],
+      'Mật khẩu mới phải có ít nhất 4 ký tự.': ['New password must be at least 4 characters.', '新密码至少需要4位字符。'],
+      'Xác nhận mật khẩu mới không khớp. Vui lòng kiểm tra lại.': ['Password confirmation does not match. Please check again.', '两次输入的新密码不一致，请检查。'],
+      'Tài khoản không còn tồn tại. Vui lòng thử lại.': ['Account no longer exists. Please try again.', '该账户不存在，请重试。'],
+      'Sai thông tin đăng nhập hoặc mật khẩu. Bạn có thể bấm "Trải nghiệm ngay" để dùng thử.': ['Incorrect login or password. You can click "Try Demo Account" to test.', '账号或密码错误，您也可点击“立即体验”试用演示账号。'],
+      'Vui lòng nhập đầy đủ họ tên, email và mật khẩu từ 4 ký tự.': ['Please enter full name, email, and a password of at least 4 characters.', '请完整填写姓名、邮箱及至少4位密码。'],
+      'Email hoặc số điện thoại này đã được đăng ký.': ['This email or phone number is already registered.', '该邮箱或手机号已被注册。'],
+      'Vui lòng nhập mã đơn hàng cần tra cứu.': ['Please enter an order ID to check.', '请输入需要查询的订单号。'],
+      'Chưa cấu hình liên kết Google Sheets.': ['Google Sheets sync URL is not configured.', '尚未配置 Google Sheets 同步链接。'],
+      'Đang đồng bộ trạng thái đơn hàng, vui lòng thử lại sau vài giây.': ['Syncing order status, please try again in a few seconds.', '正在同步订单状态，请几秒后重试。'],
+      'Mã giảm giá không hợp lệ.': ['Invalid voucher code.', '无效的优惠码。'],
+      'Mã NOEL20 chỉ áp dụng trong 2 ngày 24 & 25/12/2026 (chưa đến giờ mở).': ['Code NOEL20 is only valid on Dec 24–25, 2026 (not yet open).', '优惠码 NOEL20 仅限 2026年12月24-25日使用（尚未开启）。'],
+      'Mã NOEL50 chỉ mở dùng từ 00:00 đêm 24/12/2026 (10 suất duy nhất).': ['Code NOEL50 opens at 00:00 on Dec 24, 2026 (10 slots only).', '优惠码 NOEL50 将于 2026年12月24日 00:00 开启（限量10份）。'],
+      // Inline fragments split by <strong> / <em> / <button>
+      'Nhập': ['Enter your', '请输入您的'],
+      'hoặc': ['or', '或'],
+      'bạn đã đăng ký tài khoản LUMORA để đặt lại mật khẩu.': ['registered with LUMORA to reset your password.', '（已注册 LUMORA 账号）以重置密码。'],
+      'Mật khẩu mới cho tài khoản': ['The new password for account', '账号'],
+      'đã được cập nhật. Bạn có thể đăng nhập ngay bây giờ.': ['has been updated. You can sign in now.', '的新密码已更新，现在即可登录。'],
+      '✓ Đang áp dụng': ['✓ Applying', '✓ 当前已应用'],
+      'Đăng nhập để dùng': ['Sign in to use', '登录即可使用'],
+      'giảm đến 30% đơn hàng': ['for up to 30% off your order', '享最高30%订单抵扣'],
+      'Tích lũy điểm mỗi ngày — Quy đổi trực tiếp': ['Earn points daily — Direct redemption', '每日积攒积分 — 直接兑换'],
+      '(giảm tối đa 30% đơn hàng).': ['(up to 30% off your order).', '（最高抵扣订单总额30%）。'],
+      '1.000 Aura = 1.000đ • Dùng trừ trực tiếp tại Giỏ hàng & Thanh toán': ['1,000 Aura = 1,000đ • Redeem directly at Cart & Checkout', '1,000 Aura = 1,000đ • 购物车与结算页直接抵扣'],
+      'Thứ 2–Thứ 6 nhận': ['Mon–Fri earn', '周一至周五领'],
+      '• Thứ 7 & Chủ nhật thưởng kép': ['• Sat & Sun double bonus', '• 周六与周日双倍奖励'],
+      'Vòng quay gồm': ['The wheel has', '转盘共含'],
+      '8 ô xen kẽ': ['8 alternating slots', '8个交替奖格'],
+      ': 4 ô trúng thưởng': [': 4 winning slots', '：4个中奖格'],
+      '+100, +200, +500 và +10.000 Aura': ['+100, +200, +500 & +10,000 Aura', '+100、+200、+500 及 +10,000 Aura'],
+      'cùng 4 ô': ['and 4 slots for', '以及4个'],
+      'Chúc bạn may mắn lần sau': ['Better luck next time', '祝您下次好运'],
+      '. Điểm trúng cộng trực tiếp vào ví Aura (': ['. Prizes are credited straight to your Aura wallet (', '。中奖积分直接入账 Aura 钱包（'],
+      'Mua thêm': ['Add', '再购'],
+      'để được': ['more for', '即可享'],
+      'để nhận': ['more for', '即可获享'],
+      'Freeship 0đ': ['Free Shipping (0đ)', '免运费 (0đ)'],
+      'Vui lòng bấm chọn': ['Please select', '请在上方选择'],
+      'ở trên để tiếp tục.': ['above to continue.', '以继续下单。'],
+      'Cảm ơn bạn đã mua sắm tại': ['Thank you for shopping at', '感谢您在'],
+      '. Hãy để lại đánh giá sao và nhận xét cho từng sản phẩm bên dưới nhé!': ['. Please leave a star rating and review for each item below!', '购物！欢迎在下方为每件商品评分并发表评价！'],
+      'Hoặc dùng ngay tài khoản trải nghiệm có sẵn': ['Or try the instant demo account with', '或立即使用内置演示账号，含'],
+      '500 Aura & 2 lượt quay': ['500 Aura & 2 free spins', '500 Aura 与 2 次抽奖'],
+      'Mỗi mã giới thiệu giảm ngay': ['Each referral code gives', '每个推荐码立减'],
+      'cho đơn từ 100.000đ (HSD 30 ngày).': ['off orders from 100,000đ (valid 30 days).', '（满100,000đ可用，有效期30天）。'],
+      'Tài khoản thành viên LUMORA được tạo tối đa': ['Each LUMORA member can create up to', '每位 LUMORA 会员每年最多可创建'],
+      'Đã cộng tự động': ['Automatically credited', '已自动到账'],
+      'vào ví của bạn (10 điểm = 1 Aura)!': ['to your wallet (10 pts = 1 Aura)!', '至您的钱包（10分 = 1 Aura）！'],
+      'Phân loại:': ['Option:', '规格：'],
+      'Ghi chú:': ['Note:', '备注：'],
+      'Tổng tiền:': ['Total:', '总金额：'],
+      'Giảm ngay': ['Save', '立减'],
+      'cho đơn này (tối đa 30% tiền hàng)': ['on this order (up to 30% of subtotal)', '（本单最高抵扣商品总额30%）'],
+      'Tích thêm Aura tại Điểm danh / Vòng quay / Mini game để giảm giá đơn hàng.': ['Earn more Aura via Check-in, Lucky Wheel, or Mini Game to discount your order.', '通过每日签到、幸运转盘或小游戏赢取更多 Aura 以抵扣订单金额。'],
+      'Bạn chưa lưu mã giảm giá nào. Hãy ghé mục': ['You have no saved vouchers yet. Visit', '您还没有保存优惠码，请前往'],
+      'chuyên phân phối văn phòng phẩm, dụng cụ học tập, đồ trang trí và quà tặng chính hãng từ Thiên Long, Deli, Hồng Hà, STAEDTLER, Pentel và Hải Tiến với trải nghiệm mua sắm trực tuyến nhanh gọn, minh bạch.': ['specializes in distributing authentic stationery, study supplies, decor, and gifts from Thiên Long, Deli, Hồng Hà, STAEDTLER, Pentel, and Hải Tiến with a fast, transparent online shopping experience.', '专注经销天龙、得力、红河、施德楼、百乐与海进等正品文具、学习用品、装饰及礼品，为您带来快捷透明的线上购物体验。'],
+      'Bạn cần đăng nhập tài khoản LUMORA để': ['Please sign in to your LUMORA account to', '请登录 LUMORA 账户以'],
+      'Bạn cần đăng nhập tài khoản LUMORA để tiếp tục thực hiện thao tác này.': ['Please sign in to your LUMORA account to continue.', '请登录 LUMORA 账户以继续此操作。'],
+      'xem danh sách Yêu thích': ['view your Wishlist', '查看收藏夹'],
+      'xem lịch sử đơn hàng': ['view Order History', '查看订单记录'],
+      'xem kho mã giảm giá': ['view your Voucher Wallet', '查看优惠券包'],
+      'thay đổi thông tin tài khoản': ['edit Account Profile', '修改账户信息'],
+      'quản lý sổ địa chỉ giao hàng': ['manage Shipping Addresses', '管理收货地址'],
+      'sử dụng Năng lượng Aura': ['use Aura Energy', '使用 Aura 能量'],
+      'tham gia Năng lượng Aura': ['join Aura Energy Rewards', '参与 Aura 能量活动'],
+      'xem và quản lý giỏ hàng': ['view and manage your Cart', '查看和管理购物车'],
+      'tiến hành thanh toán': ['proceed to Checkout', '前往结算'],
+      'thêm sản phẩm vào Yêu thích': ['add items to Wishlist', '收藏商品'],
+      'thêm sản phẩm vào giỏ hàng': ['add items to Cart', '加入购物车'],
+      'mua ngay sản phẩm': ['buy items now', '立即购买商品'],
+      'lưu mã giảm giá': ['save vouchers', '领取优惠码'],
+      'áp dụng mã giảm giá': ['apply vouchers', '使用优惠码'],
+      'chơi Mini Game nhận Aura': ['play the Mini Game for Aura', '玩小游戏赢 Aura'],
+      'quay Vòng quay may mắn': ['spin the Lucky Wheel', '参与幸运大转盘'],
+      'điểm danh nhận Aura': ['check in for Aura', '每日签到领 Aura'],
+      'đánh giá sản phẩm': ['review products', '评价商品'],
+      'Còn hàng': ['In stock', '有货'],
+      'Hết hàng': ['Out of stock', '缺货'],
+      'Chờ xác nhận': ['Pending', '待确认'],
+    };
+
+    const I18N_PATTERNS = [
+      [/^Kết quả gợi ý \((\d+)\)$/, ['Suggested results ($1)', '推荐结果 ($1)']],
+      [/^Xem kho mã của tôi \((\d+)\)$/, ['View My Vouchers ($1)', '查看我的优惠券 ($1)']],
+      [/^Còn (\d+)\/10 suất$/, ['$1/10 slots left', '仅剩 $1/10 份']],
+      [/^Tiến độ: (.+)$/, ['Progress: $1', '进度：$1']],
+      [/^✓ Đã nhận • Dùng mã ([A-Z0-9]+)$/, ['✓ Claimed • Use $1', '✓ 已领 • 使用 $1']],
+      [/^Kết quả tìm kiếm: "(.+)"$/, ['Search results: "$1"', '搜索结果：“$1”']],
+      [/^Hiển thị (\d+) sản phẩm chính hãng LUMORA$/, ['Showing $1 authentic LUMORA products', '共显示 $1 件 LUMORA 正品商品']],
+      [/^Sắp ra mắt \((\d+) sản phẩm\)$/, ['Coming Soon ($1 items)', '即将上市（$1 件商品）']],
+      [/^Sắp ra mắt (.+)$/, ['Coming Soon $1', '即将上市 $1']],
+      [/^Dự kiến mở bán (.+)$/, ['Expected launch $1', '预计 $1 开售']],
+      [/^Dự kiến (.+)$/, ['Est. $1', '预计 $1']],
+      [/^Còn (\d+) SP$/, ['$1 left', '仅剩 $1 件']],
+      [/^Đã bán ([\d.,]+)$/, ['$1 sold', '已售 $1']],
+      [/^([\d.,]+) đã bán$/, ['$1 sold', '已售 $1']],
+      [/^(\d+) đơn$/, ['$1 orders', '$1 笔订单']],
+      [/^(\d+) mã$/, ['$1 vouchers', '$1 张']],
+      [/^Đánh giá sản phẩm \((\d+)\)$/, ['Product Reviews ($1)', '商品评价 ($1)']],
+      [/^Tất cả \((\d+)\)$/, ['All ($1)', '全部 ($1)']],
+      [/^(\d) sao \((\d+)\)$/, ['$1 Stars ($2)', '$1 星 ($2)']],
+      [/^(\d) sao$/, ['$1 Stars', '$1 星']],
+      [/^\((\d+) đánh giá\)$/, ['($1 reviews)', '($1 条评价)']],
+      [/^Tồn kho: (\d+)$/, ['In stock: $1', '库存：$1']],
+      [/^Chưa có đánh giá nào ở mức (.+) sao\.$/, ['No $1-star reviews yet.', '暂无 $1 星评价。']],
+      [/^✓ (.+) \(Còn (\d+)\)$/, ['✓ $1 ($2 left)', '✓ $1（剩 $2 件）']],
+      [/^Phân loại: (.+)$/, ['Option: $1', '规格：$1']],
+      [/^Giỏ hàng của bạn \((\d+) sản phẩm\)$/, ['Your Cart ($1 items)', '您的购物车（$1 件商品）']],
+      [/^Chọn từ Sổ địa chỉ của tôi \((\d+)\)$/, ['Choose from My Addresses ($1)', '从我的地址簿选择 ($1)']],
+      [/^Đơn hàng #([A-Z0-9]+)$/, ['Order #$1', '订单 #$1']],
+      [/^Từ Gia Lai • (.+)$/, ['From Gia Lai • $1', '嘉莱省发货 • $1']],
+      [/^Mua thêm (.+) để được 0đ \(Miễn phí vận chuyển\)!$/, ['Add $1 more for 0đ (Free Shipping)!', '再购 $1 即可享 0đ（免运费）！']],
+      [/^Mua thêm (.+) để nhận Freeship 0đ!$/, ['Add $1 more for Free Shipping (0đ)!', '再购 $1 即可免运费（0đ）！']],
+      [/^Mã của tôi \((\d+)\)$/, ['My Codes ($1)', '我的优惠码 ($1)']],
+      [/^▾ Mã của tôi \((\d+)\)$/, ['▾ My Codes ($1)', '▾ 我的优惠码 ($1)']],
+      [/^Kho mã đã lưu & đang sở hữu \((\d+)\)$/, ['Saved & Owned Vouchers ($1)', '已保存与拥有的优惠码 ($1)']],
+      [/^Dùng Năng lượng Aura \(Hiện có: ([\d.,]+) Aura\)$/, ['Use Aura Energy (Available: $1 Aura)', '使用 Aura 能量（当前可用：$1 Aura）']],
+      [/^Thông báo \((\d+) mới\)$/, ['Notifications ($1 new)', '通知（$1 条未读）']],
+      [/^Thông báo \(Đã xem hết\)$/, ['Notifications (All read)', '通知（已全部阅读）']],
+      [/^Đơn hàng #([A-Z0-9]+) — (.+)$/, ['Order #$1 — $2', '订单 #$1 — $2']],
+      [/^Tổng (.+) • Đặt lúc (.+)$/, ['Total $1 • Placed $2', '总计 $1 • 下单时间 $2']],
+      [/^Lịch sử đơn hàng \((\d+)\)$/, ['Order History ($1)', '订单记录 ($1)']],
+      [/^Kho Mã Giảm Giá Của Tôi \((\d+)\)$/, ['My Voucher Wallet ($1)', '我的优惠券包 ($1)']],
+      [/^Sản phẩm yêu thích \((\d+)\)$/, ['Wishlist ($1)', '收藏商品 ($1)']],
+      [/^Sổ địa chỉ giao hàng \((\d+)\)$/, ['Shipping Addresses ($1)', '收货地址簿 ($1)']],
+      [/^MÃ GIỚI THIỆU ĐÃ TẠO \((\d+)\)$/, ['CREATED REFERRAL CODES ($1)', '已生成的推荐码 ($1)']],
+      [/^Danh sách đơn hàng của bạn \((\d+)\)$/, ['Your Orders ($1)', '您的订单列表 ($1)']],
+      [/^Mã QR đơn #([A-Z0-9]+)$/, ['Order #$1 QR Code', '订单 #$1 支付二维码']],
+      [/^Quy đổi (.+) • (\d+) lượt quay$/, ['Worth $1 • $2 spins', '可抵 $1 • $2 次抽奖']],
+      [/^(\d+) sản phẩm • (.+)$/, ['$1 items • $2', '$1 件商品 • $2']],
+      [/^Giảm 25K đơn từ 100K • HSD: (.+)$/, ['25K off orders from 100K • Exp: $1', '满100K减25K • 有效期至：$1']],
+      [/^Đặt lúc: (.+) • (.+)$/, ['Placed: $1 • $2', '下单时间：$1 • $2']],
+      [/^✓ Đã lưu đánh giá \((★+)\)$/, ['✓ Review Saved ($1)', '✓ 已保存评价 ($1)']],
+      [/^Giả lập: (.+)$/, ['Simulate: $1', '模拟测试：$1']],
+      [/^Chỉnh sửa địa chỉ: (.+)$/, ['Edit Address: $1', '编辑地址：$1']],
+      [/^Xem sản phẩm: (.+)$/, ['Explore Products: $1', '查看商品：$1']],
+      [/^Còn (\d+) lượt quay$/, ['$1 spins left', '剩余 $1 次抽奖']],
+      [/^Còn (\d+) lượt chơi$/, ['$1 plays left', '剩余 $1 次游戏']],
+      [/^(\d+) lượt quay$/, ['$1 spins', '$1 次抽奖']],
+      [/^(\d+) lượt chơi$/, ['$1 plays', '$1 次游戏']],
+      [/^Quay ngay \(Còn (\d+) lượt\)$/, ['Spin Now ($1 spins left)', '立即抽奖（剩 $1 次）']],
+      [/^Bắt đầu chơi \(Còn (\d+) lượt\)$/, ['Start Playing ($1 plays left)', '开始游戏（剩 $1 次）']],
+      [/^Chơi lại \(Còn (\d+) lượt\)$/, ['Play Again ($1 plays left)', '再玩一次（剩 $1 次）']],
+      [/^Chuỗi điểm danh Noel tuần này \((\d+)\/7 ngày\)$/, ['This Week\'s Christmas Streak ($1/7 days)', '本周圣诞签到进度（$1/7 天）']],
+      [/^Điểm danh nhận \+(\d+) Aura$/, ['Check in for +$1 Aura', '签到领取 +$1 Aura']],
+      [/^Tiến độ tuần: (\d+)\/7 ngày \((\d+)%\)$/, ['Weekly Progress: $1/7 days ($2%)', '本周进度：$1/7 天 ($2%)']],
+      [/^Số dư: ([\d.,]+)$/, ['Balance: $1', '余额：$1']],
+      [/^Thưởng: \+(\d+) lượt chơi$/, ['Reward: +$1 game play', '奖励：+$1 次游戏']],
+      [/^Thưởng: \+(\d+) lượt quay$/, ['Reward: +$1 wheel spin', '奖励：+$1 次抽奖']],
+      [/^Đã hoàn thành • Đã nhận \+(\d+) lượt chơi$/, ['Completed • Claimed +$1 play', '已完成 • 已领取 +$1 次游戏']],
+      [/^Đã hoàn thành • Đã nhận \+(\d+) lượt quay$/, ['Completed • Claimed +$1 spin', '已完成 • 已领取 +$1 次抽奖']],
+      [/^Nhận \+(\d+)$/, ['Claim +$1', '领取 +$1']],
+      [/^Hết giờ! Bạn đạt (\d+) điểm$/, ['Time\'s up! You scored $1 pts', '时间到！您获得了 $1 分']],
+      [/^(\d+) điểm → \+(\d+) Aura$/, ['$1 pts → +$2 Aura', '$1 分 → +$2 Aura']],
+      [/^Mở dùng sau: (.+)$/, ['Opens in: $1', '距开启：$1']],
+      [/^Đang mở! Kết thúc sau: (.+)$/, ['Live now! Ends in: $1', '进行中！距结束：$1']],
+      [/^Sắp mở lúc 00:00 đêm 24\/12: (.+)$/, ['Opening 00:00 Dec 24: $1', '12月24日00:00开启：$1']],
+      [/^ĐANG MỞ! Còn lại: (.+)$/, ['LIVE NOW! Remaining: $1', '正在进行！剩余：$1']],
+      [/^Bắt đầu đếm ngược từ 18:00 tối 23\/12 \((.+) tới 00:00 đêm 24\)$/, ['Countdown starts 18:00 Dec 23 ($1 until Dec 24 00:00)', '12月23日18:00起倒计时（距24日00:00还有 $1）']],
+      [/^Đã thêm "(.+)" vào giỏ hàng!$/, ['Added "$1" to your cart!', '已将“$1”加入购物车！']],
+      [/^Đã đăng ký nhận thông báo khi "(.+)" mở bán!$/, ['You will be notified when "$1" launches!', '已预约“$1”开售提醒！']],
+      [/^Đã lưu & chọn mã ([A-Z0-9]+) vào kho mã giảm giá của bạn!$/, ['Saved & applied code $1 to your voucher wallet!', '已领取并选用优惠码 $1！']],
+      [/^✓ Đã lưu mã ([A-Z0-9]+)! Mã sẽ tự mở dùng khi đạt đúng thời gian & điều kiện\.$/, ['✓ Saved code $1! It unlocks automatically when eligible.', '✓ 已领取优惠码 $1！满足时间与条件后自动解锁。']],
+      [/^Đã nhận mã ([A-Z0-9]+) vào kho mã giảm giá của bạn!$/, ['Claimed code $1 into your voucher wallet!', '已将奖励码 $1 存入您的优惠券包！']],
+      [/^Đã áp dụng mã ([A-Z0-9]+) vào giỏ hàng!$/, ['Applied code $1 to your cart!', '已在购物车应用优惠码 $1！']],
+      [/^Đã chọn sẵn mã ([A-Z0-9]+) — hãy thêm sản phẩm vào giỏ để dùng ngay!$/, ['Code $1 selected — add items to your cart to use it!', '已预选优惠码 $1，添加商品到购物车即可使用！']],
+      [/^Đã bỏ lưu mã ([A-Z0-9]+)\.$/, ['Removed saved code $1.', '已移除优惠码 $1。']],
+      [/^Đã sao chép (.+)$/, ['Copied $1', '已复制 $1']],
+      [/^Đã lưu mã chia sẻ ([A-Z0-9]+) vào bộ nhớ tạm!$/, ['Copied referral code $1 to clipboard!', '已复制分享码 $1 到剪贴板！']],
+      [/^Đã tạo voucher giới thiệu ([A-Z0-9]+) thành công!$/, ['Created referral voucher $1 successfully!', '已成功生成推荐礼券 $1！']],
+      [/^Bạn đã đạt giới hạn (\d+) voucher\/năm\.$/, ['You have reached the limit of $1 vouchers/year.', '您已达到每年 $1 张礼券的上限。']],
+      [/^Đơn #([A-Z0-9]+) đã nhận thanh toán VietQR thành công!$/, ['Order #$1 VietQR payment confirmed!', '订单 #$1 VietQR 付款确认成功！']],
+      [/^\[Giả lập\] Đơn #([A-Z0-9]+) đã chuyển sang: (.+)$/, ['[Demo] Order #$1 moved to: $2', '[模拟] 订单 #$1 已更新为：$2']],
+      [/^\[Giả lập\] Đơn #([A-Z0-9]+) đã Hoàn tất nhận hàng! Bạn có thể đánh giá sản phẩm\.$/, ['[Demo] Order #$1 marked Delivered! You can now review the items.', '[模拟] 订单 #$1 已完成签收！您现在可以评价商品。']],
+      [/^Điểm danh thành công \+(\d+) Aura & mở thưởng bí mật 7\/7 \(\+500 Aura\)!$/, ['Checked in +$1 Aura & unlocked 7/7 Mystery Bonus (+500 Aura)!', '签到成功 +$1 Aura，并解锁满7天神秘奖励 (+500 Aura)！']],
+      [/^Điểm danh thành công! Nhận \+(\d+) Aura \(= (.+)\)$/, ['Checked in! Earned +$1 Aura (= $2)', '签到成功！获得 +$1 Aura（= $2）']],
+      [/^Đã nhận \+(\d+) lượt chơi Hứng quà Noel!$/, ['Claimed +$1 Christmas Game play!', '已领取 +$1 次圣诞接礼物游戏机会！']],
+      [/^Đã nhận \+(\d+) lượt quay may mắn!$/, ['Claimed +$1 Lucky Wheel spin!', '已领取 +$1 次幸运转盘机会！']],
+      [/^Số lượng tối đa hiện có là (\d+) sản phẩm\.$/, ['Maximum available quantity is $1.', '当前最大可购数量为 $1 件。']],
+      [/^Số lượng tối đa trong kho là (\d+)\.$/, ['Maximum stock available is $1.', '当前库存上限为 $1 件。']],
+      [/^Chào mừng (.+)! Tặng \+1 lượt quay Vòng quay may mắn hôm nay$/, ['Welcome $1! You received +1 free Lucky Wheel spin today', '欢迎 $1！赠送今日 +1 次幸运转盘机会']],
+      [/^Chào mừng (.+) quay trở lại LUMORA!$/, ['Welcome back to LUMORA, $1!', '欢迎 $1 回到 LUMORA！']],
+      [/^Mã ([A-Z0-9]+) áp dụng cho đơn từ (.+)\.$/, ['Code $1 applies to orders from $2.', '优惠码 $1 适用于满 $2 的订单。']],
+      [/^Mã ([A-Z0-9]+) chỉ áp dụng cho đơn từ (.+) trở xuống\.$/, ['Code $1 applies only to orders up to $2.', '优惠码 $1 仅适用于 $2 及以下的订单。']],
+      [/^Mã ([A-Z0-9]+) đã hết toàn bộ (\d+) suất ưu đãi\.$/, ['Code $1 has run out of all $2 slots.', '优惠码 $1 的全部 $2 个名额已抢完。']],
+      [/^Mã ([A-Z0-9]+) chưa đến thời gian sử dụng\.$/, ['Code $1 is not active yet.', '优惠码 $1 尚未到使用时间。']],
+      [/^Mã ([A-Z0-9]+) đã hết thời gian áp dụng\.$/, ['Code $1 has expired.', '优惠码 $1 已过期。']],
+      [/^(\d+) điểm →$/, ['$1 pts →', '$1 分 →']],
+      [/^(\d+) sản phẩm •$/, ['$1 items •', '$1 件商品 •']],
+      [/^(\d+) voucher\/năm$/, ['$1 vouchers/year', '每年 $1 张礼券']],
+      [/^\(đã tạo (\d+)\)\.$/, ['($1 created).', '（已创建 $1 张）。']],
+      [/^LUMORA đang đóng gói đơn hàng #([A-Z0-9]+) để bàn giao cho đơn vị vận chuyển\.(.*)$/, ['LUMORA is packing order #$1 for courier handover.$2', 'LUMORA 正在打包订单 #$1 并准备交付快递。$2']],
+      [/^\(Xác nhận lúc: (.+)\)$/, ['(Confirmed at: $1)', '（确认时间：$1）']],
+      [/^✓ Đã xác minh tài khoản:$/, ['✓ Account verified:', '✓ 已验证账户：']],
+    ];
+
+    function normalizeLangCode(raw) {
+      const s = String(raw || '').trim().toLowerCase();
+      if (s === 'en') return 'en';
+      if (s === 'cn' || s === 'zh' || s === 'zh-cn') return 'cn';
+      return 'vi';
+    }
+
+    let currentLang = normalizeLangCode(safeStorage.get(LANG_STORAGE_KEY));
 
     function t(key, fallback) {
-      const dict = translations[currentLang] || translations.vi;
+      const dict = I18N[currentLang] || I18N.vi;
       if (dict && Object.prototype.hasOwnProperty.call(dict, key)) return dict[key];
-      if (translations.vi && Object.prototype.hasOwnProperty.call(translations.vi, key)) return translations.vi[key];
+      if (I18N.vi && Object.prototype.hasOwnProperty.call(I18N.vi, key)) return I18N.vi[key];
       return fallback != null ? fallback : key;
     }
 
+    function translateText(rawStr) {
+      if (currentLang === 'vi' || rawStr == null) return String(rawStr == null ? '' : rawStr);
+      const str = String(rawStr);
+      const trimmed = str.trim();
+      if (!trimmed) return str;
+      const idx = currentLang === 'en' ? 0 : 1;
+
+      if (Object.prototype.hasOwnProperty.call(I18N_EXACT, trimmed)) {
+        return str.replace(trimmed, I18N_EXACT[trimmed][idx]);
+      }
+      for (let i = 0; i < I18N_PATTERNS.length; i++) {
+        const [re, pair] = I18N_PATTERNS[i];
+        if (re.test(trimmed)) {
+          let out = trimmed.replace(re, pair[idx]);
+          if (out.includes('ngày ')) out = out.replace(/(\d+)\s*ngày\s*/g, currentLang === 'en' ? '$1d ' : '$1天 ');
+          Object.keys(I18N_EXACT).forEach(k => {
+            if (k.length >= 6 && out.includes(k)) out = out.split(k).join(I18N_EXACT[k][idx]);
+          });
+          return str.replace(trimmed, out);
+        }
+      }
+      if (/(\d+)\s*ngày/.test(trimmed)) {
+        const replaced = trimmed.replace(/(\d+)\s*ngày/g, currentLang === 'en' ? '$1d' : '$1天');
+        if (replaced !== trimmed) return str.replace(trimmed, replaced);
+      }
+      return str;
+    }
+
+    function translateDomTree(root) {
+      if (!root || currentLang === 'vi') return;
+      const skipTags = new Set(['SCRIPT', 'STYLE', 'CODE', 'NOSCRIPT', 'IFRAME']);
+      const walk = (node) => {
+        if (!node) return;
+        if (node.nodeType === 1) {
+          if (skipTags.has(node.tagName)) return;
+          if (node.getAttribute('data-no-i18n') === '1') return;
+          if (node.hasAttribute('data-i18n') || node.hasAttribute('data-i18n-html')) return;
+          if (node.tagName === 'OPTION' && node.value && node.parentElement && /ProvinceSelect|WardSelect/.test(node.parentElement.id || '')) {
+            return;
+          }
+          if (node.hasAttribute('placeholder') && !node.hasAttribute('data-i18n-placeholder')) {
+            const ph = node.getAttribute('placeholder');
+            const tr = translateText(ph);
+            if (tr !== ph) node.setAttribute('placeholder', tr);
+          }
+          if (node.hasAttribute('aria-label') && !node.hasAttribute('data-i18n-aria')) {
+            const al = node.getAttribute('aria-label');
+            const tr = translateText(al);
+            if (tr !== al) node.setAttribute('aria-label', tr);
+          }
+          if (node.hasAttribute('title') && !node.hasAttribute('data-i18n-title')) {
+            const tl = node.getAttribute('title');
+            const tr = translateText(tl);
+            if (tr !== tl) node.setAttribute('title', tr);
+          }
+          const children = node.childNodes;
+          for (let i = 0; i < children.length; i++) walk(children[i]);
+        } else if (node.nodeType === 3) {
+          const val = node.nodeValue;
+          if (!val || !val.trim()) return;
+          const tr = translateText(val);
+          if (tr !== val) node.nodeValue = tr;
+        }
+      };
+      walk(root);
+    }
+
     function applyTranslations() {
-      const dict = translations[currentLang] || translations.vi;
+      const dict = I18N[currentLang] || I18N.vi;
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
         if (!key) return;
-        // Nếu người dùng đã đăng nhập, giữ nguyên tên hiển thị ở nút tài khoản (#accHeaderLbl)
         if (el.id === 'accHeaderLbl' && typeof getCurrentUser === 'function' && getCurrentUser()) return;
         if (Object.prototype.hasOwnProperty.call(dict, key)) {
           el.textContent = dict[key];
@@ -11588,6 +12478,26 @@
           el.setAttribute('placeholder', dict[key]);
         }
       });
+      document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+        const key = el.getAttribute('data-i18n-aria');
+        if (key && Object.prototype.hasOwnProperty.call(dict, key)) {
+          el.setAttribute('aria-label', dict[key]);
+        }
+      });
+      document.querySelectorAll('[data-i18n-title]').forEach(el => {
+        const key = el.getAttribute('data-i18n-title');
+        if (key && Object.prototype.hasOwnProperty.call(dict, key)) {
+          el.setAttribute('title', dict[key]);
+        }
+      });
+      if (currentLang !== 'vi') {
+        const app = document.getElementById('app');
+        if (app) translateDomTree(app);
+        const mbox = document.getElementById('modalBox');
+        if (mbox && mbox.innerHTML) translateDomTree(mbox);
+        const headerCat = document.getElementById('headerCatDd');
+        if (headerCat) translateDomTree(headerCat);
+      }
     }
 
     function syncLangSwitcherUI() {
@@ -11603,8 +12513,41 @@
       });
     }
 
-    function setLanguage(lang) {
-      const valid = translations[lang] ? lang : 'vi';
+    function rerenderCurrentRoutePreserveState() {
+      if (typeof currentRoute === 'undefined' || !currentRoute) return;
+      if (currentRoute.page === 'checkout' && typeof saveCheckoutInputs === 'function') {
+        saveCheckoutInputs();
+      }
+      if (currentRoute.page === 'aura-game' && typeof auraGameActive !== 'undefined' && auraGameActive) {
+        applyTranslations();
+        return;
+      }
+      const page = currentRoute.page || 'home';
+      const opts = currentRoute.opts || {};
+      const app = document.getElementById('app');
+      if (!app) return;
+      renderWithScroll(() => {
+        if (page === 'home') { app.innerHTML = renderHome(); setHeroSlide(heroIdx); updateCountdown(); }
+        else if (page === 'products') { app.innerHTML = renderProducts(); updateCountdown(); }
+        else if (page === 'detail') { app.innerHTML = renderDetail(opts.id); }
+        else if (page === 'cart') { app.innerHTML = getCurrentUser() ? renderCart() : renderAccountAuth('overview'); }
+        else if (page === 'checkout') { app.innerHTML = getCurrentUser() ? renderCheckout() : renderAccountAuth('overview'); }
+        else if (page === 'receipt') { app.innerHTML = renderReceipt(opts.id); }
+        else if (page === 'account') { app.innerHTML = renderAccount(opts.tab); }
+        else if (page === 'aura-hub') { app.innerHTML = renderAuraHubPage(); }
+        else if (page === 'aura-checkin' || page === 'aura-wheel' || page === 'aura-game') {
+          app.innerHTML = renderAuraStandalonePage(page);
+          if (page === 'aura-game') requestAnimationFrame(() => initAuraGameCanvas());
+        }
+        else if (page === 'about') { app.innerHTML = renderAbout(); }
+        else if (page === 'blog') { app.innerHTML = renderBlog(); }
+        else if (page === 'contact') { app.innerHTML = renderContact(); }
+      }, 'preserve');
+      if (typeof updateDocumentTitle === 'function') updateDocumentTitle(page, opts);
+    }
+
+    function setLanguage(lang, opts) {
+      const valid = normalizeLangCode(lang);
       currentLang = valid;
       safeStorage.set(LANG_STORAGE_KEY, valid);
       try { window.localStorage.setItem(LANG_STORAGE_KEY, valid); } catch (e) {}
@@ -11613,6 +12556,17 @@
       applyTranslations();
       if (typeof updateBadges === 'function') {
         try { updateBadges(); } catch (e) {}
+      }
+      if (typeof renderNotifications === 'function') {
+        try { renderNotifications(); } catch (e) {}
+      }
+      if (typeof lumoraChatInitQuickChips === 'function') {
+        const qb = document.querySelector('#chatPanel .chat-quick');
+        if (qb) qb.removeAttribute('data-lumora-chips');
+        try { lumoraChatInitQuickChips(); } catch (e) {}
+      }
+      if (!(opts && opts.skipRerender)) {
+        try { rerenderCurrentRoutePreserveState(); } catch (e) {}
       }
       refreshIcons();
     }
@@ -13933,7 +14887,7 @@
       if (!box) return;
       const el = document.createElement('div');
       el.className = 'toast';
-      el.textContent = msg;
+      el.textContent = translateText(msg);
       box.appendChild(el);
       setTimeout(() => {
         el.style.opacity = '0';
@@ -13948,6 +14902,7 @@
       if (!bd || !box) return;
       box.innerHTML = html;
       bd.classList.add('open');
+      if (currentLang !== 'vi') translateDomTree(box);
       refreshIcons();
     }
 
@@ -14004,20 +14959,51 @@
     }
 
     function openPolicyModal(key) {
-      const policies = {
-        return: {
-          title: `${svgIcon('refresh-cw', 18)} Chính sách đổi trả 7 ngày`,
-          body: '<p>LUMORA hỗ trợ đổi trả miễn phí trong vòng <strong>7 ngày</strong> kể từ ngày nhận hàng đối với các trường hợp:</p><ul style="padding-left:18px;line-height:1.7;"><li>Sản phẩm lỗi kỹ thuật (tắc mực, gãy ngòi, bong gáy vở, thiếu tờ).</li><li>Hư hại, móp méo trong quá trình vận chuyển.</li><li>Giao nhầm mẫu mã, phân loại hoặc thiếu số lượng.</li></ul><p>Liên hệ Hotline <a href="tel:19004321" style="color:var(--fhs-red);font-weight:800;"><strong>1900 4321</strong></a> kèm mã đơn hàng để được đổi mới nhanh trong 24h.</p>'
+      const policiesByLang = {
+        vi: {
+          return: {
+            title: `${svgIcon('refresh-cw', 18)} Chính sách đổi trả 7 ngày`,
+            body: '<p>LUMORA hỗ trợ đổi trả miễn phí trong vòng <strong>7 ngày</strong> kể từ ngày nhận hàng đối với các trường hợp:</p><ul style="padding-left:18px;line-height:1.7;"><li>Sản phẩm lỗi kỹ thuật (tắc mực, gãy ngòi, bong gáy vở, thiếu tờ).</li><li>Hư hại, móp méo trong quá trình vận chuyển.</li><li>Giao nhầm mẫu mã, phân loại hoặc thiếu số lượng.</li></ul><p>Liên hệ Hotline <a href="tel:19004321" style="color:var(--fhs-red);font-weight:800;"><strong>1900 4321</strong></a> kèm mã đơn hàng để được đổi mới nhanh trong 24h.</p>'
+          },
+          shipping: {
+            title: `${svgIcon('truck', 18)} Chính sách vận chuyển & Freeship`,
+            body: '<ul style="padding-left:18px;line-height:1.7;"><li><strong>Điểm gửi chuẩn:</strong> <span data-no-i18n="1">123 Nguyễn Thái Học, Phường Quy Nhơn, Tỉnh Gia Lai</span>.</li><li><strong>Miễn phí vận chuyển (0đ)</strong> toàn quốc khi tổng tiền hàng sau giảm giá từ <strong>199.000đ</strong> trở lên (hoặc khi áp mã <strong>FREESHIP</strong>).</li><li><strong>Nội tỉnh Gia Lai:</strong> 15.000đ • <strong>Tây Nguyên &amp; Nam Trung Bộ:</strong> 20.000đ • <strong>Bắc Trung Bộ &amp; Đông Nam Bộ:</strong> 25.000đ • <strong>Miền Bắc &amp; Miền Tây Nam Bộ:</strong> 30.000đ (tối đa).</li></ul>'
+          },
+          payment: {
+            title: `${svgIcon('credit-card', 18)} Hướng dẫn thanh toán tại LUMORA`,
+            body: '<ul style="padding-left:18px;line-height:1.7;"><li><strong>Thanh toán khi nhận hàng (COD):</strong> Kiểm tra đúng mẫu mã, số lượng rồi thanh toán tiền mặt cho nhân viên giao hàng.</li><li><strong>Thanh toán VietQR:</strong> Quét mã QR trực tiếp bằng ứng dụng Ngân hàng, MoMo hoặc ZaloPay. Hệ thống tự điền số tiền và nội dung <code>LUMORA [Mã đơn]</code>, tự động đối soát trạng thái thanh toán trong vài giây.</li></ul>'
+          }
         },
-        shipping: {
-          title: `${svgIcon('truck', 18)} Chính sách vận chuyển & Freeship`,
-          body: '<ul style="padding-left:18px;line-height:1.7;"><li><strong>Điểm gửi chuẩn:</strong> 123 Nguyễn Thái Học, Phường Quy Nhơn, Tỉnh Gia Lai.</li><li><strong>Miễn phí vận chuyển (0đ)</strong> toàn quốc khi tổng tiền hàng sau giảm giá từ <strong>199.000đ</strong> trở lên (hoặc khi áp mã <strong>FREESHIP</strong>).</li><li><strong>Nội tỉnh Gia Lai:</strong> 15.000đ • <strong>Tây Nguyên &amp; Nam Trung Bộ:</strong> 20.000đ • <strong>Bắc Trung Bộ &amp; Đông Nam Bộ:</strong> 25.000đ • <strong>Miền Bắc &amp; Miền Tây Nam Bộ:</strong> 30.000đ (tối đa).</li></ul>'
+        en: {
+          return: {
+            title: `${svgIcon('refresh-cw', 18)} 7-Day Free Return Policy`,
+            body: '<p>LUMORA offers free returns/replacements within <strong>7 days</strong> of delivery for:</p><ul style="padding-left:18px;line-height:1.7;"><li>Manufacturing defects (clogged ink, broken nib, loose binding, missing pages).</li><li>Shipping damage or dents during transit.</li><li>Wrong item, variant, or missing quantity.</li></ul><p>Call Hotline <a href="tel:19004321" style="color:var(--fhs-red);font-weight:800;"><strong>1900 4321</strong></a> with your order ID for a fast 24h replacement.</p>'
+          },
+          shipping: {
+            title: `${svgIcon('truck', 18)} Shipping & Freeship Policy`,
+            body: '<ul style="padding-left:18px;line-height:1.7;"><li><strong>Dispatch Warehouse:</strong> <span data-no-i18n="1">123 Nguyễn Thái Học, Phường Quy Nhơn, Tỉnh Gia Lai</span>.</li><li><strong>Free Nationwide Shipping (0đ)</strong> for orders from <strong>199,000đ</strong> after discount (or with code <strong>FREESHIP</strong>).</li><li><strong>Gia Lai (In-province):</strong> 15,000đ • <strong>Central Highlands &amp; South Central:</strong> 20,000đ • <strong>North Central &amp; Southeast:</strong> 25,000đ • <strong>Northern &amp; Mekong Delta:</strong> 30,000đ (max).</li></ul>'
+          },
+          payment: {
+            title: `${svgIcon('credit-card', 18)} LUMORA Payment Guide`,
+            body: '<ul style="padding-left:18px;line-height:1.7;"><li><strong>Cash on Delivery (COD):</strong> Inspect your items and quantity before paying cash to the courier.</li><li><strong>VietQR Transfer:</strong> Scan directly with any Banking app, MoMo, or ZaloPay. Amount and memo <code>LUMORA [OrderID]</code> are auto-filled and verified within seconds.</li></ul>'
+          }
         },
-        payment: {
-          title: `${svgIcon('credit-card', 18)} Hướng dẫn thanh toán tại LUMORA`,
-          body: '<ul style="padding-left:18px;line-height:1.7;"><li><strong>Thanh toán khi nhận hàng (COD):</strong> Kiểm tra đúng mẫu mã, số lượng rồi thanh toán tiền mặt cho nhân viên giao hàng.</li><li><strong>Thanh toán VietQR:</strong> Quét mã QR trực tiếp bằng ứng dụng Ngân hàng, MoMo hoặc ZaloPay. Hệ thống tự điền số tiền và nội dung <code>LUMORA [Mã đơn]</code>, tự động đối soát trạng thái thanh toán trong vài giây.</li></ul>'
+        cn: {
+          return: {
+            title: `${svgIcon('refresh-cw', 18)} 7天免费退换货政策`,
+            body: '<p>LUMORA 支持签收后 <strong>7天</strong> 内免费退换货，适用于以下情况：</p><ul style="padding-left:18px;line-height:1.7;"><li>商品存在质量问题（断墨、笔尖损坏、脱胶、缺页等）。</li><li>运输途中破损或挤压变形。</li><li>发错款式、规格或数量短缺。</li></ul><p>请拨打热线 <a href="tel:19004321" style="color:var(--fhs-red);font-weight:800;"><strong>1900 4321</strong></a> 并提供订单号，24小时内极速换新。</p>'
+          },
+          shipping: {
+            title: `${svgIcon('truck', 18)} 配送与免邮政策`,
+            body: '<ul style="padding-left:18px;line-height:1.7;"><li><strong>标准发货仓：</strong> <span data-no-i18n="1">123 Nguyễn Thái Học, Phường Quy Nhơn, Tỉnh Gia Lai</span>。</li><li>折后商品总额满 <strong>199,000đ</strong>（或使用 <strong>FREESHIP</strong> 优惠码）全国 <strong>免运费 (0đ)</strong>。</li><li><strong>嘉莱省内：</strong>15,000đ • <strong>西原与南中部：</strong>20,000đ • <strong>北中部与东南部：</strong>25,000đ • <strong>北部与湄公河三角洲：</strong>30,000đ（封顶）。</li></ul>'
+          },
+          payment: {
+            title: `${svgIcon('credit-card', 18)} LUMORA 支付指南`,
+            body: '<ul style="padding-left:18px;line-height:1.7;"><li><strong>货到付款 (COD)：</strong>收货时可核对款式与数量，无误后现金支付给快递员。</li><li><strong>VietQR 扫码支付：</strong>支持各大银行 App、MoMo 或 ZaloPay 扫码，自动填充金额与备注 <code>LUMORA [订单号]</code>，数秒内自动核验到账。</li></ul>'
+          }
         }
       };
+      const policies = policiesByLang[currentLang] || policiesByLang.vi;
       const item = policies[key] || policies.return;
       openModal(`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
         <h3 style="margin:0;font-size:16px;">${item.title}</h3>
@@ -14226,6 +15212,7 @@
             </button>`;
           }).join('')}
         </div>`;
+      if (menuEl && currentLang !== 'vi') translateDomTree(menuEl);
       refreshIcons();
     }
 
@@ -14320,7 +15307,7 @@
           ddMenu.innerHTML = `<div style="padding:8px 12px;border-bottom:1px solid #F1F5F9;margin-bottom:4px;display:flex;align-items:center;gap:9px;">
               <div style="width:34px;height:34px;border-radius:50%;overflow:hidden;border:1.5px solid #E6B85C;flex-shrink:0;background:#FFF1F2;">${renderUserAvatar(u, 34)}</div>
               <div style="min-width:0;">
-                <div style="font-size:12.5px;font-weight:800;color:var(--text-strong);">${esc(u.name)}</div>
+                <div data-no-i18n="1" style="font-size:12.5px;font-weight:800;color:var(--text-strong);">${esc(u.name)}</div>
                 <div style="font-size:11px;color:var(--fhs-red);font-weight:700;">${isRegisteredUser(u) ? 'Thành viên LUMORA' : 'Chế độ trải nghiệm • LUMORA'}</div>
               </div>
             </div>
@@ -14345,6 +15332,7 @@
         const lbl = mb.querySelector('.nav-auth-lbl');
         if (lbl) lbl.textContent = u ? t('auth_logout', 'Đăng xuất') : t('auth_login', 'Đăng nhập');
       }
+      if (ddMenu && currentLang !== 'vi') translateDomTree(ddMenu);
       refreshIcons();
     }
 
@@ -15299,6 +16287,7 @@
             <button type="button" class="btn btn-gold" data-action="aura-game-start" ${(aura.gamePlays || 0) <= 0 ? 'disabled' : ''}>
               ${(aura.gamePlays || 0) > 0 ? `${li('play', 'lu-sm')} Chơi lại (Còn ${aura.gamePlays} lượt)` : 'Hết lượt chơi hôm nay'}
             </button>`;
+          if (currentLang !== 'vi') translateDomTree(overlay);
           refreshIcons();
         }
       }
@@ -15718,14 +16707,14 @@
       return `<article class="prod-card ${p.comingSoon ? 'is-soon' : ''} ${p.cat === 'Combo tiết kiệm' ? 'is-combo' : ''}">
         <div class="prod-media" data-nav="detail" data-id="${esc(p.id)}">
           ${renderProductMedia(p, null)}
-          <button type="button" class="fav-btn ${isFav ? 'active' : ''}" data-action="toggle-fav" data-id="${esc(p.id)}" aria-label="Yêu thích">${li('heart')}</button>
+          <button type="button" class="fav-btn ${isFav ? 'active' : ''}" data-action="toggle-fav" data-id="${esc(p.id)}" data-i18n-aria="hdr_fav" aria-label="Yêu thích">${li('heart')}</button>
           ${p.comingSoon
             ? `<span class="prod-soon-badge">${svgIcon('clock', 12)} Sắp ra mắt ${esc(p.releaseDate || '')}</span>`
             : (disc > 0 ? `<span class="prod-disc-corner">-${disc}%</span>` : '')}
           ${rankBadgeHtml}
         </div>
         <div class="prod-body">
-          <h3 class="prod-name" data-nav="detail" data-id="${esc(p.id)}">${esc(p.name)}</h3>
+          <h3 class="prod-name" data-no-i18n="1" data-nav="detail" data-id="${esc(p.id)}">${esc(p.name)}</h3>
           <div class="prod-price-row">
             <span class="prod-price-now">${fmt(p.price)}</span>
             ${!p.comingSoon && p.oldPrice > p.price ? `<span class="prod-price-old">${fmt(p.oldPrice)}</span>` : ''}
@@ -15969,7 +16958,7 @@
                     <div class="gold-avatar rank-${rank}" aria-hidden="true">${renderGoldBoardAvatarContent(c, sz)}</div>
                     ${renderGoldAvatarAccessory(rank)}
                   </div>
-                  <h3 class="gold-cust-name">${esc(c.accountName)}${c.isCurrentUser ? ' <span class="gold-me-tag">Bạn</span>' : ''}</h3>
+                  <h3 class="gold-cust-name"><span data-no-i18n="1">${esc(c.accountName)}</span>${c.isCurrentUser ? ' <span class="gold-me-tag">Bạn</span>' : ''}</h3>
                   <div class="gold-cust-metric">
                     <strong>${Number(c.orders || 0)} đơn</strong>
                     <span class="gold-metric-sep">•</span>
@@ -15988,7 +16977,7 @@
                     <div class="gold-list-left">
                       <span class="gold-list-rank">#${rank}</span>
                       <span class="gold-list-avatar" aria-hidden="true">${renderGoldBoardAvatarContent(c, 40)}</span>
-                      <strong class="gold-list-name">${esc(c.accountName)}${c.isCurrentUser ? ' <span class="gold-me-tag">Bạn</span>' : ''}</strong>
+                      <strong class="gold-list-name"><span data-no-i18n="1">${esc(c.accountName)}</span>${c.isCurrentUser ? ' <span class="gold-me-tag">Bạn</span>' : ''}</strong>
                     </div>
                     <div class="gold-list-right">
                       <span class="gold-list-metric"><b>${Number(c.orders || 0)} đơn</b> • <span class="gold-cust-spent">${fmt(c.totalSpent)}</span></span>
@@ -16486,7 +17475,7 @@
         <div class="about-breadcrumb">
           <button type="button" data-nav="home">Trang chủ</button><span>›</span>
           <button type="button" data-nav="products" data-cat="${esc(p.cat)}">${esc(p.cat)}</button><span>›</span>
-          <strong style="color:var(--text-strong);">${esc(p.name)}</strong>
+          <strong data-no-i18n="1" style="color:var(--text-strong);">${esc(p.name)}</strong>
         </div>
 
         <div class="card">
@@ -16519,7 +17508,7 @@
                 <span class="tag tag-amber">SKU: ${esc(p.sku)}</span>
                 ${p.comingSoon ? `<span class="tag tag-blue">Dự kiến ${esc(p.releaseDate || '2027')}</span>` : ''}
               </div>
-              <h1 style="margin:0 0 8px;font-size:clamp(19px,2.2vw,24px);color:var(--text-strong);line-height:1.3;">${esc(p.name)}</h1>
+              <h1 data-no-i18n="1" style="margin:0 0 8px;font-size:clamp(19px,2.2vw,24px);color:var(--text-strong);line-height:1.3;">${esc(p.name)}</h1>
               <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);margin-bottom:12px;">
                 <span class="ico-inline" style="gap:4px;"><strong style="color:#F59E0B;display:inline-flex;align-items:center;gap:3px;">${svgIcon('star', 14, 'ico-star-fill')} ${revStats.averageRating.toFixed(1)}</strong> (${revStats.count} đánh giá)</span>
                 <span>•</span>
@@ -16614,7 +17603,7 @@
               const rStar = Math.max(1, Math.min(5, Math.round(Number(r.rating) || 5)));
               return `<div class="review-card">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
-                  <strong style="font-size:13px;color:var(--text-strong);">${esc(r.user)}</strong>
+                  <strong data-no-i18n="1" style="font-size:13px;color:var(--text-strong);">${esc(r.user)}</strong>
                   <span style="display:inline-flex;align-items:center;gap:1px;color:#F59E0B;" aria-label="${rStar} sao">${[1,2,3,4,5].map(s => svgIcon('star', 12, s <= rStar ? 'ico-star-fill' : 'ico-star-empty')).join('')}</span>
                 </div>
                 <div style="font-size:12.5px;color:#4B5563;line-height:1.55;">${esc(r.text)}</div>
@@ -16654,7 +17643,7 @@
                 ${renderProductMedia(it.product, it.variant)}
               </div>
               <div style="flex:1;min-width:170px;">
-                <div style="font-size:14px;font-weight:700;cursor:pointer;" data-nav="detail" data-id="${esc(it.id)}">${esc(it.name)}</div>
+                <div data-no-i18n="1" style="font-size:14px;font-weight:700;cursor:pointer;" data-nav="detail" data-id="${esc(it.id)}">${esc(it.name)}</div>
                 <div style="font-size:12px;color:var(--muted);margin-top:2px;">Phân loại: <strong>${esc(it.variantLabel)}</strong></div>
                 <div style="font-size:13.5px;font-weight:800;color:var(--fhs-red);margin-top:4px;">${fmt(it.price)}</div>
               </div>
@@ -16676,7 +17665,7 @@
             <div class="ship-calc-box">
               <div class="ship-calc-head">
                 <span class="ico-inline" style="gap:5px;">${svgIcon('truck', 14, 'ico-pine')}<span>Ước tính phí ship từ Gia Lai</span></span>
-                <span class="ship-origin-tag">123 Nguyễn Thái Học, Quy Nhơn</span>
+                <span class="ship-origin-tag" data-no-i18n="1">123 Nguyễn Thái Học, Quy Nhơn</span>
               </div>
               <select id="cartProvinceSelect" class="ship-prov-select" aria-label="Chọn Tỉnh/Thành phố để tính phí vận chuyển">
                 ${renderProvinceOptions(t.shipProvince)}
@@ -16859,7 +17848,7 @@
             <h3 style="margin:0 0 12px;font-size:15.5px;">Đơn hàng #${esc(checkoutDraft.orderCode)}</h3>
             <div style="max-height:230px;overflow-y:auto;margin-bottom:12px;border-bottom:1px solid #EFEFEF;padding-bottom:8px;">
               ${t.items.map(it => `<div style="display:flex;justify-content:space-between;gap:8px;font-size:12.5px;margin-bottom:7px;">
-                <div><strong>${esc(it.name)}</strong> <span style="color:var(--muted);">(${esc(it.variantLabel)}) × ${it.qty}</span></div>
+                <div><strong data-no-i18n="1">${esc(it.name)}</strong> <span style="color:var(--muted);">(<span data-no-i18n="1">${esc(it.variantLabel)}</span>) × ${it.qty}</span></div>
                 <strong style="white-space:nowrap;">${fmt(it.lineTotal)}</strong>
               </div>`).join('')}
             </div>
@@ -16975,8 +17964,8 @@
             <div class="rcp-info-grid">
               <div class="rcp-info-box">
                 <h4 class="ico-inline">${svgIcon('map-pin', 16)}<span>Thông tin người nhận</span></h4>
-                <div><strong>${esc(o.customer.name)}</strong> • ${esc(o.customer.phone)}</div>
-                <div style="color:var(--muted);margin-top:2px;">${esc(o.customer.address)}</div>
+                <div><strong data-no-i18n="1">${esc(o.customer.name)}</strong> • ${esc(o.customer.phone)}</div>
+                <div data-no-i18n="1" style="color:var(--muted);margin-top:2px;">${esc(o.customer.address)}</div>
                 ${o.customer.note ? `<div style="color:var(--muted);margin-top:4px;font-size:12.5px;"><em>Ghi chú: ${esc(o.customer.note)}</em></div>` : ''}
               </div>
               <div class="rcp-info-box">
@@ -17001,7 +17990,7 @@
                 <tbody>
                   ${(o.items || []).map(it => `<tr>
                     <td>
-                      <strong style="color:var(--text-strong);">${esc(it.name)}</strong>
+                      <strong data-no-i18n="1" style="color:var(--text-strong);">${esc(it.name)}</strong>
                       ${it.variantLabel ? `<div style="font-size:11.5px;color:var(--muted);">Phân loại: ${esc(it.variantLabel)}</div>` : ''}
                     </td>
                     <td style="text-align:center;font-weight:700;">${it.qty}</td>
@@ -17034,14 +18023,14 @@
                 if (savedRev) {
                   return `<div class="rcp-review-item" style="background:#F0FDF4;border-color:#86EFAC;">
                     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
-                      <strong>${esc(it.name)}</strong>
+                      <strong data-no-i18n="1">${esc(it.name)}</strong>
                       <span class="tag tag-green">✓ Đã lưu đánh giá (${'★'.repeat(savedRev.rating)})</span>
                     </div>
                     <div style="font-size:12.5px;color:#166534;margin-top:5px;">"${esc(savedRev.text)}"</div>
                   </div>`;
                 }
                 return `<form class="rcp-review-item rcp-order-review-form" data-oid="${esc(o.id)}" data-pid="${esc(pid)}">
-                  <div style="font-weight:800;font-size:13.5px;color:var(--text-strong);">${esc(it.name)}</div>
+                  <div data-no-i18n="1" style="font-weight:800;font-size:13.5px;color:var(--text-strong);">${esc(it.name)}</div>
                   <input type="hidden" name="rating" value="5" />
                   <div class="rcp-star-row" role="group" aria-label="Chọn số sao">
                     ${[1, 2, 3, 4, 5].map(n => `<button type="button" class="rcp-star-btn active" data-action="rcp-pick-star" data-star="${n}" aria-label="${n} sao">★</button>`).join('')}
@@ -17479,7 +18468,7 @@
               <div class="acc-avatar">${renderUserAvatar(u, 56)}</div>
               <div style="min-width:0;">
                 <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                  <strong style="font-size:15px;color:var(--text-strong);">${esc(u.name)}</strong>
+                  <strong data-no-i18n="1" style="font-size:15px;color:var(--text-strong);">${esc(u.name)}</strong>
                 </div>
                 <div style="font-size:12px;color:var(--muted);margin-top:3px;">
                   ${esc(maskPhoneDisplay(u.phone))}
@@ -17857,7 +18846,7 @@
           <div class="hero-emblem-card">
             ${renderLumoraEmblem(76)}
             <div style="font-family:var(--font-serif);font-size:19px;font-weight:900;color:#FEF08A;margin-top:8px;letter-spacing:0.6px;">LUMORA</div>
-            <div style="font-size:12px;color:#E2E8F0;line-height:1.5;max-width:250px;">${esc(COMPANY_INFO.address)}</div>
+            <div data-no-i18n="1" style="font-size:12px;color:#E2E8F0;line-height:1.5;max-width:250px;">${esc(COMPANY_INFO.address)}</div>
           </div>
         </div>
 
@@ -17990,7 +18979,7 @@
             <div class="about-contact-list">
               <div class="about-contact-row">
                 <span class="about-contact-row-ico">${li('map-pin')}</span>
-                <div><strong>Địa chỉ:</strong> ${esc(COMPANY_INFO.address)}</div>
+                <div><strong>Địa chỉ:</strong> <span data-no-i18n="1">${esc(COMPANY_INFO.address)}</span></div>
               </div>
               <div class="about-contact-row">
                 <span class="about-contact-row-ico">${li('phone')}</span>
@@ -18098,7 +19087,7 @@
                   <span class="contact-gold-ico">${svgIcon('map-pin', 18)}</span>
                   <div class="contact-glass-body">
                     <span class="contact-glass-lbl">Địa chỉ cửa hàng</span>
-                    <strong>${esc(COMPANY_INFO.address)}</strong>
+                    <strong data-no-i18n="1">${esc(COMPANY_INFO.address)}</strong>
                   </div>
                 </div>
                 <div class="contact-glass-row2">
@@ -18283,40 +19272,30 @@
 
     function updateDocumentTitle(page, opts) {
       const base = 'LUMORA';
-      if (page === 'home') {
-        document.title = 'LUMORA — Thắp sáng tri thức • Khơi nguồn sáng tạo';
-      } else if (page === 'about') {
-        document.title = `Giới thiệu LUMORA — ${base}`;
-      } else if (page === 'blog') {
-        document.title = `Góc học tập — ${base}`;
-      } else if (page === 'contact') {
-        document.title = `Liên hệ & Hỗ trợ — ${base}`;
-      } else if (page === 'cart') {
-        document.title = `Giỏ hàng — ${base}`;
-      } else if (page === 'checkout') {
-        document.title = `Thanh toán đơn hàng — ${base}`;
-      } else if (page === 'receipt') {
-        document.title = `Phiếu đơn #${opts && opts.id ? opts.id : ''} — ${base}`;
-      } else if (page === 'detail') {
+      const titles = {
+        home: `LUMORA — ${t('about_slogan')}`,
+        about: `${t('ft_about')} — ${base}`,
+        blog: `${t('nav_blog')} — ${base}`,
+        contact: `${translateText('Liên hệ & Hỗ trợ')} — ${base}`,
+        cart: `${t('hdr_cart')} — ${base}`,
+        checkout: `${translateText('Thanh toán đơn hàng')} — ${base}`,
+        receipt: `${currentLang === 'en' ? 'Order Receipt' : (currentLang === 'cn' ? '订单确认单' : 'Phiếu đơn')} #${opts && opts.id ? opts.id : ''} — ${base}`,
+        account: `${t('hdr_account')} — ${base}`,
+        'aura-hub': `${translateText('Sảnh Năng lượng Aura')} — ${base}`,
+        'aura-checkin': `${translateText('Điểm danh hằng tuần')} — ${base}`,
+        'aura-wheel': `${translateText('Vòng quay may mắn Giáng sinh')} — ${base}`,
+        'aura-game': `${translateText('Game Hứng Quà Noel')} — ${base}`
+      };
+      if (page === 'detail') {
         const p = CATALOG.find(x => x.id === (opts && opts.id));
-        document.title = p ? `${p.name} — ${base}` : `Chi tiết sản phẩm — ${base}`;
+        document.title = p ? `${p.name} — ${base}` : `${t('nav_products')} — ${base}`;
       } else if (page === 'products') {
         const lbl = prodFilter.q
-          ? `Tìm "${prodFilter.q}"`
-          : ((prodFilter.cat === 'Combo tiết kiệm' ? 'Mới ra lò' : prodFilter.cat) || (prodFilter.tag === 'flash' ? 'Flash Sale Giáng sinh' : (prodFilter.tag === 'promo' ? 'Khuyến mãi HOT' : (prodFilter.tag === 'soon' ? 'Sắp ra mắt 2027' : 'Tất cả sản phẩm'))));
+          ? `${t('btn_search')} "${prodFilter.q}"`
+          : translateText((prodFilter.cat === 'Combo tiết kiệm' ? 'Mới ra lò' : prodFilter.cat) || (prodFilter.tag === 'flash' ? 'Flash Sale Giáng sinh 2026' : (prodFilter.tag === 'promo' ? 'Khuyến mãi HOT & Săn Voucher' : (prodFilter.tag === 'soon' ? 'Sản phẩm sắp ra mắt (2027)' : 'Tất cả sản phẩm'))));
         document.title = `${lbl} — ${base}`;
-      } else if (page === 'account') {
-        document.title = `Tài khoản khách hàng — ${base}`;
-      } else if (page === 'aura-hub') {
-        document.title = `Sảnh Năng lượng Aura — ${base}`;
-      } else if (page === 'aura-checkin') {
-        document.title = `Điểm danh hằng tuần Aura — ${base}`;
-      } else if (page === 'aura-wheel') {
-        document.title = `Vòng quay may mắn Aura — ${base}`;
-      } else if (page === 'aura-game') {
-        document.title = `Hứng tia sáng & Quà Noel — ${base}`;
       } else {
-        document.title = 'LUMORA — Thắp sáng tri thức • Khơi nguồn sáng tạo';
+        document.title = titles[page] || titles.home;
       }
     }
 
@@ -18563,6 +19542,11 @@
         else if (now < s50) cd50.innerHTML = `${svgIcon('zap', 13)} Sắp mở lúc 00:00 đêm 24/12: ${fmtCdStr(s50 - now)}`;
         else if (now <= e50) cd50.innerHTML = `${svgIcon('flame', 13)} ĐANG MỞ! Còn lại: ${fmtCdStr(e50 - now)}`;
         else cd50.innerHTML = `${svgIcon('square', 12)} Đã kết thúc đêm 24/12`;
+      }
+      if (currentLang !== 'vi') {
+        if (box) translateDomTree(box);
+        if (cd20) translateDomTree(cd20);
+        if (cd50) translateDomTree(cd50);
       }
     }
     setInterval(updateCountdown, 1000);
@@ -19110,12 +20094,12 @@
         const quickBox = document.querySelector('#chatPanel .chat-quick');
         if (!quickBox || quickBox.getAttribute('data-lumora-chips') === '1') return;
         const chips = [
-          { icon: svgIcon('book-open', 14), label: 'Sản phẩm', q: 'Sản phẩm' },
-          { icon: svgIcon('gift', 14), label: 'Combo', q: 'Combo' },
-          { icon: svgIcon('ticket', 14), label: 'Mã giảm giá', q: 'Mã giảm giá' },
+          { icon: svgIcon('book-open', 14), label: t('nav_products', 'Sản phẩm'), q: 'Sản phẩm' },
+          { icon: svgIcon('gift', 14), label: t('nav_combo', 'Combo'), q: 'Combo' },
+          { icon: svgIcon('ticket', 14), label: translateText('Mã giảm giá'), q: 'Mã giảm giá' },
           { icon: svgIcon('landmark', 14), label: 'VietQR BIDV', q: 'VietQR BIDV' },
-          { icon: svgIcon('refresh-cw', 14), label: 'Đổi trả', q: 'Đổi trả' },
-          { icon: svgIcon('map-pin', 14), label: 'Địa chỉ', q: 'Địa chỉ' }
+          { icon: svgIcon('refresh-cw', 14), label: currentLang === 'en' ? 'Returns' : (currentLang === 'cn' ? '退换货' : 'Đổi trả'), q: 'Đổi trả' },
+          { icon: svgIcon('map-pin', 14), label: currentLang === 'en' ? 'Address' : (currentLang === 'cn' ? '地址' : 'Địa chỉ'), q: 'Địa chỉ' }
         ];
         quickBox.innerHTML = chips.map(function (c) {
           return '<button type="button" class="coupon-chip" data-action="chat-quick" data-q="' + esc(c.q) + '">' + c.icon + ' ' + esc(c.label) + '</button>';
@@ -20084,7 +21068,7 @@
       return `<button type="button" class="suggest-item" data-nav="detail" data-id="${esc(p.id)}">
         <div class="suggest-thumb">${renderProductMedia(p)}</div>
         <div class="suggest-info">
-          <div class="suggest-name">${esc(p.name)}</div>
+          <div class="suggest-name" data-no-i18n="1">${esc(p.name)}</div>
           <div class="suggest-price-row">
             <span class="suggest-price-now">${fmt(p.price)}</span>
             ${hasOld ? `<span class="suggest-price-old">${fmt(p.oldPrice)}</span>` : ''}
@@ -20115,6 +21099,7 @@
           <span class="ico-inline" style="gap:6px;">${svgIcon('sparkles', 14, 'ico-gold')}<span>Gợi ý cho bạn</span></span>
           <span class="suggest-head-sub">Ngẫu nhiên</span>
         </div>${picks.map(renderSuggestRowHtml).join('')}`;
+        if (currentLang !== 'vi') translateDomTree(box);
         box.classList.add('open');
         return;
       }
@@ -20122,6 +21107,7 @@
       box.innerHTML = matches.length
         ? `<div class="suggest-head"><span class="ico-inline" style="gap:6px;">${svgIcon('search', 14, 'ico-crimson')}<span>Kết quả gợi ý (${matches.length})</span></span></div>${matches.map(renderSuggestRowHtml).join('')}`
         : '<div style="padding:12px 14px;font-size:13px;color:var(--muted);">Không tìm thấy sản phẩm phù hợp.</div>';
+      if (currentLang !== 'vi') translateDomTree(box);
       box.classList.add('open');
     }
 
@@ -20519,6 +21505,7 @@
        ============================================================ */
     applyBrandLogos();
     applyNoelState();
+    setLanguage(currentLang, { skipRerender: true });
     updateBadges();
     refreshIcons();
     window.addEventListener('load', refreshIcons);
@@ -20875,4 +21862,4 @@
   </script>
 
 </body></html>
-Đang hiển thị index-v36.html.
+Đang hiển thị index-v37.html.
