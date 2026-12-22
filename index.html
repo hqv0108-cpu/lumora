@@ -6466,6 +6466,88 @@
         max-width: 100%;
       }
     }
+
+    /* ============================================================
+       V17 UPGRADE: FOOTER BOTTOM — BẢN QUYỀN, HỌC PHẦN & 12 THÀNH VIÊN
+       ============================================================ */
+    .site-footer {
+      padding-bottom: 0;
+    }
+    .footer-bottom {
+      margin-top: 26px;
+      padding: 0;
+      background: #f9fafb;
+      border-top: 1px solid #e5e7eb;
+      text-align: center;
+      color: #4b5563;
+    }
+    .footer-bottom-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 16px 12px;
+    }
+    .footer-bottom-copy {
+      font-size: 13px;
+      font-weight: 700;
+      color: #1b4d3e;
+      margin-bottom: 6px;
+    }
+    .footer-bottom-course {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: #374151;
+      margin-bottom: 10px;
+    }
+    .footer-bottom-course strong {
+      color: #1f2937;
+      font-weight: 700;
+    }
+    .footer-bottom-sep {
+      color: #d1d5db;
+      user-select: none;
+    }
+    .footer-bottom-members-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #6b7280;
+      margin-bottom: 6px;
+    }
+    .footer-bottom-members {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px 12px;
+    }
+    .footer-bottom-member {
+      font-size: 12px;
+      color: #4b5563;
+      text-align: center;
+      padding: 3px 4px;
+      border-radius: 6px;
+      transition: color 0.18s ease, background-color 0.18s ease;
+    }
+    .footer-bottom-member:hover {
+      color: #c0262d;
+      background-color: #fff1f2;
+    }
+
+    @media (max-width: 768px) {
+      .footer-bottom-course {
+        gap: 4px 16px;
+      }
+      .footer-bottom-sep {
+        display: none;
+      }
+      .footer-bottom-members {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4px 10px;
+      }
+    }
 </style>
 </head>
 <body>
@@ -6830,8 +6912,33 @@
         </div>
       </div>
 
-      <div class="footer-bottom">
-        © 2026 <strong>LUMORA JSC</strong> — Thắp sáng tri thức • Khơi nguồn sáng tạo. Phiên bản Giáng sinh 2026.
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-bottom-inner">
+        <div class="footer-bottom-copy">© 2026 LUMORA - Nhóm 3</div>
+
+        <div class="footer-bottom-course">
+          <span>Học phần: <strong>Thương mại điện tử</strong></span>
+          <span class="footer-bottom-sep" aria-hidden="true">|</span>
+          <span>Giảng viên: <strong>TS. Vũ Thị Nữ</strong></span>
+        </div>
+
+        <div class="footer-bottom-members-title">Thành viên thực hiện</div>
+        <div class="footer-bottom-members">
+          <span class="footer-bottom-member">Nguyễn Ngọc Hân</span>
+          <span class="footer-bottom-member">Lê Nguyễn Bích Hậu</span>
+          <span class="footer-bottom-member">Phạm Thị Phương Lan</span>
+          <span class="footer-bottom-member">Trần Thị Bích Loan</span>
+          <span class="footer-bottom-member">Phạm Nhật Tuyên</span>
+          <span class="footer-bottom-member">Nguyễn Ngọc Tường Vy</span>
+          <span class="footer-bottom-member">Huỳnh Thị Mỹ Y</span>
+          <span class="footer-bottom-member">Đặng Thành Lộc</span>
+          <span class="footer-bottom-member">Nguyễn Ngọc Nam</span>
+          <span class="footer-bottom-member">Trần Trọng Thiện</span>
+          <span class="footer-bottom-member">Ngô Xuân Trường</span>
+          <span class="footer-bottom-member">Huỳnh Quốc Việt</span>
+        </div>
       </div>
     </div>
   </footer>
@@ -13407,4 +13514,4 @@
   </script>
 
 </body></html>
-Đang hiển thị index-v16.html.
+Đang hiển thị index-v17.html.
