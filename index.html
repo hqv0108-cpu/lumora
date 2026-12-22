@@ -7305,17 +7305,32 @@
       .hero-nav-btn { width: 28px; height: 28px; font-size: 16px; }
     }
 
-    /* V20: Hiển thị trọn vẹn ảnh Combo (tỷ lệ 4:3) không bị cắt viền chữ */
+    /* V21: Khung tỷ lệ 4:3 vừa vặn 100% cho ảnh Combo (lấp đầy khung, không bị nhỏ hay thừa viền) */
     .prod-card.is-combo .prod-media {
+      aspect-ratio: 4 / 3;
       background: #FAF6F0;
     }
     .prod-card.is-combo .prod-media img.prod-photo {
-      object-fit: contain;
-      background: #FAF6F0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
     }
     .detail-gallery-main img.prod-photo {
-      object-fit: contain;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+    .detail-gallery-main.is-combo-gallery {
+      aspect-ratio: 4 / 3;
       background: #FAF6F0;
+    }
+    .detail-gallery-main.is-combo-gallery img.prod-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
     }
 </style>
 </head>
@@ -8829,7 +8844,7 @@
         id: 'p43', sku: 'CB-NOEL26', name: 'Combo Hộp Quà Giáng Sinh LUMORA Noel 2026', cat: 'Combo tiết kiệm', art: 'noelgift',
         image: COMBO_IMAGES.noel26,
         sold: 568, rating: 5.0, tags: ['flash', 'promo', 'combo'], badges: ['hot', 'voucher'],
-        desc: 'Hướng đến khách mua tặng dịp Noel, có sẵn túi quà, giấy gói và phụ kiện xinh. Gồm 5 sản phẩm (Tổng giá lẻ 171.326đ → Tiết kiệm 42.326đ ≈ -25%): 1 Túi quà Noel Giáng Sinh Merry Christmas kèm ruy băng vàng, 1 Combo 2 giấy gói quà Full Set kèm ruy băng & băng keo, 1 Set 5 thiệp sinh nhật nến 3D sáng tạo, 1 Set 100 tấm nhãn dán / stickers CORTIS, 1 Móc khóa lốp xe in 3D (màu hồng/đen).',
+        desc: 'Hướng đến khách mua tặng dịp Noel, có sẵn túi quà, giấy gói và phụ kiện xinh. Gồm đúng 5 sản phẩm (Tổng giá lẻ 171.326đ → Tiết kiệm 42.326đ ≈ -25%): 1 Túi quà Noel Giáng Sinh Merry Christmas kèm ruy băng vàng, 1 Combo 2 giấy gói quà Full Set kèm ruy băng & băng keo, 1 Set 5 thiệp sinh nhật nến 3D sáng tạo, 1 Set 100 tấm nhãn dán / stickers CORTIS, 1 Móc khóa lốp xe in 3D.',
         specs: {
           brand: 'LUMORA Gift',
           origin: 'Việt Nam',
@@ -8841,12 +8856,11 @@
             ['Món 2', '1 Combo 2 giấy gói quà Full Set kèm ruy băng, băng keo (75.000đ)'],
             ['Món 3', '1 Set 5 thiệp sinh nhật nến 3D sáng tạo (50.000đ)'],
             ['Món 4', '1 Set 100 tấm nhãn dán / stickers CORTIS (20.000đ)'],
-            ['Món 5', '1 Móc khóa lốp xe in 3D (màu hồng/đen) (10.326đ)']
+            ['Món 5', '1 Móc khóa lốp xe in 3D (10.326đ)']
           ]
         },
         variants: [
-          { label: 'Combo 5 SP (Móc khóa hồng)', color: '#F472B6', price: 129000, oldPrice: 171326, stock: 64, image: COMBO_IMAGES.noel26 },
-          { label: 'Combo 5 SP (Móc khóa đen)', color: '#1E293B', price: 129000, oldPrice: 171326, stock: 58, image: COMBO_IMAGES.noel26 }
+          { label: 'Trọn bộ 5 sản phẩm (như hình)', color: '#C92127', price: 129000, oldPrice: 171326, stock: 64, image: COMBO_IMAGES.noel26 }
         ],
         reviews: [
           { user: 'Minh Tú', rating: 5, text: 'Đủ cả túi quà Noel, giấy gói, thiệp 3D, sticker CORTIS lẫn móc khóa 3D, tiết kiệm hơn 42K quá hời!' },
@@ -8860,7 +8874,7 @@
         id: 'p44', sku: 'CB-SV01', name: 'Combo Hành Trang Sinh Viên Tiết Kiệm', cat: 'Combo tiết kiệm', art: 'combo',
         image: COMBO_IMAGES.sv01,
         sold: 412, rating: 4.9, tags: ['promo', 'combo'], badges: ['hot'],
-        desc: 'Tập trung vào các món thực dụng nhất cho việc ghi chép, làm bài tập hàng ngày. Gồm 11 sản phẩm chính hãng (Tổng giá lẻ 105.000đ → Tiết kiệm 20.000đ ≈ -19%): 4 Bút bi Thiên Long (xanh, đen, đỏ, tím), 3 Bút dạ quang Thiên Long (vàng, hồng, xanh nước biển), 1 Bộ dụng cụ 4 món Cute Deli, 1 Bút chì STAEDTLER 100, 1 Gôm tẩy trắng Deli và 1 Gọt bút chì Mini Deli.',
+        desc: 'Tập trung vào các món thực dụng nhất cho việc ghi chép, làm bài tập hàng ngày. Gồm đúng 11 sản phẩm chính hãng (Tổng giá lẻ 105.000đ → Tiết kiệm 20.000đ ≈ -19%): 4 Bút bi Thiên Long (xanh, đen, đỏ, tím), 3 Bút dạ quang Thiên Long (vàng, hồng, xanh nước biển), 1 Bộ dụng cụ 4 món Cute Deli, 1 Bút chì STAEDTLER 100, 1 Gôm tẩy trắng Deli và 1 Gọt bút chì Mini Deli.',
         specs: {
           brand: 'Thiên Long × Deli × STAEDTLER',
           origin: 'Việt Nam / Đức / Trung Quốc (Chính hãng)',
@@ -8876,8 +8890,7 @@
           ]
         },
         variants: [
-          { label: 'Combo Tiêu Chuẩn (11 SP)', color: '#2563EB', price: 85000, oldPrice: 105000, stock: 85, image: COMBO_IMAGES.sv01 },
-          { label: 'Combo + Thước Deli 20cm (12 SP)', color: '#0F766E', price: 95000, oldPrice: 115000, stock: 54, image: COMBO_IMAGES.sv01 }
+          { label: 'Trọn bộ 11 sản phẩm (như hình)', color: '#2563EB', price: 85000, oldPrice: 105000, stock: 85, image: COMBO_IMAGES.sv01 }
         ],
         reviews: [
           { user: 'Văn Hùng', rating: 5, text: '11 món toàn đồ xịn từ Thiên Long, Deli, STAEDTLER mà chỉ 85K, quá hợp túi tiền sinh viên.' },
@@ -8891,7 +8904,7 @@
         id: 'p45', sku: 'CB-HS02', name: 'Combo Luyện Chữ Đẹp & Học Sinh Tiểu Học', cat: 'Combo tiết kiệm', art: 'exercisebook',
         image: COMBO_IMAGES.hs02,
         sold: 326, rating: 4.9, tags: ['promo', 'combo'], badges: ['voucher'],
-        desc: 'Đủ bộ viết bút máy nét hoa, thước và compa phục vụ học tập trên lớp. Gồm 7 sản phẩm (Tổng giá lẻ 163.000đ → Tiết kiệm 34.000đ ≈ -21%): 1 Bút máy Hồng Hà nét hoa, 2 Ngòi bút máy nét hoa thay thế, 1 Mực lọ Hồng Hà (xanh đen hoặc tím đậm), 1 Bộ compa bấm chì 2B Deli (xanh dương hoặc hồng), 1 Thước kẻ trong suốt Deli 20cm và 1 Gôm tẩy trắng Deli.',
+        desc: 'Đủ bộ viết bút máy nét hoa, thước và compa phục vụ học tập trên lớp. Gồm đúng 7 sản phẩm (Tổng giá lẻ 163.000đ → Tiết kiệm 34.000đ ≈ -21%): 1 Bút máy Hồng Hà nét hoa, 2 Ngòi bút máy nét hoa thay thế, 1 Mực lọ Hồng Hà, 1 Bộ compa bấm chì 2B Deli, 1 Thước kẻ trong suốt Deli 20cm và 1 Gôm tẩy trắng Deli.',
         specs: {
           brand: 'Hồng Hà × Deli',
           origin: 'Việt Nam / Chính hãng Deli',
@@ -8901,14 +8914,13 @@
             ['Mã Combo', 'CB-HS02'],
             ['Món 1', '1 Bút máy Hồng Hà nét hoa (60.000đ)'],
             ['Món 2', '2 Ngòi bút máy nét hoa thay thế (14.000đ)'],
-            ['Món 3', '1 Mực lọ Hồng Hà xanh đen hoặc tím đậm (8.000đ)'],
-            ['Món 4', '1 Bộ compa bấm chì 2B Deli xanh dương hoặc hồng (65.000đ)'],
+            ['Món 3', '1 Mực lọ Hồng Hà (8.000đ)'],
+            ['Món 4', '1 Bộ compa bấm chì 2B Deli (65.000đ)'],
             ['Món 5', '1 Thước kẻ trong suốt Deli 20cm (10.000đ) + 1 Gôm tẩy trắng Deli (6.000đ)']
           ]
         },
         variants: [
-          { label: 'Mực xanh đen • Compa xanh dương (7 SP)', color: '#2563EB', price: 129000, oldPrice: 163000, stock: 62, image: COMBO_IMAGES.hs02 },
-          { label: 'Mực tím đậm • Compa hồng (7 SP)', color: '#EC4899', price: 129000, oldPrice: 163000, stock: 44, image: COMBO_IMAGES.hs02 }
+          { label: 'Trọn bộ 7 sản phẩm (như hình)', color: '#16A34A', price: 129000, oldPrice: 163000, stock: 62, image: COMBO_IMAGES.hs02 }
         ],
         reviews: [
           { user: 'Chị Thanh Huyền', rating: 5, text: 'Có sẵn 2 ngòi thay thế kèm lọ mực Hồng Hà và compa Deli rất tiện cho bé tiểu học.' },
@@ -8922,7 +8934,7 @@
         id: 'p46', sku: 'CB-MT04', name: 'Combo Mỹ Thuật & Sáng Tạo Colokit', cat: 'Combo tiết kiệm', art: 'watercolor',
         image: COMBO_IMAGES.mt04,
         sold: 384, rating: 5.0, tags: ['flash', 'promo', 'combo'], badges: ['new', 'voucher'],
-        desc: 'Dành cho các bạn thích vẽ vời, làm thủ công và trang trí sổ tay. Gồm 5 sản phẩm (Tổng giá lẻ 199.000đ → Tiết kiệm 50.000đ ≈ -25%): 1 Bút màu sáp 16 màu Colokit Thiên Long, 1 Bút sáp dầu 12 màu Colokit Doremon Thiên Long, 1 Bộ 5 cọ vẽ màu nước Colokit Thiên Long, 1 Bộ 12 cây sáp nặn & dụng cụ tạo hình Thiên Long và 1 Set 100 tấm nhãn dán / stickers CORTIS.',
+        desc: 'Dành cho các bạn thích vẽ vời, làm thủ công và trang trí sổ tay. Gồm đúng 5 sản phẩm (Tổng giá lẻ 199.000đ → Tiết kiệm 50.000đ ≈ -25%): 1 Bút màu sáp 16 màu Colokit Thiên Long, 1 Bút sáp dầu 12 màu Colokit Doremon Thiên Long, 1 Bộ 5 cọ vẽ màu nước Colokit Thiên Long, 1 Bộ 12 cây sáp nặn & dụng cụ tạo hình Thiên Long và 1 Set 100 tấm nhãn dán / stickers CORTIS.',
         specs: {
           brand: 'Colokit Thiên Long × CORTIS',
           origin: 'Việt Nam',
@@ -8938,7 +8950,7 @@
           ]
         },
         variants: [
-          { label: 'Combo Trọn Bộ Colokit (5 SP)', color: '#F97316', price: 149000, oldPrice: 199000, stock: 58, image: COMBO_IMAGES.mt04 }
+          { label: 'Trọn bộ 5 sản phẩm (như hình)', color: '#F97316', price: 149000, oldPrice: 199000, stock: 58, image: COMBO_IMAGES.mt04 }
         ],
         reviews: [
           { user: 'Thảo My', rating: 5, text: 'Tiết kiệm tận 50K! Bé nhà mình mê tít bộ sáp dầu Doremon và sáp nặn 12 màu Colokit.' },
@@ -11223,7 +11235,8 @@
       const p = CATALOG.find(x => x.id === id) || CATALOG[0];
       if (!p) return renderHome();
       if (detailState.pid !== p.id) {
-        detailState = { pid: p.id, variantId: '', thumbKey: 'overview', qty: 1, err: '' };
+        const autoVid = (!p.comingSoon && Array.isArray(p.variants) && p.variants.length === 1 && (Number(p.variants[0].stock) || 0) > 0) ? p.variants[0].id : '';
+        detailState = { pid: p.id, variantId: autoVid, thumbKey: 'overview', qty: 1, err: '' };
       }
       const selVar = findVariant(p, detailState.variantId);
       const previewVar = detailState.thumbKey !== 'overview' ? findVariant(p, detailState.thumbKey) : null;
@@ -11257,16 +11270,16 @@
         <div class="card">
           <div class="detail-grid">
             <div>
-              <div class="detail-gallery-main">
+              <div class="detail-gallery-main ${p.cat === 'Combo tiết kiệm' ? 'is-combo-gallery' : ''}">
                 ${renderProductMedia(p, previewVar || selVar)}
                 ${p.comingSoon ? `<span class="prod-soon-badge">🕒 Sắp ra mắt ${esc(p.releaseDate || '')}</span>` : (disc > 0 ? `<span class="prod-disc-corner">-${disc}%</span>` : '')}
-                ${galleryKeys.length > 1 ? `
+                ${(galleryKeys.length > 1 && !(p.cat === 'Combo tiết kiệm' && p.variants.length <= 1)) ? `
                   <button type="button" class="detail-gallery-nav prev" data-action="gallery-prev" aria-label="Ảnh trước">‹</button>
                   <button type="button" class="detail-gallery-nav next" data-action="gallery-next" aria-label="Ảnh tiếp theo">›</button>
                   <span class="detail-gallery-counter">${curGalIdx + 1} / ${galleryKeys.length}</span>
                 ` : ''}
               </div>
-              <div class="detail-thumbs">
+              ${!(p.cat === 'Combo tiết kiệm' && p.variants.length <= 1) ? `<div class="detail-thumbs">
                 <button type="button" class="detail-thumb-btn ${detailState.thumbKey === 'overview' ? 'active' : ''}" data-action="select-thumb" data-key="overview">
                   <div class="detail-thumb-img">${renderProductMedia(p, null)}</div>
                   <span class="detail-thumb-lbl">Tổng quan</span>
@@ -11275,7 +11288,7 @@
                   <div class="detail-thumb-img">${renderProductMedia(p, v)}</div>
                   <span class="detail-thumb-lbl">${esc(v.label)}</span>
                 </button>`).join('')}
-              </div>
+              </div>` : ''}
             </div>
 
             <div>
@@ -14443,4 +14456,4 @@
   </script>
 
 </body></html>
-Đang hiển thị index-v20.html.
+Đang hiển thị index-v21.html.
