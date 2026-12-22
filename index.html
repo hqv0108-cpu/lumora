@@ -4998,6 +4998,44 @@
         display: none !important;
       }
     }
+
+    /* ============================================================
+       FOOTER GOOGLE MAPS MINI (CỘT BẢN ĐỒ ĐẾN LUMORA)
+       ============================================================ */
+    .footer-col {
+      min-width: 0;
+    }
+    .footer-map-wrap {
+      width: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #F8FAFC;
+      border: 1px solid #ECE5DA;
+      box-shadow: 0 4px 14px rgba(55, 42, 30, 0.08);
+    }
+    .footer-map-iframe {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: 150px;
+      border: 0;
+      border-radius: 10px;
+    }
+    .footer-map-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--fhs-red);
+      text-decoration: none;
+      transition: opacity 0.18s;
+    }
+    .footer-map-link:hover {
+      text-decoration: underline;
+      opacity: 0.88;
+    }
   </style>
 </head>
 <body>
@@ -5272,16 +5310,24 @@
         </div>
 
         <div class="footer-col">
-          <h4>Tài khoản &amp; Thanh toán</h4>
-          <div class="footer-links" style="margin-bottom:12px;">
-            <button type="button" data-nav="account" data-tab="orders">📦 Đơn hàng của tôi</button>
-            <button type="button" data-nav="account" data-tab="favorites">❤️ Sản phẩm yêu thích</button>
-            <button type="button" data-nav="cart">🛒 Giỏ hàng hiện tại</button>
+          <h4>Bản đồ đến LUMORA</h4>
+          <div class="footer-map-wrap">
+            <iframe
+              class="footer-map-iframe"
+              title="Bản đồ đến cửa hàng LUMORA — 123 Nguyễn Thái Học, Phường Quy Nhơn, Tỉnh Gia Lai"
+              src="https://maps.google.com/maps?q=123%20Nguy%E1%BB%85n%20Th%C3%A1i%20H%E1%BB%8Dc%2C%20Ph%C6%B0%E1%BB%9Dng%20Quy%20Nh%C6%A1n%2C%20T%E1%BB%89nh%20Gia%20Lai&amp;hl=vi&amp;z=16&amp;output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen>
+            </iframe>
           </div>
-          <div style="display:flex;flex-wrap:wrap;gap:6px;">
-            <span class="tag tag-green">VietQR BIDV Tự động</span>
-            <span class="tag tag-blue">COD Tiền mặt</span>
-          </div>
+          <a
+            href="https://www.google.com/maps/search/?api=1&amp;query=123+Nguy%E1%BB%85n+Th%C3%A1i+H%E1%BB%8Dc%2C+Ph%C6%B0%E1%BB%9Dng+Quy+Nh%C6%A1n%2C+T%E1%BB%89nh+Gia+Lai"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-map-link">
+            📍 Xem bản đồ lớn hơn ↗
+          </a>
         </div>
       </div>
 
@@ -10964,4 +11010,4 @@
   </script>
 
 </body></html>
-Đang hiển thị index-v6.html.
+Đang hiển thị index-v7.html.
