@@ -10492,6 +10492,233 @@
         font-size: 12.5px;
       }
     }
+
+    /* ============================================================
+       V36 UPGRADE:
+       1. Hộp ước tính phí ship từ Gia Lai trong Giỏ hàng
+       2. Trang Liên hệ: nền Giáng sinh chân thực (ảnh + overlay xanh thông đậm 0.72 + cành thông/quả châu) & lưới 4 nút 2x2
+       3. Game Hứng Quà Noel: 60fps GPU translate3d, tắt hiệu ứng nặng trên vật phẩm rơi, giảm tuyết nền trang khi chơi
+       4. Xe trượt tuyết Ông già Noel 104px mượt + nghiêng nhẹ
+       ============================================================ */
+
+    /* 1. Hộp ước tính phí ship theo Tỉnh/Thành trong Giỏ hàng */
+    .ship-calc-box {
+      background: #F4FBF7;
+      border: 1px solid #BBF7D0;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin: 8px 0 10px;
+    }
+    .ship-calc-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      font-weight: 800;
+      color: #1B4D3E;
+      margin-bottom: 6px;
+    }
+    .ship-origin-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #166534;
+      background: #DCFCE7;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .ship-prov-select {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1.5px solid #86EFAC;
+      border-radius: 9px;
+      background: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-strong);
+      outline: none;
+    }
+    .ship-prov-select:focus {
+      border-color: #1B4D3E;
+    }
+
+    /* 2. Trang Liên hệ — Background Giáng sinh chân thực + 4 nút 2x2 */
+    .contact-lux-card {
+      background: #081c15 !important;
+    }
+    .contact-lux-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      opacity: 0.48;
+      transform: scale(1.04);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .contact-lux-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, rgba(8, 28, 21, 0.80) 0%, rgba(8, 28, 21, 0.72) 52%, rgba(6, 22, 16, 0.88) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .contact-lux-lights {
+      z-index: 2 !important;
+    }
+    .contact-lux-decor {
+      z-index: 2 !important;
+    }
+    .contact-lux-inner {
+      z-index: 3 !important;
+    }
+    .contact-social-grid.contact-social-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 480px) {
+      .contact-social-grid.contact-social-grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+    }
+
+    /* 3 & 4. Game Hứng Quà Noel — 60fps không lag, nền Noel thực tế & Xe trượt tuyết Ông già Noel */
+    body.aura-game-playing #snowOverlay {
+      opacity: 0.1 !important;
+    }
+    body.aura-game-playing #snowOverlay * {
+      animation-play-state: paused !important;
+    }
+    .aura-game-stage.aura-game-stage-noel {
+      position: relative;
+      width: 100%;
+      height: 390px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #081426;
+      border: 2px solid #D4AF37;
+      box-shadow: 0 10px 24px rgba(11, 18, 33, 0.24);
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      contain: layout style paint;
+      cursor: ew-resize;
+    }
+    .aura-game-bg-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      opacity: 0.36;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .aura-game-bg-veil {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(6, 15, 32, 0.72) 0%, rgba(10, 26, 44, 0.56) 55%, rgba(8, 28, 21, 0.76) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .aura-game-scenery {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .aura-game-items-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+      overflow: hidden;
+    }
+    .aura-falling-item {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      will-change: transform;
+      pointer-events: none;
+      box-shadow: none !important;
+      filter: none !important;
+      backdrop-filter: none !important;
+    }
+    .aura-game-sleigh {
+      position: absolute;
+      left: 0;
+      bottom: 8px;
+      width: 104px;
+      height: 66px;
+      z-index: 4;
+      pointer-events: none;
+      will-change: transform;
+      transform-origin: center 72%;
+    }
+    .aura-sleigh-svg {
+      width: 104px;
+      height: 66px;
+      display: block;
+    }
+    .aura-game-pop {
+      position: absolute;
+      top: 0;
+      left: 0;
+      font-size: 14px;
+      font-weight: 900;
+      line-height: 1;
+      pointer-events: none;
+      will-change: transform, opacity;
+      animation: auraPopRise 0.46s ease-out forwards;
+    }
+    .aura-game-pop.is-plus { color: #FEF08A; }
+    .aura-game-pop.is-minus { color: #FCA5A5; }
+    @keyframes auraPopRise {
+      0% { opacity: 1; }
+      100% { opacity: 0; margin-top: -22px; }
+    }
+    .aura-game-overlay {
+      background: rgba(8, 20, 34, 0.84) !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      z-index: 5 !important;
+    }
+    .aura-game-result-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(254, 240, 138, 0.16);
+      border: 1.5px solid #F3D37A;
+      color: #FEF08A;
+      font-size: 15px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+    @media (max-width: 768px) {
+      .aura-game-stage.aura-game-stage-noel {
+        height: 350px;
+      }
+      .aura-game-sleigh,
+      .aura-sleigh-svg {
+        width: 96px;
+        height: 61px;
+      }
+    }
 </style>
 </head>
 <body>
@@ -13784,7 +14011,7 @@
         },
         shipping: {
           title: `${svgIcon('truck', 18)} Chính sách vận chuyển & Freeship`,
-          body: '<ul style="padding-left:18px;line-height:1.7;"><li><strong>Miễn phí vận chuyển</strong> toàn quốc cho đơn hàng từ <strong>199.000đ</strong> trở lên (hoặc khi áp mã <strong>FREESHIP</strong>).</li><li>Phí vận chuyển tiêu chuẩn toàn quốc: <strong>30.000đ</strong> cho đơn dưới 199.000đ.</li><li>Nội tỉnh Gia Lai / Quy Nhơn: giao nhanh 1–2 ngày; tỉnh thành khác: 2–4 ngày làm việc.</li></ul>'
+          body: '<ul style="padding-left:18px;line-height:1.7;"><li><strong>Điểm gửi chuẩn:</strong> 123 Nguyễn Thái Học, Phường Quy Nhơn, Tỉnh Gia Lai.</li><li><strong>Miễn phí vận chuyển (0đ)</strong> toàn quốc khi tổng tiền hàng sau giảm giá từ <strong>199.000đ</strong> trở lên (hoặc khi áp mã <strong>FREESHIP</strong>).</li><li><strong>Nội tỉnh Gia Lai:</strong> 15.000đ • <strong>Tây Nguyên &amp; Nam Trung Bộ:</strong> 20.000đ • <strong>Bắc Trung Bộ &amp; Đông Nam Bộ:</strong> 25.000đ • <strong>Miền Bắc &amp; Miền Tây Nam Bộ:</strong> 30.000đ (tối đa).</li></ul>'
         },
         payment: {
           title: `${svgIcon('credit-card', 18)} Hướng dẫn thanh toán tại LUMORA`,
@@ -14300,6 +14527,51 @@
       }));
     }
 
+    function normShipProvince(name) {
+      return String(name || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd')
+        .replace(/Đ/g, 'd')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, ' ')
+        .trim();
+    }
+
+    function calcShippingByProvince(provinceName) {
+      const raw = String(provinceName || '').trim();
+      if (!raw) {
+        return { fee: SHIPPING_FEE, zoneLabel: 'Chưa chọn Tỉnh/Thành (tạm tính tối đa)', hasProvince: false };
+      }
+      const p = normShipProvince(raw);
+      const matchAny = (list) => list.some(k => p.includes(k));
+
+      // 1. Nội tỉnh Gia Lai (gửi từ 123 Nguyễn Thái Học, P. Quy Nhơn, Tỉnh Gia Lai)
+      if (matchAny(['gia lai', 'binh dinh', 'quy nhon'])) {
+        return { fee: 15000, zoneLabel: 'Nội tỉnh Gia Lai', hasProvince: true };
+      }
+      // 2. Khu vực lân cận (Tây Nguyên & Nam Trung Bộ)
+      if (matchAny(['kon tum', 'dak lak', 'dak nong', 'lam dong', 'quang ngai', 'quang nam', 'da nang', 'phu yen', 'khanh hoa'])) {
+        return { fee: 20000, zoneLabel: 'Tây Nguyên & Nam Trung Bộ', hasProvince: true };
+      }
+      // 3. Khu vực trung bình (Bắc Trung Bộ & Đông Nam Bộ)
+      if (matchAny(['hue', 'quang tri', 'quang binh', 'ha tinh', 'nghe an', 'thanh hoa', 'ninh thuan', 'binh thuan', 'ho chi minh', 'tphcm', 'tp hcm', 'binh duong', 'dong nai', 'ba ria', 'vung tau', 'tay ninh', 'binh phuoc'])) {
+        return { fee: 25000, zoneLabel: 'Bắc Trung Bộ & Đông Nam Bộ', hasProvince: true };
+      }
+      // 4. Khu vực xa (Miền Bắc & Miền Tây Nam Bộ — mức tối đa 30.000đ)
+      return { fee: 30000, zoneLabel: 'Miền Bắc & Miền Tây Nam Bộ', hasProvince: true };
+    }
+
+    function getActiveShippingProvince() {
+      if (checkoutDraft && checkoutDraft.province) return checkoutDraft.province;
+      const u = getCurrentUser();
+      if (u && Array.isArray(u.addresses) && u.addresses.length) {
+        const def = u.addresses.find(a => a.isDefault) || u.addresses[0];
+        if (def && def.province) return def.province;
+      }
+      return '';
+    }
+
     function calcTotals() {
       const items = [];
       state.cart.forEach(c => {
@@ -14327,10 +14599,10 @@
       });
 
       const subtotal = items.reduce((s, it) => s + it.lineTotal, 0);
-      let shipFee = subtotal === 0 || subtotal >= FREESHIP_MIN ? 0 : SHIPPING_FEE;
       let discount = 0;
       let coupon = null;
       let couponMsg = '';
+      let freeShipByCoupon = false;
 
       if (state.couponCode) {
         const found = resolveCouponByCode(state.couponCode);
@@ -14341,18 +14613,28 @@
           coupon = found;
           if (found.type === 'percent') discount = Math.round(subtotal * (found.value / 100));
           else if (found.type === 'fixed') discount = Math.min(subtotal, found.value);
-          else if (found.type === 'ship') shipFee = 0;
+          else if (found.type === 'ship') freeShipByCoupon = true;
         }
       }
+
+      const afterDiscount = Math.max(0, subtotal - discount);
+      const shipProvince = getActiveShippingProvince();
+      const shipMeta = calcShippingByProvince(shipProvince);
+      const isFreeShip = subtotal === 0 || afterDiscount >= FREESHIP_MIN || freeShipByCoupon;
+      const shipFee = isFreeShip ? 0 : shipMeta.fee;
 
       const u = getCurrentUser();
       const auraBalance = u ? Number(ensureAuraData(u).balance || 0) : 0;
       const maxAuraUsable = Math.floor(subtotal * 0.3);
-      const auraUsable = Math.min(auraBalance, maxAuraUsable, Math.max(0, subtotal - discount));
+      const auraUsable = Math.min(auraBalance, maxAuraUsable, afterDiscount);
       const auraUsed = (u && state.useAura && auraUsable > 0) ? auraUsable : 0;
-      const finalTotal = Math.max(0, subtotal - discount - auraUsed + shipFee);
+      const finalTotal = Math.max(0, afterDiscount - auraUsed + shipFee);
 
-      return { items, subtotal, shipFee, discount, coupon, couponMsg, auraBalance, auraUsable, auraUsed, finalTotal };
+      return {
+        items, subtotal, afterDiscount,
+        shipFee, shipProvince, shipZoneLabel: shipMeta.zoneLabel, shipHasProvince: shipMeta.hasProvince, isFreeShip,
+        discount, coupon, couponMsg, auraBalance, auraUsable, auraUsed, finalTotal
+      };
     }
 
     function renderCouponBox(t) {
@@ -14714,150 +14996,153 @@
       }, 4350);
     }
 
+    function renderSantaSleighSvg() {
+      return `<svg viewBox="0 0 120 76" width="104" height="66" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="aura-sleigh-svg">
+        <defs>
+          <linearGradient id="slRedBody" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#E11D48"/>
+            <stop offset="52%" stop-color="#B91C1C"/>
+            <stop offset="100%" stop-color="#7F1D1D"/>
+          </linearGradient>
+          <linearGradient id="slGoldMetal" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FEF08A"/>
+            <stop offset="50%" stop-color="#D4AF37"/>
+            <stop offset="100%" stop-color="#92400E"/>
+          </linearGradient>
+          <linearGradient id="slSack" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#16A34A"/>
+            <stop offset="100%" stop-color="#14532D"/>
+          </linearGradient>
+        </defs>
+        <!-- Túi quà & hộp quà phía sau thùng xe -->
+        <ellipse cx="35" cy="30" rx="16" ry="15" fill="url(#slSack)" stroke="#86EFAC" stroke-width="1"/>
+        <rect x="44" y="18" width="14" height="14" rx="2.5" fill="#F59E0B" stroke="#FEF08A" stroke-width="1"/>
+        <rect x="49.5" y="18" width="3" height="14" fill="#DC2626"/>
+        <rect x="44" y="23.5" width="14" height="3" fill="#DC2626"/>
+        <rect x="24" y="22" width="12" height="11" rx="2" fill="#2563EB" stroke="#BAE6FD" stroke-width="1" transform="rotate(-12 30 27)"/>
+        <rect x="29" y="22" width="2.4" height="11" fill="#FEF08A" transform="rotate(-12 30 27)"/>
+
+        <!-- Ông già Noel ngồi trong xe trượt -->
+        <g>
+          <!-- Áo đỏ nhung -->
+          <path d="M58 40 C58 29 66 25 74 25 C82 25 88 30 88 40 Z" fill="#C92127" stroke="#FFFFFF" stroke-width="1.2"/>
+          <rect x="71" y="26" width="4" height="14" fill="#FFFFFF"/>
+          <!-- Khuôn mặt ấm áp -->
+          <circle cx="73" cy="20" r="7.5" fill="#FDE1C8"/>
+          <!-- Bộ râu trắng bồng bềnh -->
+          <path d="M65.5 21 C65.5 28 70 31.5 73 31.5 C76 31.5 80.5 28 80.5 21 C78.5 23.5 75.5 23.5 73 23.5 C70.5 23.5 67.5 23.5 65.5 21 Z" fill="#FFFFFF"/>
+          <!-- Mắt & mũi hồng -->
+          <circle cx="70.5" cy="18.5" r="1.1" fill="#1E293B"/>
+          <circle cx="75.5" cy="18.5" r="1.1" fill="#1E293B"/>
+          <circle cx="73" cy="20.5" r="1.4" fill="#F87171"/>
+          <!-- Mũ Noel viền trắng + cục bông -->
+          <path d="M64.5 16 C66 8 74 5 82 9 C85 11 87 13.5 88 15.5 C83 14.5 78 14.5 64.5 16 Z" fill="#DC2626"/>
+          <rect x="64" y="14.2" width="18" height="3.6" rx="1.8" fill="#FFFFFF"/>
+          <circle cx="88.5" cy="15.5" r="2.6" fill="#FFFFFF"/>
+        </g>
+
+        <!-- Thân xe trượt đỏ nhung viền vàng kim -->
+        <path d="M16 32 C22 31 28 36 36 39 L86 39 C96 39 102 33 106 27 C108 35 104 49 95 55 C87 60 76 60 66 60 L26 60 C17 60 13 51 14 40 Z" fill="url(#slRedBody)" stroke="url(#slGoldMetal)" stroke-width="2.2" stroke-linejoin="round"/>
+        <!-- Đường chỉ viền trang trí vàng kim trên thân xe -->
+        <path d="M19 36 C25 36 30 41 38 43 L85 43 C94 43 99 39 103 34" fill="none" stroke="#FEF08A" stroke-width="1.5" stroke-linecap="round"/>
+        <!-- Dải ruy-băng nổi bật & chữ LUMORA nhỏ tinh tế bên hông xe -->
+        <rect x="38" y="46.5" width="44" height="9.5" rx="4.75" fill="rgba(15,23,42,0.34)" stroke="rgba(254,240,138,0.55)" stroke-width="0.8"/>
+        <text x="60" y="53.6" text-anchor="middle" font-family="'Be Vietnam Pro', Arial, sans-serif" font-size="7.4" font-weight="900" letter-spacing="1.2" fill="#FEF08A">LUMORA</text>
+
+        <!-- Thanh chống càng trượt -->
+        <line x1="34" y1="60" x2="31" y2="69" stroke="url(#slGoldMetal)" stroke-width="2.6" stroke-linecap="round"/>
+        <line x1="82" y1="60" x2="85" y2="69" stroke="url(#slGoldMetal)" stroke-width="2.6" stroke-linecap="round"/>
+        <!-- Càng trượt cong kim loại vàng -->
+        <path d="M12 69 L98 69 C108 69 114 63 114 55 C114 51 110.5 49 107.5 51.5" fill="none" stroke="url(#slGoldMetal)" stroke-width="3.6" stroke-linecap="round"/>
+        <circle cx="107.5" cy="51.5" r="2.2" fill="#FEF08A"/>
+      </svg>`;
+    }
+
+    const AURA_ITEM_SVGS = {
+      spark: `<svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><polygon points="16,2 20,12 30,16 20,20 16,30 12,20 2,16 12,12" fill="#FEF08A" stroke="#F59E0B" stroke-width="1.8"/></svg>`,
+      gift: `<svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="4" y="10" width="24" height="18" rx="4" fill="#DC2626" stroke="#FEF08A" stroke-width="1.6"/><rect x="14" y="10" width="4" height="18" fill="#FACC15"/><rect x="4" y="17" width="24" height="4" fill="#FACC15"/><path d="M16 10 C11 4 6 8 12 10 Z" fill="#FACC15"/><path d="M16 10 C21 4 26 8 20 10 Z" fill="#FDE047"/></svg>`,
+      star: `<svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><polygon points="16,2 20.2,10.8 30,12.1 22.8,18.9 24.6,28.6 16,23.9 7.4,28.6 9.2,18.9 2,12.1 11.8,10.8" fill="#FACC15" stroke="#FFFBEB" stroke-width="1.5"/></svg>`,
+      bomb: `<svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><circle cx="15" cy="18" r="10.5" fill="#1E293B" stroke="#94A3B8" stroke-width="1.6"/><circle cx="11.5" cy="14.5" r="2.5" fill="rgba(255,255,255,0.22)"/><path d="M19 9 Q23 4 27 7" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/><circle cx="27" cy="7" r="2.8" fill="#EF4444"/></svg>`
+    };
+
+    function clearAuraGameDomItems() {
+      const layer = document.getElementById('auraGameItemsLayer');
+      if (layer) layer.textContent = '';
+    }
+
     function stopAuraGame() {
       auraGameActive = false;
+      document.body.classList.remove('aura-game-playing');
       if (auraGameRaf) { cancelAnimationFrame(auraGameRaf); auraGameRaf = null; }
       if (auraGameTimer) { clearInterval(auraGameTimer); auraGameTimer = null; }
-    }
-
-    function drawNoelGameBg(ctx, W, H) {
-      ctx.clearRect(0, 0, W, H);
-      const grd = ctx.createLinearGradient(0, 0, 0, H);
-      grd.addColorStop(0, '#091124');
-      grd.addColorStop(0.65, '#0F172A');
-      grd.addColorStop(1, '#1E293B');
-      ctx.fillStyle = grd;
-      ctx.fillRect(0, 0, W, H);
-
-      // Sao đêm mờ
-      ctx.fillStyle = 'rgba(254, 240, 138, 0.28)';
-      for (let i = 0; i < 18; i++) {
-        const sx = ((i * 73 + 19) % 100) / 100 * W;
-        const sy = ((i * 41 + 11) % 62) / 100 * H;
-        ctx.beginPath();
-        ctx.arc(sx, sy, (i % 2) ? 1.6 : 1.1, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      // Hình bóng đồi tuyết mờ ở đáy
-      ctx.fillStyle = 'rgba(226, 232, 240, 0.14)';
-      ctx.beginPath();
-      ctx.moveTo(0, H);
-      ctx.lineTo(0, H - 28);
-      ctx.quadraticCurveTo(W * 0.25, H - 46, W * 0.55, H - 24);
-      ctx.quadraticCurveTo(W * 0.82, H - 10, W, H - 30);
-      ctx.lineTo(W, H);
-      ctx.closePath();
-      ctx.fill();
-
-      // Hình bóng cây thông Giáng sinh ở hai bên đáy
-      const drawPine = (cx, baseY, sc) => {
-        ctx.fillStyle = 'rgba(20, 83, 45, 0.45)';
-        ctx.beginPath();
-        ctx.moveTo(cx, baseY - 52 * sc);
-        ctx.lineTo(cx - 22 * sc, baseY - 12 * sc);
-        ctx.lineTo(cx + 22 * sc, baseY - 12 * sc);
-        ctx.closePath();
-        ctx.fill();
-        ctx.beginPath();
-        ctx.moveTo(cx, baseY - 36 * sc);
-        ctx.lineTo(cx - 28 * sc, baseY);
-        ctx.lineTo(cx + 28 * sc, baseY);
-        ctx.closePath();
-        ctx.fill();
-      };
-      drawPine(W * 0.12, H - 8, 1.0);
-      drawPine(W * 0.24, H - 6, 0.72);
-      drawPine(W * 0.88, H - 8, 1.05);
-      drawPine(W * 0.76, H - 6, 0.7);
-    }
-
-    function drawNoelGameItem(ctx, it) {
-      const x = it.x, y = it.y;
-      ctx.save();
-      if (it.kind === 'spark') {
-        ctx.fillStyle = '#FEF08A';
-        ctx.strokeStyle = '#F59E0B';
-        ctx.lineWidth = 1.6;
-        ctx.beginPath();
-        ctx.moveTo(x, y - 13);
-        ctx.lineTo(x + 3.8, y - 3.8);
-        ctx.lineTo(x + 13, y);
-        ctx.lineTo(x + 3.8, y + 3.8);
-        ctx.lineTo(x, y + 13);
-        ctx.lineTo(x - 3.8, y + 3.8);
-        ctx.lineTo(x - 13, y);
-        ctx.lineTo(x - 3.8, y - 3.8);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-      } else if (it.kind === 'gift') {
-        ctx.fillStyle = '#DC2626';
-        ctx.strokeStyle = '#FEF08A';
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.roundRect(x - 11, y - 9, 22, 18, 4);
-        ctx.fill();
-        ctx.stroke();
-        ctx.fillStyle = '#FACC15';
-        ctx.fillRect(x - 2, y - 9, 4, 18);
-        ctx.fillRect(x - 11, y - 2, 22, 4);
-      } else if (it.kind === 'star') {
-        ctx.fillStyle = '#FACC15';
-        ctx.strokeStyle = '#FFFBEB';
-        ctx.lineWidth = 1.2;
-        ctx.beginPath();
-        for (let k = 0; k < 5; k++) {
-          const aOut = (k * 72 - 90) * Math.PI / 180;
-          const aIn = ((k * 72 + 36) - 90) * Math.PI / 180;
-          const ox = x + 11 * Math.cos(aOut), oy = y + 11 * Math.sin(aOut);
-          const ix = x + 4.8 * Math.cos(aIn), iy = y + 4.8 * Math.sin(aIn);
-          if (k === 0) ctx.moveTo(ox, oy); else ctx.lineTo(ox, oy);
-          ctx.lineTo(ix, iy);
+      if (auraGameState && Array.isArray(auraGameState.items)) {
+        for (let i = 0; i < auraGameState.items.length; i++) {
+          const el = auraGameState.items[i].el;
+          if (el && el.parentNode) el.parentNode.removeChild(el);
         }
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-      } else {
-        ctx.fillStyle = '#1E293B';
-        ctx.strokeStyle = '#94A3B8';
-        ctx.lineWidth = 1.6;
-        ctx.beginPath();
-        ctx.arc(x, y + 2, 10, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-        ctx.strokeStyle = '#F59E0B';
-        ctx.beginPath();
-        ctx.moveTo(x + 4, y - 7);
-        ctx.quadraticCurveTo(x + 9, y - 13, x + 12, y - 9);
-        ctx.stroke();
-        ctx.fillStyle = '#EF4444';
-        ctx.beginPath();
-        ctx.arc(x + 12, y - 9, 2.8, 0, Math.PI * 2);
-        ctx.fill();
+        auraGameState.items.length = 0;
       }
-      ctx.restore();
+      clearAuraGameDomItems();
+    }
+
+    function positionAuraSleigh(x, tiltDeg) {
+      const sleighEl = document.getElementById('auraGameSleigh');
+      if (!sleighEl) return;
+      const halfW = 52;
+      const leftPx = x - halfW;
+      const tilt = Math.max(-5, Math.min(5, Number(tiltDeg) || 0));
+      sleighEl.style.transform = `translate3d(${leftPx.toFixed(1)}px, 0, 0) rotate(${tilt.toFixed(2)}deg)`;
     }
 
     function initAuraGameCanvas() {
-      const canvas = document.getElementById('auraGameCanvas');
-      if (!canvas) return;
-      const rect = canvas.parentElement.getBoundingClientRect();
-      canvas.width = Math.max(300, Math.floor(rect.width));
-      canvas.height = Math.max(300, Math.floor(rect.height));
+      const stage = document.getElementById('auraGameStage');
+      if (!stage) return;
+      const rect = stage.getBoundingClientRect();
+      const stageW = Math.max(280, rect.width || 460);
+      positionAuraSleigh(stageW / 2, 0);
 
-      const ctx = canvas.getContext('2d');
-      drawNoelGameBg(ctx, canvas.width, canvas.height);
+      if (stage.dataset.gameBound === '1') return;
+      stage.dataset.gameBound = '1';
 
       const moveToClientX = (clientX) => {
         if (!auraGameActive || !auraGameState) return;
-        const r = canvas.getBoundingClientRect();
-        const x = ((clientX - r.left) / r.width) * canvas.width;
-        auraGameState.playerX = Math.max(36, Math.min(canvas.width - 36, x));
+        const r = stage.getBoundingClientRect();
+        const w = Math.max(280, r.width);
+        auraGameState.W = w;
+        const rawX = clientX - r.left;
+        const clampedX = Math.max(52, Math.min(w - 52, rawX));
+        const dx = clampedX - auraGameState.playerX;
+        if (Math.abs(dx) > 0.6) {
+          auraGameState.targetTilt = Math.max(-5, Math.min(5, dx * 0.45));
+        }
+        auraGameState.playerX = clampedX;
       };
-      canvas.onmousemove = (e) => moveToClientX(e.clientX);
-      canvas.ontouchmove = (e) => { if (e.touches[0]) { e.preventDefault(); moveToClientX(e.touches[0].clientX); } };
-      canvas.ontouchstart = (e) => { if (e.touches[0]) moveToClientX(e.touches[0].clientX); };
+
+      stage.addEventListener('pointermove', (e) => {
+        if (!auraGameActive) return;
+        moveToClientX(e.clientX);
+      }, { passive: true });
+
+      stage.addEventListener('pointerdown', (e) => {
+        if (!auraGameActive) return;
+        moveToClientX(e.clientX);
+      }, { passive: true });
+
+      stage.addEventListener('touchmove', (e) => {
+        if (!auraGameActive || !e.touches[0]) return;
+        e.preventDefault();
+        moveToClientX(e.touches[0].clientX);
+      }, { passive: false });
+    }
+
+    function spawnGameFloatPop(layer, x, y, pts) {
+      if (!layer) return;
+      const pop = document.createElement('div');
+      pop.className = 'aura-game-pop ' + (pts > 0 ? 'is-plus' : 'is-minus');
+      pop.textContent = pts > 0 ? `+${pts}` : `${pts}`;
+      pop.style.transform = `translate3d(${(x - 16).toFixed(1)}px, ${(y - 12).toFixed(1)}px, 0)`;
+      layer.appendChild(pop);
+      setTimeout(() => { if (pop.parentNode) pop.parentNode.removeChild(pop); }, 480);
     }
 
     function startAuraGame() {
@@ -14872,23 +15157,36 @@
       aura.gamePlays = Math.max(0, aura.gamePlays - 1);
       persist();
 
-      const canvas = document.getElementById('auraGameCanvas');
+      const stage = document.getElementById('auraGameStage');
+      const itemsLayer = document.getElementById('auraGameItemsLayer');
       const overlay = document.getElementById('auraGameOverlay');
-      if (!canvas) return;
+      if (!stage || !itemsLayer) return;
       initAuraGameCanvas();
       if (overlay) overlay.style.display = 'none';
 
       const topPlays = document.getElementById('auraTopPlays');
       if (topPlays) { topPlays.innerHTML = `${li('gamepad-2', 'lu-sm')} ${aura.gamePlays} lượt chơi`; refreshIcons(); }
 
+      const rect = stage.getBoundingClientRect();
+      const W = Math.max(280, rect.width || 460);
+      const H = Math.max(300, rect.height || 390);
+
       auraGameState = {
         score: 0,
         timeLeft: 30,
-        playerX: canvas.width / 2,
+        W,
+        H,
+        playerX: W / 2,
+        tilt: 0,
+        targetTilt: 0,
         items: [],
-        lastSpawn: 0
+        spawnAcc: 0,
+        lastTs: 0,
+        lastSecDisplay: 30
       };
       auraGameActive = true;
+      document.body.classList.add('aura-game-playing');
+      positionAuraSleigh(auraGameState.playerX, 0);
 
       const hudScore = document.getElementById('auraGameScore');
       const hudTime = document.getElementById('auraGameTime');
@@ -14896,74 +15194,95 @@
       if (hudScore) hudScore.textContent = '0';
       if (hudTime) hudTime.textContent = '30s';
 
-      auraGameTimer = setInterval(() => {
-        if (!auraGameActive || !auraGameState) return;
-        auraGameState.timeLeft -= 1;
-        if (hudTime) hudTime.textContent = `${Math.max(0, auraGameState.timeLeft)}s`;
-        if (auraGameState.timeLeft <= 0) {
-          finishAuraGame();
-        }
-      }, 1000);
-
       const loop = (ts) => {
         if (!auraGameActive || !auraGameState) return;
-        const ctx = canvas.getContext('2d');
-        const W = canvas.width, H = canvas.height;
+        const st = auraGameState;
+        const dt = st.lastTs ? Math.min(0.05, Math.max(0.001, (ts - st.lastTs) / 1000)) : 0.016;
+        st.lastTs = ts;
 
-        if (auraGameKeys.left) auraGameState.playerX = Math.max(36, auraGameState.playerX - 7);
-        if (auraGameKeys.right) auraGameState.playerX = Math.min(W - 36, auraGameState.playerX + 7);
-
-        if (ts - auraGameState.lastSpawn > 460) {
-          auraGameState.lastSpawn = ts;
-          const r = Math.random();
-          let type = { kind: 'star', pts: 10, vy: 2.7 + Math.random() * 1.6 };
-          if (r > 0.8) type = { kind: 'bomb', pts: -15, vy: 3.4 + Math.random() * 1.8 };
-          else if (r > 0.62) type = { kind: 'gift', pts: 25, vy: 3.1 + Math.random() * 1.7 };
-          else if (r > 0.5) type = { kind: 'spark', pts: 40, vy: 3.8 + Math.random() * 1.6 };
-          auraGameState.items.push({ x: 24 + Math.random() * (W - 48), y: -20, ...type });
+        // Đếm ngược thời gian chính xác bằng deltaTime
+        st.timeLeft = Math.max(0, st.timeLeft - dt);
+        const secCeil = Math.ceil(st.timeLeft);
+        if (secCeil !== st.lastSecDisplay) {
+          st.lastSecDisplay = secCeil;
+          if (hudTime) hudTime.textContent = `${secCeil}s`;
+        }
+        if (st.timeLeft <= 0) {
+          finishAuraGame();
+          return;
         }
 
-        drawNoelGameBg(ctx, W, H);
+        // Di chuyển bằng phím mũi tên / A-D theo deltaTime (mượt 60Hz/120Hz)
+        const keySpeed = 430;
+        let movingDir = 0;
+        if (auraGameKeys.left) { st.playerX = Math.max(52, st.playerX - keySpeed * dt); movingDir -= 1; }
+        if (auraGameKeys.right) { st.playerX = Math.min(st.W - 52, st.playerX + keySpeed * dt); movingDir += 1; }
+        if (movingDir !== 0) {
+          st.targetTilt = movingDir * 5;
+        } else {
+          st.targetTilt *= Math.max(0, 1 - dt * 10);
+        }
+        st.tilt += (st.targetTilt - st.tilt) * Math.min(1, dt * 14);
+        positionAuraSleigh(st.playerX, st.tilt);
 
-        // Giỏ hứng quà Noel
-        const px = auraGameState.playerX, py = H - 36;
-        ctx.fillStyle = '#C92127';
-        ctx.strokeStyle = '#F3D37A';
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.roundRect(px - 36, py - 14, 72, 26, 10);
-        ctx.fill();
-        ctx.stroke();
-        ctx.fillStyle = '#FEF08A';
-        ctx.font = 'bold 12px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('LUMORA', px, py + 4);
+        // Sinh vật phẩm rơi đều theo deltaTime
+        st.spawnAcc += dt;
+        if (st.spawnAcc >= 0.46) {
+          st.spawnAcc = 0;
+          const r = Math.random();
+          let type = { kind: 'star', pts: 10, vy: 155 + Math.random() * 85 };
+          if (r > 0.8) type = { kind: 'bomb', pts: -15, vy: 195 + Math.random() * 95 };
+          else if (r > 0.62) type = { kind: 'gift', pts: 25, vy: 178 + Math.random() * 90 };
+          else if (r > 0.5) type = { kind: 'spark', pts: 40, vy: 215 + Math.random() * 85 };
 
-        // Vật phẩm vector rơi
+          const ix = 22 + Math.random() * Math.max(40, st.W - 44);
+          const el = document.createElement('div');
+          el.className = 'aura-falling-item';
+          el.innerHTML = AURA_ITEM_SVGS[type.kind] || AURA_ITEM_SVGS.star;
+          el.style.transform = `translate3d(${(ix - 16).toFixed(1)}px, -32px, 0)`;
+          itemsLayer.appendChild(el);
+          st.items.push({ x: ix, y: -16, ...type, el });
+        }
+
+        // Hitbox khớp chuẩn thùng xe trượt tuyết (chiều rộng 104px, đáy sân chơi)
+        const catchTop = st.H - 74;
+        const catchBottom = st.H - 14;
+        const catchHalfW = 48;
         const kept = [];
-        for (let i = 0; i < auraGameState.items.length; i++) {
-          const it = auraGameState.items[i];
-          it.y += it.vy;
-          drawNoelGameItem(ctx, it);
-          if (it.y >= py - 20 && it.y <= py + 18 && Math.abs(it.x - px) <= 44) {
-            auraGameState.score = Math.max(0, auraGameState.score + it.pts);
-            if (hudScore) hudScore.textContent = String(auraGameState.score);
+
+        for (let i = 0; i < st.items.length; i++) {
+          const it = st.items[i];
+          it.y += it.vy * dt;
+
+          // Kiểm tra bắt va chạm chuẩn vùng thùng xe
+          if (it.y >= catchTop && it.y <= catchBottom && Math.abs(it.x - st.playerX) <= catchHalfW) {
+            st.score = Math.max(0, st.score + it.pts);
+            if (hudScore) hudScore.textContent = String(st.score);
+            if (it.el && it.el.parentNode) it.el.parentNode.removeChild(it.el);
+            spawnGameFloatPop(itemsLayer, it.x, catchTop, it.pts);
             continue;
           }
-          if (it.y < H + 30) kept.push(it);
+
+          if (it.y > st.H + 32) {
+            if (it.el && it.el.parentNode) it.el.parentNode.removeChild(it.el);
+            continue;
+          }
+
+          it.el.style.transform = `translate3d(${(it.x - 16).toFixed(1)}px, ${(it.y - 16).toFixed(1)}px, 0)`;
+          kept.push(it);
         }
-        auraGameState.items = kept;
+        st.items = kept;
         auraGameRaf = requestAnimationFrame(loop);
       };
       auraGameRaf = requestAnimationFrame(loop);
 
       function finishAuraGame() {
-        stopAuraGame();
         const sc = auraGameState ? auraGameState.score : 0;
-        const earned = Math.min(300, Math.floor(sc / 2) * 5);
+        stopAuraGame();
+        const auraEarned = sc <= 0 ? 0 : Math.floor(sc / 10);
         if (sc > (aura.gameBestScore || 0)) aura.gameBestScore = sc;
-        if (earned > 0) {
-          addAuraPoints(u, earned, `Chơi game Hứng quà Noel (Đạt ${sc} điểm)`);
+        if (auraEarned > 0) {
+          addAuraPoints(u, auraEarned, `Chơi game Hứng quà Noel (${sc} điểm → +${auraEarned} Aura)`);
         } else {
           persist();
         }
@@ -14975,7 +15294,8 @@
           overlay.style.display = 'flex';
           overlay.innerHTML = `<div style="display:flex;gap:8px;margin-bottom:8px;">${auraSvgSticker('tree', 38)}${auraSvgSticker('spark', 34)}</div>
             <h3 style="margin:0 0 6px;color:#FEF08A;">Hết giờ! Bạn đạt ${sc} điểm</h3>
-            <p style="margin:0 0 14px;font-size:13.5px;color:#E2E8F0;">${earned > 0 ? `Quy đổi thành công <strong style="color:#FEF08A;">+${earned} Aura (= ${fmt(earned)})</strong> vào ví của bạn!` : 'Cố gắng hứng nhiều sao và hộp quà Noel hơn ở lượt tiếp theo nhé!'}</p>
+            <div class="aura-game-result-pill">${sc} điểm → <strong>+${auraEarned} Aura</strong></div>
+            <p style="margin:8px 0 14px;font-size:13px;color:#E2E8F0;">${auraEarned > 0 ? `Đã cộng tự động <strong style="color:#FEF08A;">+${auraEarned} Aura (= ${fmt(auraEarned)})</strong> vào ví của bạn (10 điểm = 1 Aura)!` : 'Cần đạt tối thiểu 10 điểm để quy đổi thành +1 Aura. Thử lại nhé!'}</p>
             <button type="button" class="btn btn-gold" data-action="aura-game-start" ${(aura.gamePlays || 0) <= 0 ? 'disabled' : ''}>
               ${(aura.gamePlays || 0) > 0 ? `${li('play', 'lu-sm')} Chơi lại (Còn ${aura.gamePlays} lượt)` : 'Hết lượt chơi hôm nay'}
             </button>`;
@@ -15240,20 +15560,44 @@
                   <strong id="auraGameBest">${aura.gameBestScore || 0}</strong>
                 </div>
               </div>
-              <div class="aura-game-stage">
-                <canvas class="aura-game-canvas" id="auraGameCanvas"></canvas>
-                <svg class="aura-game-stage-bg" viewBox="0 0 400 88" preserveAspectRatio="none" aria-hidden="true">
-                  <path d="M0 88 L0 64 Q100 44 210 66 Q320 80 400 58 L400 88 Z" fill="rgba(226,232,240,0.22)"/>
-                  <polygon points="48,26 28,72 68,72" fill="rgba(22,101,52,0.55)"/>
-                  <polygon points="84,40 68,74 100,74" fill="rgba(20,83,45,0.45)"/>
-                  <polygon points="352,24 330,72 374,72" fill="rgba(22,101,52,0.55)"/>
+              <div class="aura-game-stage aura-game-stage-noel" id="auraGameStage">
+                <!-- Nền Giáng sinh thực tế (lớp tĩnh, không vẽ lại từng frame để đạt 60fps mượt) -->
+                <img src="${(HERO_BANNERS[0] && HERO_BANNERS[0].src) || 'images/banner1.jpg'}" alt="" aria-hidden="true" class="aura-game-bg-photo" />
+                <div class="aura-game-bg-veil" aria-hidden="true"></div>
+                <svg class="aura-game-scenery" viewBox="0 0 600 390" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+                  <!-- Bokeh đèn vàng đêm Noel -->
+                  <circle cx="88" cy="64" r="30" fill="#FEF08A" opacity="0.1"/>
+                  <circle cx="235" cy="48" r="18" fill="#FDE68A" opacity="0.12"/>
+                  <circle cx="420" cy="72" r="36" fill="#FEF08A" opacity="0.09"/>
+                  <circle cx="535" cy="54" r="22" fill="#FFFFFF" opacity="0.1"/>
+                  <circle cx="156" cy="112" r="8" fill="#FEF08A" opacity="0.22"/>
+                  <circle cx="486" cy="126" r="10" fill="#FDE68A" opacity="0.18"/>
+                  <!-- Rặng thông phủ tuyết chiều sâu ở chân trời -->
+                  <path d="M0 390 L0 330 Q140 296 310 332 Q465 362 600 318 L600 390 Z" fill="rgba(226,232,240,0.16)"/>
+                  <polygon points="56,262 20,348 92,348" fill="rgba(12,48,34,0.78)"/>
+                  <polygon points="56,262 42,294 70,294" fill="rgba(241,245,249,0.28)"/>
+                  <polygon points="116,284 86,354 146,354" fill="rgba(16,66,46,0.68)"/>
+                  <polygon points="496,276 462,354 530,354" fill="rgba(16,66,46,0.68)"/>
+                  <polygon points="552,252 512,348 592,348" fill="rgba(12,48,34,0.82)"/>
+                  <polygon points="552,252 536,288 568,288" fill="rgba(241,245,249,0.28)"/>
+                  <!-- Nền tuyết mịn dưới càng trượt -->
+                  <path d="M0 390 L0 364 Q180 350 360 366 Q500 374 600 358 L600 390 Z" fill="rgba(248,250,252,0.24)"/>
                 </svg>
+
+                <!-- Lớp vật phẩm rơi thuần transform: translate3d -->
+                <div class="aura-game-items-layer" id="auraGameItemsLayer"></div>
+
+                <!-- Xe trượt tuyết Ông già Noel di chuyển mượt & nghiêng nhẹ theo hướng kéo -->
+                <div class="aura-game-sleigh" id="auraGameSleigh" aria-label="Xe trượt tuyết Ông già Noel">
+                  ${renderSantaSleighSvg()}
+                </div>
+
                 <div class="aura-game-overlay" id="auraGameOverlay">
                   <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
                     ${auraSvgSticker('gift', 36)}${auraSvgSticker('spark', 36)}${auraSvgSticker('star', 34)}
                   </div>
                   <h3 style="margin:0 0 6px;color:#FEF08A;font-family:var(--font-serif);">Game Hứng Quà Noel</h3>
-                  <p style="margin:0 0 16px;font-size:13px;max-width:340px;color:#E2E8F0;">Di chuyển giỏ LUMORA bằng chuột, cảm ứng hoặc phím mũi tên trái/phải để hứng tia sáng, hộp quà, ngôi sao và tránh bom trong 30 giây!</p>
+                  <p style="margin:0 0 16px;font-size:13px;max-width:340px;color:#E2E8F0;">Kéo xe trượt tuyết Ông già Noel bằng chuột, cảm ứng hoặc phím mũi tên trái/phải để hứng quà Noel và tránh bom trong 30 giây!</p>
                   <button type="button" class="btn btn-gold" data-action="aura-game-start" ${noPlays ? 'disabled' : ''}>
                     ${noPlays ? 'Hết lượt chơi hôm nay' : `${li('play', 'lu-sm')} Bắt đầu chơi (Còn ${aura.gamePlays} lượt)`}
                   </button>
@@ -15269,7 +15613,7 @@
                   <tr><td style="display:flex;align-items:center;gap:8px;">${auraSvgSticker('star', 20)} Ngôi sao vàng</td><td style="color:var(--pine);">+10 điểm</td></tr>
                   <tr><td style="display:flex;align-items:center;gap:8px;">${auraSvgSticker('bomb', 20)} Bom than đen</td><td style="color:var(--fhs-red);">-15 điểm</td></tr>
                 </table>
-                <div style="font-size:11.5px;color:var(--muted);margin-top:8px;">Quy đổi tự động sau khi kết thúc ván (tối đa <strong>+300 Aura / ván</strong>).</div>
+                <div style="font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5;">Tỷ lệ quy đổi: <strong>10 điểm = 1 Aura</strong> (tự động cộng sau khi kết thúc ván).</div>
               </div>
               ${renderAuraTaskBoxHtml('game', aura)}
             </div>
@@ -16329,11 +16673,23 @@
             <div style="display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:8px;"><span>Tạm tính</span><strong>${fmt(t.subtotal)}</strong></div>
             ${t.discount > 0 ? `<div style="display:flex;justify-content:space-between;font-size:13.5px;color:var(--pine);margin-bottom:8px;"><span>Giảm giá voucher</span><strong>-${fmt(t.discount)}</strong></div>` : ''}
             ${t.auraUsed > 0 ? `<div style="display:flex;justify-content:space-between;font-size:13.5px;color:#B45309;margin-bottom:8px;"><span>${svgIcon('sparkles', 14, 'ico-gold')} Trừ Năng lượng Aura</span><strong>-${fmt(t.auraUsed)}</strong></div>` : ''}
-            <div style="display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:10px;">
-              <span>Phí vận chuyển</span>
-              <strong>${t.shipFee === 0 ? '<span style="color:var(--pine);">Miễn phí</span>' : fmt(t.shipFee)}</strong>
+            <div class="ship-calc-box">
+              <div class="ship-calc-head">
+                <span class="ico-inline" style="gap:5px;">${svgIcon('truck', 14, 'ico-pine')}<span>Ước tính phí ship từ Gia Lai</span></span>
+                <span class="ship-origin-tag">123 Nguyễn Thái Học, Quy Nhơn</span>
+              </div>
+              <select id="cartProvinceSelect" class="ship-prov-select" aria-label="Chọn Tỉnh/Thành phố để tính phí vận chuyển">
+                ${renderProvinceOptions(t.shipProvince)}
+              </select>
             </div>
-            ${t.subtotal < FREESHIP_MIN && t.shipFee > 0 ? `<div style="font-size:11.5px;color:var(--muted);margin-bottom:8px;">Mua thêm <strong>${fmt(FREESHIP_MIN - t.subtotal)}</strong> để được Freeship tự động!</div>` : ''}
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;font-size:13.5px;margin-bottom:6px;">
+              <div>
+                <span>Phí vận chuyển</span>
+                <div style="font-size:11px;color:var(--muted);margin-top:2px;">${t.shipFee === 0 ? 'Áp dụng đơn sau giảm từ 199.000đ' : esc(t.shipZoneLabel)}</div>
+              </div>
+              <strong style="white-space:nowrap;">${t.shipFee === 0 ? '<span style="color:var(--pine);">0đ (Miễn phí vận chuyển)</span>' : fmt(t.shipFee)}</strong>
+            </div>
+            ${t.afterDiscount < FREESHIP_MIN && t.shipFee > 0 ? `<div style="font-size:11.5px;color:var(--muted);margin-bottom:8px;">Mua thêm <strong>${fmt(FREESHIP_MIN - t.afterDiscount)}</strong> để được <strong>0đ (Miễn phí vận chuyển)</strong>!</div>` : ''}
             <div style="display:flex;justify-content:space-between;align-items:baseline;padding-top:10px;border-top:1.5px solid #EFEFEF;margin-bottom:12px;">
               <strong style="font-size:15px;">Tổng cộng</strong>
               <strong style="font-size:21px;color:var(--fhs-red);">${fmt(t.finalTotal)}</strong>
@@ -16394,8 +16750,6 @@
         </section>`;
       }
 
-      const t = calcTotals();
-      if (!t.items.length) return renderCart();
       if (!checkoutDraft.orderCode) checkoutDraft.orderCode = generateOrderCode();
 
       const userAddrs = Array.isArray(u.addresses) ? u.addresses : [];
@@ -16416,6 +16770,9 @@
           checkoutDraft.note = '';
         }
       }
+
+      const t = calcTotals();
+      if (!t.items.length) return renderCart();
       const memo = makeTransferMemo(checkoutDraft.orderCode);
 
       return `<section class="section">
@@ -16509,7 +16866,14 @@
             <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;"><span>Tạm tính</span><strong>${fmt(t.subtotal)}</strong></div>
             ${t.discount > 0 ? `<div style="display:flex;justify-content:space-between;font-size:13px;color:var(--pine);margin-bottom:6px;"><span>Mã giảm giá</span><strong>-${fmt(t.discount)}</strong></div>` : ''}
             ${t.auraUsed > 0 ? `<div style="display:flex;justify-content:space-between;font-size:13px;color:#B45309;margin-bottom:6px;"><span>${svgIcon('sparkles', 14, 'ico-gold')} Năng lượng Aura</span><strong>-${fmt(t.auraUsed)}</strong></div>` : ''}
-            <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px;"><span>Phí vận chuyển</span><strong>${t.shipFee === 0 ? '<span style="color:var(--pine);">Miễn phí</span>' : fmt(t.shipFee)}</strong></div>
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;font-size:13px;margin-bottom:8px;">
+              <div>
+                <span>Phí vận chuyển</span>
+                <div style="font-size:11px;color:var(--muted);margin-top:2px;">${t.shipFee === 0 ? 'Miễn phí từ 199.000đ (sau giảm giá)' : `Từ Gia Lai • ${esc(t.shipZoneLabel)}`}</div>
+              </div>
+              <strong style="white-space:nowrap;">${t.shipFee === 0 ? '<span style="color:var(--pine);">0đ (Miễn phí vận chuyển)</span>' : fmt(t.shipFee)}</strong>
+            </div>
+            ${t.afterDiscount < FREESHIP_MIN && t.shipFee > 0 ? `<div style="font-size:11.5px;color:var(--muted);margin-bottom:8px;">Mua thêm <strong>${fmt(FREESHIP_MIN - t.afterDiscount)}</strong> để nhận <strong>Freeship 0đ</strong>!</div>` : ''}
             <div style="display:flex;justify-content:space-between;align-items:baseline;padding-top:10px;border-top:1.5px solid #EFEFEF;">
               <strong style="font-size:15px;">Cần thanh toán</strong>
               <strong style="font-size:21px;color:var(--fhs-red);">${fmt(t.finalTotal)}</strong>
@@ -17655,17 +18019,62 @@
     }
 
     function renderContact() {
+      const noelBgSrc = (HERO_BANNERS[0] && HERO_BANNERS[0].src) || 'images/banner1.jpg';
       return `<section class="section">
         <div class="about-breadcrumb">
           <button type="button" data-nav="home">Trang chủ</button><span>›</span><strong>Liên hệ &amp; Hỗ trợ</strong>
         </div>
         <div class="about-grid-2 contact-grid-2">
           <div class="contact-lux-card">
-            <svg class="contact-lux-decor" viewBox="0 0 560 440" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
-              <circle cx="490" cy="60" r="110" fill="#D4AF37" opacity="0.1"/>
-              <circle cx="440" cy="390" r="95" fill="#DC2626" opacity="0.12"/>
-              <polygon points="480,320 442,425 518,425" fill="rgba(255,255,255,0.04)"/>
-              <polygon points="528,348 498,428 558,428" fill="rgba(212,175,55,0.06)"/>
+            <!-- Lớp 1: Ảnh nền Giáng sinh thực tế từ bộ banner LUMORA -->
+            <img src="${noelBgSrc}" alt="" aria-hidden="true" class="contact-lux-bg-img" />
+            <!-- Lớp 2: Overlay xanh thông đậm bán trong suốt giữ chữ sắc nét -->
+            <div class="contact-lux-overlay" aria-hidden="true"></div>
+            <!-- Lớp 3: Dây đèn LED bokeh vàng ấm + cành thông phủ tuyết & quả châu treo rủ -->
+            <div class="noel-banner-lights contact-lux-lights" aria-hidden="true">
+              <span class="nb-bulb"></span><span class="nb-bulb warm"></span><span class="nb-bulb red"></span>
+              <span class="nb-bulb"></span><span class="nb-bulb warm"></span><span class="nb-bulb"></span>
+              <span class="nb-bulb warm"></span><span class="nb-bulb red"></span><span class="nb-bulb"></span>
+            </div>
+            <svg class="contact-lux-decor" viewBox="0 0 600 480" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+              <defs>
+                <radialGradient id="cGoldBulb" cx="35%" cy="30%" r="65%">
+                  <stop offset="0%" stop-color="#FFFBEB"/>
+                  <stop offset="45%" stop-color="#F5D77A"/>
+                  <stop offset="100%" stop-color="#B45309"/>
+                </radialGradient>
+                <radialGradient id="cRedBulb" cx="35%" cy="30%" r="65%">
+                  <stop offset="0%" stop-color="#FCA5A5"/>
+                  <stop offset="45%" stop-color="#DC2626"/>
+                  <stop offset="100%" stop-color="#7F1D1D"/>
+                </radialGradient>
+              </defs>
+              <!-- Bokeh ánh đèn vàng ấm mờ có chiều sâu -->
+              <circle cx="510" cy="78" r="78" fill="#FDE68A" opacity="0.11"/>
+              <circle cx="465" cy="128" r="24" fill="#FEF08A" opacity="0.14"/>
+              <circle cx="545" cy="165" r="14" fill="#FFFFFF" opacity="0.12"/>
+              <circle cx="95" cy="410" r="64" fill="#D4AF37" opacity="0.08"/>
+              <!-- Cành thông xanh phủ tuyết nhẹ góc trên phải -->
+              <g opacity="0.88">
+                <path d="M430 -8 Q490 22 608 18 L608 -8 Z" fill="#14532D"/>
+                <path d="M460 -4 Q515 36 608 44 L608 6 Z" fill="#1B4D3E"/>
+                <path d="M480 4 Q532 24 598 20" stroke="rgba(255,255,255,0.45)" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <path d="M512 20 Q554 34 602 36" stroke="rgba(255,255,255,0.35)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                <!-- Quả châu vàng & đỏ treo rủ -->
+                <line x1="518" y1="22" x2="518" y2="74" stroke="#F3D37A" stroke-width="1.4"/>
+                <rect x="513" y="72" width="10" height="5" rx="1.5" fill="#F3D37A"/>
+                <circle cx="518" cy="91" r="15" fill="url(#cRedBulb)" stroke="#F7E1AC" stroke-width="1"/>
+                <ellipse cx="513" cy="85" rx="4" ry="2.5" fill="#FFFFFF" opacity="0.45" transform="rotate(-25 513 85)"/>
+                <line x1="564" y1="26" x2="564" y2="104" stroke="#F3D37A" stroke-width="1.4"/>
+                <rect x="560" y="102" width="8" height="4.5" rx="1.2" fill="#F3D37A"/>
+                <circle cx="564" cy="118" r="12" fill="url(#cGoldBulb)" stroke="#FFFBEB" stroke-width="0.9"/>
+                <ellipse cx="560" cy="113" rx="3.2" ry="2" fill="#FFFFFF" opacity="0.55" transform="rotate(-25 560 113)"/>
+              </g>
+              <!-- Cành thông phủ tuyết nhẹ góc trên trái -->
+              <g opacity="0.72">
+                <path d="M-8 -8 L138 -8 Q82 20 -8 34 Z" fill="#14532D"/>
+                <path d="M6 12 Q58 14 106 2" stroke="rgba(255,255,255,0.38)" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+              </g>
             </svg>
             <div class="contact-lux-inner">
               <div class="contact-lux-head">
@@ -17719,7 +18128,7 @@
 
               <div class="contact-social-block">
                 <div class="contact-social-title">Kết nối trực tiếp với LUMORA</div>
-                <div class="contact-social-grid" aria-label="Kênh kết nối trực tiếp LUMORA">
+                <div class="contact-social-grid contact-social-grid-4" aria-label="4 kênh kết nối trực tiếp LUMORA">
                   <a class="contact-soc-btn" href="${esc(COMPANY_INFO.facebookUrl)}" target="_blank" rel="noopener noreferrer" title="Facebook LUMORA" aria-label="Facebook LUMORA">
                     <span class="contact-soc-ico" style="background:#1877F2;">
                       <svg viewBox="0 0 24 24" width="18" height="18" fill="#FFFFFF" aria-hidden="true"><path d="M15.12 5.32H17V2.14A26.11 26.11 0 0 0 14.26 2c-2.72 0-4.58 1.66-4.58 4.7v2.62H6.61v3.56h3.07V22h3.68v-9.12h3.06l.46-3.56h-3.52V6.65c0-1.05.29-1.73 1.76-1.73z"/></svg>
@@ -17743,18 +18152,6 @@
                       <svg viewBox="0 0 24 24" width="17" height="17" fill="#FFFFFF" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>
                     </span>
                     <span>Hotline</span>
-                  </a>
-                  <a class="contact-soc-btn" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" title="TikTok LUMORA" aria-label="TikTok LUMORA">
-                    <span class="contact-soc-ico" style="background:#111827;">
-                      <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M16.6 5.82A4.27 4.27 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z" fill="#FFFFFF"/></svg>
-                    </span>
-                    <span>TikTok</span>
-                  </a>
-                  <a class="contact-soc-btn" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" title="Instagram LUMORA" aria-label="Instagram LUMORA">
-                    <span class="contact-soc-ico" style="background:linear-gradient(135deg,#F58529 0%,#DD2A7B 52%,#8134AF 82%,#515BD4 100%);">
-                      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#FFFFFF" stroke="none"/></svg>
-                    </span>
-                    <span>Instagram</span>
                   </a>
                 </div>
               </div>
@@ -19625,11 +20022,25 @@
         if (wardSel) wardSel.innerHTML = renderWardOptions(e.target.value, '');
         return;
       }
-      if (e.target.id === 'checkoutProvinceSelect') {
+      if (e.target.id === 'cartProvinceSelect') {
         checkoutDraft.province = e.target.value;
         checkoutDraft.ward = '';
-        const wardSel = document.getElementById('checkoutWardSelect');
-        if (wardSel) wardSel.innerHTML = renderWardOptions(e.target.value, '');
+        if (currentRoute.page === 'cart') {
+          renderWithScroll(() => {
+            document.getElementById('app').innerHTML = renderCart();
+            refreshIcons();
+          }, 'preserve');
+        }
+        return;
+      }
+      if (e.target.id === 'checkoutProvinceSelect') {
+        saveCheckoutInputs();
+        checkoutDraft.province = e.target.value;
+        checkoutDraft.ward = '';
+        renderWithScroll(() => {
+          document.getElementById('app').innerHTML = renderCheckout();
+          refreshIcons();
+        }, 'preserve');
         return;
       }
       if (e.target.id === 'checkoutWardSelect') {
@@ -20464,4 +20875,4 @@
   </script>
 
 </body></html>
-Đang hiển thị index-v35.html.
+Đang hiển thị index-v36.html.
