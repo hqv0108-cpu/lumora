@@ -7450,6 +7450,201 @@
         display: none !important;
       }
     }
+
+    /* ============================================================
+       V25 UPGRADE: MAP CLICK TRỰC TIẾP + NỀN MÃ GIẢM GIÁ XANH LÁ
+       + INTRO ÔNG GIÀ NOEL CƯỠI TUẦN LỘC KÈM MƯA TUYẾT
+       ============================================================ */
+    /* Map Footer bấm trực tiếp mở app Bản đồ tại điểm công ty */
+    .footer-map-wrap {
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .footer-map-wrap:hover {
+      transform: translateY(-2px);
+      border-color: #1b4d3e;
+      box-shadow: 0 8px 20px rgba(27, 77, 62, 0.16);
+    }
+    .footer-map-iframe {
+      pointer-events: none;
+    }
+    .footer-map-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      display: block;
+      cursor: pointer;
+      background: transparent;
+    }
+
+    /* Nền tất cả các mã giảm giá màu xanh lá cây đồng bộ LUMORA */
+    .voucher-card {
+      background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%) !important;
+      border: 1.5px solid #16a34a !important;
+      box-shadow: 0 4px 14px rgba(22, 163, 74, 0.14) !important;
+    }
+    .voucher-stub {
+      background: linear-gradient(145deg, #1b4d3e 0%, #166534 100%) !important;
+      border-right: 2px dashed #dcfce7 !important;
+      color: #ffffff !important;
+    }
+    .voucher-stub::before,
+    .voucher-stub::after {
+      background: #ffffff !important;
+    }
+    .voucher-body {
+      background: transparent !important;
+    }
+    .coupon-box {
+      background: linear-gradient(135deg, #dcfce7 0%, #ecfdf5 100%) !important;
+      border: 1.5px dashed #16a34a !important;
+    }
+    .coupon-box > strong,
+    .coupon-box label {
+      color: #166534 !important;
+    }
+    .coupon-picker-panel {
+      background: #f0fdf4 !important;
+      border: 1px solid #86efac !important;
+    }
+    .coupon-owned-item {
+      background: #dcfce7 !important;
+      border: 1px dashed #16a34a !important;
+    }
+    .coupon-chip {
+      background: #dcfce7 !important;
+      border: 1px solid #4ade80 !important;
+      color: #166534 !important;
+    }
+    .coupon-chip:hover {
+      background: #16a34a !important;
+      border-color: #16a34a !important;
+      color: #ffffff !important;
+    }
+    .hero-v-chip {
+      background: #dcfce7 !important;
+      border: 1.5px solid #4ade80 !important;
+      color: #14532d !important;
+    }
+    .hero-v-chip strong {
+      color: #166534 !important;
+    }
+    .hero-v-chip span {
+      color: #1b4d3e !important;
+    }
+
+    /* Intro mở đầu: Ông già Noel cưỡi tuần lộc chạy qua kèm mưa tuyết (chạy 1 lần) */
+    .lumora-santa-intro {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none !important;
+      user-select: none;
+      -webkit-user-select: none;
+      z-index: 99998;
+      overflow: hidden;
+      transition: opacity 0.6s ease;
+    }
+    .lumora-santa-intro.is-fading {
+      opacity: 0;
+    }
+    .lumora-santa-flyer {
+      position: absolute;
+      top: 13%;
+      left: 0;
+      width: clamp(230px, 34vw, 430px);
+      will-change: transform;
+      animation: lumoraSantaCross 5.8s cubic-bezier(0.28, 0.08, 0.72, 0.92) forwards;
+      filter: drop-shadow(0 12px 22px rgba(15, 23, 42, 0.28));
+    }
+    .lumora-santa-bob {
+      width: 100%;
+      will-change: transform;
+      animation: lumoraSantaBob 0.9s ease-in-out infinite alternate;
+    }
+    .lumora-santa-img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    @keyframes lumoraSantaCross {
+      0% {
+        transform: translate3d(-115%, 24px, 0) scale(0.92);
+        opacity: 0;
+      }
+      7% {
+        opacity: 1;
+      }
+      50% {
+        transform: translate3d(42vw, -16px, 0) scale(1);
+        opacity: 1;
+      }
+      92% {
+        opacity: 1;
+      }
+      100% {
+        transform: translate3d(108vw, -28px, 0) scale(0.95);
+        opacity: 0;
+      }
+    }
+    @keyframes lumoraSantaBob {
+      0% {
+        transform: translateY(-7px) rotate(-2.5deg);
+      }
+      100% {
+        transform: translateY(7px) rotate(2.5deg);
+      }
+    }
+    .lumora-intro-flake {
+      position: absolute;
+      top: -28px;
+      left: var(--ix, 50%);
+      pointer-events: none;
+      will-change: transform, opacity;
+      animation: lumoraIntroRain var(--idur, 3.2s) linear var(--idelay, 0s) forwards;
+    }
+    .lumora-intro-flake.is-dot {
+      width: var(--isize, 7px);
+      height: var(--isize, 7px);
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 45%, rgba(186, 230, 253, 0.85) 100%);
+      box-shadow: 0 0 8px rgba(147, 197, 253, 0.9), 0 0 3px rgba(15, 23, 42, 0.15);
+    }
+    .lumora-intro-flake.is-star {
+      font-size: var(--isize, 15px);
+      line-height: 1;
+      color: #ffffff;
+      text-shadow: 0 0 7px rgba(56, 189, 248, 0.9), 0 1px 3px rgba(15, 23, 42, 0.28);
+    }
+    @keyframes lumoraIntroRain {
+      0% {
+        transform: translate3d(0, -4vh, 0) rotate(0deg);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.96;
+      }
+      85% {
+        opacity: 0.9;
+      }
+      100% {
+        transform: translate3d(var(--idrift, 65px), 108vh, 0) rotate(var(--irot, 240deg));
+        opacity: 0;
+      }
+    }
+    @media (max-width: 768px) {
+      .lumora-santa-flyer {
+        top: 17%;
+        width: clamp(205px, 64vw, 290px);
+      }
+    }
+    @media print, (prefers-reduced-motion: reduce) {
+      .lumora-santa-intro {
+        display: none !important;
+      }
+    }
 </style>
 </head>
 <body>
@@ -7628,10 +7823,7 @@
         <button type="button" class="nav-link" data-nav="products" data-tag="promo" data-nav-key="promo">Khuyến mãi <span class="hot-tag">HOT</span></button>
         <button type="button" class="nav-link" data-action="open-track-modal"><i data-lucide="package-search" class="lu-ico" aria-hidden="true"></i> Tra cứu đơn</button>
         <button type="button" class="nav-link" data-nav="contact" data-nav-key="contact">Liên hệ</button>
-        <button type="button" class="nav-auth-btn is-login" id="navAuthBtn" data-action="nav-auth-toggle" aria-label="Đăng nhập">
-          <span class="nav-auth-ico" aria-hidden="true"><i data-lucide="log-in" class="lu-ico" aria-hidden="true"></i></span>
-          <span class="nav-auth-lbl">Đăng nhập</span>
-        </button>
+
       </div>
     </nav>
   </header>
@@ -7787,14 +7979,15 @@
               referrerpolicy="no-referrer-when-downgrade"
               allowfullscreen>
             </iframe>
+            <a
+              href="https://www.google.com/maps/search/?api=1&amp;query=123+Nguy%E1%BB%85n+Th%C3%A1i+H%E1%BB%8Dc%2C+Ph%C6%B0%E1%BB%9Dng+Quy+Nh%C6%A1n%2C+T%E1%BB%89nh+Gia+Lai"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-map-overlay"
+              aria-label="Mở ứng dụng bản đồ chỉ đường đến Công ty Cổ phần Văn phòng phẩm LUMORA — 123 Nguyễn Thái Học, Phường Quy Nhơn, Tỉnh Gia Lai"
+              title="Bấm vào bản đồ để mở chỉ đường đến LUMORA (123 Nguyễn Thái Học, Quy Nhơn)">
+            </a>
           </div>
-          <a
-            href="https://www.google.com/maps/search/?api=1&amp;query=123+Nguy%E1%BB%85n+Th%C3%A1i+H%E1%BB%8Dc%2C+Ph%C6%B0%E1%BB%9Dng+Quy+Nh%C6%A1n%2C+T%E1%BB%89nh+Gia+Lai"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="footer-map-link">
-            📍 Xem bản đồ lớn hơn ↗
-          </a>
         </div>
       </div>
 
@@ -7853,7 +8046,7 @@
   <div id="toastBox" aria-live="polite"></div>
 
   <!-- Background Music Player -->
-  <audio id="lumoraBgMusic" src="images/lumora-bg.mp3" data-fallback-src="https://raw.githubusercontent.com/hqv0108-cpu/lumora/main/images/lumora-bg.mp3" loop preload="none"></audio>
+  <audio id="lumoraBgMusic" src="images/lumora-bg.mp3" data-fallback-src="https://raw.githubusercontent.com/hqv0108-cpu/lumora/main/images/lumora-bg.mp3" loop autoplay preload="auto"></audio>
   <button type="button" class="bg-music-btn" id="bgMusicBtn" title="Bật/tắt nhạc nền LUMORA" aria-label="Bật/tắt nhạc nền LUMORA" aria-pressed="false">
     <i data-lucide="volume-x" class="lu-ico" aria-hidden="true"></i>
   </button>
@@ -9583,7 +9776,7 @@
       const navAuraBal = document.getElementById('navAuraBal');
       const logoutSvg = li('log-out');
       const loginSvg = li('log-in');
-      [document.getElementById('navAuthBtn'), document.getElementById('mobAuthBtn')].forEach(btn => {
+      [document.getElementById('mobAuthBtn')].forEach(btn => {
         if (!btn) return;
         const ico = btn.querySelector('.nav-auth-ico');
         const lbl = btn.querySelector('.nav-auth-lbl');
@@ -11187,8 +11380,8 @@
               const remSlots = isNoel50 ? getVoucherRemainingSlots(v) : null;
               const cdId = isNoel50 ? 'vchCdNoel50' : 'vchCdNoel20';
               const checkNow = checkVoucherEligibility(v, 200000);
-              return `<div class="voucher-card" style="border-width:2px;border-color:${isNoel50 ? '#DC2626' : '#F59E0B'};">
-                <div class="voucher-stub" style="width:94px;background:${isNoel50 ? 'linear-gradient(145deg,#991B1B,#DC2626)' : 'linear-gradient(145deg,#D97706,#EA580C)'};">
+              return `<div class="voucher-card" style="border-width:2px;">
+                <div class="voucher-stub" style="width:94px;">
                   <span style="font-size:22px;">${isNoel50 ? '⚡' : '🎄'}</span>
                   <strong style="font-size:13px;margin-top:2px;">-${v.value}%</strong>
                   <span style="font-size:10px;opacity:0.92;">${esc(v.code)}</span>
@@ -14577,7 +14770,7 @@
       });
     })();
 
-    // Background Music Toggle (images/lumora-bg.mp3, loop, volume 0.35)
+    // Background Music (Mặc định tự động bật khi vào web, loop, volume 0.35)
     (function initLumoraBgMusic() {
       const audio = document.getElementById('lumoraBgMusic');
       const btn = document.getElementById('bgMusicBtn');
@@ -14586,6 +14779,7 @@
       audio.loop = true;
       audio.volume = 0.35;
       let triedFallback = false;
+      let userMuted = false;
 
       function syncMusicBtn(playing) {
         btn.classList.toggle('is-playing', playing);
@@ -14600,33 +14794,73 @@
         } catch (e) {}
       }
 
+      const unlockEvents = ['pointerdown', 'touchstart', 'click', 'keydown'];
+      function removeUnlockListeners() {
+        unlockEvents.forEach(ev => document.removeEventListener(ev, onFirstGesture, true));
+      }
+
+      function tryAutoPlay() {
+        if (userMuted) return;
+        try {
+          audio.volume = 0.35;
+          const p = audio.play();
+          if (p && typeof p.then === 'function') {
+            p.then(() => {
+              syncMusicBtn(true);
+              removeUnlockListeners();
+            }).catch(() => {
+              // Trình duyệt chặn autoplay trước tương tác: chờ cú chạm/click đầu tiên để tự bật ngay
+              syncMusicBtn(false);
+            });
+          } else {
+            syncMusicBtn(true);
+            removeUnlockListeners();
+          }
+        } catch (err) {
+          syncMusicBtn(false);
+        }
+      }
+
+      function onFirstGesture(e) {
+        if (userMuted) {
+          removeUnlockListeners();
+          return;
+        }
+        if (e && e.target && btn.contains(e.target)) return;
+        if (audio.paused) {
+          tryAutoPlay();
+        } else {
+          removeUnlockListeners();
+        }
+      }
+
+      unlockEvents.forEach(ev => document.addEventListener(ev, onFirstGesture, { capture: true, passive: true }));
+
       audio.addEventListener('error', () => {
         if (!triedFallback && audio.dataset.fallbackSrc) {
           triedFallback = true;
           audio.src = audio.dataset.fallbackSrc;
           audio.load();
+          if (!userMuted) tryAutoPlay();
+          return;
         }
         syncMusicBtn(false);
       });
 
-      audio.addEventListener('play', () => syncMusicBtn(true));
+      audio.addEventListener('play', () => {
+        syncMusicBtn(true);
+        removeUnlockListeners();
+      });
       audio.addEventListener('pause', () => syncMusicBtn(false));
 
       btn.addEventListener('click', () => {
         try {
           if (audio.paused) {
-            audio.volume = 0.35;
-            const playPromise = audio.play();
-            if (playPromise && typeof playPromise.then === 'function') {
-              playPromise.then(() => {
-                syncMusicBtn(true);
-              }).catch(() => {
-                syncMusicBtn(false);
-              });
-            } else {
-              syncMusicBtn(true);
-            }
+            userMuted = false;
+            tryAutoPlay();
           } else {
+            userMuted = true;
+            removeUnlockListeners();
             audio.pause();
             syncMusicBtn(false);
           }
@@ -14635,7 +14869,11 @@
         }
       });
 
-      syncMusicBtn(false);
+      // Tự động kích hoạt phát nhạc ngay khi vào website
+      tryAutoPlay();
+      window.addEventListener('load', () => {
+        if (!userMuted && audio.paused) tryAutoPlay();
+      }, { once: true });
     })();
 
     // Click / Tap Single Snowflake Effect (1 flake right at tap point, random color, gentle scale-up 1s)
@@ -14678,8 +14916,137 @@
         spawnSingleSnow(e.clientX, e.clientY);
       }, { passive: true });
     })();
+
+    // Opening Intro: Ông già Noel cưỡi tuần lộc hoạt hình chạy qua kèm mưa tuyết (chạy 1 lần khi mở web)
+    (function initLumoraSantaIntro() {
+      if (document.body.classList.contains('noel-off')) return;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      const SANTA_FALLBACK_CARTOON = "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20640%20270%22%20width%3D%22640%22%20height%3D%22270%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22sleighRed%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23ef4444%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2255%25%22%20stop-color%3D%22%23c0262d%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23881337%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22sleighGold%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23fef08a%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2250%25%22%20stop-color%3D%22%23eab308%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23b45309%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22deerFur%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23d99058%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2265%25%22%20stop-color%3D%22%23b46a34%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%238b4513%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22deerBelly%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23fde6c4%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23e8b882%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22santaCoat%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23ef4444%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23b91c1c%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22magicDust%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%220%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23fef08a%22%20stop-opacity%3D%220%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2250%25%22%20stop-color%3D%22%23fde047%22%20stop-opacity%3D%220.75%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ffffff%22%20stop-opacity%3D%220%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%0A%20%20%3C%21--%20Magic%20golden%20stardust%20trail%20behind%20sleigh%20--%3E%0A%20%20%3Cpath%20d%3D%22M18%20195%20Q75%20235%20165%20215%20T310%20210%22%20fill%3D%22none%22%20stroke%3D%22url%28%23magicDust%29%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M28%20175%20Q95%20210%20180%20185%22%20fill%3D%22none%22%20stroke%3D%22url%28%23magicDust%29%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%3Cg%20fill%3D%22%23fef08a%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M36%20168%20L39%20175%20L46%20178%20L39%20181%20L36%20188%20L33%20181%20L26%20178%20L33%20175%20Z%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M72%20212%20L74%20217%20L79%20219%20L74%20221%20L72%20226%20L70%20221%20L65%20219%20L70%20217%20Z%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M312%20204%20L315%20211%20L322%20214%20L315%20217%20L312%20224%20L309%20217%20L302%20214%20L309%20211%20Z%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%2252%22%20cy%3D%22196%22%20r%3D%222.8%22%2F%3E%3Ccircle%20cx%3D%2294%22%20cy%3D%22222%22%20r%3D%222.2%22%2F%3E%3Ccircle%20cx%3D%22290%22%20cy%3D%22225%22%20r%3D%222.4%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C%21--%20Back%20Reindeer%20%28slightly%20behind%20%26%20higher%29%20--%3E%0A%20%20%3Cg%20transform%3D%22translate%28445%2C%2022%29%20scale%280.92%29%22%3E%0A%20%20%20%20%3C%21--%20Antlers%20--%3E%0A%20%20%20%20%3Cpath%20d%3D%22M78%2044%20C70%2026%2062%2018%2052%2014%20M64%2024%20C67%2016%2070%2011%2074%208%20M74%2034%20C80%2024%2085%2018%2092%2014%22%20fill%3D%22none%22%20stroke%3D%22%236b3e1f%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M96%2042%20C104%2022%20114%2014%20126%2010%20M108%2024%20C105%2014%20106%208%20109%203%20M114%2020%20C122%2018%20128%2020%20133%2024%22%20fill%3D%22none%22%20stroke%3D%22%236b3e1f%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%20%20%3C%21--%20Back%20legs%20--%3E%0A%20%20%20%20%3Cpath%20d%3D%22M36%20116%20L18%20158%20L6%20174%22%20fill%3D%22none%22%20stroke%3D%22%238b4513%22%20stroke-width%3D%2211%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M6%20174%20L2%20178%22%20stroke%3D%22%233b1d0a%22%20stroke-width%3D%2210%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%20%20%3C%21--%20Body%20--%3E%0A%20%20%20%20%3Cpath%20d%3D%22M24%2096%20C26%2078%2058%2074%2086%2078%20C100%2080%20110%2088%20112%20102%20C112%20118%2094%20126%2070%20126%20C44%20126%2022%20116%2024%2096%20Z%22%20fill%3D%22url%28%23deerFur%29%22%20stroke%3D%22%235c2c0e%22%20stroke-width%3D%222.5%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M40%20114%20C56%20122%2086%20122%20102%20110%20C96%20122%2066%20126%2040%20114%20Z%22%20fill%3D%22url%28%23deerBelly%29%22%2F%3E%0A%20%20%20%20%3C%21--%20Tail%20--%3E%0A%20%20%20%20%3Cpath%20d%3D%22M26%2092%20C14%2084%2014%2074%2022%2076%20C28%2078%2030%2086%2028%2092%20Z%22%20fill%3D%22%23fde6c4%22%20stroke%3D%22%235c2c0e%22%20stroke-width%3D%222%22%2F%3E%0A%20%20%20%20%3C%21--%20Neck%20%26%20Head%20--%3E%0A%20%20%20%20%3Cpath%20d%3D%22M84%2082%20C92%2064%2096%2052%2094%2042%20C106%2040%20118%2046%20128%2054%20C138%2060%20144%2068%20138%2075%20C132%2082%20118%2082%20108%2080%20C106%2090%20100%20100%2094%20104%20Z%22%20fill%3D%22url%28%23deerFur%29%22%20stroke%3D%22%235c2c0e%22%20stroke-width%3D%222.5%22%2F%3E%0A%20%20%20%20%3C%21--%20Ear%20--%3E%0A%20%20%20%20%3Cpath%20d%3D%22M84%2048%20C70%2042%2064%2048%2068%2056%20C74%2060%2084%2056%2088%2052%20Z%22%20fill%3D%22%23b46a34%22%20stroke%3D%22%235c2c0e%22%20stroke-width%3D%222.2%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M82%2050%20C74%2047%2071%2050%2073%2054%20C76%2056%2081%2054%2084%2052%20Z%22%20fill%3D%22%23f9c6b0%22%2F%3E%0A%20%20%20%20%3C%21--%20Eye%20%26%20Nose%20--%3E%0A%20%20%20%20%3Cellipse%20cx%3D%22110%22%20cy%3D%2259%22%20rx%3D%225.2%22%20ry%3D%226.2%22%20fill%3D%22%232c1608%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22111.5%22%20cy%3D%2257%22%20r%3D%222%22%20fill%3D%22%23ffffff%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22139%22%20cy%3D%2267%22%20r%3D%226.2%22%20fill%3D%22%23dc2626%22%20stroke%3D%22%237f1d1d%22%20stroke-width%3D%221.8%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22137.5%22%20cy%3D%2265%22%20r%3D%222%22%20fill%3D%22%23fca5a5%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M124%2074%20Q130%2078%20135%2074%22%20fill%3D%22none%22%20stroke%3D%22%235c2c0e%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%20%20%3C%21--%20Front%20leaping%20legs%20--%3E%0A%20%20%20%20%3Cpath%20d%3D%22M92%20112%20L118%20128%20L108%20156%22%20fill%3D%22none%22%20stroke%3D%22%23b46a34%22%20stroke-width%3D%2211%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M108%20156%20L104%20162%22%20stroke%3D%22%233b1d0a%22%20stroke-width%3D%2210%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M80%20116%20L104%20142%20L92%20168%22%20fill%3D%22none%22%20stroke%3D%22%239a5321%22%20stroke-width%3D%2210%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M92%20168%20L88%20174%22%20stroke%3D%22%233b1d0a%22%20stroke-width%3D%229.5%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%20%20%3C%21--%20Red%20harness%20%26%20jingle%20bells%20--%3E%0A%20%20%20%20%3Cpath%20d%3D%22M74%2080%20C88%2086%2098%20100%2094%20118%22%20fill%3D%22none%22%20stroke%3D%22%23dc2626%22%20stroke-width%3D%229%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M74%2080%20C88%2086%2098%20100%2094%20118%22%20fill%3D%22none%22%20stroke%3D%22%237f1d1d%22%20stroke-width%3D%221.5%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%2279%22%20cy%3D%2284%22%20r%3D%224%22%20fill%3D%22%23facc15%22%20stroke%3D%22%23854d0e%22%20stroke-width%3D%221.2%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%2288%22%20cy%3D%2294%22%20r%3D%224%22%20fill%3D%22%23facc15%22%20stroke%3D%22%23854d0e%22%20stroke-width%3D%221.2%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%2293%22%20cy%3D%22107%22%20r%3D%224%22%20fill%3D%22%23facc15%22%20stroke%3D%22%23854d0e%22%20stroke-width%3D%221.2%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C%21--%20Reins%20connecting%20Santa%20to%20both%20reindeer%20--%3E%0A%20%20%3Cpath%20d%3D%22M250%20138%20Q365%20152%20465%20110%22%20fill%3D%22none%22%20stroke%3D%22%23991b1b%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M248%20145%20Q340%20176%20418%20146%22%20fill%3D%22none%22%20stroke%3D%22%23dc2626%22%20stroke-width%3D%223.6%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M252%20165%20Q335%20186%20384%20168%22%20fill%3D%22none%22%20stroke%3D%22%23b91c1c%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%2F%3E%0A%0A%20%20%3C%21--%20Front%20Lead%20Reindeer%20%28Rudolph%29%20--%3E%0A%20%20%3Cg%20transform%3D%22translate%28342%2C%2054%29%22%3E%0A%20%20%20%20%3C%21--%20Antlers%20--%3E%0A%20%20%20%20%3Cpath%20d%3D%22M80%2042%20C72%2022%2062%2014%2050%2010%20M64%2022%20C67%2013%2071%207%2076%204%20M75%2031%20C82%2021%2088%2016%2095%2012%22%20fill%3D%22none%22%20stroke%3D%22%236b3e1f%22%20stroke-width%3D%225.2%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M98%2040%20C107%2020%20118%2012%20132%207%20M110%2022%20C108%2011%20109%205%20113%201%20M117%2018%20C126%2016%20132%2019%20138%2024%22%20fill%3D%22none%22%20stroke%3D%22%236b3e1f%22%20stroke-width%3D%225.2%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%20%20%3C%21--%20Back%20legs%20leaping%20--%3E%0A%20%20%20%20%3Cpath%20d%3D%22M38%20118%20L18%20164%20L4%20182%22%20fill%3D%22none%22%20stroke%3D%22%239a5321%22%20stroke-width%3D%2212%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M4%20182%20L0%20187%22%20stroke%3D%22%233b1d0a%22%20stroke-width%3D%2211%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M48%20122%20L32%20168%20L22%20186%22%20fill%3D%22none%22%20stroke%3D%22%23b46a34%22%20stroke-width%3D%2212%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M22%20186%20L18%20191%22%20stroke%3D%22%233b1d0a%22%20stroke-width%3D%2211%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%20%20%3C%21--%20Body%20--%3E%0A%20%20%20%20%3Cpath%20d%3D%22M24%2098%20C26%2078%2060%2074%2090%2079%20C105%2081%20116%2090%20118%20106%20C118%20122%2098%20132%2072%20132%20C44%20132%2022%20120%2024%2098%20Z%22%20fill%3D%22url%28%23deerFur%29%22%20stroke%3D%22%235c2c0e%22%20stroke-width%3D%222.6%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M42%20118%20C60%20128%2092%20128%20108%20114%20C100%20128%2068%20132%2042%20118%20Z%22%20fill%3D%22url%28%23deerBelly%29%22%2F%3E%0A%20%20%20%20%3C%21--%20Tail%20--%3E%0A%20%20%20%20%3Cpath%20d%3D%22M26%2094%20C13%2085%2013%2074%2022%2076%20C28%2078%2031%2087%2028%2094%20Z%22%20fill%3D%22%23fde6c4%22%20stroke%3D%22%235c2c0e%22%20stroke-width%3D%222%22%2F%3E%0A%20%20%20%20%3C%21--%20Neck%20%26%20Head%20--%3E%0A%20%20%20%20%3Cpath%20d%3D%22M88%2084%20C96%2065%20100%2052%2098%2040%20C110%2038%20124%2044%20134%2053%20C145%2060%20150%2069%20144%2076%20C137%2083%20122%2083%20112%2081%20C110%2092%20104%20103%2098%20108%20Z%22%20fill%3D%22url%28%23deerFur%29%22%20stroke%3D%22%235c2c0e%22%20stroke-width%3D%222.6%22%2F%3E%0A%20%20%20%20%3C%21--%20Ear%20--%3E%0A%20%20%20%20%3Cpath%20d%3D%22M88%2046%20C73%2040%2066%2047%2071%2056%20C77%2060%2088%2056%2092%2051%20Z%22%20fill%3D%22%23b46a34%22%20stroke%3D%22%235c2c0e%22%20stroke-width%3D%222.2%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M85%2049%20C77%2046%2074%2049%2076%2053%20C79%2055%2085%2053%2088%2051%20Z%22%20fill%3D%22%23f9c6b0%22%2F%3E%0A%20%20%20%20%3C%21--%20Cute%20Eye%20%26%20Glowing%20Red%20Nose%20--%3E%0A%20%20%20%20%3Cellipse%20cx%3D%22115%22%20cy%3D%2258%22%20rx%3D%225.5%22%20ry%3D%226.5%22%20fill%3D%22%232c1608%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22116.5%22%20cy%3D%2256%22%20r%3D%222.2%22%20fill%3D%22%23ffffff%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22145%22%20cy%3D%2267%22%20r%3D%227%22%20fill%3D%22%23ef4444%22%20stroke%3D%22%237f1d1d%22%20stroke-width%3D%221.8%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22143%22%20cy%3D%2265%22%20r%3D%222.4%22%20fill%3D%22%23fecaca%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M128%2075%20Q134%2080%20140%2075%22%20fill%3D%22none%22%20stroke%3D%22%235c2c0e%22%20stroke-width%3D%222.3%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%20%20%3C%21--%20Front%20leaping%20legs%20--%3E%0A%20%20%20%20%3Cpath%20d%3D%22M98%20116%20L126%20134%20L114%20166%22%20fill%3D%22none%22%20stroke%3D%22%23b46a34%22%20stroke-width%3D%2212%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M114%20166%20L110%20172%22%20stroke%3D%22%233b1d0a%22%20stroke-width%3D%2211%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M84%20120%20L110%20148%20L96%20176%22%20fill%3D%22none%22%20stroke%3D%22%239a5321%22%20stroke-width%3D%2211%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M96%20176%20L92%20182%22%20stroke%3D%22%233b1d0a%22%20stroke-width%3D%2210%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%20%20%3C%21--%20Festive%20Red%20Harness%20%26%20Gold%20Bells%20--%3E%0A%20%20%20%20%3Cpath%20d%3D%22M77%2080%20C92%2087%20104%20103%2099%20123%22%20fill%3D%22none%22%20stroke%3D%22%23dc2626%22%20stroke-width%3D%2210%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%2282%22%20cy%3D%2284%22%20r%3D%224.5%22%20fill%3D%22%23facc15%22%20stroke%3D%22%23854d0e%22%20stroke-width%3D%221.3%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%2292%22%20cy%3D%2296%22%20r%3D%224.5%22%20fill%3D%22%23facc15%22%20stroke%3D%22%23854d0e%22%20stroke-width%3D%221.3%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%2298%22%20cy%3D%22110%22%20r%3D%224.5%22%20fill%3D%22%23facc15%22%20stroke%3D%22%23854d0e%22%20stroke-width%3D%221.3%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%2298%22%20cy%3D%22122%22%20r%3D%224%22%20fill%3D%22%23facc15%22%20stroke%3D%22%23854d0e%22%20stroke-width%3D%221.3%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%0A%20%20%3C%21--%20Sleigh%20%2B%20Gifts%20%2B%20Santa%20Group%20--%3E%0A%20%20%3Cg%20transform%3D%22translate%2840%2C%2026%29%22%3E%0A%20%20%20%20%3C%21--%20Gift%20Boxes%20piled%20inside%20back%20of%20sleigh%20--%3E%0A%20%20%20%20%3Cg%20transform%3D%22rotate%28-14%2082%20104%29%22%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%2264%22%20y%3D%2264%22%20width%3D%2242%22%20height%3D%2244%22%20rx%3D%225%22%20fill%3D%22%23dc2626%22%20stroke%3D%22%237f1d1d%22%20stroke-width%3D%222.2%22%2F%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%2281%22%20y%3D%2264%22%20width%3D%228%22%20height%3D%2244%22%20fill%3D%22%23facc15%22%2F%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%2264%22%20y%3D%2282%22%20width%3D%2242%22%20height%3D%228%22%20fill%3D%22%23facc15%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M85%2064%20C74%2052%2066%2060%2079%2065%20Z%20M85%2064%20C96%2052%20104%2060%2091%2065%20Z%22%20fill%3D%22%23facc15%22%20stroke%3D%22%23a16207%22%20stroke-width%3D%221.5%22%2F%3E%0A%20%20%20%20%3C%2Fg%3E%0A%20%20%20%20%3Cg%20transform%3D%22rotate%28-22%2052%20124%29%22%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%2234%22%20y%3D%2296%22%20width%3D%2238%22%20height%3D%2240%22%20rx%3D%225%22%20fill%3D%22%2316a34a%22%20stroke%3D%22%2314532d%22%20stroke-width%3D%222.2%22%2F%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%2249%22%20y%3D%2296%22%20width%3D%228%22%20height%3D%2240%22%20fill%3D%22%23ef4444%22%2F%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%2234%22%20y%3D%22112%22%20width%3D%2238%22%20height%3D%228%22%20fill%3D%22%23ef4444%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M53%2096%20C43%2086%2036%2093%2048%2097%20Z%20M53%2096%20C63%2086%2070%2093%2058%2097%20Z%22%20fill%3D%22%23ef4444%22%20stroke%3D%22%237f1d1d%22%20stroke-width%3D%221.4%22%2F%3E%0A%20%20%20%20%3C%2Fg%3E%0A%20%20%20%20%3Cg%20transform%3D%22rotate%288%20112%20118%29%22%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%2292%22%20y%3D%2292%22%20width%3D%2238%22%20height%3D%2238%22%20rx%3D%225%22%20fill%3D%22%238b5cf6%22%20stroke%3D%22%234c1d95%22%20stroke-width%3D%222.2%22%2F%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%22107%22%20y%3D%2292%22%20width%3D%228%22%20height%3D%2238%22%20fill%3D%22%23fde047%22%2F%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%2292%22%20y%3D%22107%22%20width%3D%2238%22%20height%3D%228%22%20fill%3D%22%23fde047%22%2F%3E%0A%20%20%20%20%3C%2Fg%3E%0A%20%20%20%20%3C%21--%20Candy%20cane%20peeking%20out%20--%3E%0A%20%20%20%20%3Cpath%20d%3D%22M40%2098%20L30%2074%20C27%2066%2036%2060%2042%2066%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%227.5%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M40%2098%20L30%2074%20C27%2066%2036%2060%2042%2066%22%20fill%3D%22none%22%20stroke%3D%22%23dc2626%22%20stroke-width%3D%227.5%22%20stroke-dasharray%3D%226%206%22%20stroke-linecap%3D%22round%22%2F%3E%0A%0A%20%20%20%20%3C%21--%20Santa%20Claus%20Character%20--%3E%0A%20%20%20%20%3Cg%20transform%3D%22translate%28112%2C%2016%29%22%3E%0A%20%20%20%20%20%20%3C%21--%20Flowing%20green%20scarf%20--%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M22%2076%20C-2%2082%20-14%2096%20-20%20108%20C-4%20112%2012%20104%2028%2088%20Z%22%20fill%3D%22%2316a34a%22%20stroke%3D%22%2314532d%22%20stroke-width%3D%222.2%22%2F%3E%0A%20%20%20%20%20%20%3C%21--%20Waving%20left%20arm%20--%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M78%2076%20C94%2064%20104%2052%20108%2038%22%20fill%3D%22none%22%20stroke%3D%22%23dc2626%22%20stroke-width%3D%2222%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M78%2076%20C94%2064%20104%2052%20108%2038%22%20fill%3D%22none%22%20stroke%3D%22%237f1d1d%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.25%22%2F%3E%0A%20%20%20%20%20%20%3C%21--%20White%20cuff%20%26%20red%20mitten%20--%3E%0A%20%20%20%20%20%20%3Cellipse%20cx%3D%22105%22%20cy%3D%2243%22%20rx%3D%2212%22%20ry%3D%227%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%23cbd5e1%22%20stroke-width%3D%222%22%20transform%3D%22rotate%28-28%20105%2043%29%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M106%2036%20C108%2020%20124%2018%20128%2028%20C132%2038%20122%2048%20110%2044%20Z%22%20fill%3D%22%23dc2626%22%20stroke%3D%22%237f1d1d%22%20stroke-width%3D%222.2%22%2F%3E%0A%20%20%20%20%20%20%3Cellipse%20cx%3D%22104%22%20cy%3D%2230%22%20rx%3D%225.5%22%20ry%3D%227.5%22%20fill%3D%22%23dc2626%22%20stroke%3D%22%237f1d1d%22%20stroke-width%3D%222%22%20transform%3D%22rotate%28-35%20104%2030%29%22%2F%3E%0A%0A%20%20%20%20%20%20%3C%21--%20Santa%20torso%20--%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M20%2076%20C22%2064%2078%2064%2082%2076%20L88%20134%20L16%20134%20Z%22%20fill%3D%22url%28%23santaCoat%29%22%20stroke%3D%22%237f1d1d%22%20stroke-width%3D%222.5%22%2F%3E%0A%20%20%20%20%20%20%3C%21--%20Belt%20%26%20Gold%20Buckle%20--%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%2218%22%20y%3D%22106%22%20width%3D%2268%22%20height%3D%2214%22%20rx%3D%224%22%20fill%3D%22%231e293b%22%2F%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%2244%22%20y%3D%22103%22%20width%3D%2222%22%20height%3D%2220%22%20rx%3D%224%22%20fill%3D%22none%22%20stroke%3D%22%23facc15%22%20stroke-width%3D%224%22%2F%3E%0A%20%20%20%20%20%20%3C%21--%20White%20coat%20trim%20--%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%2214%22%20y%3D%22124%22%20width%3D%2276%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%23cbd5e1%22%20stroke-width%3D%221.8%22%2F%3E%0A%0A%20%20%20%20%20%20%3C%21--%20Right%20arm%20holding%20reins%20--%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M28%2086%20C38%20102%2064%20106%2086%20100%22%20fill%3D%22none%22%20stroke%3D%22%23dc2626%22%20stroke-width%3D%2220%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%2292%22%20cy%3D%2299%22%20r%3D%2210%22%20fill%3D%22%23dc2626%22%20stroke%3D%22%237f1d1d%22%20stroke-width%3D%222.2%22%2F%3E%0A%0A%20%20%20%20%20%20%3C%21--%20Santa%20Head%20--%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%2252%22%20cy%3D%2248%22%20r%3D%2224%22%20fill%3D%22%23ffd6b8%22%20stroke%3D%22%23c28460%22%20stroke-width%3D%222%22%2F%3E%0A%20%20%20%20%20%20%3C%21--%20Rosy%20cheeks%20%26%20happy%20eyes%20--%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%2240%22%20cy%3D%2252%22%20r%3D%225%22%20fill%3D%22%23fb7185%22%20opacity%3D%220.55%22%2F%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%2266%22%20cy%3D%2251%22%20r%3D%225%22%20fill%3D%22%23fb7185%22%20opacity%3D%220.55%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M39%2043%20Q44%2038%2049%2043%22%20fill%3D%22none%22%20stroke%3D%22%233b1d0a%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M58%2042%20Q63%2037%2068%2042%22%20fill%3D%22none%22%20stroke%3D%22%233b1d0a%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%20%20%20%20%3C%21--%20Cute%20round%20nose%20--%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%2255%22%20cy%3D%2249%22%20r%3D%224.6%22%20fill%3D%22%23f472b6%22%20stroke%3D%22%23be185d%22%20stroke-width%3D%221.2%22%2F%3E%0A%20%20%20%20%20%20%3C%21--%20Fluffy%20White%20Beard%20%26%20Mustache%20--%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M26%2052%20C24%2084%2044%2096%2060%2094%20C78%2092%2084%2074%2078%2052%20C70%2058%2064%2058%2055%2058%20C46%2058%2034%2058%2026%2052%20Z%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%23cbd5e1%22%20stroke-width%3D%222.2%22%2F%3E%0A%20%20%20%20%20%20%3C%21--%20Smiling%20mouth%20--%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M46%2060%20Q55%2072%2064%2060%20Z%22%20fill%3D%22%23991b1b%22%2F%3E%0A%20%20%20%20%20%20%3C%21--%20Mustache%20--%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M55%2054%20C44%2050%2034%2056%2036%2062%20C44%2062%2050%2059%2055%2056%20C60%2059%2068%2062%2074%2060%20C76%2054%2066%2049%2055%2054%20Z%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%23cbd5e1%22%20stroke-width%3D%221.6%22%2F%3E%0A%20%20%20%20%20%20%3C%21--%20Santa%20Hat%20--%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M24%2036%20C28%2012%2062%208%2076%2028%20C64%2026%2042%2028%2024%2036%20Z%22%20fill%3D%22%23dc2626%22%20stroke%3D%22%237f1d1d%22%20stroke-width%3D%222.2%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M28%2024%20C12%2022%204%2032%208%2042%20C16%2040%2024%2036%2030%2032%20Z%22%20fill%3D%22%23dc2626%22%20stroke%3D%22%237f1d1d%22%20stroke-width%3D%222.2%22%2F%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%224%22%20cy%3D%2242%22%20r%3D%228%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%23cbd5e1%22%20stroke-width%3D%222%22%2F%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%2222%22%20y%3D%2229%22%20width%3D%2256%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%23cbd5e1%22%20stroke-width%3D%222%22%20transform%3D%22rotate%28-6%2050%2035%29%22%2F%3E%0A%20%20%20%20%3C%2Fg%3E%0A%0A%20%20%20%20%3C%21--%20Ornate%20Red%20%26%20Gold%20Sleigh%20Body%20--%3E%0A%20%20%20%20%3Cpath%20d%3D%22M26%20122%20C16%20112%2024%2098%2038%20102%20C48%20106%2054%20126%2070%20132%20L130%20136%20C152%20136%20164%20122%20184%20122%20C202%20122%20214%20134%20226%20124%20C236%20114%20252%20118%20248%20134%20C244%20152%20228%20184%20196%20190%20L82%20190%20C54%20190%2042%20152%2026%20122%20Z%22%20fill%3D%22url%28%23sleighRed%29%22%20stroke%3D%22%237f1d1d%22%20stroke-width%3D%223%22%2F%3E%0A%20%20%20%20%3C%21--%20Gold%20rim%20%26%20decorative%20swirl%20--%3E%0A%20%20%20%20%3Cpath%20d%3D%22M28%20118%20C18%20110%2026%2098%2038%20102%20C50%20107%2054%20126%2072%20132%20L130%20136%20C152%20136%20164%20122%20184%20122%20C202%20122%20216%20134%20228%20124%20C238%20116%20250%20120%20246%20132%22%20fill%3D%22none%22%20stroke%3D%22url%28%23sleighGold%29%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M68%20156%20C86%20146%20104%20166%20122%20158%20C138%20152%20150%20166%20166%20160%22%20fill%3D%22none%22%20stroke%3D%22%23fef08a%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.88%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%2286%22%20cy%3D%22172%22%20r%3D%224%22%20fill%3D%22%23fef08a%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22118%22%20cy%3D%22174%22%20r%3D%223.5%22%20fill%3D%22%23fef08a%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22152%22%20cy%3D%22172%22%20r%3D%224%22%20fill%3D%22%23fef08a%22%2F%3E%0A%0A%20%20%20%20%3C%21--%20Golden%20Sleigh%20Runners%20--%3E%0A%20%20%20%20%3Cpath%20d%3D%22M46%20212%20L226%20212%20C250%20212%20266%20196%20266%20176%20C266%20164%20254%20158%20246%20166%20C240%20172%20246%20182%20254%20179%22%20fill%3D%22none%22%20stroke%3D%22url%28%23sleighGold%29%22%20stroke-width%3D%229%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M46%20212%20L226%20212%20C250%20212%20266%20196%20266%20176%22%20fill%3D%22none%22%20stroke%3D%22%2392400e%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%20%20%3C%21--%20Runner%20struts%20--%3E%0A%20%20%20%20%3Cpath%20d%3D%22M90%20190%20L84%20212%20M154%20190%20L150%20212%20M206%20186%20L210%20212%22%20stroke%3D%22url%28%23sleighGold%29%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%3C%2Fsvg%3E";
+
+      function stripWhiteBg(imgEl) {
+        try {
+          const w = imgEl.naturalWidth, h = imgEl.naturalHeight;
+          if (!w || !h) return;
+          const cv = document.createElement('canvas');
+          cv.width = w; cv.height = h;
+          const ctx = cv.getContext('2d', { willReadFrequently: true });
+          ctx.drawImage(imgEl, 0, 0, w, h);
+          const imgData = ctx.getImageData(0, 0, w, h);
+          const d = imgData.data;
+          // Nếu ảnh đã có sẵn nền trong suốt thì giữ nguyên
+          if (d[3] < 20 && d[((w - 1) * 4) + 3] < 20) return;
+
+          const total = w * h;
+          const visited = new Uint8Array(total);
+          const queue = new Int32Array(total);
+          let head = 0, tail = 0;
+
+          const isOuterWhite = (idx) => {
+            const p = idx * 4;
+            if (d[p + 3] === 0) return true;
+            const r = d[p], g = d[p + 1], b = d[p + 2];
+            const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+            return (mn > 234 && (mx - mn) < 22);
+          };
+          const enq = (x, y) => {
+            const idx = y * w + x;
+            if (!visited[idx] && isOuterWhite(idx)) {
+              visited[idx] = 1;
+              queue[tail++] = idx;
+            }
+          };
+          for (let x = 0; x < w; x++) { enq(x, 0); enq(x, h - 1); }
+          for (let y = 0; y < h; y++) { enq(0, y); enq(w - 1, y); }
+          while (head < tail) {
+            const idx = queue[head++];
+            d[idx * 4 + 3] = 0;
+            const x = idx % w, y = (idx - x) / w;
+            if (x > 0) enq(x - 1, y);
+            if (x < w - 1) enq(x + 1, y);
+            if (y > 0) enq(x, y - 1);
+            if (y < h - 1) enq(x, y + 1);
+          }
+          ctx.putImageData(imgData, 0, 0);
+          imgEl.src = cv.toDataURL('image/png');
+        } catch (e) {}
+      }
+
+      function runSantaIntro() {
+        if (document.getElementById('lumoraSantaIntro')) return;
+        const overlay = document.createElement('div');
+        overlay.id = 'lumoraSantaIntro';
+        overlay.className = 'lumora-santa-intro';
+        overlay.setAttribute('aria-hidden', 'true');
+
+        // 1. Mưa tuyết mở màn dày & mượt trong suốt thời gian ông già Noel bay qua
+        const frag = document.createDocumentFragment();
+        const glyphs = ['❄', '❅', '❆', '✦'];
+        const flakeCount = window.innerWidth <= 768 ? 38 : 56;
+        for (let i = 0; i < flakeCount; i++) {
+          const f = document.createElement('span');
+          const isStar = i % 3 === 0;
+          f.className = 'lumora-intro-flake ' + (isStar ? 'is-star' : 'is-dot');
+          if (isStar) {
+            f.textContent = glyphs[i % glyphs.length];
+            f.style.setProperty('--isize', (12 + Math.floor(Math.random() * 11)) + 'px');
+          } else {
+            f.style.setProperty('--isize', (4 + Math.floor(Math.random() * 7)) + 'px');
+          }
+          f.style.setProperty('--ix', (Math.random() * 100).toFixed(1) + '%');
+          f.style.setProperty('--idur', (2.3 + Math.random() * 2.4).toFixed(2) + 's');
+          f.style.setProperty('--idelay', (Math.random() * 2.6).toFixed(2) + 's');
+          f.style.setProperty('--idrift', (35 + Math.random() * 95).toFixed(0) + 'px');
+          f.style.setProperty('--irot', ((Math.random() > 0.5 ? 1 : -1) * (150 + Math.random() * 210)).toFixed(0) + 'deg');
+          frag.appendChild(f);
+        }
+        overlay.appendChild(frag);
+
+        // 2. Ảnh hoạt hình Ông già Noel cưỡi xe trượt tuyết tuần lộc chạy ngang màn hình
+        const flyer = document.createElement('div');
+        flyer.className = 'lumora-santa-flyer';
+        const bob = document.createElement('div');
+        bob.className = 'lumora-santa-bob';
+        const img = document.createElement('img');
+        img.className = 'lumora-santa-img';
+        img.alt = 'Ông già Noel cưỡi tuần lộc LUMORA';
+        img.decoding = 'async';
+
+        // Ưu tiên ảnh hoạt hình images/santa-sleigh.png nếu có trên repo; nếu chưa có sẽ dùng ngay ảnh hoạt hình nhúng sẵn
+        let usedFallback = false;
+        img.addEventListener('error', () => {
+          if (!usedFallback) {
+            usedFallback = true;
+            img.src = SANTA_FALLBACK_CARTOON;
+          }
+        });
+        img.addEventListener('load', () => {
+          if (!usedFallback) stripWhiteBg(img);
+        }, { once: true });
+        img.src = 'images/santa-sleigh.png';
+
+        bob.appendChild(img);
+        flyer.appendChild(bob);
+        overlay.appendChild(flyer);
+        document.body.appendChild(overlay);
+
+        // 3. Tự mờ dần và dọn sạch DOM sau khi chạy xong 1 lần
+        setTimeout(() => {
+          overlay.classList.add('is-fading');
+        }, 5800);
+        setTimeout(() => {
+          if (overlay && overlay.parentNode) overlay.parentNode.removeChild(overlay);
+        }, 6500);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => setTimeout(runSantaIntro, 250), { once: true });
+      } else {
+        setTimeout(runSantaIntro, 250);
+      }
+    })();
   })();
   </script>
 
 </body></html>
-Đang hiển thị index-v24.html.
+Đang hiển thị index-v25.html.
