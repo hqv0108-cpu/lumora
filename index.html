@@ -5827,124 +5827,6 @@
       gap: 10px;
       flex-wrap: wrap;
     }
-
-    /* ============================================================
-       V11 UPGRADE: TRỢ LÝ LUMORA 24/7 — SẢN PHẨM, CHIPS & TYPING
-       ============================================================ */
-    .chat-panel {
-      width: min(375px, calc(100vw - 28px));
-    }
-    .chat-msgs {
-      height: 290px;
-      padding: 12px;
-      gap: 9px;
-    }
-    .chat-msg {
-      max-width: 90%;
-      word-break: break-word;
-    }
-    .chat-prod-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-top: 8px;
-    }
-    .chat-prod-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      width: 100%;
-      border: 1px solid #EFE7DC;
-      background: #FFFDF9;
-      border-radius: 10px;
-      padding: 7px 9px;
-      text-align: left;
-      transition: border-color 0.15s, background 0.15s;
-    }
-    .chat-prod-item:hover {
-      border-color: var(--fhs-red);
-      background: #FFF1F3;
-    }
-    .chat-prod-name {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-strong);
-      line-height: 1.35;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-    .chat-prod-price {
-      font-size: 11.5px;
-      font-weight: 800;
-      color: var(--fhs-red);
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .chat-msg-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-top: 8px;
-    }
-    .chat-link-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      border: 1px solid #F3BEC5;
-      background: #FFF5F6;
-      color: var(--fhs-red-dark);
-      padding: 4px 9px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      text-decoration: none;
-      transition: background 0.15s, color 0.15s;
-    }
-    .chat-link-chip:hover {
-      background: var(--fhs-red);
-      border-color: var(--fhs-red);
-      color: #FFFFFF;
-    }
-    .chat-quick {
-      padding: 8px 10px;
-      gap: 6px;
-      background: #FFFDF9;
-    }
-    .chat-quick .coupon-chip {
-      font-size: 11.5px;
-      padding: 4px 9px;
-      border-color: #E5DDD0;
-    }
-    .chat-typing {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: var(--muted);
-      font-style: italic;
-      font-size: 12.5px;
-    }
-    .typing-dots {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-    }
-    .typing-dots i {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--fhs-red);
-      opacity: 0.4;
-      animation: chatDotBounce 1s infinite ease-in-out;
-    }
-    .typing-dots i:nth-child(2) { animation-delay: 0.18s; }
-    .typing-dots i:nth-child(3) { animation-delay: 0.36s; }
-    @keyframes chatDotBounce {
-      0%, 80%, 100% { transform: translateY(0); opacity: 0.35; }
-      40% { transform: translateY(-4px); opacity: 1; }
-    }
   </style>
 </head>
 <body>
@@ -6287,17 +6169,14 @@
       <span>🎄 Trợ lý LUMORA 24/7</span>
       <button type="button" style="border:0;background:transparent;color:#FFF;font-size:16px;font-weight:800;" data-action="toggle-chat" aria-label="Đóng chat">✕</button>
     </div>
-    <div class="chat-msgs" id="chatMsgs"></div>
-    <div class="chat-quick" aria-label="Gợi ý câu hỏi nhanh">
-      <button type="button" class="coupon-chip" data-action="chat-quick" data-q="Sản phẩm">📚 Sản phẩm</button>
-      <button type="button" class="coupon-chip" data-action="chat-quick" data-q="Combo">🎁 Combo</button>
-      <button type="button" class="coupon-chip" data-action="chat-quick" data-q="Mã giảm giá">🎟️ Mã giảm giá</button>
-      <button type="button" class="coupon-chip" data-action="chat-quick" data-q="VietQR BIDV">🏦 VietQR BIDV</button>
-      <button type="button" class="coupon-chip" data-action="chat-quick" data-q="Đổi trả">🔄 Đổi trả</button>
-      <button type="button" class="coupon-chip" data-action="chat-quick" data-q="Địa chỉ">📍 Địa chỉ</button>
+    <div class="chat-msgs" id="chatMsgs"><div class="chat-msg bot">Xin chào! Mình là trợ lý LUMORA. Bạn cần tư vấn sản phẩm, mã giảm giá Noel hay cách thanh toán?</div><div class="chat-msg user">Hướng dẫn VietQR</div><div class="chat-msg bot">LUMORA hỗ trợ thanh toán VietQR BIDV (quét được trực tiếp từ mọi App Ngân hàng, MoMo hoặc ZaloPay). Hệ thống tự điền số tiền, nội dung đơn và tự động đổi sang trạng thái Đã thanh toán ngay khi nhận tiền.</div><div class="chat-msg user">Mã giảm giá Noel</div><div class="chat-msg bot">Hiện LUMORA có 3 mã ưu đãi: LUMORA10 (giảm 10%), NOEL2026 (giảm 20.000đ cho đơn từ 100.000đ) và FREESHIP (miễn phí vận chuyển).</div><div class="chat-msg user">tìm sản phẩm</div><div class="chat-msg bot">Cảm ơn bạn đã nhắn tin! Bạn có thể gọi Hotline 0905 123 456 hoặc gửi email về lumora.office@gmail.com để được hỗ trợ nhanh nhất.</div></div>
+    <div class="chat-quick">
+      <button type="button" class="coupon-chip" data-action="chat-quick" data-q="Mã giảm giá Noel">🎟️ Mã giảm giá</button>
+      <button type="button" class="coupon-chip" data-action="chat-quick" data-q="Hướng dẫn VietQR">🏦 VietQR BIDV</button>
+      <button type="button" class="coupon-chip" data-action="chat-quick" data-q="Chính sách đổi trả">🔄 Đổi trả</button>
     </div>
     <form class="chat-form" id="chatForm">
-      <input type="text" id="chatInput" placeholder="Hỏi tên SP, giá (VD: dưới 50k), mã giảm giá..." autocomplete="off">
+      <input type="text" id="chatInput" placeholder="Nhập câu hỏi cho LUMORA..." autocomplete="off">
       <button type="submit">Gửi</button>
     </form>
   </div>
@@ -11070,555 +10949,37 @@
     window.addEventListener('resize', () => { buildFullScreenSnow(); });
 
     /* ============================================================
-       12. LIVE CHAT — TRỢ LÝ LUMORA 24/7 (NÂNG CẤP JS THUẦN)
+       12. LIVE CHAT
        ============================================================ */
     const chatMessages = safeJsonParse(safeStorage.get(CHAT_KEY), null) || [
-      {
-        who: 'bot',
-        text: 'Xin chào! 🎄 Mình là Trợ lý LUMORA 24/7. Bạn có thể hỏi tên sản phẩm (VD: bút bi, giấy A4, nến thơm), lọc giá (VD: dưới 50k), combo Noel, mã giảm giá hoặc thanh toán nhé!'
-      }
+      { who: 'bot', text: 'Xin chào! Mình là trợ lý LUMORA. Bạn cần tư vấn sản phẩm, mã giảm giá Noel hay cách thanh toán?' }
     ];
-    let chatTyping = false;
-    let chatReplyTimer = null;
-
-    // 1. Chuẩn hóa văn bản đầu vào (chữ thường, bỏ dấu tiếng Việt, bỏ khoảng trắng thừa)
-    function normalizeText(str) {
-      return String(str || '')
-        .toLowerCase()
-        .replace(/đ/g, 'd')
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .replace(/<=?/g, ' duoi ')
-        .replace(/>=?/g, ' tren ')
-        .replace(/[^a-z0-9\s]/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim();
-    }
-
-    function chatHasPhrase(norm, phrase) {
-      const p = normalizeText(phrase);
-      if (!p) return false;
-      return (` ${norm} `).includes(` ${p} `);
-    }
-
-    function formatChatProdPrice(p) {
-      if (!p) return '';
-      const prices = (p.variants || []).map(v => Number(v.price) || 0).filter(x => x > 0);
-      if (!prices.length) return fmt(p.price);
-      const minP = Math.min(...prices);
-      const maxP = Math.max(...prices);
-      const base = minP === maxP ? fmt(minP) : `${fmt(minP)} – ${fmt(maxP)}`;
-      return p.comingSoon ? `${base} (Sắp ra mắt ${p.releaseDate || '2027'})` : base;
-    }
-
-    function getProductPriceRange(p) {
-      const prices = (p.variants || []).map(v => Number(v.price) || 0).filter(x => x > 0);
-      if (!prices.length) return { min: Number(p.price) || 0, max: Number(p.price) || 0 };
-      return { min: Math.min(...prices), max: Math.max(...prices) };
-    }
-
-    function parseVnPriceNum(numStr, unit) {
-      const n = parseFloat(String(numStr || '').replace(',', '.'));
-      if (isNaN(n) || n <= 0) return 0;
-      const u = String(unit || '').toLowerCase();
-      if (u.startsWith('tr')) return Math.round(n * 1000000);
-      if (u === 'k' || u.startsWith('ng')) return Math.round(n * 1000);
-      if (n < 1000) return Math.round(n * 1000);
-      return Math.round(n);
-    }
-
-    function extractChatPriceFilter(norm) {
-      let min = null;
-      let max = null;
-      let label = '';
-      let cleaned = norm;
-
-      // Dạng "từ X đến Y" (VD: tu 20k den 100k)
-      const rangeRe = /\b(?:tu\s+)?(\d+)\s*(k|nghin|ngan|tr|trieu|d|dong)?\s*(?:den|toi)\s*(\d+)\s*(k|nghin|ngan|tr|trieu|d|dong)?\b/;
-      const rm = cleaned.match(rangeRe);
-      if (rm && (rm[2] || rm[4] || Number(rm[1]) >= 10 || Number(rm[3]) >= 10)) {
-        const a = parseVnPriceNum(rm[1], rm[2] || rm[4]);
-        const b = parseVnPriceNum(rm[3], rm[4] || rm[2]);
-        if (a > 0 && b > 0) {
-          min = Math.min(a, b);
-          max = Math.max(a, b);
-          label = `từ ${fmt(min)} đến ${fmt(max)}`;
-          cleaned = cleaned.replace(rangeRe, ' ').replace(/\s+/g, ' ').trim();
-          return { min, max, label, cleaned };
-        }
-      }
-
-      // Dạng "dưới Xk / tối đa Xk / không quá Xk / tầm Xk"
-      const maxRe = /\b(?:duoi|nho hon|it hon|toi da|khong qua|tam|khoang)\s*(\d+)\s*(k|nghin|ngan|tr|trieu|d|dong)?\b/;
-      const mm = cleaned.match(maxRe);
-      if (mm) {
-        const val = parseVnPriceNum(mm[1], mm[2]);
-        if (val >= 1000) {
-          max = val;
-          label = `dưới ${fmt(max)}`;
-          cleaned = cleaned.replace(maxRe, ' ').replace(/\s+/g, ' ').trim();
-          return { min, max, label, cleaned };
-        }
-      }
-
-      // Dạng "trên Xk / từ Xk trở lên"
-      const minRe = /\b(?:tren|lon hon|hon|tu)\s*(\d+)\s*(k|nghin|ngan|tr|trieu|d|dong)?(?:\s*tro len)?\b/;
-      const mn = cleaned.match(minRe);
-      if (mn && (mn[2] || Number(mn[1]) >= 1000)) {
-        const val = parseVnPriceNum(mn[1], mn[2]);
-        if (val >= 1000) {
-          min = val;
-          label = `từ ${fmt(min)} trở lên`;
-          cleaned = cleaned.replace(minRe, ' ').replace(/\s+/g, ' ').trim();
-          return { min, max, label, cleaned };
-        }
-      }
-
-      // Dạng "giá rẻ / rẻ nhất"
-      if (chatHasPhrase(cleaned, 'gia re') || chatHasPhrase(cleaned, 're nhat')) {
-        max = 30000;
-        label = 'giá rẻ (dưới 30.000đ)';
-        cleaned = cleaned.replace(/\b(?:gia re|re nhat)\b/g, ' ').replace(/\s+/g, ' ').trim();
-        return { min, max, label, cleaned };
-      }
-
-      return null;
-    }
-
-    const CHAT_STOP_WORDS = new Set([
-      'shop', 'lumora', 'oi', 'ad', 'admin', 'cho', 'minh', 'toi', 'em', 'anh', 'chi', 'ban',
-      'hoi', 'xem', 'tim', 'mua', 'co', 'khong', 'ko', 'k', 'kh', 'gia', 'bao', 'nhieu', 'tien',
-      'a', 'nha', 'nhe', 'voi', 'giup', 'tu', 'van', 'loai', 'nao', 'cai', 'chiec', 'cuon', 'quyen',
-      'vay', 'the', 'di', 'la', 'cac', 'nhung', 'san', 'pham', 'sp', 'mat', 'hang', 'tot', 'dep',
-      'nhat', 'hay', 'de', 'lam', 'muon', 'can', 'dat', 'them', 'cua', 'o', 'day', 'nay', 'gi',
-      'duoc', 'dc', 'mot', 'vai', 'it', 'nhieu', 'tam', 'khoang', 're', 'mac', 'xin', 'vui', 'long', 'menu'
-    ]);
-
-    const CHAT_SYNONYMS = [
-      ['so tay', 'so'],
-      ['so ghi chep', 'so'],
-      ['tap vo', 'vo'],
-      ['but viet', 'but'],
-      ['but muc', 'but may'],
-      ['but chi go', 'but chi'],
-      ['giay photo', 'giay in'],
-      ['giay in a4', 'giay in a4'],
-      ['tay chi', 'gom tay'],
-      ['cuc tay', 'gom tay'],
-      ['chuot but chi', 'got but chi'],
-      ['do chuot', 'got but chi'],
-      ['to mau', 'mau'],
-      ['mau ve', 'mau'],
-      ['sap mau', 'mau sap'],
-      ['dat nan', 'sap nan'],
-      ['nhan dan', 'sticker'],
-      ['decal', 'sticker'],
-      ['decor', 'trang tri'],
-      ['qua noel', 'noel'],
-      ['giang sinh', 'noel'],
-      ['hop qua', 'combo']
-    ];
-
-    function expandChatQuery(norm) {
-      let out = norm;
-      CHAT_SYNONYMS.forEach(([from, to]) => {
-        if (chatHasPhrase(out, from)) out += ' ' + to;
-      });
-      return out.trim();
-    }
-
-    function searchCatalogForChat(rawNorm, priceFilter) {
-      const expanded = expandChatQuery(rawNorm);
-      const tokens = expanded.split(' ').filter(t => t && !CHAT_STOP_WORDS.has(t) && (t.length >= 2 || t === 'vo' || t === 'co' || t === 'so'));
-      const uniqueTokens = Array.from(new Set(tokens));
-
-      const scored = [];
-      CATALOG.forEach(p => {
-        const pr = getProductPriceRange(p);
-        if (priceFilter) {
-          if (priceFilter.max != null && pr.min > priceFilter.max) return;
-          if (priceFilter.min != null && pr.max < priceFilter.min) return;
-        }
-
-        if (!uniqueTokens.length) {
-          if (priceFilter) {
-            scored.push({ p, score: (p.comingSoon ? 0 : 100) + Math.min(80, Math.round((p.sold || 0) / 20)) });
-          }
-          return;
-        }
-
-        const nameN = normalizeText(p.name);
-        const skuN = normalizeText(p.sku);
-        const catN = normalizeText(p.cat);
-        const brandN = normalizeText((p.specs && p.specs.brand) || '');
-        const varN = normalizeText((p.variants || []).map(v => v.label).join(' '));
-        const searchable = `${nameN} ${skuN} ${catN} ${brandN} ${varN}`;
-
-        let score = 0;
-        let matchedCount = 0;
-
-        // Khớp nguyên cụm
-        const cleanQuery = uniqueTokens.join(' ');
-        if (cleanQuery.length >= 3 && nameN.includes(cleanQuery)) score += 60;
-        if (cleanQuery.length >= 3 && catN.includes(cleanQuery)) score += 35;
-
-        uniqueTokens.forEach(tk => {
-          let hit = false;
-          if (chatHasPhrase(nameN, tk) || (tk.length >= 3 && nameN.includes(tk))) {
-            score += 24;
-            hit = true;
-          } else if (chatHasPhrase(skuN, tk) || (tk.length >= 3 && skuN.includes(tk))) {
-            score += 22;
-            hit = true;
-          } else if (chatHasPhrase(varN, tk)) {
-            score += 18;
-            hit = true;
-          } else if (chatHasPhrase(brandN, tk)) {
-            score += 16;
-            hit = true;
-          } else if (chatHasPhrase(catN, tk)) {
-            score += 12;
-            hit = true;
-          }
-          if (hit) matchedCount += 1;
-        });
-
-        if (matchedCount === 0) return;
-        if (uniqueTokens.length >= 2 && matchedCount === uniqueTokens.length) score += 25;
-        if (!p.comingSoon) score += 4;
-        score += Math.min(8, Math.round((p.sold || 0) / 200));
-
-        scored.push({ p, score, matchedCount });
-      });
-
-      scored.sort((a, b) => {
-        if (b.score !== a.score) return b.score - a.score;
-        return (b.p.sold || 0) - (a.p.sold || 0);
-      });
-
-      return scored.slice(0, 5).map(x => x.p);
-    }
-
-    function buildComboReply(priceFilter) {
-      const combos = CATALOG.filter(p => {
-        if (p.cat !== 'Combo tiết kiệm') return false;
-        const pr = getProductPriceRange(p);
-        if (priceFilter && priceFilter.max != null && pr.min > priceFilter.max) return false;
-        if (priceFilter && priceFilter.min != null && pr.max < priceFilter.min) return false;
-        return true;
-      }).slice(0, 5);
-
-      if (!combos.length) {
-        return {
-          text: `Hiện tại các Combo tiết kiệm của LUMORA có giá từ 95.000đ trở lên nên chưa có combo phù hợp mức ${priceFilter ? priceFilter.label : 'bạn chọn'}. Bạn có thể xem tất cả Combo đang ưu đãi tại đây nhé:`,
-          chips: [{ label: '🎁 Xem tất cả Combo', nav: 'products', cat: 'Combo tiết kiệm' }]
-        };
-      }
-
-      return {
-        text: `🎁 LUMORA hiện có ${combos.length} bộ Combo tiết kiệm (giảm đến 30% so với mua lẻ)${priceFilter ? ` phù hợp mức ${priceFilter.label}` : ''}. Bấm vào từng bộ để xem chi tiết:`,
-        items: combos.map(p => ({ id: p.id, name: p.name, priceText: formatChatProdPrice(p) })),
-        chips: [{ label: '🎁 Xem mục Combo tiết kiệm', nav: 'products', cat: 'Combo tiết kiệm' }]
-      };
-    }
-
-    function buildCategoriesReply() {
-      return {
-        text: '📚 LUMORA chuyên văn phòng phẩm chính hãng (Thiên Long, Deli, Hồng Hà, Hải Tiến, STAEDTLER...) với 6 danh mục chính. Bạn bấm chọn danh mục muốn xem nhé:',
-        chips: PRODUCT_CATEGORIES.map(c => ({
-          label: `${c.ico} ${c.name}`,
-          nav: 'products',
-          cat: c.name
-        })).concat([{ label: '✨ Xem tất cả sản phẩm', nav: 'products', resetFilter: true }])
-      };
-    }
-
-    // 3. Bộ từ khóa & ý định (CHAT_INTENTS) — mảng đối tượng dễ chỉnh sửa / mở rộng
-    const CHAT_INTENTS = [
-      {
-        id: 'voucher',
-        keywords: ['ma giam gia', 'giam gia', 'voucher', 'coupon', 'khuyen mai', 'uu dai', 'flash sale', 'sale', 'noel2026', 'lumora10', 'noel20', 'noel50'],
-        reply: () => ({
-          text: '🎟️ Hiện LUMORA đang có các mã ưu đãi Noel 2026:
-• NOEL2026: Giảm 20.000đ cho đơn từ 100.000đ
-• LUMORA10: Giảm 10% toàn bộ giá trị đơn hàng
-• FREESHIP: Miễn phí vận chuyển toàn quốc
-Ngoài ra còn có voucher giờ vàng NOEL20 (-20%) và NOEL50 (-50%) tại mục Khuyến mãi HOT!',
-          chips: [
-            { label: '🔥 Săn mã Khuyến mãi HOT', nav: 'products', tag: 'promo' },
-            { label: '⚡ Xem Flash Sale', nav: 'products', tag: 'flash' }
-          ]
-        })
-      },
-      {
-        id: 'shipping',
-        keywords: ['phi ship', 'ship', 'van chuyen', 'giao hang', 'freeship', 'mien phi ship', 'bao lau nhan', 'may ngay giao', 'thoi gian giao'],
-        reply: () => ({
-          text: '🚚 Chính sách vận chuyển LUMORA:
-• MIỄN PHÍ SHIP toàn quốc cho đơn từ 199.000đ (hoặc nhập mã FREESHIP).
-• Đơn dưới 199.000đ: phí đồng giá 30.000đ.
-• Thời gian giao: nội tỉnh Gia Lai / Quy Nhơn 1–2 ngày; các tỉnh thành khác 2–4 ngày làm việc.',
-          chips: [{ label: '🚚 Xem chính sách vận chuyển', action: 'open-policy', policy: 'shipping' }]
-        })
-      },
-      {
-        id: 'payment',
-        keywords: ['thanh toan', 'vietqr', 'qr', 'bidv', 'chuyen khoan', 'cod', 'tien mat', 'momo', 'zalopay', 'ngan hang', 'so tai khoan', 'stk', 'tra tien'],
-        reply: () => ({
-          text: `🏦 LUMORA hỗ trợ 2 hình thức thanh toán tiện lợi:
-1. VietQR BIDV (STK: ${SHOP_BANK.accountNo} – ${SHOP_BANK.accountName}): quét bằng mọi App Ngân hàng, MoMo hoặc ZaloPay — tự điền số tiền & nội dung, tự động xác nhận Đã thanh toán.
-2. Thanh toán khi nhận hàng (COD): kiểm tra đúng mẫu mã rồi trả tiền mặt cho shipper.`,
-          chips: [{ label: '💳 Hướng dẫn thanh toán', action: 'open-policy', policy: 'payment' }]
-        })
-      },
-      {
-        id: 'return',
-        keywords: ['doi tra', 'bao hanh', 'san pham loi', 'bi loi', 'hu hong', 'giao nham', 'giao sai', 'thieu hang', 'hoan tien', 'tra hang'],
-        reply: () => ({
-          text: `🔄 LUMORA hỗ trợ đổi trả miễn phí trong vòng 7 ngày nếu sản phẩm gặp lỗi kỹ thuật, hư hại vận chuyển, giao nhầm mẫu hoặc thiếu số lượng.
-Bạn chỉ cần nhắn mã đơn hoặc gọi Hotline ${COMPANY_INFO.hotline} để được đổi mới nhanh trong 24h!`,
-          chips: [{ label: '🔄 Chính sách đổi trả 7 ngày', action: 'open-policy', policy: 'return' }]
-        })
-      },
-      {
-        id: 'tracking',
-        keywords: ['tra cuu', 'don hang', 'kiem tra don', 'tinh trang don', 'theo doi don', 'ma don', 'lm2026', 'don cua toi'],
-        reply: () => ({
-          text: '📦 Để kiểm tra trạng thái đơn hàng (Đặt hàng → Xác nhận → Giao hàng → Hoàn tất), bạn bấm nút bên dưới và nhập mã đơn (VD: LM2026xxxx) nhé:',
-          chips: [{ label: '🔎 Mở Tra cứu đơn hàng', action: 'open-track-modal' }]
-        })
-      },
-      {
-        id: 'address',
-        keywords: ['dia chi', 'o dau', 'cua hang', 'chi nhanh', 'ban do', 'map', 'quy nhon', 'gia lai', 'nguyen thai hoc', 'gio mo cua', 'gio lam viec', 'may gio dong cua'],
-        reply: () => ({
-          text: `📍 Địa chỉ cửa hàng LUMORA:
-${COMPANY_INFO.address}
-⏰ Giờ làm việc: ${COMPANY_INFO.hours}
-📞 Hotline hỗ trợ: ${COMPANY_INFO.hotline}`,
-          chips: [
-            { label: '☎️ Trang Liên hệ', nav: 'contact' },
-            { label: '📞 Gọi 0905 123 456', href: 'tel:0905123456' }
-          ]
-        })
-      },
-      {
-        id: 'contact',
-        keywords: ['hotline', 'sdt', 'so dien thoai', 'dien thoai', 'email', 'mail', 'lien he', 'tu van vien', 'nhan vien', 'cskh', 'gap nhan vien', 'goi dien'],
-        reply: () => ({
-          text: `☎️ Kênh liên hệ trực tiếp LUMORA:
-• Hotline: ${COMPANY_INFO.hotline}
-• Email: ${COMPANY_INFO.email}
-• Địa chỉ: ${COMPANY_INFO.address}
-• Thời gian hỗ trợ: ${COMPANY_INFO.hours}`,
-          chips: [
-            { label: '📞 Gọi 0905 123 456', href: 'tel:0905123456' },
-            { label: '✉️ Gửi Email', href: `mailto:${COMPANY_INFO.email}` },
-            { label: '📋 Trang Liên hệ', nav: 'contact' }
-          ]
-        })
-      },
-      {
-        id: 'complex_escalate',
-        keywords: ['gia si', 'mua si', 'ban si', 'dai ly', 'hop tac', 'xuat hoa don', 'hoa don do', 'vat', 'khieu nai', 'to cao', 'hop dong', 'so luong lon', 'in logo rieng', 'doanh nghiep'],
-        reply: () => ({
-          text: `🤝 Với các yêu cầu chuyên sâu (đặt sỉ số lượng lớn, xuất hóa đơn VAT, hợp tác doanh nghiệp hoặc khiếu nại đặc biệt), bạn vui lòng liên hệ trực tiếp nhân viên tư vấn qua Hotline ${COMPANY_INFO.hotline} hoặc email ${COMPANY_INFO.email} để được báo giá & hỗ trợ nhanh nhất nhé!`,
-          chips: [
-            { label: '📞 Gọi 0905 123 456', href: 'tel:0905123456' },
-            { label: '✉️ Gửi Email', href: `mailto:${COMPANY_INFO.email}` }
-          ]
-        })
-      },
-      {
-        id: 'greeting',
-        keywords: ['xin chao', 'chao shop', 'chao ban', 'chao ad', 'hello', 'helo', 'hi', 'hey', 'alo', 'shop oi', 'ad oi', 'chao'],
-        reply: () => ({
-          text: 'Xin chào bạn! 🎄 Rất vui được đón tiếp bạn tại LUMORA. Bạn muốn tìm sản phẩm văn phòng phẩm, xem Combo Noel, săn mã giảm giá hay kiểm tra giao hàng ạ?',
-          chips: [
-            { label: '📚 Xem danh mục SP', nav: 'products', resetFilter: true },
-            { label: '🎁 Combo Noel', nav: 'products', cat: 'Combo tiết kiệm' },
-            { label: '🎟️ Mã giảm giá', nav: 'products', tag: 'promo' }
-          ]
-        })
-      },
-      {
-        id: 'thanks',
-        keywords: ['cam on', 'thank', 'thanks', 'tks', 'bye', 'tam biet', 'ok shop', 'da hieu'],
-        reply: () => ({
-          text: 'Cảm ơn bạn đã ghé thăm LUMORA! ✨ Chúc bạn một mùa Giáng sinh an lành và mua sắm thật vui. Cần hỗ trợ thêm cứ nhắn mình bất cứ lúc nào nhé!'
-        })
-      }
-    ];
-
-    function getChatBotResponse(rawText) {
-      const norm = normalizeText(rawText);
-      if (!norm) return null;
-
-      const priceFilter = extractChatPriceFilter(norm);
-      const isComboAsk = chatHasPhrase(norm, 'combo') || chatHasPhrase(norm, 'combo tiet kiem') || chatHasPhrase(norm, 'hop qua giang sinh') || chatHasPhrase(norm, 'set qua');
-      const isCatalogOverviewAsk = (
-        chatHasPhrase(norm, 'san pham') ||
-        chatHasPhrase(norm, 'co ban gi') ||
-        chatHasPhrase(norm, 'ban gi') ||
-        chatHasPhrase(norm, 'ban nhung gi') ||
-        chatHasPhrase(norm, 'menu') ||
-        chatHasPhrase(norm, 'danh muc') ||
-        chatHasPhrase(norm, 'mat hang') ||
-        norm === 'sp' ||
-        chatHasPhrase(norm, 'xem sp') ||
-        chatHasPhrase(norm, 'tim sp')
-      );
-
-      // A. Hỏi về Combo tiết kiệm (kèm lọc giá nếu có)
-      if (isComboAsk) {
-        return buildComboReply(priceFilter);
-      }
-
-      // B. Hỏi lọc theo giá (VD: "dưới 50k", "bút dưới 20k", "sản phẩm dưới 100k")
-      if (priceFilter) {
-        const matches = searchCatalogForChat(priceFilter.cleaned, priceFilter);
-        if (matches.length) {
-          return {
-            text: `🔎 Mình tìm thấy ${matches.length} sản phẩm nổi bật mức giá ${priceFilter.label} cho bạn (bấm để xem chi tiết):`,
-            items: matches.map(p => ({ id: p.id, name: p.name, priceText: formatChatProdPrice(p) })),
-            chips: [{ label: '📚 Xem thêm sản phẩm', nav: 'products', resetFilter: true }]
-          };
-        }
-        return {
-          text: `Tiếc quá, mình chưa tìm thấy sản phẩm khớp đúng yêu cầu mức giá ${priceFilter.label}. Bạn thử mức giá khác hoặc liên hệ Hotline ${COMPANY_INFO.hotline} để nhân viên LUMORA gợi ý nhanh nhé!`,
-          chips: [
-            { label: '📚 Xem tất cả sản phẩm', nav: 'products', resetFilter: true },
-            { label: '📞 Gọi 0905 123 456', href: 'tel:0905123456' }
-          ]
-        };
-      }
-
-      // C. Hỏi danh mục / có bán gì / menu (khi không nêu tên sản phẩm cụ thể)
-      if (isCatalogOverviewAsk) {
-        const strippedOverview = norm
-          .replace(/\b(danh muc|san pham|co ban gi|ban nhung gi|ban gi|menu|mat hang|xem sp|tim sp|sp)\b/g, ' ')
-          .replace(/\s+/g, ' ')
-          .trim();
-        const specificMatches = strippedOverview ? searchCatalogForChat(strippedOverview, null) : [];
-        if (!specificMatches.length) {
-          return buildCategoriesReply();
-        }
-      }
-
-      // D. So khớp ý định trong CHAT_INTENTS (trừ greeting/thanks để ưu tiên tên sản phẩm cụ thể nếu khách gõ "xin chào cho mình mua bút bi")
-      for (let i = 0; i < CHAT_INTENTS.length; i++) {
-        const intent = CHAT_INTENTS[i];
-        if (intent.id === 'greeting' || intent.id === 'thanks') continue;
-        if (intent.keywords.some(kw => chatHasPhrase(norm, kw))) {
-          return intent.reply(norm);
-        }
-      }
-
-      // E. Tìm kiếm trực tiếp trong CATALOG sản phẩm/combo theo tên, mã SKU, thương hiệu, phân loại
-      const prodMatches = searchCatalogForChat(norm, null);
-      if (prodMatches.length) {
-        return {
-          text: `✨ Mình tìm thấy ${prodMatches.length} sản phẩm phù hợp nhất tại LUMORA (bấm để xem chi tiết):`,
-          items: prodMatches.map(p => ({ id: p.id, name: p.name, priceText: formatChatProdPrice(p) })),
-          chips: [{ label: '🔍 Xem thêm trong cửa hàng', nav: 'products', resetFilter: true }]
-        };
-      }
-
-      // F. Hỏi chung về sản phẩm / danh mục
-      if (isCatalogOverviewAsk) {
-        return buildCategoriesReply();
-      }
-
-      // G. Chào hỏi / cảm ơn đơn thuần
-      for (let i = 0; i < CHAT_INTENTS.length; i++) {
-        const intent = CHAT_INTENTS[i];
-        if (intent.id !== 'greeting' && intent.id !== 'thanks') continue;
-        if (intent.keywords.some(kw => chatHasPhrase(norm, kw))) {
-          return intent.reply(norm);
-        }
-      }
-
-      // H. Fallback khi câu hỏi khó hoặc không khớp bất kỳ ý định / sản phẩm nào
-      return {
-        text: `Mình chưa nắm rõ câu hỏi này hoặc vấn đề cần tư vấn chuyên sâu hơn. 🙏 Bạn vui lòng liên hệ trực tiếp Hotline ${COMPANY_INFO.hotline} hoặc email ${COMPANY_INFO.email} để nhân viên LUMORA hỗ trợ nhanh và chính xác nhất nhé!`,
-        chips: [
-          { label: `📞 Gọi ${COMPANY_INFO.hotline}`, href: 'tel:0905123456' },
-          { label: '✉️ Gửi Email', href: `mailto:${COMPANY_INFO.email}` },
-          { label: '📚 Xem danh mục SP', nav: 'products', resetFilter: true }
-        ]
-      };
-    }
-
-    function renderChatChipHtml(ch) {
-      if (!ch || !ch.label) return '';
-      if (ch.href) {
-        return `<a class="chat-link-chip" href="${esc(ch.href)}">${esc(ch.label)}</a>`;
-      }
-      if (ch.action) {
-        const extra = ch.policy ? ` data-policy="${esc(ch.policy)}"` : '';
-        return `<button type="button" class="chat-link-chip" data-action="${esc(ch.action)}"${extra}>${esc(ch.label)}</button>`;
-      }
-      if (ch.nav) {
-        let attrs = `data-nav="${esc(ch.nav)}"`;
-        if (ch.cat) attrs += ` data-cat="${esc(ch.cat)}"`;
-        if (ch.tag) attrs += ` data-tag="${esc(ch.tag)}"`;
-        if (ch.id) attrs += ` data-id="${esc(ch.id)}"`;
-        if (ch.resetFilter) attrs += ' data-reset-filter="1"';
-        return `<button type="button" class="chat-link-chip" ${attrs}>${esc(ch.label)}</button>`;
-      }
-      return '';
-    }
 
     function renderChat() {
       const box = document.getElementById('chatMsgs');
       if (!box) return;
-      const htmlList = chatMessages.map(m => {
-        const isUser = m.who === 'user';
-        const bodyHtml = esc(m.text || '').replace(/\n/g, '<br/>');
-        const itemsHtml = (!isUser && Array.isArray(m.items) && m.items.length)
-          ? `<div class="chat-prod-list">${m.items.map(it => `<button type="button" class="chat-prod-item" data-nav="detail" data-id="${esc(it.id)}">
-              <span class="chat-prod-name">${esc(it.name)}</span>
-              <span class="chat-prod-price">${esc(it.priceText)}</span>
-            </button>`).join('')}</div>`
-          : '';
-        const chipsHtml = (!isUser && Array.isArray(m.chips) && m.chips.length)
-          ? `<div class="chat-msg-chips">${m.chips.map(renderChatChipHtml).join('')}</div>`
-          : '';
-        return `<div class="chat-msg ${isUser ? 'user' : 'bot'}"><div>${bodyHtml}</div>${itemsHtml}${chipsHtml}</div>`;
-      });
-
-      if (chatTyping) {
-        htmlList.push('<div class="chat-msg bot chat-typing"><span>Đang trả lời</span><span class="typing-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>');
-      }
-
-      box.innerHTML = htmlList.join('');
+      box.innerHTML = chatMessages.map(m => `<div class="chat-msg ${m.who === 'user' ? 'user' : 'bot'}">${esc(m.text)}</div>`).join('');
       box.scrollTop = box.scrollHeight;
     }
 
     function sendChat(text) {
-      const q = String(text || '').trim();
+      const q = text.trim();
       if (!q) return;
       chatMessages.push({ who: 'user', text: q });
-      safeStorage.set(CHAT_KEY, JSON.stringify(chatMessages.slice(-30)));
-
-      if (chatReplyTimer) {
-        clearTimeout(chatReplyTimer);
-        chatReplyTimer = null;
+      const low = q.toLowerCase();
+      let reply = `Cảm ơn bạn đã nhắn tin! Bạn có thể gọi Hotline ${COMPANY_INFO.hotline} hoặc gửi email về ${COMPANY_INFO.email} để được hỗ trợ nhanh nhất.`;
+      if (low.includes('giảm') || low.includes('mã') || low.includes('voucher')) {
+        reply = 'Hiện LUMORA có 3 mã ưu đãi: LUMORA10 (giảm 10%), NOEL2026 (giảm 20.000đ cho đơn từ 100.000đ) và FREESHIP (miễn phí vận chuyển).';
+      } else if (low.includes('qr') || low.includes('vietqr') || low.includes('chuyển khoản') || low.includes('momo') || low.includes('ví')) {
+        reply = 'LUMORA hỗ trợ thanh toán VietQR BIDV (quét được trực tiếp từ mọi App Ngân hàng, MoMo hoặc ZaloPay). Hệ thống tự điền số tiền, nội dung đơn và tự động đổi sang trạng thái Đã thanh toán ngay khi nhận tiền.';
+      } else if (low.includes('giờ') || low.includes('địa chỉ') || low.includes('liên hệ')) {
+        reply = `Trụ sở LUMORA tại ${COMPANY_INFO.address} Hotline ${COMPANY_INFO.hotline}. Hỗ trợ khách hàng: ${COMPANY_INFO.hours}.`;
+      } else if (low.includes('đổi') || low.includes('trả')) {
+        reply = 'LUMORA hỗ trợ đổi trả trong 7 ngày nếu sản phẩm lỗi kỹ thuật, hư hại vận chuyển hoặc giao sai mẫu.';
       }
-      chatTyping = true;
+      chatMessages.push({ who: 'bot', text: reply });
+      safeStorage.set(CHAT_KEY, JSON.stringify(chatMessages.slice(-30)));
       renderChat();
-
-      const delay = 420 + Math.floor(Math.random() * 160); // 420–580ms (tự nhiên trong khoảng 400–600ms)
-      chatReplyTimer = setTimeout(() => {
-        chatReplyTimer = null;
-        chatTyping = false;
-        const res = getChatBotResponse(q);
-        if (res) {
-          chatMessages.push(Object.assign({ who: 'bot' }, res));
-          safeStorage.set(CHAT_KEY, JSON.stringify(chatMessages.slice(-30)));
-        }
-        renderChat();
-      }, delay);
     }
 
     /* ============================================================
@@ -11671,10 +11032,6 @@ ${COMPANY_INFO.address}
     document.addEventListener('click', (e) => {
       const navEl = e.target.closest('[data-nav]');
       if (navEl) {
-        if (navEl.closest('#chatPanel') && window.innerWidth <= 680) {
-          const cp = document.getElementById('chatPanel');
-          if (cp) cp.classList.remove('open');
-        }
         const nid = navEl.getAttribute('data-notif-id');
         if (nid) {
           if (!Array.isArray(state.notifReadIds)) state.notifReadIds = [];
@@ -12711,7 +12068,6 @@ ${COMPANY_INFO.address}
     applyBrandLogos();
     applyNoelState();
     updateBadges();
-    renderChat();
     (function bootFromHash() {
       const parsed = parseRouteFromHash(window.location.hash);
       const bootOpts = Object.assign({}, parsed.opts, {
@@ -12780,4 +12136,4 @@ ${COMPANY_INFO.address}
   </script>
 
 </body></html>
-Đang hiển thị index-v11.html.
+Đang hiển thị index-v10.html.
