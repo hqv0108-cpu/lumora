@@ -1014,20 +1014,6 @@
       border-bottom-color: var(--fhs-red);
     }
 
-    /* Category Grid */
-    .cat-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
-    .cat-card {
-      background: #FAFAFA;
-      border: 1px solid #EEEEEE;
-      border-radius: 10px;
-      padding: 13px 8px;
-      text-align: center;
-      transition: border-color 0.18s, transform 0.16s, background 0.18s;
-    }
-    .cat-card:hover { border-color: var(--fhs-red); background: #FFF5F5; transform: translateY(-2px); }
-    .cat-card .ico { font-size: 26px; margin-bottom: 5px; }
-    .cat-card strong { font-size: 12.5px; color: var(--text-strong); display: block; line-height: 1.3; }
-    .cat-card small { font-size: 10.5px; color: var(--muted); }
 
     /* Coming Soon & Variant Detail Styles */
     .prod-card.is-soon { border: 1.5px dashed #C4B5FD; background: #FDFCFF; }
@@ -2157,7 +2143,6 @@
       .hero-sub-stack { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
       .fhs-quick-icons { grid-template-columns: repeat(3, 1fr); }
       .prod-grid { grid-template-columns: repeat(2, 1fr); }
-      .cat-grid { grid-template-columns: repeat(3, 1fr); }
       .voucher-grid, .review-grid { grid-template-columns: 1fr; }
       .detail-grid, .cart-layout, .account-layout { grid-template-columns: 1fr; }
       .acc-top-grid { grid-template-columns: 1.25fr 1fr 1fr; }
@@ -2177,7 +2162,6 @@
       .hero-inner { grid-template-columns: 1fr; padding: 20px 18px 34px; }
       .hero-emblem-card { display: none; }
       .hero-sub-stack { grid-template-columns: 1fr; }
-      .cat-grid { grid-template-columns: repeat(2, 1fr); }
       .vietqr-grid, .pay-grid, .cod-info-list, .row-2 { grid-template-columns: 1fr; }
       .acc-top-grid { grid-template-columns: 1fr; }
       .acc-top-col + .acc-top-col { padding-left: 0; border-left: 0; padding-top: 12px; border-top: 1px solid #EFEFEF; }
@@ -3068,36 +3052,6 @@
       box-shadow: 0 3px 10px rgba(201, 33, 39, 0.25);
     }
 
-    /* Upgraded Category Showcase Cards */
-    .cat-card {
-      background: linear-gradient(180deg, #FFFFFF 0%, #FAFAFA 100%);
-      border: 1.5px solid #ECEEF2;
-      border-radius: 14px;
-      padding: 16px 10px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-    }
-    .cat-card-ico {
-      width: 58px;
-      height: 58px;
-      border-radius: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 29px;
-      margin-bottom: 2px;
-      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.08);
-      transition: transform 0.2s;
-    }
-    .cat-card:hover .cat-card-ico { transform: scale(1.09); }
-    .cat-card:hover {
-      border-color: var(--fhs-red);
-      background: #FFF7F7;
-      transform: translateY(-3px);
-      box-shadow: 0 10px 22px rgba(201, 33, 39, 0.1);
-    }
 
     /* 🎄 KHÔNG GIAN GIÁNG SINH LUMORA (Inspired by Fahasa Christmas Zone) */
     .fhs-xmas-zone {
@@ -4042,10 +3996,6 @@
     }
     .fhs-xmas-title { font-family: var(--font-serif); font-weight: 800; }
     .fhs-xmas-chip { font-size: 13px; padding: 7px 14px; }
-    .cat-grid { gap: 14px; }
-    .cat-card { border-radius: 20px; padding: 18px 12px; border: 1px solid var(--border); }
-    .cat-card strong { font-size: 14px; }
-    .cat-card small { font-size: 12.5px; }
     .voucher-card { border-radius: 18px; border: 1.5px solid #F2CFB1; }
 
     /* Thẻ sản phẩm thoáng hơn, bớt rối mắt, chữ to rõ */
@@ -6692,14 +6642,6 @@
       height: 13px;
       color: #f59e0b;
       fill: #f59e0b;
-    }
-    .cat-card-ico svg.lucide {
-      width: 24px;
-      height: 24px;
-      color: #1b4d3e;
-    }
-    .cat-card:hover .cat-card-ico svg.lucide {
-      color: #c0262d;
     }
     .hero-pill,
     .fhs-tab-btn,
@@ -10092,6 +10034,464 @@
       align-items: center;
       gap: 5px;
     }
+
+    /* ============================================================
+       V35 UPGRADE:
+       - Update 2: Flash Sale countdown 3 ô HH:MM:SS tự giãn khi >= 100h
+       - Update 3: Cân chỉnh khoảng cách sau khi xóa khối Danh mục Trang chủ
+       - Update 4: Background Giáng sinh 3 lớp cho Hero Banner Khuyến mãi
+       - Update 5: Card Thông tin liên hệ Luxury Christmas + 6 nút MXH SVG
+       - Update 6: Dropdown Gợi ý tìm kiếm z-index cao, thumbnail đẹp
+       ============================================================ */
+
+    /* Update 2: Flash Sale HH:MM:SS */
+    .cd-boxes {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .cd-box {
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      padding: 4px 8px;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+    }
+    .cd-box.is-wide {
+      min-width: 46px;
+      padding: 4px 11px;
+    }
+
+    /* Update 3: Khoảng cách mượt mà giữa Flash Sale và Không gian Giáng sinh */
+    .fhs-flash-block + .fhs-xmas-zone {
+      margin-top: 22px;
+    }
+
+    /* Update 4: Trang Khuyến mãi — Hero Banner Giáng sinh 3 lớp */
+    .promo-hub-banner.promo-noel-hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 22px;
+      padding: 32px 26px 26px;
+      background:
+        radial-gradient(circle at 86% 52%, rgba(253, 224, 71, 0.34) 0%, rgba(245, 158, 11, 0.14) 26%, transparent 52%),
+        radial-gradient(circle at 14% 22%, rgba(254, 240, 138, 0.16), transparent 40%),
+        linear-gradient(125deg, #7f1d1d 0%, #991b1b 48%, #2b0a0d 100%);
+      border: 1.5px solid rgba(243, 211, 122, 0.65);
+      box-shadow: 0 16px 38px rgba(43, 10, 13, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .promo-hub-banner.promo-noel-hero::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 38%;
+      background: linear-gradient(110deg, transparent 0%, rgba(254, 240, 138, 0.14) 48%, rgba(255, 255, 255, 0.12) 52%, transparent 100%);
+      transform: translateX(-160%) skewX(-18deg);
+      animation: promoNoelShimmer 7s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 2;
+    }
+    @keyframes promoNoelShimmer {
+      0%, 42% { transform: translateX(-160%) skewX(-18deg); }
+      84%, 100% { transform: translateX(320%) skewX(-18deg); }
+    }
+    .promo-noel-scene {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .promo-noel-snow {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .pn-flake {
+      position: absolute;
+      top: -16px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.92) 35%, rgba(254,240,138,0.45) 100%);
+      box-shadow: 0 0 8px rgba(254, 240, 138, 0.45);
+      animation: promoSnowFall linear infinite;
+    }
+    @keyframes promoSnowFall {
+      0% { transform: translate3d(0, -10px, 0); opacity: 0; }
+      14% { opacity: 0.85; }
+      86% { opacity: 0.72; }
+      100% { transform: translate3d(24px, 240px, 0); opacity: 0; }
+    }
+    .promo-noel-content,
+    .promo-noel-cta {
+      position: relative;
+      z-index: 3;
+    }
+    .promo-noel-content {
+      flex: 1 1 360px;
+      min-width: 0;
+    }
+    .promo-noel-btn {
+      box-shadow: 0 6px 22px rgba(250, 204, 21, 0.45);
+      border: 1.5px solid #FEF08A;
+      padding: 10px 18px;
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+    .promo-noel-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(250, 204, 21, 0.6);
+    }
+
+    /* Update 5: Trang Liên hệ — Luxury Christmas Contact Info Card */
+    .contact-grid-2 {
+      align-items: stretch;
+      gap: 18px;
+    }
+    .contact-lux-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      padding: 26px 24px;
+      color: #FFFFFF;
+      background:
+        radial-gradient(circle at 88% 14%, rgba(212, 175, 55, 0.24), transparent 44%),
+        radial-gradient(circle at 12% 88%, rgba(220, 38, 38, 0.22), transparent 46%),
+        linear-gradient(145deg, #0b241b 0%, #12372a 54%, #081c15 100%);
+      border: 1.5px solid rgba(212, 175, 55, 0.65);
+      box-shadow: 0 18px 42px rgba(8, 28, 21, 0.28), inset 0 0 0 1px rgba(247, 225, 172, 0.14);
+      display: flex;
+      flex-direction: column;
+    }
+    .contact-lux-decor {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .contact-lux-inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .contact-lux-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+    .contact-lux-logo {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.5px solid #D4AF37;
+      border-radius: 14px;
+      padding: 6px 10px;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+    }
+    .contact-lux-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      color: #F3D37A;
+      margin-bottom: 3px;
+    }
+    .contact-lux-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(19px, 2.2vw, 23px);
+      font-weight: 900;
+      color: #FFFBEB;
+      line-height: 1.25;
+    }
+    .contact-lux-sub {
+      font-size: 13.5px;
+      color: rgba(241, 245, 249, 0.88);
+      margin: 0 0 16px;
+      line-height: 1.6;
+    }
+    .contact-glass-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .contact-glass-row2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .contact-glass-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(243, 211, 122, 0.24);
+      color: #FFFFFF;
+      text-decoration: none;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+    .contact-glass-item.is-link:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(243, 211, 122, 0.65);
+      transform: translateY(-2px);
+    }
+    .contact-gold-ico {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: rgba(212, 175, 55, 0.15);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: #D4AF37;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .contact-gold-ico svg.lu-svg {
+      color: #D4AF37 !important;
+      stroke: #D4AF37 !important;
+    }
+    .contact-glass-body {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .contact-glass-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #F3D37A;
+      opacity: 0.92;
+    }
+    .contact-glass-body strong {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.4;
+    }
+    .contact-gold-val {
+      color: #FEF08A !important;
+      font-size: 15px !important;
+      font-weight: 900 !important;
+    }
+    .contact-social-block {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(243, 211, 122, 0.26);
+    }
+    .contact-social-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #F3D37A;
+      margin-bottom: 12px;
+    }
+    .contact-social-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .contact-soc-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 11px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(243, 211, 122, 0.28);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .contact-soc-btn:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.16);
+      border-color: #F3D37A;
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.32);
+    }
+    .contact-soc-ico {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+    }
+    .contact-form-card {
+      border-radius: 20px !important;
+      padding: 26px 24px !important;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    @media (max-width: 768px) {
+      .contact-lux-card,
+      .contact-form-card {
+        padding: 20px 16px !important;
+      }
+      .contact-glass-row2 {
+        grid-template-columns: 1fr;
+      }
+      .contact-social-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .promo-hub-banner.promo-noel-hero {
+        padding: 26px 16px 20px;
+      }
+    }
+
+    /* Update 6: Header Search Suggest Dropdown — z-index cao, thumbnail bo góc, giá đẹp */
+    .header-main {
+      position: relative !important;
+      z-index: 30 !important;
+    }
+    .header-main .search-wrap {
+      position: relative !important;
+      z-index: 120 !important;
+    }
+    .search-suggest {
+      position: absolute !important;
+      top: calc(100% + 8px) !important;
+      left: 0 !important;
+      right: 0 !important;
+      z-index: 999 !important;
+      background: #FFFFFF !important;
+      border: 1.5px solid #ECE5DA !important;
+      border-radius: 16px !important;
+      box-shadow: 0 18px 42px rgba(15, 23, 42, 0.2) !important;
+      overflow-y: auto !important;
+      max-height: 380px !important;
+    }
+    .suggest-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: #FAF6F0;
+      border-bottom: 1px solid #EFE7DC;
+      font-size: 12px;
+      font-weight: 800;
+      color: #1b4d3e;
+      letter-spacing: 0.2px;
+    }
+    .suggest-head-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .suggest-item {
+      display: flex !important;
+      align-items: center !important;
+      gap: 12px !important;
+      padding: 10px 14px !important;
+      width: 100% !important;
+      border: 0 !important;
+      border-bottom: 1px solid #F3F0EA !important;
+      background: #FFFFFF !important;
+      text-align: left !important;
+      transition: background 0.15s ease;
+    }
+    .suggest-item:last-child {
+      border-bottom: 0 !important;
+    }
+    .suggest-item:hover {
+      background: #FFF5F6 !important;
+    }
+    .suggest-thumb {
+      width: 48px !important;
+      height: 48px !important;
+      border-radius: 10px !important;
+      overflow: hidden !important;
+      background: #FAF6F0 !important;
+      border: 1px solid #EFE7DC !important;
+      flex-shrink: 0 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+    .suggest-thumb img.prod-photo {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+      display: block !important;
+    }
+    .suggest-thumb .prod-media-inner {
+      width: 100%;
+      height: 100%;
+      padding: 4px;
+    }
+    .suggest-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .suggest-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-strong);
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .suggest-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      margin-top: 3px;
+      flex-wrap: wrap;
+    }
+    .suggest-price-now {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--fhs-red);
+    }
+    .suggest-price-old {
+      font-size: 11.5px;
+      color: #9CA3AF;
+      text-decoration: line-through;
+    }
+    @media (max-width: 768px) {
+      .search-suggest {
+        max-height: 62vh !important;
+      }
+      .suggest-thumb {
+        width: 42px !important;
+        height: 42px !important;
+      }
+      .suggest-name {
+        font-size: 12.5px;
+      }
+    }
 </style>
 </head>
 <body>
@@ -10182,7 +10582,7 @@
                 <button type="button" class="dd-item" data-nav="products" data-cat="Combo tiết kiệm"><i data-lucide="gift" class="lu-ico" aria-hidden="true"></i> Combo Noel</button>
                 <button type="button" class="dd-item" data-nav="products" data-tag="soon"><i data-lucide="clock" class="lu-ico" aria-hidden="true"></i> Sắp ra mắt</button>
                 <button type="button" class="dd-item" data-nav="products" data-sort="bestseller" data-reset-filter="1"><i data-lucide="flame" class="lu-ico" aria-hidden="true"></i> Bán chạy nhất</button>
-                <button type="button" class="dd-item" data-nav="about"><i data-lucide="building-2" class="lu-ico" aria-hidden="true"></i> Về LUMORA JSC</button>
+                <button type="button" class="dd-item" data-nav="about"><i data-lucide="building-2" class="lu-ico" aria-hidden="true"></i> Về LUMORA</button>
               </div>
             </div>
           </div>
@@ -10424,7 +10824,7 @@
           <h4 data-i18n="ft_explore">Khám phá LUMORA</h4>
           <div class="footer-links">
             <button type="button" data-nav="home" data-i18n="nav_home">Trang chủ</button>
-            <button type="button" data-nav="about" data-i18n="ft_about">Giới thiệu LUMORA JSC</button>
+            <button type="button" data-nav="about" data-i18n="ft_about">Giới thiệu LUMORA</button>
             <button type="button" data-nav="blog">Góc học tập (Blog LUMORA)</button>
             <button type="button" data-nav="products" data-reset-filter="1" data-i18n="ft_all_prods">Tất cả sản phẩm (6 danh mục)</button>
             <button type="button" data-nav="products" data-tag="flash" class="ico-inline"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lu-ico lu-svg" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg><span data-i18n="ft_flash">Flash Sale Giáng sinh</span></button>
@@ -10562,7 +10962,7 @@
       name: 'CÔNG TY CỔ PHẦN VĂN PHÒNG PHẨM LUMORA',
       englishName: 'LUMORA STATIONERY JOINT STOCK COMPANY',
       brand: 'LUMORA',
-      shortName: 'LUMORA JSC',
+      shortName: 'LUMORA',
       slogan: 'Thắp sáng tri thức • Khơi nguồn sáng tạo',
       address: '123 Nguyễn Thái Học, Phường Quy Nhơn, Tỉnh Gia Lai',
       hotline: '1900 4321',
@@ -10702,7 +11102,7 @@
         ft_company: 'CÔNG TY CỔ PHẦN VĂN PHÒNG PHẨM LUMORA',
         ft_hours: 'Hỗ trợ: T2–T7 (08:00–17:30) • CN (08:00–12:00)',
         ft_explore: 'Khám phá LUMORA',
-        ft_about: 'Giới thiệu LUMORA JSC',
+        ft_about: 'Giới thiệu LUMORA',
         ft_all_prods: 'Tất cả sản phẩm (6 danh mục)',
         ft_flash: 'Flash Sale Giáng sinh',
         ft_soon: 'Sản phẩm sắp ra mắt (2027)',
@@ -10805,7 +11205,7 @@
         ft_company: 'LUMORA STATIONERY JOINT STOCK COMPANY',
         ft_hours: 'Support: Mon–Sat (08:00–17:30) • Sun (08:00–12:00)',
         ft_explore: 'Explore LUMORA',
-        ft_about: 'About LUMORA JSC',
+        ft_about: 'About LUMORA',
         ft_all_prods: 'All Products (6 Categories)',
         ft_flash: 'Christmas Flash Sale',
         ft_soon: 'Coming Soon (2027)',
@@ -10908,7 +11308,7 @@
         ft_company: 'LUMORA 文具股份公司',
         ft_hours: '服务时间: 周一至周六 (08:00–17:30) • 周日 (08:00–12:00)',
         ft_explore: '探索 LUMORA',
-        ft_about: '关于 LUMORA JSC',
+        ft_about: '关于 LUMORA',
         ft_all_prods: '全部产品 (6大分类)',
         ft_flash: '圣诞限时闪购',
         ft_soon: '即将上市 (2027)',
@@ -15307,24 +15707,6 @@
           <div class="prod-grid">${flashProds.map(p => renderProductCard(p, true)).join('')}</div>
         </section>
 
-        <!-- 4. DANH MỤC SẢN PHẨM (5 DANH MỤC) -->
-        <section class="fhs-block">
-          <div class="fhs-block-head">
-            <h2 class="fhs-block-title">${li('layout-grid')} <span data-i18n="sec_categories">Danh mục sản phẩm</span></h2>
-            <button type="button" class="btn btn-outline btn-sm" data-nav="products" data-reset-filter="1" data-i18n="btn_all_prods">Tất cả sản phẩm →</button>
-          </div>
-          <div class="cat-grid">
-            ${PRODUCT_CATEGORIES.map(c => {
-              const cnt = CATALOG.filter(p => p.cat === c.name).length;
-              return `<button type="button" class="cat-card" data-nav="products" data-cat="${esc(c.name)}">
-                <span class="cat-card-ico" style="background:${c.bg};">${li(c.ico)}</span>
-                <strong data-i18n="${esc(c.i18nKey || '')}">${esc(c.name)}</strong>
-                <small>${cnt} <span data-i18n="unit_prods">sản phẩm</span></small>
-              </button>`;
-            }).join('')}
-          </div>
-        </section>
-
         <!-- 5. KHÔNG GIAN QUÀ TẶNG & TRANG TRÍ GIÁNG SINH -->
         <section class="fhs-xmas-zone">
           <div class="fhs-xmas-head">
@@ -15434,13 +15816,74 @@
       const missions = getPromoMissions();
 
       return `
-        <div class="promo-hub-banner" style="margin-bottom:16px;">
-          <div>
-            <div style="font-size:11.5px;font-weight:800;color:#FEF08A;letter-spacing:0.6px;">${svgIcon('flame', 14)} SIÊU HỘI KHUYẾN MÃI LUMORA NOEL 2026</div>
-            <h1 style="margin:4px 0;font-family:var(--font-serif);font-size:clamp(20px,2.5vw,28px);">Săn Deal Hời • Lưu Mã & Làm Nhiệm Vụ Đổi Voucher</h1>
-            <div style="font-size:13px;color:#F1F5F9;">Toàn bộ mã đã lưu hoặc nhận từ nhiệm vụ sẽ tự động xuất hiện trong <strong>Tài khoản → Mã giảm giá</strong> và <strong>Giỏ hàng</strong>.</div>
+        <div class="promo-hub-banner promo-noel-hero" style="margin-bottom:16px;">
+          <!-- Lớp 3 tiền cảnh: Dây đèn LED vàng nhấp nháy dịu + tuyết mờ bokeh rơi nhẹ trong khung -->
+          <div class="noel-banner-lights promo-noel-lights" aria-hidden="true">
+            <span class="nb-bulb"></span><span class="nb-bulb warm"></span><span class="nb-bulb"></span>
+            <span class="nb-bulb warm"></span><span class="nb-bulb"></span><span class="nb-bulb warm"></span>
+            <span class="nb-bulb"></span><span class="nb-bulb warm"></span><span class="nb-bulb"></span>
+            <span class="nb-bulb warm"></span><span class="nb-bulb"></span><span class="nb-bulb warm"></span>
           </div>
-          <button type="button" class="btn btn-gold btn-sm" data-nav="account" data-tab="vouchers">${svgIcon('ticket', 16)} Xem kho mã của tôi (${getOwnedVouchers().length})</button>
+          <div class="promo-noel-snow" aria-hidden="true">
+            <span class="pn-flake" style="left:6%;width:6px;height:6px;animation-duration:7.2s;animation-delay:0s;"></span>
+            <span class="pn-flake" style="left:16%;width:9px;height:9px;animation-duration:9.5s;animation-delay:1.3s;opacity:0.45;"></span>
+            <span class="pn-flake" style="left:29%;width:5px;height:5px;animation-duration:6.8s;animation-delay:2.6s;"></span>
+            <span class="pn-flake" style="left:43%;width:11px;height:11px;animation-duration:10.4s;animation-delay:0.8s;opacity:0.35;"></span>
+            <span class="pn-flake" style="left:58%;width:6px;height:6px;animation-duration:7.6s;animation-delay:3.1s;"></span>
+            <span class="pn-flake" style="left:71%;width:10px;height:10px;animation-duration:8.8s;animation-delay:1.9s;opacity:0.42;"></span>
+            <span class="pn-flake" style="left:84%;width:5px;height:5px;animation-duration:6.4s;animation-delay:0.5s;"></span>
+            <span class="pn-flake" style="left:93%;width:8px;height:8px;animation-duration:8.1s;animation-delay:2.2s;opacity:0.5;"></span>
+          </div>
+          <!-- Lớp 2 trung cảnh: Inline SVG đồi tuyết, rặng thông điểm đèn vàng, bóng xe tuần lộc & hộp quà cách điệu -->
+          <svg class="promo-noel-scene" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+            <!-- Bokeh ánh sáng vàng ấm phía sau nút Xem kho mã -->
+            <circle cx="1010" cy="128" r="120" fill="#FDE68A" opacity="0.14"/>
+            <circle cx="1045" cy="95" r="52" fill="#FEF08A" opacity="0.11"/>
+            <circle cx="885" cy="64" r="22" fill="#FFFFFF" opacity="0.09"/>
+            <circle cx="670" cy="48" r="14" fill="#FEF08A" opacity="0.13"/>
+            <circle cx="380" cy="40" r="10" fill="#FFFFFF" opacity="0.11"/>
+            <!-- Bóng xe tuần lộc mờ bay qua góc trên phải -->
+            <g transform="translate(760, 26) rotate(-6)" opacity="0.22" fill="#FEF08A">
+              <path d="M0 30 Q26 18 52 24 L56 18 Q64 14 70 22 L66 30 Q34 36 0 30 Z"/>
+              <line x1="70" y1="22" x2="108" y2="19" stroke="#FEF08A" stroke-width="1.2"/>
+              <ellipse cx="112" cy="19" rx="10" ry="5"/>
+              <circle cx="122" cy="13" r="3.4"/>
+              <path d="M122 10 L125 3 M123 8 L128 5" stroke="#FEF08A" stroke-width="1.2"/>
+              <ellipse cx="144" cy="16" rx="10" ry="5"/>
+              <circle cx="154" cy="10" r="3.4"/>
+              <path d="M154 7 L157 0 M155 5 L160 2" stroke="#FEF08A" stroke-width="1.2"/>
+            </g>
+            <!-- Hộp quà cách điệu ánh vàng mảnh bên phải -->
+            <g transform="translate(1070, 146) rotate(7)" opacity="0.24" stroke="#FEF08A" stroke-width="1.8" fill="none">
+              <rect x="0" y="18" width="54" height="44" rx="6" fill="rgba(254,240,138,0.08)"/>
+              <rect x="-4" y="10" width="62" height="11" rx="4" fill="rgba(254,240,138,0.12)"/>
+              <line x1="27" y1="10" x2="27" y2="62"/>
+              <path d="M27 10 C18 -2 7 6 19 10 Z"/>
+              <path d="M27 10 C36 -2 47 6 35 10 Z"/>
+            </g>
+            <!-- Đồi tuyết mềm dưới đáy -->
+            <path d="M0 260 L0 212 Q260 176 580 214 Q900 242 1200 198 L1200 260 Z" fill="rgba(255,255,255,0.08)"/>
+            <path d="M0 260 L0 228 Q340 202 680 232 Q980 248 1200 220 L1200 260 Z" fill="rgba(255,255,255,0.11)"/>
+            <!-- Rặng thông điểm đèn vàng -->
+            <g opacity="0.45">
+              <polygon points="72,150 38,236 106,236" fill="#2b0a0d"/>
+              <circle cx="65" cy="186" r="2.2" fill="#FEF08A"/><circle cx="79" cy="204" r="2.2" fill="#FDE68A"/><circle cx="58" cy="218" r="2" fill="#FEF08A"/>
+              <polygon points="134,174 106,240 162,240" fill="#3b0d12"/>
+              <circle cx="130" cy="202" r="2" fill="#FEF08A"/><circle cx="144" cy="218" r="2" fill="#FDE68A"/>
+              <polygon points="940,158 906,238 974,238" fill="#2b0a0d"/>
+              <circle cx="934" cy="190" r="2.2" fill="#FEF08A"/><circle cx="949" cy="208" r="2.2" fill="#FDE68A"/>
+              <polygon points="1008,136 966,236 1050,236" fill="#1f070a"/>
+              <circle cx="998" cy="176" r="2.4" fill="#FEF08A"/><circle cx="1018" cy="196" r="2.4" fill="#FDE68A"/><circle cx="988" cy="214" r="2.2" fill="#FEF08A"/>
+            </g>
+          </svg>
+          <div class="promo-noel-content">
+            <div style="font-size:11.5px;font-weight:800;color:#FEF08A;letter-spacing:0.6px;display:inline-flex;align-items:center;gap:6px;">${svgIcon('flame', 14)} SIÊU HỘI KHUYẾN MÃI LUMORA NOEL 2026</div>
+            <h1 style="margin:5px 0 6px;font-family:var(--font-serif);font-size:clamp(20px,2.5vw,28px);color:#FFFFFF;text-shadow:0 2px 10px rgba(0,0,0,0.28);">Săn Deal Hời • Lưu Mã & Làm Nhiệm Vụ Đổi Voucher</h1>
+            <div style="font-size:13px;color:#F8FAFC;opacity:0.95;">Toàn bộ mã đã lưu hoặc nhận từ nhiệm vụ sẽ tự động xuất hiện trong <strong>Tài khoản → Mã giảm giá</strong> và <strong>Giỏ hàng</strong>.</div>
+          </div>
+          <div class="promo-noel-cta">
+            <button type="button" class="btn btn-gold btn-sm promo-noel-btn" data-nav="account" data-tab="vouchers">${svgIcon('ticket', 16)} Xem kho mã của tôi (${getOwnedVouchers().length})</button>
+          </div>
         </div>
 
         <div class="fhs-block" style="margin-top:0;margin-bottom:16px;border:1.5px solid #FDBA74;background:linear-gradient(180deg,#FFFDF7 0%,#FFFFFF 100%);">
@@ -16131,7 +16574,7 @@
             <div class="rcp-header-left">
               <span class="rcp-logo-box">${renderLumoraEmblem(50)}</span>
               <div>
-                <div style="font-size:11px;font-weight:800;color:#FEF08A;letter-spacing:0.8px;">PHIẾU XÁC NHẬN ĐƠN HÀNG • LUMORA JSC</div>
+                <div style="font-size:11px;font-weight:800;color:#FEF08A;letter-spacing:0.8px;">PHIẾU XÁC NHẬN ĐƠN HÀNG • LUMORA</div>
                 <h1 style="margin:2px 0 0;font-size:22px;font-family:var(--font-serif);color:#FFFFFF;">Đơn hàng #${esc(o.id)}</h1>
                 <div style="font-size:12px;opacity:0.9;margin-top:2px;">Đặt lúc: ${esc(o.date)} • ${esc(o.payLabel)}</div>
               </div>
@@ -16970,9 +17413,9 @@
 
     function renderAbout() {
       const overviewItems = [
-        { ico: 'building-2', label: 'Tên công ty', value: 'CÔNG TY CỔ PHẦN THƯƠNG MẠI VÀ VĂN PHÒNG PHẨM LUMORA' },
+        { ico: 'building-2', label: 'Tên công ty', value: 'CÔNG TY CỔ PHẦN VĂN PHÒNG PHẨM LUMORA' },
         { ico: 'globe', label: 'Tên tiếng Anh', value: 'LUMORA OFFICE SUPPLIES JOINT STOCK COMPANY' },
-        { ico: 'award', label: 'Thương hiệu / Viết tắt', value: 'LUMORA • LUMORA JSC' },
+        { ico: 'award', label: 'Thương hiệu / Viết tắt', value: 'LUMORA' },
         { ico: 'sparkles', label: 'Khẩu hiệu', value: 'Thắp sáng tri thức – Khơi nguồn sáng tạo.' },
         { ico: 'briefcase', label: 'Lĩnh vực kinh doanh', value: 'Thương mại và phân phối văn phòng phẩm.' },
         { ico: 'layers', label: 'Mô hình kinh doanh', value: 'Nhập hàng từ các nhà sản xuất, nhà cung cấp và đối tác phân phối để kinh doanh, bán lẻ và phân phối lại cho khách hàng.' },
@@ -16998,7 +17441,7 @@
 
       return `<section class="section">
         <div class="about-breadcrumb">
-          <button type="button" data-nav="home">Trang chủ</button><span>›</span><strong>Giới thiệu LUMORA JSC</strong>
+          <button type="button" data-nav="home">Trang chủ</button><span>›</span><strong>Giới thiệu LUMORA</strong>
         </div>
 
         <!-- Hero Banner trang Giới thiệu — Bối cảnh Giáng sinh chiều sâu -->
@@ -17061,7 +17504,7 @@
               <span class="about-sec-title-ico">${li('building-2')}</span>
               <span>Tổng quan doanh nghiệp</span>
             </h2>
-            <span class="about-sec-pill">${li('sparkles', 'lu-sm')} Hồ sơ LUMORA JSC</span>
+            <span class="about-sec-pill">${li('sparkles', 'lu-sm')} Hồ sơ LUMORA</span>
           </div>
           <div class="about-overview-grid">
             ${overviewItems.map(it => `<div class="about-ov-item">
@@ -17214,31 +17657,119 @@
     function renderContact() {
       return `<section class="section">
         <div class="about-breadcrumb">
-          <button type="button" data-nav="home">Trang chủ</button><span>›</span><strong>Liên hệ & Hỗ trợ</strong>
+          <button type="button" data-nav="home">Trang chủ</button><span>›</span><strong>Liên hệ &amp; Hỗ trợ</strong>
         </div>
-        <div class="about-grid-2">
-          <div class="card">
-            <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
-              ${renderLumoraEmblem(46)}
-              <h2 style="margin:0;font-size:19px;" data-i18n="contact_title">Thông tin liên hệ LUMORA</h2>
-            </div>
-            <p style="font-size:13px;color:var(--muted);margin:0 0 14px;">Chúng tôi luôn sẵn sàng tư vấn sản phẩm, đơn hàng sỉ cho trường học/văn phòng và hỗ trợ sau bán hàng.</p>
-            <div style="display:flex;flex-direction:column;gap:10px;font-size:13.5px;">
-              <div class="ico-inline">${svgIcon('building-2', 16)}<span><strong>Công ty:</strong> ${esc(COMPANY_INFO.name)}</span></div>
-              <div class="ico-inline">${svgIcon('map-pin', 16)}<span><strong>Địa chỉ:</strong> ${esc(COMPANY_INFO.address)}</span></div>
-              <div class="ico-inline">${svgIcon('phone', 16)}<span><strong>Hotline:</strong> <a href="tel:19004321" style="color:var(--fhs-red);font-weight:800;">${esc(COMPANY_INFO.hotline)}</a></span></div>
-              <div class="ico-inline">${svgIcon('mail', 16)}<span><strong>Email:</strong> <a href="mailto:${esc(COMPANY_INFO.email)}" style="color:var(--text-strong);font-weight:700;">${esc(COMPANY_INFO.email)}</a></span></div>
-              <div class="ico-inline">${svgIcon('clock', 16)}<span><strong>Giờ làm việc:</strong> ${esc(COMPANY_INFO.hours)}</span></div>
+        <div class="about-grid-2 contact-grid-2">
+          <div class="contact-lux-card">
+            <svg class="contact-lux-decor" viewBox="0 0 560 440" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+              <circle cx="490" cy="60" r="110" fill="#D4AF37" opacity="0.1"/>
+              <circle cx="440" cy="390" r="95" fill="#DC2626" opacity="0.12"/>
+              <polygon points="480,320 442,425 518,425" fill="rgba(255,255,255,0.04)"/>
+              <polygon points="528,348 498,428 558,428" fill="rgba(212,175,55,0.06)"/>
+            </svg>
+            <div class="contact-lux-inner">
+              <div class="contact-lux-head">
+                <div class="contact-lux-logo">${renderLumoraEmblem(46)}</div>
+                <div>
+                  <div class="contact-lux-badge">${svgIcon('sparkles', 13)} LUMORA • NOEL 2026</div>
+                  <h2 class="contact-lux-title" data-i18n="contact_title">Thông tin liên hệ LUMORA</h2>
+                </div>
+              </div>
+              <p class="contact-lux-sub">Chúng tôi luôn sẵn sàng tư vấn sản phẩm, báo giá đơn hàng sỉ cho trường học/văn phòng và hỗ trợ tận tâm sau bán hàng.</p>
+
+              <div class="contact-glass-list">
+                <div class="contact-glass-item">
+                  <span class="contact-gold-ico">${svgIcon('building-2', 18)}</span>
+                  <div class="contact-glass-body">
+                    <span class="contact-glass-lbl">Doanh nghiệp</span>
+                    <strong>${esc(COMPANY_INFO.name)}</strong>
+                  </div>
+                </div>
+                <div class="contact-glass-item">
+                  <span class="contact-gold-ico">${svgIcon('map-pin', 18)}</span>
+                  <div class="contact-glass-body">
+                    <span class="contact-glass-lbl">Địa chỉ cửa hàng</span>
+                    <strong>${esc(COMPANY_INFO.address)}</strong>
+                  </div>
+                </div>
+                <div class="contact-glass-row2">
+                  <a href="${esc(COMPANY_INFO.hotlineHref)}" class="contact-glass-item is-link">
+                    <span class="contact-gold-ico">${svgIcon('phone', 18)}</span>
+                    <div class="contact-glass-body">
+                      <span class="contact-glass-lbl">Hotline 24/7</span>
+                      <strong class="contact-gold-val">${esc(COMPANY_INFO.hotline)}</strong>
+                    </div>
+                  </a>
+                  <a href="mailto:${esc(COMPANY_INFO.email)}" class="contact-glass-item is-link">
+                    <span class="contact-gold-ico">${svgIcon('mail', 18)}</span>
+                    <div class="contact-glass-body">
+                      <span class="contact-glass-lbl">Email hỗ trợ</span>
+                      <strong style="word-break:break-all;">${esc(COMPANY_INFO.email)}</strong>
+                    </div>
+                  </a>
+                </div>
+                <div class="contact-glass-item">
+                  <span class="contact-gold-ico">${svgIcon('clock', 18)}</span>
+                  <div class="contact-glass-body">
+                    <span class="contact-glass-lbl">Giờ mở cửa</span>
+                    <strong>${esc(COMPANY_INFO.hours)}</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="contact-social-block">
+                <div class="contact-social-title">Kết nối trực tiếp với LUMORA</div>
+                <div class="contact-social-grid" aria-label="Kênh kết nối trực tiếp LUMORA">
+                  <a class="contact-soc-btn" href="${esc(COMPANY_INFO.facebookUrl)}" target="_blank" rel="noopener noreferrer" title="Facebook LUMORA" aria-label="Facebook LUMORA">
+                    <span class="contact-soc-ico" style="background:#1877F2;">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="#FFFFFF" aria-hidden="true"><path d="M15.12 5.32H17V2.14A26.11 26.11 0 0 0 14.26 2c-2.72 0-4.58 1.66-4.58 4.7v2.62H6.61v3.56h3.07V22h3.68v-9.12h3.06l.46-3.56h-3.52V6.65c0-1.05.29-1.73 1.76-1.73z"/></svg>
+                    </span>
+                    <span>Facebook</span>
+                  </a>
+                  <a class="contact-soc-btn" href="${esc(COMPANY_INFO.zaloUrl)}" target="_blank" rel="noopener noreferrer" title="Zalo LUMORA" aria-label="Zalo LUMORA">
+                    <span class="contact-soc-ico" style="background:#0068FF;">
+                      <svg viewBox="0 0 40 40" width="22" height="22" aria-hidden="true"><text x="20" y="25" text-anchor="middle" font-family="'Be Vietnam Pro', Arial, sans-serif" font-size="13.5" font-weight="900" fill="#FFFFFF">Zalo</text></svg>
+                    </span>
+                    <span>Zalo</span>
+                  </a>
+                  <a class="contact-soc-btn" href="mailto:${esc(COMPANY_INFO.email)}" title="Gửi Email đến LUMORA" aria-label="Gmail LUMORA">
+                    <span class="contact-soc-ico" style="background:#EA4335;">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+                    </span>
+                    <span>Gmail</span>
+                  </a>
+                  <a class="contact-soc-btn" href="${esc(COMPANY_INFO.hotlineHref)}" title="Gọi Hotline 1900 4321" aria-label="Hotline LUMORA">
+                    <span class="contact-soc-ico" style="background:#16A34A;">
+                      <svg viewBox="0 0 24 24" width="17" height="17" fill="#FFFFFF" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>
+                    </span>
+                    <span>Hotline</span>
+                  </a>
+                  <a class="contact-soc-btn" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" title="TikTok LUMORA" aria-label="TikTok LUMORA">
+                    <span class="contact-soc-ico" style="background:#111827;">
+                      <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M16.6 5.82A4.27 4.27 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z" fill="#FFFFFF"/></svg>
+                    </span>
+                    <span>TikTok</span>
+                  </a>
+                  <a class="contact-soc-btn" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" title="Instagram LUMORA" aria-label="Instagram LUMORA">
+                    <span class="contact-soc-ico" style="background:linear-gradient(135deg,#F58529 0%,#DD2A7B 52%,#8134AF 82%,#515BD4 100%);">
+                      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#FFFFFF" stroke="none"/></svg>
+                    </span>
+                    <span>Instagram</span>
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
-          <div class="card">
-            <h2 style="margin:0 0 10px;font-size:19px;">${svgIcon('mail', 18)} Gửi yêu cầu hỗ trợ</h2>
+
+          <div class="card contact-form-card">
+            <h2 style="margin:0 0 10px;font-size:19px;" class="ico-inline">${svgIcon('mail', 18, 'ico-crimson')}<span>Gửi yêu cầu hỗ trợ</span></h2>
+            <p style="font-size:13px;color:var(--muted);margin:0 0 14px;">Để lại thông tin bên dưới, đội ngũ tư vấn LUMORA sẽ phản hồi nhanh trong giờ làm việc.</p>
             <div id="contactErr"></div>
             <form id="contactForm" novalidate>
               <div class="field"><label>Họ và tên *</label><input type="text" name="name" placeholder="Nhập họ tên của bạn" /></div>
               <div class="field"><label>Số điện thoại *</label><input type="tel" name="phone" placeholder="VD: 0905123456" /></div>
-              <div class="field"><label>Nội dung cần hỗ trợ *</label><textarea name="message" rows="3" placeholder="Bạn cần tư vấn sản phẩm, đơn hàng hay báo giá sỉ?"></textarea></div>
-              <button type="submit" class="btn btn-red">Gửi tin nhắn</button>
+              <div class="field"><label>Nội dung cần hỗ trợ *</label><textarea name="message" rows="5" placeholder="Bạn cần tư vấn sản phẩm, đơn hàng hay báo giá sỉ?"></textarea></div>
+              <button type="submit" class="btn btn-red" style="width:100%;padding:12px;">Gửi tin nhắn</button>
             </form>
           </div>
         </div>
@@ -17358,7 +17889,7 @@
       if (page === 'home') {
         document.title = 'LUMORA — Thắp sáng tri thức • Khơi nguồn sáng tạo';
       } else if (page === 'about') {
-        document.title = `Giới thiệu LUMORA JSC — ${base}`;
+        document.title = `Giới thiệu LUMORA — ${base}`;
       } else if (page === 'blog') {
         document.title = `Góc học tập — ${base}`;
       } else if (page === 'contact') {
@@ -17605,16 +18136,16 @@
       const box = document.getElementById('cdBoxes');
       if (box) {
         const target = new Date('2026-12-25T00:00:00+07:00').getTime();
-        const diff = Math.max(0, target - now);
-        const d = Math.floor(diff / 86400000);
-        const h = Math.floor((diff % 86400000) / 3600000);
-        const m = Math.floor((diff % 3600000) / 60000);
-        const s = Math.floor((diff % 60000) / 1000);
+        const distance = Math.max(0, target - now);
+        const hours = Math.floor(distance / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+        const hoursStr = String(hours).padStart(2, '0');
+        const wideCls = hours >= 100 ? ' is-wide' : '';
         box.innerHTML = `
-          <span class="cd-box">${String(d).padStart(2, '0')}d</span><span class="cd-sep">:</span>
-          <span class="cd-box">${String(h).padStart(2, '0')}</span><span class="cd-sep">:</span>
-          <span class="cd-box">${String(m).padStart(2, '0')}</span><span class="cd-sep">:</span>
-          <span class="cd-box">${String(s).padStart(2, '0')}</span>`;
+          <span class="cd-box${wideCls}" title="Giờ">${hoursStr}</span><span class="cd-sep">:</span>
+          <span class="cd-box" title="Phút">${String(minutes).padStart(2, '0')}</span><span class="cd-sep">:</span>
+          <span class="cd-box" title="Giây">${String(seconds).padStart(2, '0')}</span>`;
       }
 
       const cd20 = document.getElementById('vchCdNoel20');
@@ -18377,6 +18908,10 @@
       }
 
       const actEl = e.target.closest('[data-action]');
+      if (!e.target.closest('.search-wrap')) {
+        const sug = document.getElementById('searchSuggest');
+        if (sug && sug.classList.contains('open')) sug.classList.remove('open');
+      }
       if (!e.target.closest('#langDropdown')) {
         const lw = document.getElementById('langDropdown');
         const lt = document.getElementById('langTriggerBtn');
@@ -19133,6 +19668,66 @@
       }
     });
 
+    function renderSuggestRowHtml(p) {
+      const hasOld = Number(p.oldPrice) > Number(p.price);
+      return `<button type="button" class="suggest-item" data-nav="detail" data-id="${esc(p.id)}">
+        <div class="suggest-thumb">${renderProductMedia(p)}</div>
+        <div class="suggest-info">
+          <div class="suggest-name">${esc(p.name)}</div>
+          <div class="suggest-price-row">
+            <span class="suggest-price-now">${fmt(p.price)}</span>
+            ${hasOld ? `<span class="suggest-price-old">${fmt(p.oldPrice)}</span>` : ''}
+          </div>
+        </div>
+      </button>`;
+    }
+
+    function pickRandomSuggestProducts(count) {
+      const pool = CATALOG.filter(p => !p.comingSoon);
+      const arr = (pool.length >= count ? pool : CATALOG).slice();
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = tmp;
+      }
+      return arr.slice(0, count);
+    }
+
+    function renderHeaderSearchSuggest(rawVal) {
+      const box = document.getElementById('searchSuggest');
+      if (!box) return;
+      const q = String(rawVal || '').trim().toLowerCase();
+      if (!q) {
+        const picks = pickRandomSuggestProducts(4);
+        box.innerHTML = `<div class="suggest-head">
+          <span class="ico-inline" style="gap:6px;">${svgIcon('sparkles', 14, 'ico-gold')}<span>Gợi ý cho bạn</span></span>
+          <span class="suggest-head-sub">Ngẫu nhiên</span>
+        </div>${picks.map(renderSuggestRowHtml).join('')}`;
+        box.classList.add('open');
+        return;
+      }
+      const matches = CATALOG.filter(p => p.name.toLowerCase().includes(q) || p.sku.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q)).slice(0, 5);
+      box.innerHTML = matches.length
+        ? `<div class="suggest-head"><span class="ico-inline" style="gap:6px;">${svgIcon('search', 14, 'ico-crimson')}<span>Kết quả gợi ý (${matches.length})</span></span></div>${matches.map(renderSuggestRowHtml).join('')}`
+        : '<div style="padding:12px 14px;font-size:13px;color:var(--muted);">Không tìm thấy sản phẩm phù hợp.</div>';
+      box.classList.add('open');
+    }
+
+    (function bindSearchFocusSuggest() {
+      const inp = document.getElementById('searchInput');
+      if (!inp) return;
+      inp.addEventListener('focus', () => {
+        renderHeaderSearchSuggest(inp.value);
+      });
+      inp.addEventListener('click', () => {
+        const box = document.getElementById('searchSuggest');
+        if (box && !box.classList.contains('open')) {
+          renderHeaderSearchSuggest(inp.value);
+        }
+      });
+    })();
+
     document.addEventListener('input', (e) => {
       if (e.target.id === 'detailQtyInput') {
         const parsed = parseInt(e.target.value, 10);
@@ -19145,15 +19740,7 @@
         return;
       }
       if (e.target.id === 'searchInput') {
-        const q = e.target.value.trim().toLowerCase();
-        const box = document.getElementById('searchSuggest');
-        if (!q) { box.classList.remove('open'); box.innerHTML = ''; return; }
-        const matches = CATALOG.filter(p => p.name.toLowerCase().includes(q) || p.sku.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q)).slice(0, 5);
-        box.innerHTML = matches.map(p => `<button type="button" class="suggest-item" data-nav="detail" data-id="${esc(p.id)}">
-          <div class="suggest-thumb">${renderProductVisual(p)}</div>
-          <div style="flex:1;min-width:0;"><div style="font-size:12.5px;font-weight:700;">${esc(p.name)}</div><div style="font-size:11.5px;color:var(--fhs-red);font-weight:700;">${fmt(p.price)}</div></div>
-        </button>`).join('') || '<div style="padding:10px;font-size:12.5px;color:var(--muted);">Không tìm thấy gợi ý phù hợp.</div>';
-        box.classList.add('open');
+        renderHeaderSearchSuggest(e.target.value);
       }
     });
 
@@ -19560,7 +20147,13 @@
       });
     }
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') toggleMobDrawer(false);
+      if (e.key === 'Escape') {
+        toggleMobDrawer(false);
+        const sug = document.getElementById('searchSuggest');
+        if (sug && sug.classList.contains('open')) sug.classList.remove('open');
+        const inp = document.getElementById('searchInput');
+        if (inp && document.activeElement === inp) inp.blur();
+      }
     });
 
     // Welcome Popup: chỉ hiện 1 lần mỗi phiên truy cập
@@ -19871,4 +20464,4 @@
   </script>
 
 </body></html>
-Đang hiển thị index-v34-fixed.html.
+Đang hiển thị index-v35.html.
