@@ -5041,7 +5041,7 @@
        UPGRADE: HOTLINE TOP BAR + THÔNG BÁO + TOP MUA THÁNG NÀY
        + SỬA CĂN GIỮA FLASH SALE PROGRESS BAR + TÀI KHOẢN
        ============================================================ */
-    /* 1. Top bar có Hotline 0905 123 456 cân đối trên PC & Mobile */
+    /* 1. Top bar có Hotline 1900 4321 cân đối trên PC & Mobile */
     .top-promo-strip {
       padding: 7px 0;
     }
@@ -5827,6 +5827,51 @@
       gap: 10px;
       flex-wrap: wrap;
     }
+
+    /* ============================================================
+       V13 UPGRADE: FOOTER CONTACT LINKS + 4 LOGO LIÊN HỆ NHANH
+       ============================================================ */
+    .footer-contact-link {
+      color: var(--text-strong);
+      text-decoration: none;
+      transition: color 0.18s;
+    }
+    .footer-contact-link:hover {
+      color: var(--fhs-red);
+      text-decoration: underline;
+    }
+    .footer-social-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .footer-social-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      text-decoration: none;
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(31, 27, 24, 0.12);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, opacity 0.18s ease;
+    }
+    .footer-social-btn svg {
+      width: 36px;
+      height: 36px;
+      display: block;
+    }
+    .footer-social-btn:hover {
+      transform: translateY(-2px) scale(1.07);
+      box-shadow: 0 7px 16px rgba(31, 27, 24, 0.2);
+    }
+    .footer-social-btn:active {
+      transform: translateY(0) scale(0.97);
+    }
   </style>
 </head>
 <body>
@@ -5836,9 +5881,9 @@
       <div class="top-promo-text">
         🎄 <strong>GIÁNG SINH RỰC RỠ LUMORA 2026</strong> — Nhập mã <strong>NOEL2026</strong> giảm 20K (đơn từ 100K) • <strong>LUMORA10</strong> giảm 10% • <strong>FREESHIP</strong> đơn từ 199K
       </div>
-      <a class="top-hotline-link" href="tel:0905123456" aria-label="Gọi Hotline 0905 123 456">
+      <a class="top-hotline-link" href="tel:19004321" aria-label="Gọi Hotline 1900 4321">
         <span aria-hidden="true">📞</span>
-        <span>Hotline: <strong>0905 123 456</strong></span>
+        <span>Hotline: <strong>1900 4321</strong></span>
       </a>
     </div>
   </div>
@@ -6081,10 +6126,62 @@
             <span style="font-size:11px;color:var(--muted);font-weight:700;letter-spacing:0.2px;">CÔNG TY CỔ PHẦN VĂN PHÒNG PHẨM LUMORA</span>
           </a>
           <div style="font-size:12.5px;color:#555;line-height:1.75;">
-            <div class="">📍 123 Nguyễn Thái Học, Phường Quy Nhơn, Tỉnh Gia Lai</div>
-            <div class="">📞 Hotline: <strong class="">0905 123 456</strong></div>
-            <div>✉️ Email: <strong>lumora.office@gmail.com</strong></div>
+            <div>📍 123 Nguyễn Thái Học, Phường Quy Nhơn, Tỉnh Gia Lai</div>
+            <div>📞 Hotline: <a class="footer-contact-link" href="tel:19004321"><strong>1900 4321</strong></a></div>
+            <div>✉️ Email: <a class="footer-contact-link" href="mailto:lumorashopvietnam@gmail.com"><strong>lumorashopvietnam@gmail.com</strong></a></div>
             <div>⏰ Hỗ trợ: T2–T7 (08:00–17:30) • CN (08:00–12:00)</div>
+          </div>
+          <div class="footer-social-row" aria-label="Kênh liên hệ nhanh LUMORA">
+            <a class="footer-social-btn" href="https://www.facebook.com/profile.php?id=61597608613185" target="_blank" rel="noopener noreferrer" aria-label="Facebook LUMORA" title="Facebook LUMORA">
+              <svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true">
+                <circle cx="18" cy="18" r="18" fill="#1877F2"/>
+                <path d="M23.56 23.22l.8-5.22h-5.01v-3.39c0-1.43.7-2.82 2.95-2.82h2.28V7.35s-2.07-.35-4.05-.35c-4.13 0-6.83 2.5-6.83 7.04V18h-4.59v5.22h4.59V35.8a18.2 18.2 0 0 0 5.65 0V23.22h4.21z" fill="#FFFFFF"/>
+              </svg>
+            </a>
+            <a class="footer-social-btn is-light" href="https://zalo.me/0327994321" target="_blank" rel="noopener noreferrer" aria-label="Zalo LUMORA" title="Chat Zalo LUMORA">
+              <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
+                <circle cx="20" cy="20" r="19.2" fill="#FFFFFF" stroke="#DCE8FF" stroke-width="1.2"/>
+                <path d="M11.6 6.2C6.4 9.7 3.8 15.8 4.4 22.3c.4 4.1 2.2 7.5 4.8 9.8.6.5.5 1.4-.3 2.5-.5.7-.9 1.2-.5 1.4.8.4 2.8-.1 4.8-.9 3.2 1.4 7.1 1.9 11.1 1.4 4.4-.6 8.3-2.5 10.9-5.3-3.1 1.9-6.9 2.9-10.9 2.9-4.1 0-7.7-1.1-10.3-2.9l-.6-.4-2.8 1c.7-1.3.9-2.4.4-3.3-2.3-3.1-3.3-7.4-2.5-11.9.7-4 2.2-7.4 4.4-10.1-.4-.1-.9-.2-1.3-.3z" fill="#0068FF"/>
+                <text x="21.8" y="24.2" text-anchor="middle" font-family="'Be Vietnam Pro', Arial, sans-serif" font-size="11.2" font-weight="900" letter-spacing="-0.4" fill="#0068FF">Zalo</text>
+              </svg>
+            </a>
+            <a class="footer-social-btn is-light" href="mailto:lumorashopvietnam@gmail.com" target="_blank" rel="noopener noreferrer" aria-label="Gmail LUMORA" title="Email: lumorashopvietnam@gmail.com">
+              <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
+                <defs>
+                  <linearGradient id="ftGmailArch" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#FF5289"/>
+                    <stop offset="32%" stop-color="#FF4238"/>
+                    <stop offset="68%" stop-color="#FF7A00"/>
+                    <stop offset="100%" stop-color="#FFD000"/>
+                  </linearGradient>
+                  <linearGradient id="ftGmailRight" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#22C55E"/>
+                    <stop offset="55%" stop-color="#06B6D4"/>
+                    <stop offset="100%" stop-color="#2563EB"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="20" cy="20" r="19.2" fill="#FFFFFF" stroke="#F0E4E4" stroke-width="1.2"/>
+                <path d="M9.5 14.5v13.5a2 2 0 0 0 2 2h3V18.8l-5-4.3z" fill="#FF443B"/>
+                <path d="M30.5 14.5v13.5a2 2 0 0 1-2 2h-3V18.8l5-4.3z" fill="url(#ftGmailRight)"/>
+                <path d="M12 13.8L20 20.6l8-6.8" fill="none" stroke="url(#ftGmailArch)" stroke-width="4.9" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a class="footer-social-btn" href="tel:19004321" aria-label="Hotline 1900 4321" title="Hotline: 1900 4321">
+              <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
+                <defs>
+                  <radialGradient id="ftCallBg" cx="35%" cy="28%" r="72%">
+                    <stop offset="0%" stop-color="#6EE787"/>
+                    <stop offset="48%" stop-color="#22A73D"/>
+                    <stop offset="100%" stop-color="#0D6E22"/>
+                  </radialGradient>
+                </defs>
+                <circle cx="20" cy="20" r="19.2" fill="url(#ftCallBg)"/>
+                <path d="M13.6 12.1c-.9.3-2 1.6-2 3.3 0 3.7 2.8 8.3 6.2 11.7 3.4 3.4 8 6.2 11.7 6.2 1.7 0 3-1.1 3.3-2 .2-.7.1-1.4-.5-1.9l-3.4-2.5c-.6-.4-1.4-.4-2 .1l-1.5 1.2c-.4.3-1 .3-1.5.1-1.6-.7-3.4-2-4.8-3.4-1.4-1.4-2.7-3.2-3.4-4.8-.2-.5-.2-1.1.1-1.5l1.2-1.5c.5-.6.5-1.4.1-2L15.5 12.6c-.5-.6-1.2-.7-1.9-.5z" fill="#FFFFFF" transform="translate(-2.2 -2.2) scale(1.02)"/>
+                <path d="M20.2 15.6a5.4 5.4 0 0 1 5.2 5.2" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+                <path d="M20.2 12.2a8.8 8.8 0 0 1 8.6 8.6" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+                <path d="M20.2 8.9a12.1 12.1 0 0 1 11.9 11.9" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </a>
           </div>
         </div>
 
@@ -6169,7 +6266,7 @@
       <span>🎄 Trợ lý LUMORA 24/7</span>
       <button type="button" style="border:0;background:transparent;color:#FFF;font-size:16px;font-weight:800;" data-action="toggle-chat" aria-label="Đóng chat">✕</button>
     </div>
-    <div class="chat-msgs" id="chatMsgs"><div class="chat-msg bot">Xin chào! Mình là trợ lý LUMORA. Bạn cần tư vấn sản phẩm, mã giảm giá Noel hay cách thanh toán?</div><div class="chat-msg user">Hướng dẫn VietQR</div><div class="chat-msg bot">LUMORA hỗ trợ thanh toán VietQR BIDV (quét được trực tiếp từ mọi App Ngân hàng, MoMo hoặc ZaloPay). Hệ thống tự điền số tiền, nội dung đơn và tự động đổi sang trạng thái Đã thanh toán ngay khi nhận tiền.</div><div class="chat-msg user">Mã giảm giá Noel</div><div class="chat-msg bot">Hiện LUMORA có 3 mã ưu đãi: LUMORA10 (giảm 10%), NOEL2026 (giảm 20.000đ cho đơn từ 100.000đ) và FREESHIP (miễn phí vận chuyển).</div><div class="chat-msg user">tìm sản phẩm</div><div class="chat-msg bot">Cảm ơn bạn đã nhắn tin! Bạn có thể gọi Hotline 0905 123 456 hoặc gửi email về lumora.office@gmail.com để được hỗ trợ nhanh nhất.</div></div>
+    <div class="chat-msgs" id="chatMsgs"></div>
     <div class="chat-quick">
       <button type="button" class="coupon-chip" data-action="chat-quick" data-q="Mã giảm giá Noel">🎟️ Mã giảm giá</button>
       <button type="button" class="coupon-chip" data-action="chat-quick" data-q="Hướng dẫn VietQR">🏦 VietQR BIDV</button>
@@ -6198,8 +6295,11 @@
       shortName: 'LUMORA JSC',
       slogan: 'Thắp sáng tri thức • Khơi nguồn sáng tạo',
       address: '123 Nguyễn Thái Học, Phường Quy Nhơn, Tỉnh Gia Lai',
-      hotline: '0905 123 456',
-      email: 'lumora.office@gmail.com',
+      hotline: '1900 4321',
+      hotlineHref: 'tel:19004321',
+      email: 'lumorashopvietnam@gmail.com',
+      facebookUrl: 'https://www.facebook.com/profile.php?id=61597608613185',
+      zaloUrl: 'https://zalo.me/0327994321',
       website: 'www.lumora.vn',
       hours: 'T2–T7 (08:00–17:30) • CN (08:00–12:00)'
     };
@@ -7533,7 +7633,7 @@
       const policies = {
         return: {
           title: '🔄 Chính sách đổi trả 7 ngày',
-          body: '<p>LUMORA hỗ trợ đổi trả miễn phí trong vòng <strong>7 ngày</strong> kể từ ngày nhận hàng đối với các trường hợp:</p><ul style="padding-left:18px;line-height:1.7;"><li>Sản phẩm lỗi kỹ thuật (tắc mực, gãy ngòi, bong gáy vở, thiếu tờ).</li><li>Hư hại, móp méo trong quá trình vận chuyển.</li><li>Giao nhầm mẫu mã, phân loại hoặc thiếu số lượng.</li></ul><p>Liên hệ Hotline <strong>0905 123 456</strong> kèm mã đơn hàng để được đổi mới nhanh trong 24h.</p>'
+          body: '<p>LUMORA hỗ trợ đổi trả miễn phí trong vòng <strong>7 ngày</strong> kể từ ngày nhận hàng đối với các trường hợp:</p><ul style="padding-left:18px;line-height:1.7;"><li>Sản phẩm lỗi kỹ thuật (tắc mực, gãy ngòi, bong gáy vở, thiếu tờ).</li><li>Hư hại, móp méo trong quá trình vận chuyển.</li><li>Giao nhầm mẫu mã, phân loại hoặc thiếu số lượng.</li></ul><p>Liên hệ Hotline <a href="tel:19004321" style="color:var(--fhs-red);font-weight:800;"><strong>1900 4321</strong></a> kèm mã đơn hàng để được đổi mới nhanh trong 24h.</p>'
         },
         shipping: {
           title: '🚚 Chính sách vận chuyển & Freeship',
@@ -10480,8 +10580,8 @@
             <div style="display:flex;flex-direction:column;gap:10px;font-size:13.5px;">
               <div><strong>🏢 Công ty:</strong> ${esc(COMPANY_INFO.name)}</div>
               <div><strong>📍 Địa chỉ:</strong> ${esc(COMPANY_INFO.address)}</div>
-              <div><strong>📞 Hotline:</strong> <strong style="color:var(--fhs-red);">${esc(COMPANY_INFO.hotline)}</strong></div>
-              <div><strong>✉️ Email:</strong> ${esc(COMPANY_INFO.email)}</div>
+              <div><strong>📞 Hotline:</strong> <a href="tel:19004321" style="color:var(--fhs-red);font-weight:800;">${esc(COMPANY_INFO.hotline)}</a></div>
+              <div><strong>✉️ Email:</strong> <a href="mailto:${esc(COMPANY_INFO.email)}" style="color:var(--text-strong);font-weight:700;">${esc(COMPANY_INFO.email)}</a></div>
               <div><strong>⏰ Giờ làm việc:</strong> ${esc(COMPANY_INFO.hours)}</div>
             </div>
           </div>
@@ -11013,8 +11113,10 @@
       const sb = (typeof SHOP_BANK !== 'undefined' && SHOP_BANK) ? SHOP_BANK : {};
       return {
         address: ci.address || '123 Nguyễn Thái Học, Phường Quy Nhơn, Tỉnh Gia Lai',
-        hotline: ci.hotline || '0905 123 456',
-        email: ci.email || 'lumora.office@gmail.com',
+        hotline: ci.hotline || '1900 4321',
+        email: ci.email || 'lumorashopvietnam@gmail.com',
+        facebookUrl: ci.facebookUrl || 'https://www.facebook.com/profile.php?id=61597608613185',
+        zaloUrl: ci.zaloUrl || 'https://zalo.me/0327994321',
         hours: ci.hours || 'T2–T7 (08:00–17:30) • CN (08:00–12:00)',
         bankNo: sb.accountNo || '96247LUMORA',
         bankOwner: sb.accountName || 'HUYNH QUOC VIET'
@@ -11298,12 +11400,14 @@
       },
       {
         id: 'contact',
-        keywords: ['hotline', 'sdt', 'so dien thoai', 'dien thoai', 'email', 'mail', 'lien he', 'cskh', 'nhan vien', 'tu van vien'],
+        keywords: ['hotline', 'sdt', 'so dien thoai', 'dien thoai', 'email', 'mail', 'gmail', 'lien he', 'cskh', 'nhan vien', 'tu van vien', 'zalo', 'facebook', 'fb', 'fanpage'],
         reply: function (info) {
           return [
             '☎️ Thông tin liên hệ LUMORA:',
             '• Hotline: ' + info.hotline,
             '• Email: ' + info.email,
+            '• Zalo hỗ trợ: ' + info.zaloUrl,
+            '• Facebook: ' + info.facebookUrl,
             '• Địa chỉ: ' + info.address,
             '• Hỗ trợ: ' + info.hours
           ].join('\n');
@@ -12654,4 +12758,4 @@
   </script>
 
 </body></html>
-Đang hiển thị index-v12.html.
+Đang hiển thị index-v13.html.
