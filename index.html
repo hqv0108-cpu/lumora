@@ -4725,7 +4725,7 @@
       display: block;
       margin: 0;
       padding: 0;
-      transform: scale(1.45);
+      transform: scale(1.3);
       transform-origin: left center;
       mix-blend-mode: multiply;
       image-rendering: -webkit-optimize-contrast;
@@ -4734,7 +4734,7 @@
       z-index: 3;
     }
     .header-main .brand.brand-full-logo:hover .brand-logo-img {
-      transform: scale(1.5);
+      transform: scale(1.35);
     }
     .header-main .search-wrap {
       justify-self: center;
@@ -4887,7 +4887,7 @@
       <div class="container header-main-inner">
         <button type="button" class="brand brand-full-logo" data-nav="home" aria-label="LUMORA Trang chủ">
           <span id="headerLogoSlot" class="brand-logo-wrap">
-            <img src="images/logonew.webp?v=2" alt="LUMORA - Thắp sáng tri thức • Sáng tạo" class="brand-logo-img">
+            <img src="images/logonew.webp" data-logo-fallback="https://raw.githubusercontent.com/hqv0108-cpu/lumora/main/images/logonew.webp" alt="LUMORA - Thắp sáng tri thức • Sáng tạo" class="brand-logo-img">
           </span>
         </button>
 
@@ -5065,7 +5065,7 @@
         <div class="footer-col">
           <div style="display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-bottom:12px;">
             <span id="footerLogoSlot" class="brand-logo-wrap footer-logo-wrap">
-              <img src="images/logonew.webp?v=2" alt="LUMORA - Công ty Cổ phần Văn phòng phẩm LUMORA" class="brand-logo-img footer-logo-img">
+              <img src="images/logonew.webp" data-logo-fallback="https://raw.githubusercontent.com/hqv0108-cpu/lumora/main/images/logonew.webp" alt="LUMORA - Công ty Cổ phần Văn phòng phẩm LUMORA" class="brand-logo-img footer-logo-img">
             </span>
             <div style="font-size:11px;color:var(--muted);font-weight:700;letter-spacing:0.2px;">CÔNG TY CỔ PHẦN VĂN PHÒNG PHẨM LUMORA</div>
           </div>
@@ -9697,6 +9697,14 @@
        ============================================================ */
     document.addEventListener('error', (e) => {
       const img = e.target;
+      if (img && img.tagName === 'IMG' && img.getAttribute('data-logo-fallback')) {
+        const fb = img.getAttribute('data-logo-fallback');
+        img.removeAttribute('data-logo-fallback');
+        if (fb && img.src !== fb) {
+          img.src = fb;
+          return;
+        }
+      }
       if (img && img.tagName === 'IMG' && img.getAttribute('data-avatar-fallback') === '1') {
         img.removeAttribute('data-avatar-fallback');
         const wrap = img.parentElement;
