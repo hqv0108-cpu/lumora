@@ -4725,6 +4725,9 @@
       height: 84px;
       overflow: hidden;
       line-height: 0;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
       transform: none;
       transition: none;
       animation: none;
@@ -4814,6 +4817,16 @@
       background: #FFF1F3;
       border-color: #F6C5CC;
       color: var(--fhs-red);
+    }
+    .footer-brand-link {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      margin-bottom: 12px;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
     }
     .footer-logo-wrap {
       padding: 0;
@@ -4965,11 +4978,11 @@
         <div class="header-candy-line"></div>
       </div>
       <div class="container header-main-inner">
-        <button type="button" class="brand brand-full-logo" data-nav="home" aria-label="LUMORA Trang chủ">
+        <a href="#trang-chu" class="brand brand-full-logo" data-nav="home" aria-label="LUMORA Trang chủ" title="Về Trang chủ LUMORA">
           <span id="headerLogoSlot" class="brand-logo-wrap">
             <img src="images/logonew.webp" data-logo-fallback="https://raw.githubusercontent.com/hqv0108-cpu/lumora/main/images/logonew.webp" alt="LUMORA - Thắp sáng tri thức • Sáng tạo" class="brand-logo-img">
           </span>
-        </button>
+        </a>
 
         <div class="dropdown-wrap" id="headerCatDd">
           <button type="button" class="cat-trigger-btn" data-action="toggle-dd" data-target="headerCatDd" aria-label="Danh mục sản phẩm">
@@ -5099,7 +5112,7 @@
   <div class="mob-drawer-backdrop" id="mobDrawerBackdrop"></div>
   <aside class="mob-drawer" id="mobDrawer" aria-label="Menu di động">
     <div class="mob-drawer-head">
-      <span>🎄 Menu LUMORA</span>
+      <a href="#trang-chu" data-nav="home" style="color:inherit;text-decoration:none;cursor:pointer;" title="Về Trang chủ LUMORA">🎄 Menu LUMORA</a>
       <button type="button" class="mob-drawer-close" id="mobDrawerClose" aria-label="Đóng menu">✕</button>
     </div>
     <div class="mob-drawer-body">
@@ -5143,12 +5156,12 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
-          <div style="display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-bottom:12px;">
+          <a href="#trang-chu" class="footer-brand-link" data-nav="home" aria-label="LUMORA Trang chủ" title="Về Trang chủ LUMORA">
             <span id="footerLogoSlot" class="brand-logo-wrap footer-logo-wrap">
               <img src="images/logonew.webp" data-logo-fallback="https://raw.githubusercontent.com/hqv0108-cpu/lumora/main/images/logonew.webp" alt="LUMORA - Công ty Cổ phần Văn phòng phẩm LUMORA" class="brand-logo-img footer-logo-img">
             </span>
-            <div style="font-size:11px;color:var(--muted);font-weight:700;letter-spacing:0.2px;">CÔNG TY CỔ PHẦN VĂN PHÒNG PHẨM LUMORA</div>
-          </div>
+            <span style="font-size:11px;color:var(--muted);font-weight:700;letter-spacing:0.2px;">CÔNG TY CỔ PHẦN VĂN PHÒNG PHẨM LUMORA</span>
+          </a>
           <div style="font-size:12.5px;color:#555;line-height:1.75;">
             <div class="">📍 123 Nguyễn Thái Học, Phường Quy Nhơn, Tỉnh Gia Lai</div>
             <div class="">📞 Hotline: <strong class="">0905 123 456</strong></div>
@@ -9837,6 +9850,9 @@
     document.addEventListener('click', (e) => {
       const navEl = e.target.closest('[data-nav]');
       if (navEl) {
+        if (navEl.tagName === 'A' && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0)) {
+          return;
+        }
         e.preventDefault();
         const targetPage = navEl.getAttribute('data-nav');
         if (targetPage === 'checkout' && !getCurrentUser()) {
@@ -10811,7 +10827,7 @@
     if (mobBackdrop) mobBackdrop.addEventListener('click', () => toggleMobDrawer(false));
     if (mobDrawer) {
       mobDrawer.addEventListener('click', (e) => {
-        if (e.target.closest('button[data-nav], button[data-action]')) {
+        if (e.target.closest('[data-nav], [data-action]')) {
           toggleMobDrawer(false);
         }
       });
@@ -10849,4 +10865,4 @@
   </script>
 
 </body></html>
-Đang hiển thị index.html.
+Đang hiển thị index-v4.html.
