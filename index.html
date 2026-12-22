@@ -1263,7 +1263,7 @@
     .account-layout { display: grid; grid-template-columns: 235px 1fr; gap: 16px; align-items: start; }
 
     /* ============================================================
-       LUMORA MEMBER ACCOUNT DASHBOARD (L-MEMBER STYLE)
+       LUMORA MEMBER ACCOUNT DASHBOARD
        ============================================================ */
     .acc-auth-wrap {
       max-width: 480px;
@@ -5036,12 +5036,313 @@
       text-decoration: underline;
       opacity: 0.88;
     }
+
+    /* ============================================================
+       UPGRADE: HOTLINE TOP BAR + THÔNG BÁO + TOP MUA THÁNG NÀY
+       + SỬA CĂN GIỮA FLASH SALE PROGRESS BAR + TÀI KHOẢN
+       ============================================================ */
+    /* 1. Top bar có Hotline 0905 123 456 cân đối trên PC & Mobile */
+    .top-promo-strip {
+      padding: 7px 0;
+    }
+    .top-promo-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .top-promo-text {
+      flex: 1;
+      text-align: left;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+    .top-hotline-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(254, 240, 138, 0.65);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.18s, transform 0.15s;
+    }
+    .top-hotline-link strong {
+      color: #FEF08A;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+    .top-hotline-link:hover {
+      background: rgba(255, 255, 255, 0.28);
+      transform: translateY(-1px);
+    }
+
+    /* Main Header: 4 nút phải gọn cân đối (Thông báo, Yêu thích, Giỏ hàng, Tài khoản) */
+    .header-main-inner {
+      grid-template-columns: 1fr minmax(280px, 390px) 1fr;
+      gap: 16px;
+    }
+    .header-main .top-actions {
+      gap: 8px;
+    }
+    .header-main .fhs-icon-btn {
+      padding: 6px 10px;
+    }
+    .notif-badge {
+      background: #EF4444 !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 0 0 2px #FFFFFF;
+    }
+    .notif-dropdown-menu {
+      min-width: 320px;
+      max-width: 350px;
+      padding: 0;
+      overflow: hidden;
+    }
+    .notif-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 11px 14px;
+      background: #FFF9F5;
+      border-bottom: 1px solid #EFE7DC;
+      font-size: 13px;
+      color: var(--text-strong);
+    }
+    .notif-read-all {
+      border: 0;
+      background: transparent;
+      color: var(--fhs-red);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 4px;
+    }
+    .notif-read-all:hover { text-decoration: underline; }
+    .notif-list {
+      max-height: 300px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+    .notif-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      width: 100%;
+      border: 0;
+      border-bottom: 1px solid #F3F0EA;
+      background: #FFFFFF;
+      padding: 11px 14px;
+      text-align: left;
+      transition: background 0.16s;
+    }
+    .notif-item:last-child { border-bottom: 0; }
+    .notif-item.unread { background: #FFF5F6; }
+    .notif-item:hover { background: #FFF0F2; }
+    .notif-item-ico {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: #FAF6F0;
+      border: 1px solid #EFE7DC;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .notif-item-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .notif-item-body strong {
+      font-size: 12.5px;
+      color: var(--text-strong);
+      line-height: 1.35;
+    }
+    .notif-item-body span {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .notif-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #EF4444;
+      flex-shrink: 0;
+      margin-top: 5px;
+    }
+
+    /* 2. Trang chủ — Section "🔥 TOP MUA THÁNG NÀY" */
+    .top-month-block {
+      border: 1.5px solid #FED7AA;
+    }
+    .top-month-head {
+      background: linear-gradient(90deg, #FFF7ED 0%, #FFEDD5 52%, #FEE2E2 100%);
+      border-bottom: 1px solid #FDBA74;
+    }
+    .top-month-ico {
+      background: linear-gradient(135deg, #F59E0B 0%, #DC2626 100%);
+    }
+    .top-month-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+    .prod-rank-badge {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      line-height: 1.2;
+      z-index: 3;
+      color: #FFFFFF;
+      letter-spacing: 0.2px;
+      pointer-events: none;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.25);
+    }
+    .prod-rank-badge.r1 { background: linear-gradient(135deg, #F59E0B 0%, #B45309 100%); }
+    .prod-rank-badge.r2 { background: linear-gradient(135deg, #64748B 0%, #334155 100%); }
+    .prod-rank-badge.r3 { background: linear-gradient(135deg, #EA580C 0%, #9A3412 100%); }
+    .prod-rank-badge.r4,
+    .prod-rank-badge.r5 { background: linear-gradient(135deg, #DC2626 0%, #991B1B 100%); }
+
+    /* 3. Flash Sale Giáng Sinh — Căn giữa hoàn hảo dòng "Đã bán ..." trên thanh tiến độ */
+    .fhs-progress {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 22px;
+      background: #FCA5A5;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 2px 0 8px;
+      padding: 0;
+      border: 0;
+      line-height: 1;
+      text-align: center;
+    }
+    .fhs-progress > span {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      height: 100%;
+      background: linear-gradient(90deg, #F97316 0%, #EF4444 55%, #DC2626 100%);
+      border-radius: 999px;
+      pointer-events: none;
+    }
+    .fhs-progress > b {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      margin: 0;
+      padding: 0 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      line-height: 1;
+      color: #FFFFFF;
+      white-space: nowrap;
+      text-shadow: 0 1px 2px rgba(127, 29, 29, 0.55);
+    }
+
+    /* 4. Tổng quan tài khoản: 2 cột cân đối */
+    .acc-overview-cards.acc-overview-cards-2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (max-width: 1024px) {
+      .top-month-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .header-main-inner {
+        grid-template-columns: 1fr minmax(210px, 300px) 1fr;
+        gap: 10px;
+      }
+      .header-main .fhs-icon-btn {
+        padding: 6px 8px;
+      }
+      .header-main .fhs-icon-btn .ico-lbl {
+        font-size: 11px;
+      }
+      .acc-overview-cards.acc-overview-cards-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 680px) {
+      .top-promo-inner {
+        justify-content: center;
+        text-align: center;
+        gap: 6px;
+      }
+      .top-promo-text {
+        text-align: center;
+        font-size: 12px;
+        flex: 1 0 100%;
+      }
+      .top-hotline-link {
+        font-size: 12px;
+        padding: 3px 11px;
+      }
+      .brand.brand-full-logo,
+      .brand.brand-full-logo:hover,
+      .brand.brand-full-logo:active,
+      .brand.brand-full-logo:focus {
+        max-width: 50%;
+      }
+      .header-main .top-actions {
+        gap: 6px;
+      }
+      .header-main .fhs-icon-btn {
+        padding: 6px 8px;
+      }
+      #notifDropdown .notif-dropdown-menu {
+        position: fixed;
+        top: 124px;
+        left: 12px;
+        right: 12px;
+        min-width: 0;
+        max-width: none;
+        width: auto;
+      }
+      .top-month-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+    }
   </style>
 </head>
 <body>
-  <!-- Noel Top Promo Banner -->
-  <div class="top-promo-strip noel-only">
-    🎄 <strong class="">GIÁNG SINH RỰC RỠ LUMORA 2026</strong> — Nhập mã <strong>NOEL2026</strong> giảm 20K (đơn từ 100K) • <strong class="">LUMORA10</strong> giảm 10% • <strong class="">FREESHIP</strong> đơn từ 199K
+  <!-- Noel Top Promo Banner + Hotline -->
+  <div class="top-promo-strip">
+    <div class="container top-promo-inner">
+      <div class="top-promo-text">
+        🎄 <strong>GIÁNG SINH RỰC RỠ LUMORA 2026</strong> — Nhập mã <strong>NOEL2026</strong> giảm 20K (đơn từ 100K) • <strong>LUMORA10</strong> giảm 10% • <strong>FREESHIP</strong> đơn từ 199K
+      </div>
+      <a class="top-hotline-link" href="tel:0905123456" aria-label="Gọi Hotline 0905 123 456">
+        <span aria-hidden="true">📞</span>
+        <span>Hotline: <strong>0905 123 456</strong></span>
+      </a>
+    </div>
   </div>
 
   <!-- Christmas LED Lights -->
@@ -5137,10 +5438,13 @@
         </div>
 
         <div class="top-actions">
-          <a class="hotline-mini" href="tel:0905123456" target="_blank" rel="noopener noreferrer">
-            <span>Hotline hỗ trợ</span>
-            <strong>0905 123 456</strong>
-          </a>
+          <div class="dropdown-wrap" id="notifDropdown">
+            <button type="button" class="fhs-icon-btn" data-action="toggle-dd" data-target="notifDropdown" aria-label="Thông báo">
+              <span class="ico-wrap">🔔<span class="badge notif-badge" id="notifBadge">3</span></span>
+              <span class="ico-lbl">Thông báo</span>
+            </button>
+            <div class="dropdown-menu notif-dropdown-menu" id="notifDropdownMenu"></div>
+          </div>
 
           <button type="button" class="fhs-icon-btn" data-nav="account" data-tab="favorites" aria-label="Yêu thích">
             <span class="ico-wrap">❤️<span class="badge" id="favBadge">0</span></span>
@@ -6542,16 +6846,7 @@
             gender: 'Khác',
             birthday: '',
             avatar: '',
-            addresses: [
-              {
-                id: 'addr_demo_1',
-                label: 'Địa chỉ mẫu',
-                name: 'Lumer',
-                phone: '',
-                address: '123 Nguyễn Thái Học, Phường Quy Nhơn, Tỉnh Gia Lai',
-                isDefault: true
-              }
-            ],
+            addresses: [],
             aura: {
               balance: 500,
               spins: 2,
@@ -6630,13 +6925,13 @@
       demoUserInit.phone = '';
       if (demoUserInit.name === 'Trần Trọng Thiện') demoUserInit.name = 'Lumer';
       if (demoUserInit.email === 'thien.lumora@gmail.com') demoUserInit.email = 'lumer@lumora.vn';
-      if (Array.isArray(demoUserInit.addresses)) {
-        demoUserInit.addresses.forEach(a => {
-          if (a.name === 'Trần Trọng Thiện') a.name = 'Lumer';
-          if (a.phone === '0905123479') a.phone = '';
-        });
-      }
     }
+    state.users.forEach(u => {
+      if (Array.isArray(u.addresses)) {
+        u.addresses = u.addresses.filter(a => a && a.id !== 'addr_demo_1' && a.label !== 'Địa chỉ mẫu');
+      }
+    });
+    if (!Array.isArray(state.notifReadIds)) state.notifReadIds = [];
     if (typeof state.phoneMasked !== 'boolean') state.phoneMasked = true;
     if (!state.memberChannel) state.memberChannel = 'LUMORA Official';
     if (!Array.isArray(state.referralVouchers)) state.referralVouchers = [];
@@ -6879,12 +7174,93 @@
       }, PAYMENT_POLL_INTERVAL_MS);
     }
 
+    function getNotificationsList() {
+      const list = [];
+      (state.orders || []).slice(0, 2).forEach(o => {
+        const st = orderStatusInfo(o.status);
+        list.push({
+          id: 'ord_' + o.id + '_' + o.status,
+          ico: '📦',
+          title: `Đơn hàng #${o.id} — ${st.label}`,
+          desc: `Tổng ${fmt(o.finalTotal)} • Đặt lúc ${o.date}`,
+          nav: 'receipt',
+          navId: o.id
+        });
+      });
+      list.push(
+        {
+          id: 'promo_noel2026',
+          ico: '🎄',
+          title: 'Ưu đãi Giáng Sinh LUMORA 2026',
+          desc: 'Nhập mã NOEL2026 giảm ngay 20.000đ cho đơn từ 100K + Freeship từ 199K.',
+          nav: 'products',
+          navTag: 'promo'
+        },
+        {
+          id: 'promo_flash_noel',
+          ico: '⚡',
+          title: 'Flash Sale Giáng Sinh đang diễn ra',
+          desc: 'Săn ngay bút bi, sổ còng A5 và hộp quà Noel giảm sâu đến 30%.',
+          nav: 'products',
+          navTag: 'flash'
+        },
+        {
+          id: 'aura_daily_gift',
+          ico: '✨',
+          title: 'Điểm danh & Vòng quay Năng lượng Aura',
+          desc: 'Nhận thưởng đến 10.000 Aura mỗi ngày, trừ trực tiếp vào hóa đơn.',
+          nav: 'aura-hub'
+        }
+      );
+      return list;
+    }
+
+    function renderNotifications() {
+      const badgeEl = document.getElementById('notifBadge');
+      const menuEl = document.getElementById('notifDropdownMenu');
+      const items = getNotificationsList();
+      const readSet = new Set(state.notifReadIds || []);
+      const unreadCount = items.filter(it => !readSet.has(it.id)).length;
+
+      if (badgeEl) {
+        if (unreadCount > 0) {
+          badgeEl.textContent = String(unreadCount);
+          badgeEl.style.display = 'inline-block';
+        } else {
+          badgeEl.style.display = 'none';
+        }
+      }
+      if (!menuEl) return;
+
+      menuEl.innerHTML = `<div class="notif-head">
+          <strong>🔔 Thông báo (${unreadCount > 0 ? unreadCount + ' mới' : 'Đã xem hết'})</strong>
+          ${unreadCount > 0 ? '<button type="button" class="notif-read-all" data-action="notif-mark-all">Đánh dấu đã đọc</button>' : ''}
+        </div>
+        <div class="notif-list">
+          ${items.map(it => {
+            const isUnread = !readSet.has(it.id);
+            const attrs = it.navId
+              ? `data-nav="${esc(it.nav)}" data-id="${esc(it.navId)}"`
+              : (it.navTag ? `data-nav="${esc(it.nav)}" data-tag="${esc(it.navTag)}"` : `data-nav="${esc(it.nav)}"`);
+            return `<button type="button" class="notif-item ${isUnread ? 'unread' : ''}" data-notif-id="${esc(it.id)}" ${attrs}>
+              <span class="notif-item-ico">${it.ico}</span>
+              <span class="notif-item-body">
+                <strong>${esc(it.title)}</strong>
+                <span>${esc(it.desc)}</span>
+              </span>
+              ${isUnread ? '<span class="notif-dot" aria-hidden="true"></span>' : ''}
+            </button>`;
+          }).join('')}
+        </div>`;
+    }
+
     function updateBadges() {
       const totalQty = state.cart.reduce((s, c) => s + (Number(c.qty) || 0), 0);
       const cartEl = document.getElementById('cartBadge');
       const favEl = document.getElementById('favBadge');
       if (cartEl) cartEl.textContent = String(totalQty);
       if (favEl) favEl.textContent = String(state.favorites.length);
+      renderNotifications();
 
       const u = getCurrentUser();
       const hdrLbl = document.getElementById('accHeaderLbl');
@@ -7923,12 +8299,15 @@
 
     const BESTSELLER_COVER_IDS = new Set(['p1', 'p3', 'p8', 'p10', 'p15', 'p18', 'p31', 'p35', 'p22', 'p26', 'p43']);
 
-    function renderProductCard(p, showProgress) {
+    function renderProductCard(p, showProgress, rankNum) {
       const isFav = state.favorites.includes(p.id);
       const disc = getProductMaxDisc(p);
       const totalStock = getProductTotalStock(p);
-      const isBestsellerCover = !p.comingSoon && BESTSELLER_COVER_IDS.has(p.id);
-      const pct = Math.min(92, Math.max(24, Math.round((p.sold % 85) + 18)));
+      const isBestsellerCover = !p.comingSoon && !rankNum && BESTSELLER_COVER_IDS.has(p.id);
+      const pct = Math.min(92, Math.max(28, Math.round((p.sold % 85) + 18)));
+      const rankBadgeHtml = rankNum
+        ? `<span class="prod-rank-badge r${Math.min(rankNum, 5)}">${rankNum === 1 ? '👑 TOP 1' : (rankNum === 2 ? '🥈 TOP 2' : (rankNum === 3 ? '🥉 TOP 3' : `🔥 TOP ${rankNum}`))}</span>`
+        : (isBestsellerCover ? `<span class="prod-bestseller-badge">🔥 Sản phẩm bán chạy</span>` : '');
 
       return `<article class="prod-card ${p.comingSoon ? 'is-soon' : ''}">
         <div class="prod-media" data-nav="detail" data-id="${esc(p.id)}">
@@ -7937,7 +8316,7 @@
           ${p.comingSoon
             ? `<span class="prod-soon-badge">🕒 Sắp ra mắt ${esc(p.releaseDate || '')}</span>`
             : (disc > 0 ? `<span class="prod-disc-corner">-${disc}%</span>` : '')}
-          ${isBestsellerCover ? `<span class="prod-bestseller-badge">🔥 Sản phẩm bán chạy</span>` : ''}
+          ${rankBadgeHtml}
         </div>
         <div class="prod-body">
           <h3 class="prod-name" data-nav="detail" data-id="${esc(p.id)}">${esc(p.name)}</h3>
@@ -7971,6 +8350,7 @@
       const flashProds = CATALOG.filter(p => !p.comingSoon && p.tags.includes('flash')).slice(0, 4);
       const xmasProds = CATALOG.filter(p => !p.comingSoon && (p.cat === 'Đồ trang trí và quà tặng' || p.cat === 'Combo tiết kiệm' || p.id === 'p14')).slice(0, 4);
       const soonProds = CATALOG.filter(p => p.comingSoon).slice(0, 4);
+      const topMonthProds = CATALOG.filter(p => !p.comingSoon).slice().sort((a, b) => b.sold - a.sold).slice(0, 5);
 
       let trendList = CATALOG.filter(p => !p.comingSoon);
       if (homeTrendTab === 'hot') trendList = trendList.filter(p => getProductMaxDisc(p) >= 15);
@@ -8194,6 +8574,23 @@
             <button type="button" class="btn btn-gold btn-sm" data-nav="products" data-tag="soon">Xem toàn bộ →</button>
           </div>
           <div class="prod-grid">${soonProds.map(p => renderProductCard(p, false)).join('')}</div>
+        </section>
+
+        <!-- 9. TOP MUA THÁNG NÀY (NGAY PHÍA TRÊN ĐĂNG KÝ NHẬN BẢN TIN) -->
+        <section class="fhs-block fhs-block-flush top-month-block">
+          <div class="fhs-ribbon-head top-month-head">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span class="fhs-ribbon-ico top-month-ico">🏆</span>
+              <div>
+                <h2 class="fhs-block-title" style="color:#7C2D12;">🔥 TOP MUA THÁNG NÀY</h2>
+                <div style="font-size:12.5px;color:#9A3412;margin-top:2px;">Top sản phẩm văn phòng phẩm được yêu thích và đặt mua nhiều nhất tháng này</div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" data-nav="products" data-sort="bestseller" data-reset-filter="1">Xem tất cả bán chạy →</button>
+          </div>
+          <div class="fhs-block-body">
+            <div class="top-month-grid">${topMonthProds.map((p, idx) => renderProductCard(p, false, idx + 1)).join('')}</div>
+          </div>
         </section>
       `;
     }
@@ -8668,29 +9065,14 @@
       if (checkoutDraft.loadedForUserId !== u.id) {
         checkoutDraft.loadedForUserId = u.id;
         checkoutDraft.err = '';
-        if (reg) {
-          const defAddr = userAddrs.find(a => a.isDefault) || userAddrs[0];
-          if (defAddr) {
-            applyAddressToDraft(defAddr, u);
-          } else {
-            checkoutDraft.selectedAddrId = '';
-            checkoutDraft.name = u.name || '';
-            checkoutDraft.phone = u.phone || '';
-            checkoutDraft.email = u.email || '';
-            checkoutDraft.province = '';
-            checkoutDraft.ward = '';
-            checkoutDraft.detailAddress = '';
-          }
-        } else {
-          // Chế độ khách: người dùng tự nhập mới
-          checkoutDraft.selectedAddrId = '';
-          checkoutDraft.name = '';
-          checkoutDraft.phone = '';
-          checkoutDraft.email = '';
-          checkoutDraft.province = '';
-          checkoutDraft.ward = '';
-          checkoutDraft.detailAddress = '';
-        }
+        checkoutDraft.selectedAddrId = '';
+        checkoutDraft.name = '';
+        checkoutDraft.phone = '';
+        checkoutDraft.email = '';
+        checkoutDraft.province = '';
+        checkoutDraft.ward = '';
+        checkoutDraft.detailAddress = '';
+        checkoutDraft.note = '';
       }
       const memo = makeTransferMemo(checkoutDraft.orderCode);
 
@@ -8714,16 +9096,16 @@
             </div>` : ''}
             ${checkoutDraft.err ? `<div class="form-err">⚠️ ${esc(checkoutDraft.err)}</div>` : ''}
             <div class="row-2">
-              <div class="field"><label>Họ và tên *</label><input type="text" name="name" value="${esc(checkoutDraft.name)}" placeholder="VD: Nguyễn Văn An" /></div>
-              <div class="field"><label>Số điện thoại *</label><input type="tel" name="phone" value="${esc(checkoutDraft.phone)}" placeholder="VD: 0905123456" /></div>
+              <div class="field"><label>Họ và tên *</label><input type="text" name="name" value="${esc(checkoutDraft.name)}" placeholder="Nhập họ và tên người nhận" /></div>
+              <div class="field"><label>Số điện thoại *</label><input type="tel" name="phone" value="${esc(checkoutDraft.phone)}" placeholder="Nhập số điện thoại liên hệ" /></div>
             </div>
-            <div class="field"><label>Email (không bắt buộc)</label><input type="email" name="email" value="${esc(checkoutDraft.email)}" placeholder="VD: email@gmail.com" /></div>
+            <div class="field"><label>Email (không bắt buộc)</label><input type="email" name="email" value="${esc(checkoutDraft.email)}" placeholder="Nhập địa chỉ email (không bắt buộc)" /></div>
             <div class="row-2">
-              <div class="field"><label>Tỉnh / Thành phố *</label><input type="text" name="province" value="${esc(checkoutDraft.province)}" placeholder="VD: Gia Lai" /></div>
-              <div class="field"><label>Phường / Xã *</label><input type="text" name="ward" value="${esc(checkoutDraft.ward)}" placeholder="VD: Phường Quy Nhơn" /></div>
+              <div class="field"><label>Tỉnh / Thành phố *</label><input type="text" name="province" value="${esc(checkoutDraft.province)}" placeholder="Nhập tỉnh / thành phố..." /></div>
+              <div class="field"><label>Phường / Xã *</label><input type="text" name="ward" value="${esc(checkoutDraft.ward)}" placeholder="Nhập phường / xã..." /></div>
             </div>
-            <div class="field"><label>Số nhà / Địa chỉ chi tiết *</label><input type="text" name="detailAddress" value="${esc(checkoutDraft.detailAddress)}" placeholder="VD: 123 Nguyễn Thái Học" /></div>
-            <div class="field"><label>Ghi chú (không bắt buộc)</label><textarea name="note" rows="2" placeholder="VD: Giao giờ hành chính, gọi trước khi giao...">${esc(checkoutDraft.note)}</textarea></div>
+            <div class="field"><label>Số nhà / Địa chỉ chi tiết *</label><input type="text" name="detailAddress" value="${esc(checkoutDraft.detailAddress)}" placeholder="Nhập số nhà, tên đường, phường/xã..." /></div>
+            <div class="field"><label>Ghi chú (không bắt buộc)</label><textarea name="note" rows="2" placeholder="Nhập ghi chú giao hàng nếu có...">${esc(checkoutDraft.note)}</textarea></div>
 
             <h3 style="margin:18px 0 10px;font-size:15.5px;">2. Chọn phương thức thanh toán *</h3>
             <div class="pay-grid">
@@ -9011,23 +9393,8 @@
     function getMemberStats(u) {
       const myOrders = state.orders.filter(o => !o.userId || o.userId === u.id);
       const totalSpent = myOrders.reduce((s, o) => s + (Number(o.finalTotal) || 0), 0);
-      let rank = 'L-Member';
-      let rankCls = 'mem';
-      let nextGoal = 500000;
-      let maxRefVouchers = 5;
-      if (totalSpent >= 1500000) {
-        rank = 'L-VIP Vàng';
-        rankCls = 'vip';
-        nextGoal = 1500000;
-        maxRefVouchers = 15;
-      } else if (totalSpent >= 500000) {
-        rank = 'L-Silver';
-        rankCls = 'edu';
-        nextGoal = 1500000;
-        maxRefVouchers = 10;
-      }
-      const pct = Math.min(100, Math.round((totalSpent / nextGoal) * 100));
-      return { myOrders, totalSpent, rank, rankCls, nextGoal, pct, maxRefVouchers };
+      const maxRefVouchers = 5;
+      return { myOrders, totalSpent, maxRefVouchers };
     }
 
     function maskPhoneDisplay(phone) {
@@ -9097,13 +9464,7 @@
       if (activeTab === 'overview') {
         panelHtml = `<div class="acc-panel">
           <h3 style="margin:0 0 12px;font-size:16px;">🏠 Tổng quan thành viên</h3>
-          <div class="acc-overview-cards">
-            <div class="acc-mini-stat">
-              <div style="font-size:11.5px;color:var(--muted);font-weight:700;">HẠNG THÀNH VIÊN</div>
-              <div style="font-size:18px;font-weight:900;color:var(--fhs-red);margin-top:4px;">${esc(stats.rank)}</div>
-              <div class="acc-tier-bar"><span style="width:${stats.pct}%;"></span></div>
-              <div style="font-size:11px;color:var(--muted);">Đã tích lũy ${fmt(stats.totalSpent)} / ${fmt(stats.nextGoal)}</div>
-            </div>
+          <div class="acc-overview-cards acc-overview-cards-2">
             <div class="acc-mini-stat">
               <div style="font-size:11.5px;color:var(--muted);font-weight:700;">NĂNG LƯỢNG AURA</div>
               <div style="font-size:18px;font-weight:900;color:#B45309;margin-top:4px;">✨ ${Number(aura.balance || 0).toLocaleString('vi-VN')}</div>
@@ -9272,7 +9633,7 @@
         const addrs = Array.isArray(u.addresses) ? u.addresses : [];
         panelHtml = `<div class="acc-panel">
           <h3 style="margin:0 0 12px;font-size:16px;">📍 Sổ địa chỉ giao hàng (${addrs.length})</h3>
-          ${addrs.map(a => `<div style="border:1.5px solid ${a.isDefault ? 'var(--fhs-red)' : '#EAEAEA'};border-radius:10px;padding:12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          ${addrs.length ? addrs.map(a => `<div style="border:1.5px solid ${a.isDefault ? 'var(--fhs-red)' : '#EAEAEA'};border-radius:10px;padding:12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
             <div>
               <strong>${esc(a.label)}</strong> ${a.isDefault ? '<span class="tag tag-red">Mặc định</span>' : ''}
               <div style="font-size:13px;margin-top:3px;">${esc(a.name)} ${a.phone ? `• ${esc(a.phone)}` : ''} ${a.email ? `• ${esc(a.email)}` : ''}</div>
@@ -9282,22 +9643,22 @@
               ${!a.isDefault ? `<button type="button" class="btn btn-outline btn-sm" data-action="acc-addr-default" data-id="${esc(a.id)}">Đặt mặc định</button>` : ''}
               <button type="button" class="btn btn-outline btn-sm" style="color:var(--fhs-red);" data-action="acc-addr-del" data-id="${esc(a.id)}">Xóa</button>
             </div>
-          </div>`).join('')}
+          </div>`).join('') : '<div style="font-size:13px;color:var(--muted);padding:10px 0 4px;">Bạn chưa lưu địa chỉ giao hàng nào. Hãy điền thông tin bên dưới để thêm địa chỉ của bạn.</div>'}
           <form id="accAddrForm" style="margin-top:14px;padding-top:14px;border-top:1px dashed #E5E7EB;" novalidate>
             <strong style="font-size:13.5px;display:block;margin-bottom:10px;">+ Thêm địa chỉ mới</strong>
             <div class="row-2">
-              <div class="field"><label>Nhãn địa chỉ *</label><input type="text" name="label" placeholder="VD: Nhà riêng / Trường học" /></div>
-              <div class="field"><label>Họ và tên *</label><input type="text" name="name" placeholder="Họ và tên người nhận" /></div>
+              <div class="field"><label>Nhãn địa chỉ *</label><input type="text" name="label" placeholder="Nhập nhãn địa chỉ (Nhà riêng, Văn phòng...)" /></div>
+              <div class="field"><label>Họ và tên *</label><input type="text" name="name" placeholder="Nhập họ và tên người nhận" /></div>
             </div>
             <div class="row-2">
-              <div class="field"><label>Số điện thoại *</label><input type="tel" name="phone" placeholder="0905123456" /></div>
-              <div class="field"><label>Email (không bắt buộc)</label><input type="email" name="email" placeholder="email@gmail.com" /></div>
+              <div class="field"><label>Số điện thoại *</label><input type="tel" name="phone" placeholder="Nhập số điện thoại người nhận" /></div>
+              <div class="field"><label>Email (không bắt buộc)</label><input type="email" name="email" placeholder="Nhập địa chỉ email (không bắt buộc)" /></div>
             </div>
             <div class="row-2">
-              <div class="field"><label>Tỉnh / Thành phố *</label><input type="text" name="province" placeholder="VD: Gia Lai" /></div>
-              <div class="field"><label>Phường / Xã *</label><input type="text" name="ward" placeholder="VD: Phường Quy Nhơn" /></div>
+              <div class="field"><label>Tỉnh / Thành phố *</label><input type="text" name="province" placeholder="Nhập tỉnh / thành phố..." /></div>
+              <div class="field"><label>Phường / Xã *</label><input type="text" name="ward" placeholder="Nhập phường / xã..." /></div>
             </div>
-            <div class="field"><label>Số nhà / Địa chỉ chi tiết *</label><input type="text" name="detailAddress" placeholder="VD: 123 Nguyễn Thái Học" /></div>
+            <div class="field"><label>Số nhà / Địa chỉ chi tiết *</label><input type="text" name="detailAddress" placeholder="Nhập số nhà, tên đường, phường/xã..." /></div>
             <button type="submit" class="btn btn-red btn-sm">Thêm địa chỉ</button>
           </form>
         </div>`;
@@ -9312,7 +9673,7 @@
             </div>
             <div class="acc-rule-list">
               <div class="acc-rule-item"><span class="acc-gift-ico">🎁</span><span>Mỗi mã giới thiệu giảm ngay <strong>25.000đ</strong> cho đơn từ 100.000đ (HSD 30 ngày).</span></div>
-              <div class="acc-rule-item"><span class="acc-gift-ico">👑</span><span>Hạng <strong>${esc(stats.rank)}</strong> được tạo tối đa <strong>${stats.maxRefVouchers} voucher/năm</strong> (đã tạo ${myRefs.length}).</span></div>
+              <div class="acc-rule-item"><span class="acc-gift-ico">👑</span><span>Tài khoản thành viên LUMORA được tạo tối đa <strong>${stats.maxRefVouchers} voucher/năm</strong> (đã tạo ${myRefs.length}).</span></div>
             </div>
             <button type="button" class="btn btn-red" style="width:100%;margin-top:16px;" data-action="acc-create-ref-voucher">🎁 Tạo voucher giới thiệu ngay</button>
           </div>
@@ -9347,7 +9708,6 @@
               <div style="min-width:0;">
                 <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                   <strong style="font-size:15px;color:var(--text-strong);">${esc(u.name)}</strong>
-                  <span class="acc-rank-pill ${stats.rankCls}">${esc(stats.rank)}</span>
                 </div>
                 <div style="font-size:12px;color:var(--muted);margin-top:3px;">
                   ${esc(maskPhoneDisplay(u.phone))}
@@ -9995,6 +10355,15 @@
     document.addEventListener('click', (e) => {
       const navEl = e.target.closest('[data-nav]');
       if (navEl) {
+        const nid = navEl.getAttribute('data-notif-id');
+        if (nid) {
+          if (!Array.isArray(state.notifReadIds)) state.notifReadIds = [];
+          if (!state.notifReadIds.includes(nid)) {
+            state.notifReadIds.push(nid);
+            persist();
+            renderNotifications();
+          }
+        }
         if (navEl.tagName === 'A' && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0)) {
           return;
         }
@@ -10045,10 +10414,16 @@
 
       if (act === 'toggle-dd') {
         const id = actEl.getAttribute('data-target');
+        if (id === 'notifDropdown') renderNotifications();
         const wrap = document.getElementById(id);
         const wasOpen = wrap && wrap.classList.contains('open');
         document.querySelectorAll('.dropdown-wrap.open').forEach(x => x.classList.remove('open'));
         if (wrap && !wasOpen) wrap.classList.add('open');
+      } else if (act === 'notif-mark-all') {
+        state.notifReadIds = getNotificationsList().map(x => x.id);
+        persist();
+        renderNotifications();
+        toast('✓ Đã đánh dấu tất cả thông báo là đã đọc.');
       } else if (act === 'backdrop-close') {
         if (e.target.id === 'modalBackdrop') closeOverlays();
       } else if (act === 'close-overlays') {
@@ -11010,4 +11385,4 @@
   </script>
 
 </body></html>
-Đang hiển thị index-v7.html.
+Đang hiển thị index-v8.html.
