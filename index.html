@@ -6802,6 +6802,508 @@
         height: 13px;
       }
     }
+
+    /* ============================================================
+       V19 UPGRADE: HERO BANNER 5 SLIDES + COLLAGE SẢN PHẨM + 2 BANNER PHỤ
+       ============================================================ */
+    .fhs-hero-bento {
+      display: grid;
+      grid-template-columns: 2.15fr 1fr;
+      gap: 14px;
+      margin-top: 16px;
+      align-items: stretch;
+    }
+    .hero-carousel {
+      border-radius: 22px;
+      overflow: hidden;
+      position: relative;
+      background: #1B4D3E;
+      box-shadow: 0 12px 32px rgba(31, 27, 24, 0.12);
+      border: 1.5px solid rgba(230, 184, 92, 0.45);
+    }
+    .hero-slides {
+      display: flex;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hero-slide {
+      min-width: 100%;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      color: #FFFFFF;
+    }
+    /* Họa tiết nền tinh tế (vòng sáng mờ & đường cong nhẹ) */
+    .hero-slide::before {
+      content: '';
+      position: absolute;
+      width: 380px;
+      height: 380px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(254, 240, 138, 0.24) 0%, transparent 68%);
+      top: -130px;
+      right: -70px;
+      pointer-events: none;
+    }
+    .hero-slide::after {
+      content: '';
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, transparent 70%);
+      bottom: -140px;
+      left: -60px;
+      pointer-events: none;
+    }
+    /* 5 bảng màu riêng biệt cho 5 slide */
+    .hero-slide.s1 {
+      background: radial-gradient(circle at 16% 18%, rgba(253, 224, 71, 0.24), transparent 44%),
+                  linear-gradient(125deg, #B91C1C 0%, #D63649 48%, #9A3412 100%);
+    }
+    .hero-slide.s2 {
+      background: radial-gradient(circle at 82% 20%, rgba(254, 243, 199, 0.28), transparent 46%),
+                  linear-gradient(125deg, #14532D 0%, #1B4D3E 54%, #2E6F56 100%);
+    }
+    .hero-slide.s3 {
+      background: radial-gradient(circle at 20% 80%, rgba(212, 175, 55, 0.28), transparent 48%),
+                  linear-gradient(125deg, #0B1221 0%, #1E293B 54%, #312E81 100%);
+    }
+    .hero-slide.s4 {
+      background: radial-gradient(circle at 78% 18%, rgba(255, 255, 255, 0.2), transparent 45%),
+                  linear-gradient(125deg, #7F1D1D 0%, #991B1B 52%, #4C0519 100%);
+    }
+    .hero-slide.s5 {
+      background: radial-gradient(circle at 22% 20%, rgba(254, 240, 138, 0.3), transparent 46%),
+                  linear-gradient(125deg, #C2410C 0%, #EA580C 48%, #78350F 100%);
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 20px;
+      padding: 28px 32px 44px;
+      align-items: center;
+      width: 100%;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-copy {
+      min-width: 0;
+    }
+    .hero-pill-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .hero-sticker {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      background: #FEF08A;
+      color: #78350F;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
+    }
+    .hero-sticker.is-hot { background: #FACC15; color: #7F1D1D; }
+    .hero-sticker.is-new { background: #34D399; color: #064E3B; }
+    .hero-sticker.is-sale { background: #FFFFFF; color: #C0262D; }
+
+    .hero-slide h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(22px, 2.55vw, 31px);
+      font-weight: 900;
+      line-height: 1.22;
+      margin: 0 0 10px;
+      color: #FFFFFF;
+    }
+    .hero-slide h1 span {
+      color: #FEF08A;
+    }
+    .hero-slide p {
+      color: #F8FAFC;
+      font-size: 14px;
+      line-height: 1.55;
+      margin: 0 0 16px;
+      opacity: 0.96;
+    }
+    .hero-cta-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .hero-btn-ghost {
+      background: rgba(255, 255, 255, 0.15);
+      color: #FFFFFF;
+      border: 1.5px solid rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(4px);
+    }
+    .hero-btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.28);
+      border-color: #FFFFFF;
+      color: #FFFFFF;
+    }
+
+    /* Khu vực hình ảnh Collage / Xếp lớp bên phải mỗi Slide */
+    .hero-visual-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 220px;
+      padding: 6px;
+    }
+    .hero-brand-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.96);
+      padding: 5px 14px;
+      border-radius: 999px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+      border: 1.5px solid rgba(254, 240, 138, 0.85);
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 4;
+    }
+    .hero-brand-pill img {
+      height: 30px;
+      width: auto;
+      max-width: 140px;
+      object-fit: contain;
+      display: block;
+    }
+    .hero-collage {
+      position: relative;
+      width: 100%;
+      max-width: 310px;
+      height: 175px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-col-card {
+      position: absolute;
+      width: 118px;
+      height: 118px;
+      border-radius: 16px;
+      background: #FFFFFF;
+      border: 2.5px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 12px 26px rgba(11, 18, 33, 0.28);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.28s ease;
+    }
+    .hero-col-card img.prod-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-col-card .prod-media-inner {
+      padding: 8px;
+      width: 100%;
+      height: 100%;
+    }
+    .hero-col-card.c1 {
+      left: 6px;
+      top: 24px;
+      transform: rotate(-8deg);
+      z-index: 2;
+    }
+    .hero-col-card.c2 {
+      left: 50%;
+      top: 6px;
+      width: 132px;
+      height: 132px;
+      transform: translateX(-50%) rotate(2deg);
+      z-index: 3;
+      border-color: #FEF08A;
+    }
+    .hero-col-card.c3 {
+      right: 6px;
+      top: 32px;
+      transform: rotate(9deg);
+      z-index: 2;
+    }
+    .hero-slide:hover .hero-col-card.c1 { transform: rotate(-10deg) translateY(-3px); }
+    .hero-slide:hover .hero-col-card.c2 { transform: translateX(-50%) rotate(0deg) scale(1.04); }
+    .hero-slide:hover .hero-col-card.c3 { transform: rotate(11deg) translateY(-3px); }
+
+    .hero-col-tag {
+      position: absolute;
+      bottom: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.78);
+      color: #FEF08A;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+      max-width: 92%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Slide 5 Voucher & Freeship Showcase Card */
+    .hero-voucher-showcase {
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(254, 240, 138, 0.65);
+      border-radius: 20px;
+      padding: 16px 18px;
+      width: 100%;
+      max-width: 290px;
+      text-align: center;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+    }
+    .hero-v-badges {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .hero-v-chip {
+      background: #FFFFFF;
+      color: #9A3412;
+      border-radius: 12px;
+      padding: 9px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+    .hero-v-chip strong {
+      font-size: 13px;
+      font-weight: 900;
+      color: #C0262D;
+    }
+    .hero-v-chip span {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    /* 2 Banner phụ bên phải đồng bộ & tinh tế */
+    .hero-sub-stack {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 14px;
+    }
+    .hero-sub-card {
+      border-radius: 22px;
+      padding: 18px 18px;
+      color: #FFFFFF;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.12);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .hero-sub-card:hover {
+      transform: translateY(-3px) scale(1.015);
+      box-shadow: 0 14px 28px rgba(15, 23, 42, 0.18);
+    }
+    .hero-sub-card.sub-1 {
+      background:
+        radial-gradient(circle at 88% 18%, rgba(254, 240, 138, 0.32), transparent 44%),
+        radial-gradient(circle at 12% 88%, rgba(255, 255, 255, 0.16), transparent 45%),
+        linear-gradient(135deg, #D63649 0%, #EA580C 56%, #F59E0B 100%);
+    }
+    .hero-sub-card.sub-2 {
+      background:
+        radial-gradient(circle at 85% 22%, rgba(254, 240, 138, 0.26), transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(52, 211, 153, 0.22), transparent 48%),
+        linear-gradient(135deg, #1B4D3E 0%, #0F3D2E 52%, #0B1221 100%);
+      border-color: rgba(247, 225, 172, 0.45);
+    }
+    .hero-sub-decor-dots {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1.2px, transparent 1.2px);
+      background-size: 16px 16px;
+      opacity: 0.45;
+      pointer-events: none;
+    }
+    .hero-sub-decor-stars {
+      position: absolute;
+      right: 14px;
+      top: 10px;
+      display: flex;
+      gap: 6px;
+      color: rgba(254, 240, 138, 0.45);
+      pointer-events: none;
+    }
+    .hero-sub-content {
+      position: relative;
+      z-index: 2;
+      min-width: 0;
+      flex: 1;
+    }
+    .hero-sub-content h3 {
+      margin: 6px 0 4px;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: #FFFFFF;
+    }
+    .hero-sub-content p {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: rgba(255, 255, 255, 0.92);
+    }
+    .hero-sub-right {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .hero-sub-thumb {
+      width: 58px;
+      height: 58px;
+      border-radius: 14px;
+      background: #FFFFFF;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      overflow: hidden;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+      transform: rotate(6deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.22s ease;
+    }
+    .hero-sub-card:hover .hero-sub-thumb {
+      transform: rotate(0deg) scale(1.06);
+    }
+    .hero-sub-thumb img.prod-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .hero-sub-ico-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1.5px solid rgba(254, 240, 138, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FEF08A;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+      transition: transform 0.22s ease;
+    }
+    .hero-sub-card:hover .hero-sub-ico-badge {
+      transform: scale(1.08) rotate(-5deg);
+    }
+    .hero-sub-ico-badge svg.lucide {
+      width: 24px;
+      height: 24px;
+      color: #FEF08A;
+    }
+    .hero-sub-cta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #FEF08A;
+    }
+
+    /* Mobile Responsive (<= 768px): chữ co gọn, collage xếp gọn dưới chữ, không cắt nút */
+    @media (max-width: 1024px) {
+      .fhs-hero-bento {
+        grid-template-columns: 1fr;
+      }
+      .hero-sub-stack {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+      }
+    }
+    @media (max-width: 768px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+        padding: 18px 16px 38px;
+        gap: 14px;
+      }
+      .hero-slide h1 {
+        font-size: 20px;
+        margin-bottom: 6px;
+      }
+      .hero-slide p {
+        font-size: 13px;
+        margin-bottom: 12px;
+      }
+      .hero-cta-row .btn {
+        font-size: 12.5px;
+        padding: 8px 14px;
+      }
+      .hero-visual-stage {
+        min-height: 132px;
+        padding: 2px 0;
+      }
+      .hero-brand-pill {
+        margin-bottom: 8px;
+        padding: 4px 10px;
+      }
+      .hero-brand-pill img {
+        height: 24px;
+      }
+      .hero-collage {
+        max-width: 250px;
+        height: 112px;
+      }
+      .hero-col-card {
+        width: 82px;
+        height: 82px;
+        border-radius: 12px;
+        border-width: 2px;
+      }
+      .hero-col-card.c1 { left: 4px; top: 14px; }
+      .hero-col-card.c2 { width: 94px; height: 94px; top: 4px; }
+      .hero-col-card.c3 { right: 4px; top: 18px; }
+      .hero-col-tag { font-size: 8.5px; padding: 1px 5px; }
+      .hero-voucher-showcase {
+        max-width: 100%;
+        padding: 12px 12px;
+      }
+      .hero-sub-stack {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .hero-sub-card {
+        padding: 14px 15px;
+        border-radius: 18px;
+      }
+      .hero-sub-content h3 { font-size: 15px; }
+      .hero-sub-content p { font-size: 12px; }
+      .hero-sub-thumb { width: 50px; height: 50px; }
+      .hero-nav-btn { width: 28px; height: 28px; font-size: 16px; }
+    }
 </style>
 </head>
 <body>
@@ -9924,7 +10426,7 @@
       if (heroTimer) clearInterval(heroTimer);
       heroTimer = setInterval(() => {
         if (currentRoute.page === 'home') setHeroSlide(heroIdx + 1);
-      }, 5200);
+      }, 5000);
     }
 
     const BESTSELLER_COVER_IDS = new Set(['p1', 'p3', 'p8', 'p10', 'p15', 'p18', 'p31', 'p35', 'p22', 'p26', 'p43']);
@@ -10114,87 +10616,185 @@
       const homeVouchers = [COUPONS.LUMORA10, COUPONS.NOEL2026, COUPONS.FREESHIP];
 
       return `
-        <!-- 1. HERO BENTO -->
-        <section class="fhs-hero-bento">
+        <!-- 1. HERO BENTO (5 SLIDES + COLLAGE SẢN PHẨM + 2 BANNER PHỤ) -->
+        ${(() => {
+          const heroLogoHtml = `<div class="hero-brand-pill"><img src="images/logonew.webp" data-logo-fallback="https://raw.githubusercontent.com/hqv0108-cpu/lumora/main/images/logonew.webp" alt="LUMORA" /></div>`;
+          const renderColItem = (p, cls) => p ? `<div class="hero-col-card ${cls}">${renderProductMedia(p, null)}<span class="hero-col-tag">${esc(p.name.split(' ').slice(0, 3).join(' '))}</span></div>` : '';
+          const s1Prods = [CATALOG.find(x => x.id === 'p1'), CATALOG.find(x => x.id === 'p8'), CATALOG.find(x => x.id === 'p19')].filter(Boolean);
+          const s2Prods = CATALOG.filter(x => !x.comingSoon && x.cat === 'Combo tiết kiệm').slice(0, 3);
+          const s3Prods = CATALOG.filter(x => x.comingSoon).slice(0, 3);
+          const s4Prods = CATALOG.filter(x => !x.comingSoon).slice().sort((a, b) => b.sold - a.sold).slice(0, 3);
+          const sub1Prod = CATALOG.find(x => x.id === 'p43') || s1Prods[0];
+
+          return `<section class="fhs-hero-bento">
           <div class="hero-carousel">
             <div class="hero-slides" id="heroSlides">
+              <!-- SLIDE 1: GIÁNG SINH RỰC RỠ 2026 -->
               <div class="hero-slide s1">
                 <div class="hero-inner">
-                  <div>
-                    <div class="hero-pill">🎄 GIÁNG SINH RỰC RỠ LUMORA 2026</div>
-                    <h1>Văn phòng phẩm chính hãng — <span>Thắp sáng tri thức</span></h1>
-                    <p>Ưu đãi mùa lễ hội giảm đến 30%, tặng thêm mã <strong>NOEL2026</strong> giảm 20K và tích điểm Năng lượng Aura đổi tiền mặt mỗi ngày.</p>
-                    <div style="display:flex;gap:10px;flex-wrap:wrap;">
-                      <button type="button" class="btn btn-gold" data-nav="products" data-tag="promo">⚡ Săn Sale Noel ngay</button>
-                      <button type="button" class="btn btn-outline" style="background:rgba(255,255,255,0.14);color:#FFF;border-color:rgba(255,255,255,0.45);" data-nav="products" data-cat="Combo tiết kiệm">🎁 Xem Combo Quà tặng</button>
+                  <div class="hero-copy">
+                    <div class="hero-pill-row">
+                      <span class="hero-pill">${li('sparkles', 'lu-sm')} GIÁNG SINH RỰC RỠ 2026</span>
+                      <span class="hero-sticker is-sale">-30%</span>
+                      <span class="hero-sticker is-hot">HOT</span>
+                    </div>
+                    <h1>Giáng Sinh Rực Rỡ — <span>Thắp Sáng Tri Thức</span></h1>
+                    <p>Ưu đãi đến <strong>30%</strong> • Nhập mã <strong>NOEL2026</strong> giảm 20K • Freeship đơn từ 199K.</p>
+                    <div class="hero-cta-row">
+                      <button type="button" class="btn btn-gold" data-nav="products" data-tag="promo">${li('zap', 'lu-sm')} Săn Sale Noel ngay</button>
+                      <button type="button" class="btn hero-btn-ghost" data-nav="products" data-cat="Combo tiết kiệm">${li('gift', 'lu-sm')} Xem Combo Quà tặng</button>
                     </div>
                   </div>
-                  <div class="hero-emblem-card">
-                    ${renderLumoraEmblem(72)}
-                    <div style="font-family:var(--font-serif);font-size:17px;font-weight:800;color:#FEF08A;margin-top:8px;">LUMORA NOEL</div>
-                    <div style="font-size:11.5px;color:#E2E8F0;margin-top:3px;">100% Hàng chính hãng<br/>Thiên Long • Deli • Hồng Hà</div>
+                  <div class="hero-visual-stage">
+                    ${heroLogoHtml}
+                    <div class="hero-collage">
+                      ${renderColItem(s1Prods[0], 'c1')}
+                      ${renderColItem(s1Prods[1], 'c2')}
+                      ${renderColItem(s1Prods[2], 'c3')}
+                    </div>
                   </div>
                 </div>
               </div>
+
+              <!-- SLIDE 2: COMBO TIẾT KIỆM MÙA LỄ HỘI -->
               <div class="hero-slide s2">
                 <div class="hero-inner">
-                  <div>
-                    <div class="hero-pill">📄 SỔ, VỞ & GIẤY CHÍNH HÃNG</div>
-                    <h1>Vở Hải Tiến • Sổ Còng A5 • <span>Giấy IK Copy</span></h1>
-                    <p>Giấy dày chống lóa mắt, không thấm mực sang trang sau — đồng hành cùng học sinh, sinh viên và văn phòng năng động.</p>
-                    <button type="button" class="btn btn-gold" data-nav="products" data-cat="Sổ, vở và giấy">📄 Khám phá Sổ & Vở</button>
+                  <div class="hero-copy">
+                    <div class="hero-pill-row">
+                      <span class="hero-pill">${li('package-open', 'lu-sm')} COMBO TIẾT KIỆM MÙA LỄ HỘI</span>
+                      <span class="hero-sticker is-sale">-30%</span>
+                    </div>
+                    <h1>Combo Quà Tặng & Học Tập — <span>Tiết Kiệm Hơn 30%</span></h1>
+                    <p>Hộp quà buộc nơ sẵn, đồng bộ phụ kiện cho học sinh – sinh viên & văn phòng.</p>
+                    <div class="hero-cta-row">
+                      <button type="button" class="btn btn-gold" data-nav="products" data-cat="Combo tiết kiệm">${li('gift', 'lu-sm')} Khám phá Combo</button>
+                    </div>
                   </div>
-                  <div class="hero-emblem-card">
-                    <div style="font-size:46px;">📓✨</div>
-                    <div style="font-weight:800;color:#FEF08A;margin-top:6px;">Giấy 100gsm cao cấp</div>
-                    <div style="font-size:11.5px;color:#DCFCE7;margin-top:3px;">Viết êm • Không lem mực</div>
+                  <div class="hero-visual-stage">
+                    <div class="hero-collage">
+                      ${renderColItem(s2Prods[0], 'c1')}
+                      ${renderColItem(s2Prods[1], 'c2')}
+                      ${renderColItem(s2Prods[2], 'c3')}
+                    </div>
                   </div>
                 </div>
               </div>
+
+              <!-- SLIDE 3: BỘ SƯU TẬP MỚI 2027 -->
               <div class="hero-slide s3">
                 <div class="hero-inner">
-                  <div>
-                    <div class="hero-pill">✨ NĂNG LƯỢNG AURA — CHƠI LÀ CÓ QUÀ</div>
-                    <h1>Điểm danh & Quay số nhận đến <span>10.000 Aura</span></h1>
-                    <p>Quy đổi trực tiếp 1.000 Aura = 1.000đ, trừ tối đa 30% giá trị đơn hàng tại Giỏ hàng & Thanh toán.</p>
-                    <button type="button" class="btn btn-gold" data-nav="aura-hub">✨ Vào Sảnh Aura ngay</button>
+                  <div class="hero-copy">
+                    <div class="hero-pill-row">
+                      <span class="hero-pill">${li('clock', 'lu-sm')} BỘ SƯU TẬP MỚI 2027</span>
+                      <span class="hero-sticker is-new">MỚI</span>
+                    </div>
+                    <h1>Bộ Sưu Tập Mới 2027 — <span>Sắp Ra Mắt</span></h1>
+                    <p>Đặt lịch nhận thông báo sớm các dòng màu nước, sổ tay và nến thơm decor.</p>
+                    <div class="hero-cta-row">
+                      <button type="button" class="btn btn-gold" data-nav="products" data-tag="soon">${li('bell', 'lu-sm')} Xem & Đặt lịch</button>
+                    </div>
                   </div>
-                  <div class="hero-emblem-card">
-                    <div style="font-size:46px;">🎡🎁</div>
-                    <div style="font-weight:800;color:#FEF08A;margin-top:6px;">Quay mỗi ngày</div>
-                    <div style="font-size:11.5px;color:#E2E8F0;margin-top:3px;">Tặng lượt khi đăng nhập</div>
+                  <div class="hero-visual-stage">
+                    <div class="hero-collage">
+                      ${renderColItem(s3Prods[0], 'c1')}
+                      ${renderColItem(s3Prods[1] || s3Prods[0], 'c2')}
+                      ${renderColItem(s3Prods[2] || s1Prods[1], 'c3')}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SLIDE 4: TOP BÁN CHẠY & CHÍNH HÃNG -->
+              <div class="hero-slide s4">
+                <div class="hero-inner">
+                  <div class="hero-copy">
+                    <div class="hero-pill-row">
+                      <span class="hero-pill">${li('shield-check', 'lu-sm')} TOP BÁN CHẠY & CHÍNH HÃNG</span>
+                      <span class="hero-sticker is-hot">TOP 1–3</span>
+                    </div>
+                    <h1>100% Văn Phòng Phẩm <span>Chính Hãng</span></h1>
+                    <p>Thiên Long • Deli • Hồng Hà • Hải Tiến — Đổi trả linh hoạt 7 ngày.</p>
+                    <div class="hero-cta-row">
+                      <button type="button" class="btn btn-gold" data-nav="products" data-sort="bestseller" data-reset-filter="1">${li('shopping-cart', 'lu-sm')} Mua hàng ngay</button>
+                    </div>
+                  </div>
+                  <div class="hero-visual-stage">
+                    <div class="hero-collage">
+                      ${renderColItem(s4Prods[0], 'c1')}
+                      ${renderColItem(s4Prods[1], 'c2')}
+                      ${renderColItem(s4Prods[2], 'c3')}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SLIDE 5: FREESHIP & TÍCH ĐIỂM AURA -->
+              <div class="hero-slide s5">
+                <div class="hero-inner">
+                  <div class="hero-copy">
+                    <div class="hero-pill-row">
+                      <span class="hero-pill">${li('truck', 'lu-sm')} FREESHIP & TÍCH ĐIỂM AURA</span>
+                      <span class="hero-sticker is-sale">50K</span>
+                    </div>
+                    <h1>Freeship Toàn Quốc & <span>Săn Voucher 50K</span></h1>
+                    <p>Miễn phí vận chuyển đơn từ 199K • Làm nhiệm vụ nhận mã giảm thẳng vào giỏ.</p>
+                    <div class="hero-cta-row">
+                      <button type="button" class="btn btn-gold" data-nav="products" data-tag="promo">${li('ticket', 'lu-sm')} Vào Kho Mã Giảm Giá</button>
+                    </div>
+                  </div>
+                  <div class="hero-visual-stage">
+                    <div class="hero-voucher-showcase">
+                      ${heroLogoHtml}
+                      <div class="hero-v-badges">
+                        <div class="hero-v-chip">${li('truck', 'lu-md')}<strong>FREESHIP</strong><span>Đơn từ 199K</span></div>
+                        <div class="hero-v-chip">${li('ticket', 'lu-md')}<strong>GIẢM 50K</strong><span>Mã giờ vàng</span></div>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
+
             <button type="button" class="hero-nav-btn prev" data-action="hero-prev" aria-label="Slide trước">‹</button>
             <button type="button" class="hero-nav-btn next" data-action="hero-next" aria-label="Slide sau">›</button>
             <div class="hero-dots">
               <button type="button" class="hero-dot active" data-action="hero-dot" data-idx="0" aria-label="Slide 1"></button>
               <button type="button" class="hero-dot" data-action="hero-dot" data-idx="1" aria-label="Slide 2"></button>
               <button type="button" class="hero-dot" data-action="hero-dot" data-idx="2" aria-label="Slide 3"></button>
+              <button type="button" class="hero-dot" data-action="hero-dot" data-idx="3" aria-label="Slide 4"></button>
+              <button type="button" class="hero-dot" data-action="hero-dot" data-idx="4" aria-label="Slide 5"></button>
             </div>
           </div>
 
           <div class="hero-sub-stack">
             <button type="button" class="hero-sub-card sub-1" data-nav="products" data-tag="promo">
-              <div>
-                <span class="tag tag-amber" style="background:rgba(255,255,255,0.2);color:#FFFBEB;border-color:rgba(255,255,255,0.4);">HOT NOEL</span>
+              <span class="hero-sub-decor-dots" aria-hidden="true"></span>
+              <div class="hero-sub-content">
+                <span class="tag tag-amber" style="background:rgba(255,255,255,0.22);color:#FFFBEB;border-color:rgba(255,255,255,0.45);">${li('ticket', 'lu-sm')} HOT NOEL</span>
                 <h3>Kho Mã Giảm Giá & Nhiệm Vụ</h3>
                 <p>Săn mã giảm đến 50K lưu thẳng vào ví voucher!</p>
+                <span class="hero-sub-cta-pill">Săn mã ngay ${li('arrow-right', 'lu-sm')}</span>
               </div>
-              <span class="hero-sub-emoji">🎟️</span>
+              <div class="hero-sub-right">
+                <div class="hero-sub-thumb">${sub1Prod ? renderProductMedia(sub1Prod, null) : li('gift')}</div>
+              </div>
             </button>
+
             <button type="button" class="hero-sub-card sub-2" data-nav="aura-hub">
-              <div>
-                <span class="tag tag-amber" style="background:rgba(254,240,138,0.18);color:#FEF08A;border-color:rgba(254,240,138,0.45);">AURA 2026</span>
+              <span class="hero-sub-decor-stars" aria-hidden="true">${li('sparkles', 'lu-sm')}${li('star', 'lu-sm')}</span>
+              <div class="hero-sub-content">
+                <span class="tag tag-amber" style="background:rgba(254,240,138,0.18);color:#FEF08A;border-color:rgba(254,240,138,0.45);">${li('sparkles', 'lu-sm')} AURA 2026</span>
                 <h3>Vòng Quay & Game Hứng Quà</h3>
                 <p>Nhận Aura miễn phí giảm ngay tiền mặt đơn hàng.</p>
+                <span class="hero-sub-cta-pill">Chơi nhận quà ${li('arrow-right', 'lu-sm')}</span>
               </div>
-              <span class="hero-sub-emoji">✨</span>
+              <div class="hero-sub-right">
+                <span class="hero-sub-ico-badge">${li('sparkles')}</span>
+              </div>
             </button>
           </div>
-        </section>
+        </section>`;
+        })()}
 
         <!-- 2. 4 MINI PROMO BANNERS -->
         <section class="fhs-4banner">
@@ -13769,4 +14369,4 @@
   </script>
 
 </body></html>
-Đang hiển thị index-v18.html.
+Đang hiển thị index-v19.html.
