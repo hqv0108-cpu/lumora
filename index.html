@@ -2,7 +2,10 @@
 <html lang="vi"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LUMORA — Thắp sáng tri thức • Khơi nguồn sáng tạo</title>
+  <title>Văn phòng phẩm Lumora</title>
+  <link rel="icon" type="image/webp" href="images/logonoel.webp">
+  <link rel="shortcut icon" type="image/webp" href="images/logonoel.webp">
+  <link rel="apple-touch-icon" href="images/logonoel.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=Nunito:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
@@ -11045,6 +11048,363 @@
       0% { opacity: 1; transform: translate3d(0, 0, 0); }
       100% { opacity: 0; transform: translate3d(0, -24px, 0); }
     }
+
+    /* ============================================================
+       V39 UPGRADE:
+       1. Password input with eye toggle button
+       2. Game Hứng Quà Noel HUD 3 pills — strictly 1 row, equal fixed height, tabular-nums zero jitter
+       4. Pop-up Banner Khuyến mãi Giáng sinh LUMORA (clickable banner + crisp circular [X])
+       5. Detail Reviews 2-row scroll container with slim scrollbar
+       ============================================================ */
+
+    /* 1. Password field with eye visibility toggle */
+    .pw-field-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+    .pw-field-wrap input {
+      width: 100%;
+      padding-right: 42px !important;
+    }
+    .pw-toggle-btn {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 32px;
+      height: 32px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: #64748b;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      cursor: pointer;
+      transition: color 0.16s ease, background 0.16s ease;
+    }
+    .pw-toggle-btn:hover {
+      color: #12372a;
+      background: rgba(18, 55, 42, 0.08);
+    }
+
+    /* 2. Game Hứng Quà Noel HUD: strictly 1 single line, equal fixed height, tabular-nums zero jitter */
+    .aura-game-pills {
+      display: grid !important;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      gap: 8px !important;
+      flex-wrap: nowrap !important;
+      align-items: stretch !important;
+      margin-bottom: 12px !important;
+      width: 100% !important;
+    }
+    .aura-game-pill {
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      justify-content: center !important;
+      flex-wrap: nowrap !important;
+      gap: 6px !important;
+      height: 44px !important;
+      min-height: 44px !important;
+      max-height: 44px !important;
+      padding: 0 10px !important;
+      min-width: 0 !important;
+      overflow: hidden !important;
+      white-space: nowrap !important;
+      box-sizing: border-box !important;
+    }
+    .aura-game-pill svg.lucide {
+      width: 14px !important;
+      height: 14px !important;
+      flex-shrink: 0 !important;
+    }
+    .aura-game-pill-lbl {
+      font-size: 10.5px !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.2px !important;
+      white-space: nowrap !important;
+      line-height: 1 !important;
+      flex-shrink: 0 !important;
+    }
+    .aura-game-pill strong {
+      font-size: 16px !important;
+      font-weight: 900 !important;
+      line-height: 1 !important;
+      font-variant-numeric: tabular-nums !important;
+      font-feature-settings: "tnum" 1 !important;
+      display: inline-block !important;
+      min-width: 3.4ch !important;
+      text-align: right !important;
+      white-space: nowrap !important;
+      flex-shrink: 0 !important;
+    }
+    @media (max-width: 680px) {
+      .aura-game-pills {
+        grid-template-columns: 1.24fr 1fr 0.92fr !important;
+        gap: 5px !important;
+      }
+      .aura-game-pill {
+        height: 38px !important;
+        min-height: 38px !important;
+        max-height: 38px !important;
+        padding: 0 6px !important;
+        gap: 4px !important;
+      }
+      .aura-game-pill svg.lucide {
+        display: none !important;
+      }
+      .aura-game-pill-lbl {
+        font-size: 9px !important;
+        letter-spacing: 0 !important;
+      }
+      .aura-game-pill strong {
+        font-size: 13.5px !important;
+        min-width: 2.9ch !important;
+      }
+    }
+    @media (max-width: 370px) {
+      .aura-game-pill-lbl {
+        font-size: 8.2px !important;
+      }
+      .aura-game-pill strong {
+        font-size: 12.5px !important;
+        min-width: 2.6ch !important;
+      }
+    }
+
+    /* 4. Pop-up Banner Khuyến mãi Giáng sinh LUMORA */
+    .welcome-popup-shell {
+      position: relative;
+      width: min(440px, 92vw);
+      animation: wpPopIn 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .welcome-popup-shell .welcome-popup-close {
+      position: absolute;
+      top: -13px;
+      right: -13px;
+      z-index: 10;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2.5px solid #F3D37A;
+      background: #FFFFFF;
+      color: #1F1B18;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.36);
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.16s ease, color 0.16s ease;
+    }
+    .welcome-popup-shell .welcome-popup-close:hover {
+      background: #FEE2E2;
+      color: #B91C1C;
+      transform: scale(1.08);
+    }
+    .welcome-popup-card.wp-xmas-banner {
+      display: block;
+      width: 100%;
+      padding: 24px 22px 22px;
+      border-radius: 24px;
+      overflow: hidden;
+      position: relative;
+      text-decoration: none;
+      color: #FFFFFF;
+      cursor: pointer;
+      background:
+        radial-gradient(circle at 16% 14%, rgba(254, 240, 138, 0.24), transparent 44%),
+        radial-gradient(circle at 86% 86%, rgba(22, 163, 74, 0.32), transparent 46%),
+        linear-gradient(155deg, #991B1B 0%, #7F1D1D 42%, #12372A 100%);
+      border: 2px solid #F3D37A;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+      animation: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .welcome-popup-card.wp-xmas-banner:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 28px 66px rgba(0, 0, 0, 0.56);
+    }
+    .wp-lights-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 18px;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .wp-lights-bar::before {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 0;
+      right: 0;
+      height: 1.5px;
+      background: rgba(243, 211, 122, 0.45);
+    }
+    .wp-bulb {
+      width: 7px;
+      height: 10px;
+      margin-top: 3px;
+      border-radius: 50% 50% 60% 60%;
+      animation: nbBulbSoft 1.8s ease-in-out infinite alternate;
+    }
+    .wp-bulb.g { background: #FEF08A; box-shadow: 0 0 10px #FACC15; }
+    .wp-bulb.r { background: #FCA5A5; box-shadow: 0 0 9px #EF4444; animation-delay: 0.5s; }
+    .wp-bulb.w { background: #FFFFFF; box-shadow: 0 0 9px #FFFFFF; animation-delay: 1s; }
+    .wp-corner-decor {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .wp-inner {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .wp-logo-pill {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1.5px solid #F3D37A;
+      border-radius: 14px;
+      padding: 5px 14px;
+      margin-bottom: 10px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    }
+    .wp-logo-pill img {
+      height: 44px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .wp-voucher-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      width: 100%;
+      margin: 2px 0 12px;
+    }
+    .wp-vcode-box {
+      background: #FFFFFF;
+      color: #1F2937;
+      border-radius: 14px;
+      padding: 10px 8px;
+      border: 1.5px dashed #DC2626;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .wp-vcode-box.is-gold {
+      background: linear-gradient(180deg, #FFFBEB 0%, #FEF3C7 100%);
+      border-color: #D97706;
+    }
+    .wp-vcode-lbl {
+      font-size: 10px;
+      font-weight: 800;
+      color: #64748B;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+    .wp-vcode-val {
+      font-size: 18px;
+      font-weight: 900;
+      color: #C0262D;
+      letter-spacing: 0.5px;
+      line-height: 1.2;
+    }
+    .wp-vcode-box.is-gold .wp-vcode-val {
+      color: #12372A;
+    }
+    .wp-vcode-box small {
+      font-size: 11px;
+      font-weight: 700;
+      color: #475569;
+    }
+    .wp-perks-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      width: 100%;
+      margin-bottom: 16px;
+    }
+    .wp-perk-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(243, 211, 122, 0.42);
+      font-size: 12.5px;
+      color: #FFFBEB;
+      font-weight: 600;
+    }
+    .wp-perk-pill strong {
+      color: #FEF08A;
+      font-weight: 800;
+    }
+    @media (max-width: 480px) {
+      .welcome-popup-card.wp-xmas-banner {
+        padding: 20px 16px 18px;
+      }
+      .wp-vcode-val { font-size: 16px; }
+      .wp-perk-pill { font-size: 12px; padding: 7px 10px; }
+    }
+
+    /* 5. Product Detail Reviews: fixed header + star filters, 2-row scrollable review grid */
+    .detail-reviews-scroll {
+      max-height: 296px;
+      overflow-y: auto;
+      padding-right: 6px;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: #cbd5e1 transparent;
+    }
+    .detail-reviews-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .detail-reviews-scroll::-webkit-scrollbar-track {
+      background: transparent;
+      border-radius: 999px;
+    }
+    .detail-reviews-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 999px;
+    }
+    .detail-reviews-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    .detail-reviews-scroll .review-card {
+      min-height: 132px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    @media (max-width: 768px) {
+      .detail-reviews-scroll {
+        max-height: 288px;
+        padding-right: 4px;
+      }
+      .detail-reviews-scroll .review-card {
+        min-height: 126px;
+      }
+    }
 </style>
 </head>
 <body>
@@ -11459,21 +11819,77 @@
     <div class="modal-box" id="modalBox"></div>
   </div>
 
-  <!-- Welcome Popup Quảng cáo Noel 2026 -->
-  <div class="welcome-popup-backdrop" id="welcomePopup" role="dialog" aria-modal="true" aria-label="Khuyến mãi Noel LUMORA">
-    <div class="welcome-popup-card">
-      <button type="button" class="welcome-popup-close" id="welcomePopupClose" data-i18n-aria="aria_close" aria-label="Đóng quảng cáo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lu-ico lu-svg" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
-      <img src="images/logonoel.webp" alt="LUMORA Logo" style="height:54px;width:auto;object-fit:contain;display:block;margin:0 auto 8px;filter:drop-shadow(0 4px 10px rgba(0,0,0,0.28));" onerror="if(!this.dataset.fb1){this.dataset.fb1='1';this.src='logonoel.webp';}else if(!this.dataset.fb2){this.dataset.fb2='1';this.src='images/logonew.webp';}">
-      <div class="wp-tag ico-inline"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lu-ico lu-svg" aria-hidden="true"><path d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17Z"/><path d="M12 22v-3"/></svg><span>LUMORA NOEL 2026</span></div>
-      <h2 class="wp-title" data-i18n="wp_title">ĐẠI TIỆC GIÁNG SINH</h2>
-      <p class="wp-sub" data-i18n="wp_sub">Săn deal văn phòng phẩm • Tích điểm đổi quà</p>
-      <div class="wp-ticket">
-        <small data-i18n="wp_ticket_top">TẶNG MÃ GIẢM ĐẾN 50K &amp; NHẬN NGAY</small>
-        <strong>10.000 AURA</strong>
-        <div style="font-size:11.5px;color:#64748B;margin-top:2px;" data-i18n-html="wp_ticket_sub">Nhập mã <b>NOEL2026</b> • Freeship đơn từ 199K</div>
-      </div>
-      <div class="wp-gift-art" aria-hidden="true" style="display:flex;align-items:center;justify-content:center;gap:14px;"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#86EFAC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17Z"/><path d="M12 22v-3"/></svg><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#FEF08A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FEF08A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg></div>
-      <button type="button" class="wp-cta-btn" id="welcomePopupCta"><span data-i18n="wp_cta">Săn ngay</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lu-ico lu-svg" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg></button>
+  <!-- Pop-up Banner Khuyến mãi Giáng sinh LUMORA 2026 -->
+  <div class="welcome-popup-backdrop" id="welcomePopup" role="dialog" aria-modal="true" aria-label="Khuyến mãi Giáng sinh Văn phòng phẩm LUMORA">
+    <div class="welcome-popup-shell">
+      <button type="button" class="welcome-popup-close" id="welcomePopupClose" data-i18n-aria="aria_close" aria-label="Đóng banner khuyến mãi"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="lu-ico lu-svg" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      <a href="#khuyen-mai" class="welcome-popup-card wp-xmas-banner" id="welcomePopupBanner" title="Xem ưu đãi Giáng sinh LUMORA">
+        <div class="wp-lights-bar" aria-hidden="true">
+          <span class="wp-bulb g"></span><span class="wp-bulb r"></span><span class="wp-bulb g"></span>
+          <span class="wp-bulb w"></span><span class="wp-bulb r"></span><span class="wp-bulb g"></span>
+          <span class="wp-bulb w"></span><span class="wp-bulb r"></span><span class="wp-bulb g"></span>
+        </div>
+        <svg class="wp-corner-decor" viewBox="0 0 460 520" preserveAspectRatio="none" aria-hidden="true">
+          <g opacity="0.28">
+            <path d="M320 -6 Q380 28 466 24 L466 -6 Z" fill="#14532D"/>
+            <path d="M352 0 Q402 42 466 52 L466 12 Z" fill="#1B4D3E"/>
+            <path d="M366 12 Q414 28 458 24" stroke="#FFFFFF" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            <circle cx="408" cy="40" r="4" fill="#FACC15"/>
+            <circle cx="422" cy="46" r="3.2" fill="#EF4444"/>
+          </g>
+          <g opacity="0.24">
+            <path d="M-6 526 L-6 456 Q56 482 130 526 Z" fill="#14532D"/>
+            <path d="M8 492 Q48 504 86 522" stroke="#FFFFFF" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          </g>
+          <g stroke="#FEF08A" stroke-width="1.3" stroke-linecap="round" opacity="0.34">
+            <line x1="46" y1="68" x2="46" y2="88"/><line x1="36" y1="78" x2="56" y2="78"/>
+            <line x1="39" y1="71" x2="53" y2="85"/><line x1="53" y1="71" x2="39" y2="85"/>
+            <line x1="414" y1="438" x2="414" y2="458"/><line x1="404" y1="448" x2="424" y2="448"/>
+            <line x1="407" y1="441" x2="421" y2="455"/><line x1="421" y1="441" x2="407" y2="455"/>
+          </g>
+        </svg>
+
+        <div class="wp-inner">
+          <div class="wp-logo-pill">
+            <img src="images/logonoel.webp" alt="LUMORA Logo" onerror="if(!this.dataset.fb1){this.dataset.fb1='1';this.src='logonoel.webp';}else if(!this.dataset.fb2){this.dataset.fb2='1';this.src='images/logonew.webp';}">
+          </div>
+          <div class="wp-tag ico-inline">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17Z"/><path d="M12 22v-3"/></svg>
+            <span data-i18n="wp_badge">VĂN PHÒNG PHẨM LUMORA • NOEL 2026</span>
+          </div>
+          <h2 class="wp-title" data-i18n="wp_title">GIÁNG SINH RỰC RỠ</h2>
+          <p class="wp-sub" data-i18n="wp_sub">Săn ưu đãi văn phòng phẩm &amp; quà tặng mùa lễ hội</p>
+
+          <div class="wp-voucher-row">
+            <div class="wp-vcode-box">
+              <span class="wp-vcode-lbl" data-i18n="wp_code_1_lbl">MÃ GIẢM 20K</span>
+              <strong class="wp-vcode-val">NOEL2026</strong>
+              <small data-i18n="wp_code_1_sub">Đơn từ 100K</small>
+            </div>
+            <div class="wp-vcode-box is-gold">
+              <span class="wp-vcode-lbl" data-i18n="wp_code_2_lbl">GIẢM THÊM 10%</span>
+              <strong class="wp-vcode-val">LUMORA10</strong>
+              <small data-i18n="wp_code_2_sub">Áp dụng toàn đơn</small>
+            </div>
+          </div>
+
+          <div class="wp-perks-grid">
+            <div class="wp-perk-pill">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FEF08A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
+              <span data-i18n-html="wp_perk_ship"><strong>Freeship</strong> đơn từ 199K</span>
+            </div>
+            <div class="wp-perk-pill">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#86EFAC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="17.99" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg>
+              <span data-i18n-html="wp_perk_game"><strong>Game Hứng Quà Noel</strong> tích Aura</span>
+            </div>
+          </div>
+
+          <span class="wp-cta-btn" id="welcomePopupCta">
+            <span data-i18n="wp_cta">Săn ưu đãi ngay</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </span>
+        </div>
+      </a>
     </div>
   </div>
   <div id="toastBox" aria-live="polite"></div>
@@ -11657,11 +12073,16 @@
         ft_course_val: 'Thương mại điện tử',
         ft_lecturer_lbl: 'Giảng viên:',
         ft_members: 'Thành viên thực hiện',
-        wp_title: 'ĐẠI TIỆC GIÁNG SINH',
-        wp_sub: 'Săn deal văn phòng phẩm • Tích điểm đổi quà',
-        wp_ticket_top: 'TẶNG MÃ GIẢM ĐẾN 50K & NHẬN NGAY',
-        wp_ticket_sub: 'Nhập mã <b>NOEL2026</b> • Freeship đơn từ 199K',
-        wp_cta: 'Săn ngay',
+        wp_badge: 'VĂN PHÒNG PHẨM LUMORA • NOEL 2026',
+        wp_title: 'GIÁNG SINH RỰC RỠ',
+        wp_sub: 'Săn ưu đãi văn phòng phẩm & quà tặng mùa lễ hội',
+        wp_code_1_lbl: 'MÃ GIẢM 20K',
+        wp_code_1_sub: 'Đơn từ 100K',
+        wp_code_2_lbl: 'GIẢM THÊM 10%',
+        wp_code_2_sub: 'Áp dụng toàn đơn',
+        wp_perk_ship: '<strong>Freeship</strong> đơn từ 199K',
+        wp_perk_game: '<strong>Game Hứng Quà Noel</strong> tích Aura',
+        wp_cta: 'Săn ưu đãi ngay',
         chat_fab: 'Chat LUMORA',
         chat_title: 'Trợ lý LUMORA 24/7',
         chat_placeholder: 'Nhập câu hỏi cho LUMORA...',
@@ -11762,11 +12183,16 @@
         ft_course_val: 'E-Commerce',
         ft_lecturer_lbl: 'Lecturer:',
         ft_members: 'Project Members',
-        wp_title: 'CHRISTMAS MEGA SALE',
-        wp_sub: 'Stationery deals • Earn points for rewards',
-        wp_ticket_top: 'UP TO 50K VOUCHERS & INSTANT BONUS',
-        wp_ticket_sub: 'Use code <b>NOEL2026</b> • Freeship from 199K',
-        wp_cta: 'Shop Now',
+        wp_badge: 'LUMORA STATIONERY • CHRISTMAS 2026',
+        wp_title: 'MERRY CHRISTMAS SALE',
+        wp_sub: 'Festive stationery deals & holiday gift rewards',
+        wp_code_1_lbl: '20K OFF CODE',
+        wp_code_1_sub: 'Orders from 100K',
+        wp_code_2_lbl: 'EXTRA 10% OFF',
+        wp_code_2_sub: 'Sitewide orders',
+        wp_perk_ship: '<strong>Freeship</strong> from 199K',
+        wp_perk_game: '<strong>Christmas Catch Game</strong> earn Aura',
+        wp_cta: 'Claim Deals Now',
         chat_fab: 'Chat LUMORA',
         chat_title: 'LUMORA 24/7 Assistant',
         chat_placeholder: 'Ask LUMORA anything...',
@@ -11867,11 +12293,16 @@
         ft_course_val: '电子商务',
         ft_lecturer_lbl: '指导老师:',
         ft_members: '项目成员',
-        wp_title: '圣诞狂欢盛典',
-        wp_sub: '精选文具特惠 • 积分兑换好礼',
-        wp_ticket_top: '立领高达50K神券与即时奖励',
-        wp_ticket_sub: '输入优惠码 <b>NOEL2026</b> • 满199K免运费',
-        wp_cta: '立即抢购',
+        wp_badge: 'LUMORA 文具 • 2026 圣诞季',
+        wp_title: '璀璨圣诞大促',
+        wp_sub: '精选文具特惠与节日好礼随心享',
+        wp_code_1_lbl: '立减20K券',
+        wp_code_1_sub: '满100K可用',
+        wp_code_2_lbl: '额外享9折',
+        wp_code_2_sub: '全场通用',
+        wp_perk_ship: '满199K<strong>免运费</strong>',
+        wp_perk_game: '<strong>圣诞接礼游戏</strong>赢 Aura',
+        wp_cta: '立即抢购优惠',
         chat_fab: '在线客服 LUMORA',
         chat_title: 'LUMORA 24/7 智能助手',
         chat_placeholder: '请输入您想咨询的问题...',
@@ -12554,6 +12985,25 @@
       'Sai mật khẩu. Vui lòng kiểm tra lại.': ['Incorrect password. Please try again.', '密码错误，请重新检查。'],
       'Không tìm thấy tài khoản khớp với Họ tên hoặc Số điện thoại đã nhập.': ['No account found matching the entered Full Name or Phone Number.', '未找到与您输入的姓名或手机号匹配的账户。'],
       'Hết giờ!': ['Time\'s up!', '时间到！'],
+      // V39 Auth (Phone/Email + Hashed Password) & UI
+      'Số điện thoại hoặc Email *': ['Phone Number or Email *', '手机号或电子邮箱 *'],
+      'Mật khẩu *': ['Password *', '密码 *'],
+      'Họ và tên / Biệt danh *': ['Full Name / Nickname *', '姓名 / 昵称 *'],
+      'Mật khẩu (tối thiểu 6 ký tự) *': ['Password (min. 6 characters) *', '密码（至少6位） *'],
+      'Mật khẩu mới (tối thiểu 6 ký tự) *': ['New Password (min. 6 characters) *', '新密码（至少6位） *'],
+      'Vui lòng nhập Số điện thoại hoặc Email!': ['Please enter your Phone Number or Email!', '请输入手机号或电子邮箱！'],
+      'Vui lòng nhập mật khẩu!': ['Please enter your password!', '请输入密码！'],
+      'Số điện thoại hoặc Email không hợp lệ! Vui lòng kiểm tra lại.': ['Invalid Phone Number or Email! Please check again.', '手机号或电子邮箱格式无效，请重新检查！'],
+      'Số điện thoại hoặc Email không hợp lệ! Vui lòng nhập đúng SĐT Việt Nam hoặc Email.': ['Invalid Phone Number or Email! Please enter a valid phone number or email.', '手机号或电子邮箱无效，请输入正确的手机号或电子邮箱！'],
+      'Không tìm thấy tài khoản với Số điện thoại hoặc Email này!': ['No account found with this Phone Number or Email!', '未找到与该手机号或电子邮箱关联的账户！'],
+      'Mật khẩu không chính xác. Vui lòng kiểm tra lại!': ['Incorrect password. Please try again!', '密码不正确，请重新检查！'],
+      'Vui lòng điền đầy đủ Số điện thoại hoặc Email, Họ tên / Biệt danh và Mật khẩu!': ['Please fill in Phone/Email, Full Name/Nickname, and Password!', '请完整填写手机号或电子邮箱、姓名/昵称及密码！'],
+      'Họ và tên / Biệt danh phải có ít nhất 2 ký tự!': ['Full Name / Nickname must be at least 2 characters!', '姓名 / 昵称至少需要2个字符！'],
+      'Mật khẩu phải có ít nhất 6 ký tự!': ['Password must be at least 6 characters!', '密码至少需要6位字符！'],
+      'Mật khẩu mới phải có ít nhất 6 ký tự.': ['New password must be at least 6 characters.', '新密码至少需要6位字符。'],
+      'Hiện mật khẩu': ['Show password', '显示密码'],
+      'Ẩn mật khẩu': ['Hide password', '隐藏密码'],
+      'Ẩn/hiện mật khẩu': ['Toggle password visibility', '显示/隐藏密码'],
     };
 
     const I18N_PATTERNS = [
@@ -14217,28 +14667,182 @@
     const USERS_STORAGE_KEY = 'lumora_users';
     const CURRENT_USER_STORAGE_KEY = 'lumora_current_user';
 
+    // Pure-JS synchronous SHA-256 + per-user salt (không bao giờ lưu mật khẩu dạng thô)
+    function sha256Sync(ascii) {
+      function rightRotate(v, amt) { return (v >>> amt) | (v << (32 - amt)); }
+      const maxWord = Math.pow(2, 32);
+      let result = '';
+      const words = [];
+      const bytes = unescape(encodeURIComponent(String(ascii || '')));
+      const bitLen = bytes.length * 8;
+      const hash = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+      const k = [
+        0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+        0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+        0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+        0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+        0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+        0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+        0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+        0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+      ];
+      let msg = bytes + '\x80';
+      while (msg.length % 64 - 56) msg += '\x00';
+      for (let i = 0; i < msg.length; i++) {
+        const j = msg.charCodeAt(i);
+        words[i >> 2] |= j << ((3 - i) % 4) * 8;
+      }
+      words[words.length] = ((bitLen / maxWord) | 0);
+      words[words.length] = (bitLen | 0);
+      for (let j = 0; j < words.length;) {
+        const w = words.slice(j, j += 16);
+        const oldHash = hash.slice(0);
+        for (let i = 0; i < 64; i++) {
+          const w15 = w[i - 15], w2 = w[i - 2];
+          const a = hash[0], e = hash[4];
+          const temp1 = hash[7]
+            + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
+            + ((e & hash[5]) ^ ((~e) & hash[6]))
+            + k[i]
+            + (w[i] = (i < 16) ? w[i] : (
+                w[i - 16]
+                + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3))
+                + w[i - 7]
+                + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
+              ) | 0);
+          const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22))
+            + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+          hash.unshift((temp1 + temp2) | 0);
+          hash[4] = (hash[4] + temp1) | 0;
+          hash.pop();
+        }
+        for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+      }
+      for (let i = 0; i < 8; i++) {
+        for (let j = 3; j + 1; j--) {
+          const b = (hash[i] >> (j * 8)) & 255;
+          result += ((b < 16) ? '0' : '') + b.toString(16);
+        }
+      }
+      return result;
+    }
+
+    function generatePwSalt() {
+      return 'lm' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+    }
+
+    function hashPassword(plainPw, existingSalt) {
+      const salt = existingSalt || generatePwSalt();
+      let digest = sha256Sync(`LUMORA2026:${salt}:${String(plainPw || '')}`);
+      for (let r = 0; r < 16; r++) {
+        digest = sha256Sync(`${digest}:${salt}:${r}`);
+      }
+      return `sha256$${salt}$${digest}`;
+    }
+
+    function verifyPassword(plainPw, storedHash) {
+      const h = String(storedHash || '');
+      if (!h) return false;
+      const parts = h.split('$');
+      if (parts.length === 3 && parts[0] === 'sha256') {
+        return hashPassword(plainPw, parts[1]) === h;
+      }
+      return false;
+    }
+
+    function isValidEmail(val) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(val || '').trim());
+    }
     function normUserName(val) {
       return String(val || '').trim().replace(/\s+/g, ' ').toLowerCase();
     }
-    function normUserPhone(val) {
-      return String(val || '').replace(/[\s.-]+/g, '').trim();
+    function normUserEmail(val) {
+      return String(val || '').trim().toLowerCase();
     }
+    function normUserPhone(val) {
+      let s = String(val || '').replace(/[\s.()-]+/g, '').trim();
+      if (s.startsWith('+84')) s = '0' + s.slice(3);
+      else if (s.startsWith('84') && s.length >= 10 && s.length <= 11) s = '0' + s.slice(2);
+      return s;
+    }
+    function parseAuthContact(rawVal) {
+      const raw = String(rawVal || '').trim();
+      if (!raw) return { valid: false, type: '', norm: '', display: '' };
+      if (raw.includes('@')) {
+        if (!isValidEmail(raw)) return { valid: false, type: 'email', norm: '', display: raw };
+        const ne = normUserEmail(raw);
+        return { valid: true, type: 'email', norm: ne, display: ne };
+      }
+      if (isValidVnPhone(raw)) {
+        const np = normUserPhone(raw);
+        return { valid: true, type: 'phone', norm: np, display: np };
+      }
+      return { valid: false, type: '', norm: '', display: raw };
+    }
+
     function enrichUserNormFields(u) {
       if (!u || typeof u !== 'object') return u;
+      // Tự động chuyển đổi mật khẩu cũ (nếu còn sót) sang dạng hash an toàn và xóa trường password thô
+      if (typeof u.password === 'string' && u.password.length > 0) {
+        if (!u.passwordHash) u.passwordHash = hashPassword(u.password);
+        delete u.password;
+      } else if ('password' in u) {
+        delete u.password;
+      }
       const rawName = (u.rawName != null ? String(u.rawName) : (u.name && u.name !== u.phone ? String(u.name) : '')).trim();
       const rawPhone = String(u.phone || '').trim();
+      const rawEmail = String(u.email || '').trim();
       u.rawName = rawName;
       u.normName = normUserName(rawName);
-      u.normPhone = normUserPhone(rawPhone);
-      if (!u.name) u.name = rawName || rawPhone || 'Thành viên LUMORA';
+      u.normPhone = rawPhone ? normUserPhone(rawPhone) : '';
+      u.normEmail = rawEmail ? normUserEmail(rawEmail) : '';
+      u.normContact = u.normEmail || u.normPhone || '';
+      if (!u.name) u.name = rawName || u.normPhone || u.normEmail || 'Thành viên LUMORA';
       return u;
     }
+
+    function findUserByContact(rawInput) {
+      const raw = String(rawInput || '').trim();
+      if (!raw) return null;
+      const nEmail = normUserEmail(raw);
+      const nPhone = normUserPhone(raw);
+      state.users.forEach(enrichUserNormFields);
+      return state.users.find(u =>
+        (u.normEmail && u.normEmail === nEmail) ||
+        (u.normPhone && nPhone && /^\d{8,11}$/.test(nPhone) && u.normPhone === nPhone)
+      ) || null;
+    }
+
+    function snapshotCurrentUserData() {
+      const curU = state.currentUserId ? state.users.find(u => u.id === state.currentUserId) : null;
+      if (!curU) return;
+      curU.savedCart = Array.isArray(state.cart) ? JSON.parse(JSON.stringify(state.cart)) : [];
+      curU.savedFavorites = Array.isArray(state.favorites) ? state.favorites.slice() : [];
+    }
+
+    function restoreUserPersonalData(userObj) {
+      if (!userObj) return;
+      if (Array.isArray(userObj.savedCart)) {
+        state.cart = JSON.parse(JSON.stringify(userObj.savedCart));
+      }
+      if (Array.isArray(userObj.savedFavorites)) {
+        state.favorites = userObj.savedFavorites.slice();
+      }
+      ensureAuraData(userObj);
+    }
+
     function syncUsersToAuthStorage() {
       try {
-        const list = (state.users || []).map(enrichUserNormFields);
+        const list = (state.users || []).map(u => {
+          enrichUserNormFields(u);
+          const clean = Object.assign({}, u);
+          delete clean.password;
+          return clean;
+        });
         safeStorage.set(USERS_STORAGE_KEY, JSON.stringify(list));
       } catch (e) {}
     }
+
     function saveCurrentUserSession(userObj) {
       if (userObj && userObj.id) {
         enrichUserNormFields(userObj);
@@ -14248,18 +14852,21 @@
             id: userObj.id,
             name: userObj.name,
             rawName: userObj.rawName || '',
-            normName: userObj.normName || '',
             phone: userObj.phone || '',
             normPhone: userObj.normPhone || '',
-            email: userObj.email || ''
+            email: userObj.email || '',
+            normEmail: userObj.normEmail || '',
+            normContact: userObj.normContact || ''
           }));
         } catch (e) {}
       } else {
+        snapshotCurrentUserData();
         state.currentUserId = null;
         try { delete ramStorage[CURRENT_USER_STORAGE_KEY]; } catch (e) {}
         try { window.localStorage.removeItem(CURRENT_USER_STORAGE_KEY); } catch (e) {}
       }
     }
+
     function hydrateAuthFromLocalStorage() {
       const savedUsers = safeJsonParse(safeStorage.get(USERS_STORAGE_KEY), null);
       if (Array.isArray(savedUsers)) {
@@ -14269,7 +14876,7 @@
           const idx = state.users.findIndex(x => x.id === su.id);
           if (idx === -1) state.users.push(su);
           else {
-            state.users[idx] = Object.assign({}, su, state.users[idx]);
+            state.users[idx] = Object.assign({}, state.users[idx], su);
             enrichUserNormFields(state.users[idx]);
           }
         });
@@ -14280,9 +14887,17 @@
       const savedCur = safeJsonParse(safeStorage.get(CURRENT_USER_STORAGE_KEY), null);
       if (savedCur && savedCur.id) {
         let matched = state.users.find(u => u.id === savedCur.id);
+        if (!matched && savedCur.normEmail) matched = state.users.find(u => u.normEmail && u.normEmail === savedCur.normEmail);
         if (!matched && savedCur.normPhone) matched = state.users.find(u => u.normPhone && u.normPhone === savedCur.normPhone);
-        if (!matched && savedCur.normName) matched = state.users.find(u => u.normName && u.normName === savedCur.normName);
-        if (matched) state.currentUserId = matched.id;
+        if (matched) {
+          state.currentUserId = matched.id;
+          if ((!state.cart || !state.cart.length) && Array.isArray(matched.savedCart) && matched.savedCart.length) {
+            state.cart = JSON.parse(JSON.stringify(matched.savedCart));
+          }
+          if ((!state.favorites || !state.favorites.length) && Array.isArray(matched.savedFavorites) && matched.savedFavorites.length) {
+            state.favorites = matched.savedFavorites.slice();
+          }
+        }
       } else if (state.currentUserId) {
         const curObj = state.users.find(u => u.id === state.currentUserId);
         if (curObj) saveCurrentUserSession(curObj);
@@ -14296,6 +14911,7 @@
     }
 
     function persist() {
+      snapshotCurrentUserData();
       state.users.forEach(enrichUserNormFields);
       safeStorage.set(STORE_KEY, JSON.stringify(state));
       syncUsersToAuthStorage();
@@ -15195,12 +15811,18 @@
           ${st.err ? `<div class="form-err ico-inline">${svgIcon('alert-triangle', 16)}<span>${esc(st.err)}</span></div>` : ''}
           <form id="forgotPwStep2Form" novalidate>
             <div class="field">
-              <label>Mật khẩu mới (tối thiểu 4 ký tự) *</label>
-              <input type="password" name="newPassword" placeholder="Nhập mật khẩu mới..." autocomplete="new-password" />
+              <label>Mật khẩu mới (tối thiểu 6 ký tự) *</label>
+              <div class="pw-field-wrap">
+                <input type="password" name="newPassword" placeholder="Nhập mật khẩu mới từ 6 ký tự..." autocomplete="new-password" minlength="6" required />
+                <button type="button" class="pw-toggle-btn" data-action="toggle-pw-vis" aria-label="Hiện mật khẩu" title="Ẩn/hiện mật khẩu">${svgIcon('eye', 16)}</button>
+              </div>
             </div>
             <div class="field">
               <label>Xác nhận mật khẩu mới *</label>
-              <input type="password" name="confirmPassword" placeholder="Nhập lại mật khẩu mới..." autocomplete="new-password" />
+              <div class="pw-field-wrap">
+                <input type="password" name="confirmPassword" placeholder="Nhập lại mật khẩu mới..." autocomplete="new-password" minlength="6" required />
+                <button type="button" class="pw-toggle-btn" data-action="toggle-pw-vis" aria-label="Hiện mật khẩu" title="Ẩn/hiện mật khẩu">${svgIcon('eye', 16)}</button>
+              </div>
             </div>
             <div style="display:flex;gap:8px;justify-content:space-between;margin-top:14px;flex-wrap:wrap;">
               <button type="button" class="btn btn-outline btn-sm" data-action="forgot-pw-step1">← Nhập lại tài khoản</button>
@@ -18079,18 +18701,22 @@
             ].map(f => `<button type="button" role="tab" aria-selected="${detailReviewFilter === f.k ? 'true' : 'false'}" class="rev-pill-btn ${detailReviewFilter === f.k ? 'active' : ''}" data-action="detail-review-filter" data-star="${f.k}">${esc(f.label)}</button>`).join('')}
           </div>
 
-          ${filteredReviews.length ? `<div class="review-grid">
-            ${filteredReviews.map(r => {
-              const rStar = Math.max(1, Math.min(5, Math.round(Number(r.rating) || 5)));
-              return `<div class="review-card">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
-                  <strong data-no-i18n="1" style="font-size:13px;color:var(--text-strong);">${esc(r.user)}</strong>
-                  <span style="display:inline-flex;align-items:center;gap:1px;color:#F59E0B;" aria-label="${rStar} sao">${[1,2,3,4,5].map(s => svgIcon('star', 12, s <= rStar ? 'ico-star-fill' : 'ico-star-empty')).join('')}</span>
-                </div>
-                <div style="font-size:12.5px;color:#4B5563;line-height:1.55;">${esc(r.text)}</div>
-                ${r.date ? `<div style="font-size:11px;color:var(--muted);margin-top:6px;">${esc(r.date)}</div>` : ''}
-              </div>`;
-            }).join('')}
+          ${filteredReviews.length ? `<div class="detail-reviews-scroll" id="detailReviewsScroll">
+            <div class="review-grid">
+              ${filteredReviews.map(r => {
+                const rStar = Math.max(1, Math.min(5, Math.round(Number(r.rating) || 5)));
+                return `<div class="review-card">
+                  <div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+                      <strong data-no-i18n="1" style="font-size:13px;color:var(--text-strong);">${esc(r.user)}</strong>
+                      <span style="display:inline-flex;align-items:center;gap:1px;color:#F59E0B;" aria-label="${rStar} sao">${[1,2,3,4,5].map(s => svgIcon('star', 12, s <= rStar ? 'ico-star-fill' : 'ico-star-empty')).join('')}</span>
+                    </div>
+                    <div style="font-size:12.5px;color:#4B5563;line-height:1.55;">${esc(r.text)}</div>
+                  </div>
+                  ${r.date ? `<div style="font-size:11px;color:var(--muted);margin-top:6px;">${esc(r.date)}</div>` : ''}
+                </div>`;
+              }).join('')}
+            </div>
           </div>` : `<div style="text-align:center;padding:22px 12px;border:1px dashed #E2D9CC;border-radius:14px;background:#FAF8F5;color:var(--muted);font-size:13px;">Chưa có đánh giá nào ở mức ${esc(detailReviewFilter)} sao.</div>`}
         </div>
       </section>`;
@@ -18602,21 +19228,37 @@
           ${accountAuthErr ? `<div class="form-err ico-inline">${svgIcon('alert-triangle', 16)}<span>${esc(accountAuthErr)}</span></div>` : ''}
 
           ${accountAuthMode === 'login' ? `<form id="accLoginForm" novalidate>
-            <div class="auth-flex-hint">${svgIcon('sparkles', 14, 'ico-pine')}<span>Chỉ cần nhập Họ tên hoặc SĐT</span></div>
-            <div class="field"><label>Họ và tên</label><input type="text" name="name" placeholder="VD: Nguyễn Minh Anh" autocomplete="name" /></div>
-            <div class="field"><label>Số điện thoại</label><input type="tel" name="phone" placeholder="VD: 0905123456" autocomplete="tel" /></div>
-            <div class="field"><label>Email (không bắt buộc)</label><input type="text" name="identity" value="${esc(forgotPwState.identity || '')}" placeholder="VD: lumer@lumora.vn" autocomplete="email" /></div>
-            <div class="field" style="margin-bottom:6px;"><label>Mật khẩu (nếu có)</label><input type="password" name="password" placeholder="Nhập mật khẩu..." autocomplete="current-password" /></div>
+            <div class="field">
+              <label>Số điện thoại hoặc Email *</label>
+              <input type="text" name="identity" value="${esc(forgotPwState.identity || '')}" placeholder="VD: 0905123456 hoặc minhanh@gmail.com" autocomplete="username" required />
+            </div>
+            <div class="field" style="margin-bottom:6px;">
+              <label>Mật khẩu *</label>
+              <div class="pw-field-wrap">
+                <input type="password" name="password" placeholder="Nhập mật khẩu..." autocomplete="current-password" required />
+                <button type="button" class="pw-toggle-btn" data-action="toggle-pw-vis" aria-label="Hiện mật khẩu" title="Ẩn/hiện mật khẩu">${svgIcon('eye', 16)}</button>
+              </div>
+            </div>
             <div style="text-align:right;margin:0 0 12px;">
               <button type="button" data-action="open-forgot-pw" style="border:0;background:transparent;padding:2px 0;font-size:12.5px;font-weight:700;color:var(--fhs-red);text-decoration:underline;cursor:pointer;">Quên mật khẩu?</button>
             </div>
             <button type="submit" class="btn btn-red" style="width:100%;">Đăng nhập</button>
           </form>` : `<form id="accRegisterForm" novalidate>
-            <div class="auth-flex-hint">${svgIcon('sparkles', 14, 'ico-pine')}<span>Chỉ cần nhập Họ tên hoặc SĐT</span></div>
-            <div class="field"><label>Họ và tên</label><input type="text" name="name" placeholder="VD: Nguyễn Minh Anh" autocomplete="name" /></div>
-            <div class="field"><label>Số điện thoại</label><input type="tel" name="phone" placeholder="VD: 0905123456" autocomplete="tel" /></div>
-            <div class="field"><label>Email (không bắt buộc)</label><input type="email" name="email" placeholder="VD: minhanh@gmail.com" autocomplete="email" /></div>
-            <div class="field"><label>Mật khẩu (không bắt buộc)</label><input type="password" name="password" placeholder="Tạo mật khẩu..." autocomplete="new-password" /></div>
+            <div class="field">
+              <label>Số điện thoại hoặc Email *</label>
+              <input type="text" name="contact" placeholder="VD: 0905123456 hoặc minhanh@gmail.com" autocomplete="username" required />
+            </div>
+            <div class="field">
+              <label>Họ và tên / Biệt danh *</label>
+              <input type="text" name="name" placeholder="VD: Nguyễn Minh Anh" autocomplete="name" required />
+            </div>
+            <div class="field">
+              <label>Mật khẩu (tối thiểu 6 ký tự) *</label>
+              <div class="pw-field-wrap">
+                <input type="password" name="password" placeholder="Tạo mật khẩu từ 6 ký tự..." autocomplete="new-password" minlength="6" required />
+                <button type="button" class="pw-toggle-btn" data-action="toggle-pw-vis" aria-label="Hiện mật khẩu" title="Ẩn/hiện mật khẩu">${svgIcon('eye', 16)}</button>
+              </div>
+            </div>
             <button type="submit" class="btn btn-red" style="width:100%;">Đăng ký tài khoản</button>
           </form>`}
 
@@ -19658,6 +20300,9 @@
         return tab && tab !== 'overview' ? `#tai-khoan/${encodeURIComponent(tab)}` : '#tai-khoan';
       }
       if (page === 'products') {
+        if (f.tag === 'promo' && !f.cat && !f.q && (!f.sort || f.sort === 'default')) {
+          return '#khuyen-mai';
+        }
         const qs = new URLSearchParams();
         if (f.cat) qs.set('cat', f.cat);
         if (f.tag) qs.set('tag', f.tag);
@@ -19702,6 +20347,9 @@
         if (sub === 'tro-choi' || sub === 'game') return { page: 'aura-game', opts: {}, filter: null };
         return { page: 'aura-hub', opts: {}, filter: null };
       }
+      if (head === 'khuyen-mai' || head === 'promo') {
+        return { page: 'products', opts: {}, filter: { cat: '', tag: 'promo', sort: 'default', q: '' } };
+      }
       if (head === 'san-pham' || head === 'products') {
         const params = new URLSearchParams(queryPart);
         const parsedFilter = {
@@ -19738,9 +20386,9 @@
     }
 
     function updateDocumentTitle(page, opts) {
-      const base = 'LUMORA';
+      const base = 'Văn phòng phẩm Lumora';
       const titles = {
-        home: `LUMORA — ${t('about_slogan')}`,
+        home: base,
         about: `${t('ft_about')} — ${base}`,
         blog: `${t('nav_blog')} — ${base}`,
         contact: `${translateText('Liên hệ & Hỗ trợ')} — ${base}`,
@@ -20943,6 +21591,9 @@
         if (currentRoute.page === 'detail' && detailState.pid) {
           renderWithScroll(() => {
             document.getElementById('app').innerHTML = renderDetail(detailState.pid);
+            setDetailBannerSlide(detailBannerIdx);
+            const revBox = document.getElementById('detailReviewsScroll');
+            if (revBox) revBox.scrollTop = 0;
             refreshIcons();
           }, 'preserve');
         }
@@ -21214,6 +21865,7 @@
         }
         const demo = state.users.find(u => u.id === 'u_demo_lumora') || state.users[0];
         if (demo) {
+          restoreUserPersonalData(demo);
           saveCurrentUserSession(demo);
           accountAuthErr = '';
           const gotSpin = grantDailyLoginSpin(demo);
@@ -21298,6 +21950,15 @@
         persist();
         toast(`Đã bỏ lưu mã ${code}.`);
         renderWithScroll(() => { document.getElementById('app').innerHTML = renderAccount('vouchers'); }, 'preserve');
+      } else if (act === 'toggle-pw-vis') {
+        const wrap = actEl.closest('.pw-field-wrap');
+        const inp = wrap ? wrap.querySelector('input') : null;
+        if (inp) {
+          const showing = inp.type === 'text';
+          inp.type = showing ? 'password' : 'text';
+          actEl.innerHTML = showing ? svgIcon('eye', 16) : svgIcon('eye-off', 16);
+          actEl.setAttribute('aria-label', showing ? translateText('Hiện mật khẩu') : translateText('Ẩn mật khẩu'));
+        }
       } else if (act === 'open-forgot-pw') {
         openForgotPwModal();
       } else if (act === 'forgot-pw-step1') {
@@ -21699,17 +22360,12 @@
       } else if (e.target.id === 'forgotPwStep1Form') {
         e.preventDefault();
         const rawIdf = (e.target.identity ? e.target.identity.value : '').trim();
-        const idfLower = rawIdf.toLowerCase();
-        const idfPhone = rawIdf.replace(/[\s.-]/g, '');
         if (!rawIdf) {
           forgotPwState.err = 'Vui lòng nhập Email hoặc Số điện thoại đã đăng ký.';
           renderForgotPwModal();
           return;
         }
-        const found = (state.users || []).find(u =>
-          (u.email && String(u.email).trim().toLowerCase() === idfLower) ||
-          (u.phone && String(u.phone).replace(/[\s.-]/g, '') === idfPhone)
-        );
+        const found = findUserByContact(rawIdf);
         if (!found) {
           forgotPwState.identity = rawIdf;
           forgotPwState.err = 'Không tìm thấy tài khoản với Email hoặc Số điện thoại này trong hệ thống.';
@@ -21728,8 +22384,8 @@
         e.preventDefault();
         const newPw = (e.target.newPassword ? e.target.newPassword.value : '').trim();
         const confirmPw = (e.target.confirmPassword ? e.target.confirmPassword.value : '').trim();
-        if (newPw.length < 4) {
-          forgotPwState.err = 'Mật khẩu mới phải có ít nhất 4 ký tự.';
+        if (newPw.length < 6) {
+          forgotPwState.err = 'Mật khẩu mới phải có ít nhất 6 ký tự.';
           renderForgotPwModal();
           return;
         }
@@ -21745,7 +22401,8 @@
           renderForgotPwModal();
           return;
         }
-        targetUser.password = newPw;
+        targetUser.passwordHash = hashPassword(newPw);
+        delete targetUser.password;
         persist();
         forgotPwState.step = 3;
         forgotPwState.err = '';
@@ -21753,53 +22410,40 @@
         renderForgotPwModal();
       } else if (e.target.id === 'accLoginForm') {
         e.preventDefault();
-        const rawName = (e.target.name ? e.target.name.value : '').trim();
-        const rawPhone = (e.target.phone ? e.target.phone.value : '').trim();
         const rawIdentity = (e.target.identity ? e.target.identity.value : '').trim();
-        const pw = (e.target.password ? e.target.password.value : '').trim();
+        const pw = (e.target.password ? e.target.password.value : '');
 
-        const nName = normUserName(rawName);
-        const nPhone = normUserPhone(rawPhone);
-        const idfLower = rawIdentity.toLowerCase();
-        const idfPhone = normUserPhone(rawIdentity);
-
-        if (!nName && !nPhone && !idfLower) {
-          accountAuthErr = 'Vui lòng nhập ít nhất Họ và tên hoặc Số điện thoại!';
+        if (!rawIdentity) {
+          accountAuthErr = 'Vui lòng nhập Số điện thoại hoặc Email!';
+          renderWithScroll(() => { document.getElementById('app').innerHTML = renderAccountAuth('overview'); }, 'preserve');
+          return;
+        }
+        if (!pw.trim()) {
+          accountAuthErr = 'Vui lòng nhập mật khẩu!';
           renderWithScroll(() => { document.getElementById('app').innerHTML = renderAccountAuth('overview'); }, 'preserve');
           return;
         }
 
-        state.users.forEach(enrichUserNormFields);
-        const matchUser = (u) => {
-          const uName = u.normName || normUserName(u.name);
-          const uPhone = u.normPhone || normUserPhone(u.phone);
-          const uEmail = String(u.email || '').trim().toLowerCase();
-          if (nPhone && uPhone && uPhone === nPhone) return true;
-          if (nName && uName && uName === nName) return true;
-          if (idfLower && ((uEmail && uEmail === idfLower) || (idfPhone && uPhone && uPhone === idfPhone) || (uName && uName === normUserName(rawIdentity)))) return true;
-          return false;
-        };
-
-        // Ưu tiên khớp đồng thời cả 2 trường nếu người dùng nhập cả Họ tên và SĐT
-        let found = null;
-        if (nName && nPhone) {
-          found = state.users.find(u => (u.normName === nName) && (u.normPhone === nPhone));
+        const parsed = parseAuthContact(rawIdentity);
+        if (!parsed.valid) {
+          accountAuthErr = 'Số điện thoại hoặc Email không hợp lệ! Vui lòng kiểm tra lại.';
+          renderWithScroll(() => { document.getElementById('app').innerHTML = renderAccountAuth('overview'); }, 'preserve');
+          return;
         }
+
+        const found = findUserByContact(parsed.norm);
         if (!found) {
-          found = state.users.find(matchUser);
-        }
-
-        if (!found) {
-          accountAuthErr = 'Không tìm thấy tài khoản khớp với Họ tên hoặc Số điện thoại đã nhập.';
+          accountAuthErr = 'Không tìm thấy tài khoản với Số điện thoại hoặc Email này!';
           renderWithScroll(() => { document.getElementById('app').innerHTML = renderAccountAuth('overview'); }, 'preserve');
           return;
         }
-        if (pw && found.password && found.password !== pw) {
-          accountAuthErr = 'Sai mật khẩu. Vui lòng kiểm tra lại.';
+        if (!verifyPassword(pw.trim(), found.passwordHash)) {
+          accountAuthErr = 'Mật khẩu không chính xác. Vui lòng kiểm tra lại!';
           renderWithScroll(() => { document.getElementById('app').innerHTML = renderAccountAuth('overview'); }, 'preserve');
           return;
         }
 
+        restoreUserPersonalData(found);
         saveCurrentUserSession(found);
         accountAuthErr = '';
         const gotSpin = grantDailyLoginSpin(found);
@@ -21808,62 +22452,57 @@
         navigateAfterLogin();
       } else if (e.target.id === 'accRegisterForm') {
         e.preventDefault();
+        const rawContact = (e.target.contact ? e.target.contact.value : '').trim();
         const rawName = (e.target.name ? e.target.name.value : '').trim();
-        const rawPhone = (e.target.phone ? e.target.phone.value : '').trim();
-        const email = (e.target.email ? e.target.email.value : '').trim().toLowerCase();
-        const password = (e.target.password ? e.target.password.value : '').trim();
+        const rawPw = (e.target.password ? e.target.password.value : '').trim();
 
-        const nName = normUserName(rawName);
-        const nPhone = normUserPhone(rawPhone);
-
-        if (!nName && !nPhone) {
-          accountAuthErr = 'Vui lòng nhập ít nhất Họ và tên hoặc Số điện thoại!';
-          renderWithScroll(() => { document.getElementById('app').innerHTML = renderAccountAuth('overview'); }, 'preserve');
-          return;
-        }
-        if (rawPhone && !isValidVnPhone(rawPhone)) {
-          accountAuthErr = 'Số điện thoại không hợp lệ (nhập 9–11 chữ số, bắt đầu bằng 0 hoặc +84).';
-          renderWithScroll(() => { document.getElementById('app').innerHTML = renderAccountAuth('overview'); }, 'preserve');
-          return;
-        }
-        if (password && password.length < 4) {
-          accountAuthErr = 'Mật khẩu phải có ít nhất 4 ký tự.';
+        if (!rawContact || !rawName || !rawPw) {
+          accountAuthErr = 'Vui lòng điền đầy đủ Số điện thoại hoặc Email, Họ tên / Biệt danh và Mật khẩu!';
           renderWithScroll(() => { document.getElementById('app').innerHTML = renderAccountAuth('overview'); }, 'preserve');
           return;
         }
 
-        state.users.forEach(enrichUserNormFields);
-        if (nPhone && state.users.some(u => u.normPhone && u.normPhone === nPhone)) {
-          accountAuthErr = 'Số điện thoại này đã được đăng ký!';
+        const parsed = parseAuthContact(rawContact);
+        if (!parsed.valid) {
+          accountAuthErr = 'Số điện thoại hoặc Email không hợp lệ! Vui lòng nhập đúng SĐT Việt Nam hoặc Email.';
           renderWithScroll(() => { document.getElementById('app').innerHTML = renderAccountAuth('overview'); }, 'preserve');
           return;
         }
-        if (nName && state.users.some(u => u.normName && u.normName === nName)) {
-          accountAuthErr = 'Họ tên này đã được đăng ký!';
+        if (rawName.length < 2) {
+          accountAuthErr = 'Họ và tên / Biệt danh phải có ít nhất 2 ký tự!';
           renderWithScroll(() => { document.getElementById('app').innerHTML = renderAccountAuth('overview'); }, 'preserve');
           return;
         }
-        if (email && state.users.some(u => String(u.email || '').trim().toLowerCase() === email)) {
-          accountAuthErr = 'Email này đã được đăng ký!';
+        if (rawPw.length < 6) {
+          accountAuthErr = 'Mật khẩu phải có ít nhất 6 ký tự!';
           renderWithScroll(() => { document.getElementById('app').innerHTML = renderAccountAuth('overview'); }, 'preserve');
           return;
         }
 
-        const displayName = rawName || rawPhone;
+        const dupUser = findUserByContact(parsed.norm);
+        if (dupUser) {
+          accountAuthErr = parsed.type === 'email'
+            ? 'Email này đã được đăng ký!'
+            : 'Số điện thoại này đã được đăng ký!';
+          renderWithScroll(() => { document.getElementById('app').innerHTML = renderAccountAuth('overview'); }, 'preserve');
+          return;
+        }
+
         const newUser = enrichUserNormFields({
           id: 'u_' + Date.now(),
-          name: displayName,
+          name: rawName,
           rawName: rawName,
-          normName: nName,
-          phone: rawPhone,
-          normPhone: nPhone,
-          email,
-          password,
+          phone: parsed.type === 'phone' ? parsed.norm : '',
+          email: parsed.type === 'email' ? parsed.norm : '',
+          passwordHash: hashPassword(rawPw),
           gender: 'Khác',
           birthday: '',
-          addresses: []
+          addresses: [],
+          savedCart: [],
+          savedFavorites: []
         });
         state.users.push(newUser);
+        restoreUserPersonalData(newUser);
         saveCurrentUserSession(newUser);
         accountAuthErr = '';
         grantDailyLoginSpin(newUser);
@@ -22106,30 +22745,69 @@
       }
     });
 
-    // Welcome Popup: chỉ hiện 1 lần mỗi phiên truy cập
+    // Đảm bảo Favicon logonoel.webp hiển thị ổn định (tự dự phòng nếu nằm ở thư mục gốc)
+    (function ensureLumoraFavicon() {
+      const links = document.querySelectorAll('link[rel="icon"], link[rel="shortcut icon"], link[rel="apple-touch-icon"]');
+      if (!links.length) return;
+      const probe = new Image();
+      probe.onerror = () => {
+        const probeRoot = new Image();
+        probeRoot.onload = () => { links.forEach(l => { l.href = 'logonoel.webp'; }); };
+        probeRoot.onerror = () => { links.forEach(l => { l.href = 'https://raw.githubusercontent.com/hqv0108-cpu/lumora/main/images/logonoel.webp'; }); };
+        probeRoot.src = 'logonoel.webp';
+      };
+      probe.src = 'images/logonoel.webp';
+    })();
+
+    // Pop-up Banner Khuyến mãi Giáng sinh: tự hiện ngay khi mở web & hiện lại sau đúng 2 phút kể từ khi đóng
     (function initWelcomePopup() {
       const wp = document.getElementById('welcomePopup');
       const closeBtn = document.getElementById('welcomePopupClose');
-      const ctaBtn = document.getElementById('welcomePopupCta');
+      const bannerEl = document.getElementById('welcomePopupBanner');
       if (!wp) return;
 
-      let seen = false;
-      try { seen = window.sessionStorage.getItem('lumora_wp_seen_2026') === '1'; } catch (e) {}
-      if (!seen) {
-        setTimeout(() => { wp.classList.add('open'); }, 450);
+      const REOPEN_DELAY_MS = 2 * 60 * 1000; // Đúng 2 phút (120.000 ms)
+      let reopenTimer = null;
+
+      function showWelcomePopup() {
+        if (reopenTimer) { clearTimeout(reopenTimer); reopenTimer = null; }
+        wp.classList.add('open');
       }
 
-      function hideWelcomePopup() {
+      function closeWelcomePopupAndSchedule() {
+        if (!wp.classList.contains('open')) return;
         wp.classList.remove('open');
-        try { window.sessionStorage.setItem('lumora_wp_seen_2026', '1'); } catch (e) {}
+        if (reopenTimer) clearTimeout(reopenTimer);
+        reopenTimer = setTimeout(() => {
+          showWelcomePopup();
+        }, REOPEN_DELAY_MS);
       }
 
-      if (closeBtn) closeBtn.addEventListener('click', hideWelcomePopup);
-      wp.addEventListener('click', (e) => { if (e.target === wp) hideWelcomePopup(); });
-      if (ctaBtn) ctaBtn.addEventListener('click', () => {
-        hideWelcomePopup();
-        navigate('products', { tag: 'promo', resetFilter: true });
+      // Tự động hiển thị ngay 1 lần khi mở website (cả PC và Mobile)
+      setTimeout(() => { showWelcomePopup(); }, 350);
+
+      if (closeBtn) {
+        closeBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          closeWelcomePopupAndSchedule();
+        });
+      }
+      wp.addEventListener('click', (e) => {
+        if (e.target === wp) closeWelcomePopupAndSchedule();
       });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && wp.classList.contains('open')) {
+          closeWelcomePopupAndSchedule();
+        }
+      });
+      if (bannerEl) {
+        bannerEl.addEventListener('click', (e) => {
+          e.preventDefault();
+          closeWelcomePopupAndSchedule();
+          navigate('products', { tag: 'promo', resetFilter: true });
+        });
+      }
     })();
 
     // Background Music (Mặc định tự động bật khi vào web, loop, volume 0.35)
