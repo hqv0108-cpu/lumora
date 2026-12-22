@@ -4677,19 +4677,22 @@
     }
 
     /* ============================================================
-       HEADER LUMORA: LOGO X2 KHÔNG NỀN KEM + THANH TÌM KIẾM CĂN GIỮA
+       MAIN HEADER LUMORA: DẢI TRẮNG MỎNG GỌN + LOGONEW PHÓNG TO SẮC NÉT
        ============================================================ */
     .header-main {
       background: #FFFFFF;
       border-bottom: 1px solid #EFEFEF;
+      padding: 0;
+      overflow: visible;
     }
     .header-main-inner {
       display: grid;
       grid-template-columns: 1fr minmax(300px, 420px) 1fr;
       align-items: center;
       gap: 20px;
-      min-height: 124px;
-      padding: 8px 0;
+      min-height: 76px;
+      padding: 6px 0;
+      overflow: visible;
     }
     .brand.brand-full-logo {
       justify-self: start;
@@ -4700,10 +4703,14 @@
       display: inline-flex;
       align-items: center;
       flex-shrink: 0;
+      overflow: visible;
+      line-height: 0;
     }
     .brand-logo-wrap {
       display: inline-flex;
       align-items: center;
+      padding: 0;
+      margin: 0;
       border-radius: 0;
       overflow: visible;
       border: 0;
@@ -4711,20 +4718,23 @@
       box-shadow: none;
     }
     .header-main .brand-logo-img {
-      height: 112px;
+      height: 64px;
       width: auto;
-      max-width: 340px;
+      max-width: none;
       object-fit: contain;
       display: block;
-      transform: scale(1.25);
+      margin: 0;
+      padding: 0;
+      transform: scale(1.45);
       transform-origin: left center;
       mix-blend-mode: multiply;
-      filter: brightness(1.06) contrast(1.08);
       image-rendering: -webkit-optimize-contrast;
       transition: transform 0.2s ease;
+      position: relative;
+      z-index: 3;
     }
     .header-main .brand.brand-full-logo:hover .brand-logo-img {
-      transform: scale(1.3);
+      transform: scale(1.5);
     }
     .header-main .search-wrap {
       justify-self: center;
@@ -4753,6 +4763,7 @@
       background: #F8FAFC;
       border: 1px solid #EAEAEA;
       color: var(--text-strong);
+      padding: 6px 12px;
     }
     .header-main .fhs-icon-btn:hover {
       background: #FFF1F3;
@@ -4760,36 +4771,38 @@
       color: var(--fhs-red);
     }
     .footer-logo-wrap {
+      padding: 0;
+      margin: 0;
       border-radius: 0;
       border: 0;
       background: transparent;
       box-shadow: none;
+      overflow: visible;
     }
     .footer-logo-img {
-      height: 76px;
+      height: 64px;
       width: auto;
-      max-width: 280px;
+      max-width: 260px;
       object-fit: contain;
       display: block;
       mix-blend-mode: multiply;
-      filter: brightness(1.06) contrast(1.08);
     }
     @media (max-width: 1024px) {
       .header-main-inner {
         grid-template-columns: 1fr minmax(240px, 340px) 1fr;
         gap: 12px;
-        min-height: 106px;
+        min-height: 70px;
+        padding: 6px 0;
       }
       .header-main .search-wrap {
         max-width: 340px;
       }
       .header-main .brand-logo-img {
-        height: 86px;
-        max-width: 270px;
-        transform: scale(1.18);
+        height: 58px;
+        transform: scale(1.3);
       }
       .header-main .brand.brand-full-logo:hover .brand-logo-img {
-        transform: scale(1.22);
+        transform: scale(1.35);
       }
     }
     @media (max-width: 680px) {
@@ -4798,7 +4811,8 @@
         flex-wrap: wrap;
         justify-content: space-between;
         min-height: auto;
-        gap: 10px;
+        padding: 6px 0 8px;
+        gap: 8px;
       }
       .header-main .search-wrap {
         order: 3;
@@ -4806,12 +4820,11 @@
         max-width: 100%;
       }
       .header-main .brand-logo-img {
-        height: 64px;
-        max-width: 220px;
-        transform: scale(1.12);
+        height: 50px;
+        transform: scale(1.22);
       }
       .footer-logo-img {
-        height: 54px;
+        height: 52px;
       }
     }
   </style>
@@ -4874,7 +4887,7 @@
       <div class="container header-main-inner">
         <button type="button" class="brand brand-full-logo" data-nav="home" aria-label="LUMORA Trang chủ">
           <span id="headerLogoSlot" class="brand-logo-wrap">
-            <img src="images/logo.webp" alt="LUMORA - Thắp sáng tri thức • Sáng tạo" class="brand-logo-img">
+            <img src="images/logonew.webp?v=2" alt="LUMORA - Thắp sáng tri thức • Sáng tạo" class="brand-logo-img">
           </span>
         </button>
 
@@ -5052,7 +5065,7 @@
         <div class="footer-col">
           <div style="display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-bottom:12px;">
             <span id="footerLogoSlot" class="brand-logo-wrap footer-logo-wrap">
-              <img src="images/logo.webp" alt="LUMORA - Công ty Cổ phần Văn phòng phẩm LUMORA" class="brand-logo-img footer-logo-img">
+              <img src="images/logonew.webp?v=2" alt="LUMORA - Công ty Cổ phần Văn phòng phẩm LUMORA" class="brand-logo-img footer-logo-img">
             </span>
             <div style="font-size:11px;color:var(--muted);font-weight:700;letter-spacing:0.2px;">CÔNG TY CỔ PHẦN VĂN PHÒNG PHẨM LUMORA</div>
           </div>
@@ -5500,7 +5513,6 @@
       const f = document.getElementById('footerLogoSlot');
       if (h && !h.querySelector('img')) h.innerHTML = renderLumoraEmblem(40);
       if (f && !f.querySelector('img')) f.innerHTML = renderLumoraEmblem(40);
-      document.querySelectorAll('.brand-logo-img').forEach(processTransparentLogoImg);
     }
 
     /* ============================================================
