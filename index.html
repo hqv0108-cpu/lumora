@@ -1,5 +1,3 @@
-index-v14.html
-100%
 <!DOCTYPE html>
 <html lang="vi"><head>
   <meta charset="UTF-8">
@@ -6077,19 +6075,403 @@ index-v14.html
         padding: 7px 4px;
       }
     }
+
+    /* ============================================================
+       V15 UPGRADE:
+       1. HOTLINE BÊN PHẢI THANH TÌM KIẾM (DESKTOP) & ICON CÙNG HÀNG (MOBILE)
+       2. CỤM NÚT TRANG CHI TIẾT SẢN PHẨM GỌN ĐẸP TRÊN MOBILE
+       3. NÚT ĐĂNG XUẤT / ĐĂNG NHẬP TRÊN NAVBAR & MOBILE DRAWER
+       ============================================================ */
+    /* Top promo bar căn giữa gọn gàng sau khi bỏ badge Hotline */
+    .top-promo-inner {
+      justify-content: center;
+    }
+    .top-promo-text {
+      text-align: center;
+    }
+
+    /* Desktop Header: Logo | Search | Hotline + 4 Icon Actions căn giữa theo chiều dọc */
+    .header-main-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .header-main .search-wrap {
+      flex: 1 1 320px;
+      max-width: 410px;
+      margin: 0 auto;
+    }
+    .header-main .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Cụm Hotline nhỏ gọn nằm ngay bên phải thanh tìm kiếm */
+    .header-hotline-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      margin-right: 2px;
+      border-radius: 999px;
+      background: #FFF1F3;
+      border: 1.5px solid #F6C5CC;
+      color: var(--fhs-red);
+      font-size: 12.5px;
+      line-height: 1.2;
+      white-space: nowrap;
+      flex-shrink: 0;
+      text-decoration: none;
+      transition: background 0.18s, border-color 0.18s, transform 0.15s, box-shadow 0.18s;
+    }
+    .header-hotline-btn:hover {
+      background: #FFE4E8;
+      border-color: var(--fhs-red);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(214, 54, 73, 0.16);
+    }
+    .header-hotline-btn .hl-ico {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #22A73D 0%, #15803D 100%);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .header-hotline-btn .hl-ico svg {
+      width: 12px;
+      height: 12px;
+      display: block;
+    }
+    .header-hotline-btn .hl-text {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .header-hotline-btn .hl-lbl {
+      color: var(--text);
+      font-weight: 600;
+    }
+    .header-hotline-btn strong {
+      color: var(--fhs-red);
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    @media (max-width: 1120px) and (min-width: 769px) {
+      .header-main-inner {
+        gap: 10px;
+      }
+      .header-main .search-wrap {
+        flex: 1 1 220px;
+        max-width: 300px;
+      }
+      .header-hotline-btn {
+        font-size: 12px;
+        padding: 6px 9px;
+      }
+      .header-hotline-btn .hl-lbl {
+        display: none;
+      }
+    }
+
+    /* Nút Đăng xuất / Đăng nhập trên thanh menu ngang (Desktop) */
+    .navbar .nav-auth-btn {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border-radius: 999px;
+      padding: 6px 15px;
+      font-size: 13.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      transition: transform 0.16s, background 0.18s, border-color 0.18s, box-shadow 0.18s;
+    }
+    .navbar .nav-auth-btn .nav-auth-ico {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+    .navbar .nav-auth-btn.is-logout {
+      background: linear-gradient(135deg, #D63649 0%, #B52437 100%);
+      color: #FFFFFF;
+      border: 1.5px solid #F7E1AC;
+      box-shadow: 0 3px 10px rgba(181, 36, 55, 0.35);
+    }
+    .navbar .nav-auth-btn.is-logout:hover {
+      background: linear-gradient(135deg, #E11D48 0%, #991B1B 100%);
+      border-color: #FFFFFF;
+      transform: translateY(-1px);
+      box-shadow: 0 5px 14px rgba(214, 54, 73, 0.45);
+    }
+    .navbar .nav-auth-btn.is-login {
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFBEB;
+      border: 1.5px solid #F7E1AC;
+    }
+    .navbar .nav-auth-btn.is-login:hover {
+      background: rgba(255, 255, 255, 0.26);
+      color: #FFFFFF;
+      border-color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    /* Nút Đăng xuất / Đăng nhập dưới cùng trong Mobile Drawer */
+    .mob-auth-cta {
+      margin-top: 8px;
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 16px;
+      padding: 13px 18px;
+      font-size: 15px;
+      font-weight: 800;
+      transition: transform 0.15s, opacity 0.18s;
+    }
+    .mob-auth-cta .nav-auth-ico {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .mob-auth-cta.is-logout {
+      background: linear-gradient(135deg, #D63649 0%, #B52437 100%);
+      color: #FFFFFF;
+      border: 1.5px solid #F7E1AC;
+      box-shadow: 0 6px 16px rgba(214, 54, 73, 0.24);
+    }
+    .mob-auth-cta.is-login {
+      background: linear-gradient(135deg, #275B43 0%, #1F4037 100%);
+      color: #FFFBEB;
+      border: 1.5px solid #F7E1AC;
+    }
+    .mob-auth-cta:active {
+      transform: scale(0.98);
+    }
+
+    @media (max-width: 960px) {
+      .navbar .nav-auth-btn {
+        display: none;
+      }
+    }
+
+    /* ============================================================
+       MOBILE <= 768px: HEADER HOTLINE ICON + DETAIL PAGE BUTTONS
+       ============================================================ */
+    @media (max-width: 768px) {
+      /* 1. Header mobile: Logo bên trái + 5 icon cùng 1 hàng bên phải (Hotline, Thông báo, Yêu thích, Giỏ hàng, Tài khoản) */
+      .header-main .container {
+        padding-left: 10px;
+        padding-right: 10px;
+      }
+      .header-main-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        min-height: auto;
+        padding: 6px 0 8px;
+        gap: 6px 6px;
+      }
+      .brand.brand-full-logo,
+      .brand.brand-full-logo:hover,
+      .brand.brand-full-logo:active,
+      .brand.brand-full-logo:focus {
+        height: 48px;
+        max-width: 44%;
+        flex-shrink: 1;
+      }
+      .header-main .brand-logo-img,
+      .header-main .brand.brand-full-logo:hover .brand-logo-img,
+      .header-main .brand.brand-full-logo:active .brand-logo-img,
+      .header-main .brand.brand-full-logo:focus .brand-logo-img {
+        height: 42px;
+        transform: scale(1.85);
+      }
+      .header-main .brand-logo-img.logo-trimmed,
+      .header-main .brand.brand-full-logo:hover .brand-logo-img.logo-trimmed,
+      .header-main .brand.brand-full-logo:active .brand-logo-img.logo-trimmed,
+      .header-main .brand.brand-full-logo:focus .brand-logo-img.logo-trimmed {
+        height: 46px;
+        max-width: 100%;
+        transform: none;
+      }
+      .header-main .search-wrap {
+        order: 3;
+        flex: 1 0 100%;
+        max-width: 100%;
+        margin: 0;
+      }
+      .header-main .top-actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: nowrap;
+        gap: 5px;
+        margin-left: auto;
+        flex-shrink: 0;
+      }
+      .header-hotline-btn {
+        width: 34px;
+        height: 34px;
+        padding: 0;
+        margin: 0;
+        border-radius: 10px;
+        justify-content: center;
+        background: #F0FDF4;
+        border: 1px solid #BBF7D0;
+      }
+      .header-hotline-btn .hl-text {
+        display: none !important;
+      }
+      .header-hotline-btn .hl-ico {
+        width: 22px;
+        height: 22px;
+      }
+      .header-main .fhs-icon-btn {
+        width: 34px;
+        height: 34px;
+        padding: 0;
+        border-radius: 10px;
+        justify-content: center;
+      }
+      .header-main .fhs-icon-btn .ico-lbl {
+        display: none !important;
+      }
+      .header-main .fhs-icon-btn .ico-wrap {
+        font-size: 16.5px;
+      }
+      .header-main .badge {
+        top: -5px;
+        right: -7px;
+        font-size: 9.5px;
+        min-width: 16px;
+        padding: 0 4px;
+      }
+
+      /* 2. Trang Chi tiết sản phẩm: cụm nút, phân loại & số lượng gọn đẹp */
+      .variant-box {
+        padding: 10px;
+        margin: 12px 0;
+        border-radius: 12px;
+      }
+      .variant-options {
+        gap: 6px;
+        margin-top: 7px;
+      }
+      .variant-btn {
+        padding: 6px 10px;
+        font-size: 12px;
+        border-radius: 8px;
+        gap: 5px;
+      }
+
+      .detail-qty-row {
+        display: flex;
+        align-items: center;
+        flex-wrap: nowrap !important;
+        gap: 8px !important;
+        margin-bottom: 12px !important;
+        white-space: nowrap;
+      }
+      .detail-qty-row strong {
+        font-size: 12.5px !important;
+        flex-shrink: 0;
+      }
+      .detail-qty-ctrl {
+        flex-shrink: 0;
+      }
+      .detail-qty-ctrl .detail-qty-btn {
+        padding: 4px 10px !important;
+        min-height: 32px;
+        border-radius: 0 !important;
+      }
+      .detail-qty-ctrl .qty-direct-input {
+        width: 44px;
+        height: 32px;
+        font-size: 13px;
+      }
+      .detail-qty-row .detail-stock-txt {
+        font-size: 12px !important;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .detail-action-row {
+        display: flex;
+        flex-wrap: nowrap !important;
+        align-items: center;
+        gap: 8px !important;
+        width: 100%;
+      }
+      .detail-action-row .detail-act-btn {
+        flex: 1;
+        min-width: 0;
+        border-radius: 10px;
+        padding: 10px 8px;
+        min-height: 42px;
+        height: 42px;
+        font-size: 13px;
+        line-height: 1.2;
+        white-space: nowrap;
+        gap: 4px;
+        letter-spacing: -0.15px;
+      }
+      .detail-action-row .detail-act-fav {
+        width: 42px;
+        height: 42px;
+        min-height: 42px;
+        padding: 0;
+        border-radius: 10px;
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .detail-action-row .detail-act-fav .fav-txt {
+        display: none;
+      }
+      .detail-action-row .detail-act-fav .fav-ico {
+        font-size: 18px;
+        line-height: 1;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .header-main .top-actions {
+        gap: 4px;
+      }
+      .header-hotline-btn,
+      .header-main .fhs-icon-btn {
+        width: 31px;
+        height: 31px;
+      }
+      .detail-action-row {
+        gap: 6px !important;
+      }
+      .detail-action-row .detail-act-btn {
+        font-size: 12px;
+        padding: 10px 5px;
+      }
+    }
   </style>
 </head>
 <body>
-  <!-- Noel Top Promo Banner + Hotline -->
+  <!-- Noel Top Promo Banner -->
   <div class="top-promo-strip">
     <div class="container top-promo-inner">
       <div class="top-promo-text">
         🎄 <strong>GIÁNG SINH RỰC RỠ LUMORA 2026</strong> — Nhập mã <strong>NOEL2026</strong> giảm 20K (đơn từ 100K) • <strong>LUMORA10</strong> giảm 10% • <strong>FREESHIP</strong> đơn từ 199K
       </div>
-      <a class="top-hotline-link" href="tel:19004321" aria-label="Gọi Hotline 1900 4321">
-        <span aria-hidden="true">📞</span>
-        <span>Hotline: <strong>1900 4321</strong></span>
-      </a>
     </div>
   </div>
 
@@ -6186,6 +6568,15 @@ index-v14.html
         </div>
 
         <div class="top-actions">
+          <a class="header-hotline-btn" href="tel:19004321" aria-label="Gọi Hotline 1900 4321" title="Hotline: 1900 4321">
+            <span class="hl-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </span>
+            <span class="hl-text"><span class="hl-lbl">Hotline:</span> <strong>1900 4321</strong></span>
+          </a>
+
           <div class="dropdown-wrap" id="notifDropdown">
             <button type="button" class="fhs-icon-btn" data-action="toggle-dd" data-target="notifDropdown" aria-label="Thông báo">
               <span class="ico-wrap">🔔<span class="badge notif-badge" id="notifBadge">3</span></span>
@@ -6254,23 +6645,15 @@ index-v14.html
         <button type="button" class="nav-link" data-nav="products" data-tag="promo" data-nav-key="promo">Khuyến mãi <span class="hot-tag">HOT</span></button>
         <button type="button" class="nav-link" data-action="open-track-modal">📦 Tra cứu đơn</button>
         <button type="button" class="nav-link" data-nav="contact" data-nav-key="contact">Liên hệ</button>
-        <button type="button" class="nav-aura-btn" data-nav="aura-hub" data-nav-key="aura" aria-label="Năng lượng Aura">
-          <span class="nav-aura-logo" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="navAuraG" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#FEF08A"></stop>
-                  <stop offset="55%" stop-color="#F59E0B"></stop>
-                  <stop offset="100%" stop-color="#C92127"></stop>
-                </linearGradient>
-              </defs>
-              <circle cx="16" cy="16" r="14" fill="#0B1221" stroke="#F3D37A" stroke-width="1.6"></circle>
-              <path d="M16 4.5 L19.1 12.9 L27.5 16 L19.1 19.1 L16 27.5 L12.9 19.1 L4.5 16 L12.9 12.9 Z" fill="url(#navAuraG)"></path>
-              <circle cx="16" cy="16" r="2.6" fill="#FFFFFF"></circle>
+        <button type="button" class="nav-auth-btn is-login" id="navAuthBtn" data-action="nav-auth-toggle" aria-label="Đăng nhập">
+          <span class="nav-auth-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+              <polyline points="10 17 15 12 10 7"/>
+              <line x1="15" y1="12" x2="3" y2="12"/>
             </svg>
           </span>
-          <span class="">Năng lượng Aura</span>
-          <span class="nav-aura-bal" id="navAuraBal" style="display: none;">0</span>
+          <span class="nav-auth-lbl">Đăng nhập</span>
         </button>
       </div>
     </nav>
@@ -6298,7 +6681,16 @@ index-v14.html
       <button type="button" class="mob-link" data-nav="products" data-tag="promo">🔥 Khuyến mãi <span class="hot-tag">HOT</span></button>
       <button type="button" class="mob-link" data-action="open-track-modal">📦 Tra cứu đơn hàng</button>
       <button type="button" class="mob-link" data-nav="contact">☎️ Liên hệ</button>
-      <button type="button" class="mob-aura-cta" data-nav="aura-hub">✨ Sảnh Năng lượng Aura</button>
+      <button type="button" class="mob-auth-cta is-login" id="mobAuthBtn" data-action="nav-auth-toggle" aria-label="Đăng nhập">
+        <span class="nav-auth-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+            <polyline points="10 17 15 12 10 7"/>
+            <line x1="15" y1="12" x2="3" y2="12"/>
+          </svg>
+        </span>
+        <span class="nav-auth-lbl">Đăng nhập</span>
+      </button>
     </div>
   </aside>
 
@@ -8116,6 +8508,28 @@ index-v14.html
       const hdrLbl = document.getElementById('accHeaderLbl');
       const ddMenu = document.getElementById('accDropdownMenu');
       const navAuraBal = document.getElementById('navAuraBal');
+      const logoutSvg = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>';
+      const loginSvg = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>';
+      [document.getElementById('navAuthBtn'), document.getElementById('mobAuthBtn')].forEach(btn => {
+        if (!btn) return;
+        const ico = btn.querySelector('.nav-auth-ico');
+        const lbl = btn.querySelector('.nav-auth-lbl');
+        if (u) {
+          btn.classList.add('is-logout');
+          btn.classList.remove('is-login');
+          btn.setAttribute('aria-label', 'Đăng xuất');
+          btn.setAttribute('title', 'Đăng xuất tài khoản');
+          if (ico) ico.innerHTML = logoutSvg;
+          if (lbl) lbl.textContent = 'Đăng xuất';
+        } else {
+          btn.classList.add('is-login');
+          btn.classList.remove('is-logout');
+          btn.setAttribute('aria-label', 'Đăng nhập');
+          btn.setAttribute('title', 'Đăng nhập tài khoản');
+          if (ico) ico.innerHTML = loginSvg;
+          if (lbl) lbl.textContent = 'Đăng nhập';
+        }
+      });
 
       if (u) {
         const aura = ensureAuraData(u);
@@ -9865,22 +10279,22 @@ index-v14.html
                 ${detailState.err ? `<div style="margin-top:8px;font-size:12px;font-weight:700;color:#DC2626;">⚠️ ${esc(detailState.err)}</div>` : ''}
               </div>
 
-              ${!p.comingSoon ? `<div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap;">
+              ${!p.comingSoon ? `<div class="detail-qty-row" style="display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap;">
                 <strong style="font-size:13px;">Số lượng:</strong>
-                <div style="display:inline-flex;align-items:center;border:1.5px solid #D4D4D4;border-radius:10px;overflow:hidden;background:#FFFFFF;">
-                  <button type="button" class="btn btn-outline btn-sm" style="border:0;border-radius:0;padding:6px 12px;" data-action="detail-qty" data-delta="-1">−</button>
+                <div class="detail-qty-ctrl" style="display:inline-flex;align-items:center;border:1.5px solid #D4D4D4;border-radius:10px;overflow:hidden;background:#FFFFFF;">
+                  <button type="button" class="btn btn-outline btn-sm detail-qty-btn" style="border:0;border-radius:0;padding:6px 12px;" data-action="detail-qty" data-delta="-1">−</button>
                   <input type="number" id="detailQtyInput" class="qty-direct-input" min="1" max="${maxQty}" inputmode="numeric" value="${detailState.qty}" aria-label="Nhập số lượng" />
-                  <button type="button" class="btn btn-outline btn-sm" style="border:0;border-radius:0;padding:6px 12px;" data-action="detail-qty" data-delta="1">+</button>
+                  <button type="button" class="btn btn-outline btn-sm detail-qty-btn" style="border:0;border-radius:0;padding:6px 12px;" data-action="detail-qty" data-delta="1">+</button>
                 </div>
-                <span style="font-size:12px;color:var(--muted);">Tồn kho: ${selVar ? selVar.stock : getProductTotalStock(p)}</span>
+                <span class="detail-stock-txt" style="font-size:12px;color:var(--muted);">Tồn kho: ${selVar ? selVar.stock : getProductTotalStock(p)}</span>
               </div>` : ''}
 
-              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <div class="detail-action-row" style="display:flex;gap:10px;flex-wrap:wrap;">
                 ${p.comingSoon
-                  ? `<button type="button" class="btn btn-navy" style="flex:1;" data-action="notify-soon" data-name="${esc(p.name)}">🔔 Đăng ký nhận thông báo mở bán</button>`
-                  : `<button type="button" class="btn btn-outline" style="flex:1;" data-action="add-cart-detail" data-id="${esc(p.id)}">🛒 Thêm vào giỏ hàng</button>
-                     <button type="button" class="btn btn-red" style="flex:1;" data-action="buy-now-detail" data-id="${esc(p.id)}">⚡ Mua ngay</button>`}
-                <button type="button" class="btn btn-outline" data-action="toggle-fav" data-id="${esc(p.id)}">${isFav ? '❤️ Đã thích' : '🤍 Yêu thích'}</button>
+                  ? `<button type="button" class="btn btn-navy detail-act-btn detail-act-soon" style="flex:1;" data-action="notify-soon" data-name="${esc(p.name)}">🔔 Đăng ký nhận thông báo mở bán</button>`
+                  : `<button type="button" class="btn btn-outline detail-act-btn detail-act-cart" style="flex:1;" data-action="add-cart-detail" data-id="${esc(p.id)}">🛒 Thêm vào giỏ hàng</button>
+                     <button type="button" class="btn btn-red detail-act-btn detail-act-buy" style="flex:1;" data-action="buy-now-detail" data-id="${esc(p.id)}">⚡ Mua ngay</button>`}
+                <button type="button" class="btn btn-outline detail-act-fav ${isFav ? 'is-fav' : ''}" data-action="toggle-fav" data-id="${esc(p.id)}" aria-label="${isFav ? 'Đã thích' : 'Yêu thích'}" title="${isFav ? 'Đã thích' : 'Yêu thích'}"><span class="fav-ico">${isFav ? '❤️' : '🤍'}</span><span class="fav-txt"> ${isFav ? 'Đã thích' : 'Yêu thích'}</span></button>
               </div>
 
               <div style="margin-top:14px;padding:12px;border-radius:10px;background:#F8FAFC;border:1px solid #E2E8F0;font-size:12.5px;color:#475569;line-height:1.6;">
@@ -11943,6 +12357,28 @@ index-v14.html
         return;
       }
 
+      if (act === 'nav-auth-toggle') {
+        closeOverlays();
+        if (getCurrentUser()) {
+          stopAuraGame();
+          state.currentUserId = null;
+          state.useAura = false;
+          checkoutDraft.loadedForUserId = '';
+          checkoutDraft.selectedAddrId = '';
+          accountAuthMode = 'login';
+          accountAuthErr = '';
+          persist();
+          updateBadges();
+          toast('Đã đăng xuất thành công');
+          navigate('account', { tab: 'overview' });
+        } else {
+          accountAuthMode = 'login';
+          accountAuthErr = '';
+          navigate('account', { tab: 'overview' });
+        }
+        return;
+      }
+
       const GUEST_BLOCKED_ACTIONS = {
         'toggle-fav': 'thêm sản phẩm vào Yêu thích',
         'quick-pick-variant': 'thêm sản phẩm vào giỏ hàng',
@@ -12320,11 +12756,16 @@ index-v14.html
           }
         }
       } else if (act === 'acc-logout') {
+        stopAuraGame();
         state.currentUserId = null;
+        state.useAura = false;
+        checkoutDraft.loadedForUserId = '';
+        checkoutDraft.selectedAddrId = '';
         accountAuthMode = 'login';
         accountAuthErr = '';
         persist();
-        toast('Đã đăng xuất tài khoản.');
+        updateBadges();
+        toast('Đã đăng xuất thành công');
         navigate('account', { tab: 'overview' });
       } else if (act === 'acc-toggle-phone') {
         state.phoneMasked = !state.phoneMasked;
@@ -12963,4 +13404,4 @@ index-v14.html
   </script>
 
 </body></html>
-Đang hiển thị index-v14.html.
+Đang hiển thị index-v15.html.
