@@ -3020,12 +3020,10 @@
     }
     .fhs-flash-logo {
       font-size: 20px;
-      background: linear-gradient(90deg, #DC2626, #EA580C);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: #C0262D;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
     }
     .cd-box {
       background: linear-gradient(180deg, #1E293B 0%, #0F172A 100%);
@@ -3537,9 +3535,7 @@
     .header-main .brand-name {
       font-size: 26px;
       letter-spacing: 1.2px;
-      background: linear-gradient(180deg, #FFFBEB 0%, #FEF08A 55%, #F59E0B 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: #FEF08A;
       filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
     }
     .header-main .brand-slogan {
@@ -3758,8 +3754,6 @@
       font-weight: 900;
       letter-spacing: 0.4px;
       background: none;
-      -webkit-background-clip: border-box;
-      -webkit-text-fill-color: var(--fhs-red);
       color: var(--fhs-red);
       filter: none;
     }
@@ -4096,8 +4090,6 @@
       font-style: normal;
       font-weight: 900;
       background: none;
-      -webkit-background-clip: border-box;
-      -webkit-text-fill-color: var(--fhs-red);
       color: var(--fhs-red);
     }
     .fhs-xmas-zone {
@@ -5692,95 +5684,89 @@
       letter-spacing: 0.2px;
     }
 
-    /* 3. Highlight đồng bộ toàn bộ Tiêu đề Section trên Trang chủ */
+    /* 3. Highlight đồng bộ toàn bộ Tiêu đề Section dạng ĐÓNG KHUNG / NHÃN (giữ nguyên màu gốc icon/emoji) */
     .fhs-block .fhs-block-head .fhs-block-title,
+    .fhs-block .fhs-block-head .section-title,
     .fhs-ribbon-head.rose .fhs-block-title,
     .top-month-head .fhs-block-title {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      font-family: var(--font-serif);
-      font-size: clamp(19px, 2.2vw, 23px);
-      font-weight: 900;
-      letter-spacing: 0.25px;
-      padding-bottom: 6px;
-      background: linear-gradient(95deg, #B52437 0%, #D63649 48%, #245742 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 2px 4px rgba(181, 36, 55, 0.14));
-    }
-    .fhs-block .fhs-block-head .fhs-block-title::after,
-    .fhs-ribbon-head.rose .fhs-block-title::after,
-    .top-month-head .fhs-block-title::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      width: 68px;
-      height: 3.5px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #D63649 0%, #E6B85C 55%, #245742 100%);
-      box-shadow: 0 2px 6px rgba(214, 54, 73, 0.28);
-    }
-    .top-month-head .fhs-block-title {
-      background: linear-gradient(95deg, #9A3412 0%, #DC2626 52%, #B45309 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .top-month-head .fhs-block-title::after {
-      background: linear-gradient(90deg, #F59E0B 0%, #DC2626 60%, #9A3412 100%);
-    }
-
-    /* Highlight tiêu đề trên nền tối / dải ruy-băng Noel (Không gian Noel, Sắp ra mắt, Bảng vàng) */
-    .fhs-xmas-zone .fhs-xmas-title,
-    .fhs-luxury-zone .fhs-xmas-title,
-    .gold-board-head .gold-board-title {
-      position: relative;
       display: inline-flex;
       align-items: center;
       gap: 8px;
       font-family: var(--font-serif);
-      font-size: clamp(20px, 2.5vw, 26px);
-      font-weight: 900;
-      letter-spacing: 0.3px;
-      padding-bottom: 6px;
-      background: linear-gradient(180deg, #FFFFFF 0%, #FEF08A 55%, #E6B85C 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 2px 6px rgba(15, 23, 42, 0.35));
+      font-size: clamp(17px, 2vw, 21px);
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: 0.15px;
+      color: #C0262D !important;
+      background: #FFF5F5;
+      border: 1px solid #FECACA;
+      border-left: 4px solid #C0262D;
+      border-radius: 11px;
+      padding: 8px 16px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      filter: none;
     }
-    .fhs-xmas-zone .fhs-xmas-title::after,
-    .fhs-luxury-zone .fhs-xmas-title::after,
-    .gold-board-head .gold-board-title::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      width: 74px;
-      height: 3.5px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #FEF08A 0%, #E6B85C 65%, rgba(254, 240, 138, 0.2) 100%);
-      box-shadow: 0 0 10px rgba(254, 240, 138, 0.55);
+    .fhs-ribbon-head.rose .fhs-block-title,
+    .top-month-head .fhs-block-title {
+      background: #FFFFFF;
+    }
+
+    /* Highlight tiêu đề trên nền lễ hội / tối (Không gian Noel, Sắp ra mắt, Bảng vàng) — khung sáng nổi bật, giữ nguyên màu gốc emoji */
+    .gold-board-head .gold-board-title,
+    .fhs-luxury-zone .fhs-xmas-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-serif);
+      font-size: clamp(17px, 2.1vw, 22px);
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: 0.2px;
+      color: #C0262D !important;
+      background: #FFF5F5;
+      border: 1px solid #FECACA;
+      border-left: 4px solid #C0262D;
+      border-radius: 11px;
+      padding: 8px 16px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      filter: none;
+    }
+    .fhs-xmas-zone .fhs-xmas-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-serif);
+      font-size: clamp(17px, 2.1vw, 22px);
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: 0.2px;
+      color: #1B4D3E !important;
+      background: #F0FDF4;
+      border: 1px solid #BBF7D0;
+      border-left: 4px solid #1B4D3E;
+      border-radius: 11px;
+      padding: 8px 16px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      filter: none;
     }
 
     /* Highlight tiêu đề FLASH SALE GIÁNG SINH */
     .fhs-flash-head .fhs-flash-logo {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 6px 15px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, #D63649 0%, #EA580C 60%, #B52437 100%);
-      -webkit-background-clip: border-box;
-      -webkit-text-fill-color: #FFFFFF;
-      color: #FFFFFF;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 11px;
+      background: #FFF5F5;
+      color: #C0262D;
+      border: 1px solid #FECACA;
+      border-left: 4px solid #C0262D;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
       font-family: var(--font-serif);
       font-size: clamp(16px, 2vw, 20px);
       font-weight: 900;
-      letter-spacing: 0.4px;
-      border: 1.5px solid #F7E1AC;
-      box-shadow: 0 4px 14px rgba(214, 54, 73, 0.32);
+      font-style: normal;
+      letter-spacing: 0.3px;
     }
 
     /* 4. Modal yêu cầu đăng nhập (Guest Mode) */
@@ -6463,7 +6449,24 @@
         padding: 10px 5px;
       }
     }
-  </style>
+  
+    /* Mobile <= 768px: Tiêu đề section dạng khung gọn đẹp, không tràn ngang */
+    @media (max-width: 768px) {
+      .fhs-block .fhs-block-head .fhs-block-title,
+      .fhs-block .fhs-block-head .section-title,
+      .fhs-ribbon-head.rose .fhs-block-title,
+      .top-month-head .fhs-block-title,
+      .gold-board-head .gold-board-title,
+      .fhs-xmas-zone .fhs-xmas-title,
+      .fhs-luxury-zone .fhs-xmas-title,
+      .fhs-flash-head .fhs-flash-logo {
+        padding: 7px 12px;
+        font-size: 15.5px;
+        border-radius: 10px;
+        max-width: 100%;
+      }
+    }
+</style>
 </head>
 <body>
   <!-- Noel Top Promo Banner -->
@@ -13404,4 +13407,4 @@
   </script>
 
 </body></html>
-Đang hiển thị index-v15.html.
+Đang hiển thị index-v16.html.
