@@ -5329,6 +5329,327 @@
         gap: 12px;
       }
     }
+
+    /* ============================================================
+       🏆 BẢNG VÀNG KHÁCH HÀNG — VINH DANH TOP MUA SẮM TRONG THÁNG
+       ============================================================ */
+    .gold-board-block {
+      border: 1.5px solid #EBD39D;
+      background: linear-gradient(180deg, #FFFDF9 0%, #FFFFFF 100%);
+      box-shadow: 0 8px 26px rgba(180, 130, 42, 0.09);
+    }
+    .gold-board-head {
+      background: linear-gradient(95deg, #245742 0%, #2D6A4F 48%, #B52437 100%);
+      border-bottom: 2px solid #E6B85C;
+      color: #FFFFFF;
+    }
+    .gold-board-ico {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #FEF08A 0%, #D4AF37 100%);
+      color: #5C3A00;
+      font-size: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+    .gold-board-title {
+      color: #FFFBEB;
+      letter-spacing: 0.2px;
+    }
+    .gold-board-sub {
+      font-size: 13px;
+      color: #FDE68A;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .gold-board-season-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(247, 225, 172, 0.65);
+      color: #FFFBEB;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .gold-board-body {
+      padding: 22px 20px 20px;
+      background: radial-gradient(circle at 50% 0%, rgba(247, 225, 172, 0.22), transparent 58%);
+    }
+
+    /* Bục vinh danh Top 1–3 (Desktop: 2 - 1 - 3, Mobile: 1 -> 2 -> 3) */
+    .gold-podium-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      align-items: end;
+    }
+    .gold-podium-card {
+      position: relative;
+      background: #FFFFFF;
+      border: 1.5px solid #ECE5DA;
+      border-radius: 20px;
+      padding: 20px 16px 18px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 6px 20px rgba(55, 42, 30, 0.06);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .gold-podium-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(55, 42, 30, 0.1);
+    }
+    .gold-podium-card.rank-1 {
+      order: 2;
+      padding-top: 26px;
+      padding-bottom: 22px;
+      background: linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 55%, #FFF8F6 100%);
+      border: 2px solid #D4AF37;
+      box-shadow: 0 12px 30px rgba(212, 175, 55, 0.22);
+    }
+    .gold-podium-card.rank-2 {
+      order: 1;
+      background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
+      border-color: #CBD5E1;
+    }
+    .gold-podium-card.rank-3 {
+      order: 3;
+      background: linear-gradient(180deg, #FFF7ED 0%, #FFFFFF 100%);
+      border-color: #FDBA74;
+    }
+    .gold-crown {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 26px;
+      line-height: 1;
+      filter: drop-shadow(0 3px 6px rgba(180, 83, 9, 0.3));
+    }
+    .gold-rank-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+    .gold-rank-pill.rank-1 {
+      background: linear-gradient(135deg, #D4AF37 0%, #B45309 100%);
+      color: #FFFBEB;
+    }
+    .gold-rank-pill.rank-2 {
+      background: linear-gradient(135deg, #64748B 0%, #475569 100%);
+      color: #FFFFFF;
+    }
+    .gold-rank-pill.rank-3 {
+      background: linear-gradient(135deg, #D97706 0%, #9A3412 100%);
+      color: #FFFFFF;
+    }
+    .gold-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 900;
+      margin-top: 2px;
+    }
+    .gold-avatar.rank-1 {
+      width: 64px;
+      height: 64px;
+      font-size: 20px;
+      background: linear-gradient(135deg, #D63649 0%, #B52437 100%);
+      color: #FEF08A;
+      border: 3px solid #E6B85C;
+      box-shadow: 0 6px 16px rgba(214, 54, 73, 0.22);
+    }
+    .gold-avatar.rank-2 {
+      background: linear-gradient(135deg, #245742 0%, #1B4332 100%);
+      color: #F7E1AC;
+      border: 2.5px solid #CBD5E1;
+    }
+    .gold-avatar.rank-3 {
+      background: linear-gradient(135deg, #C2410C 0%, #9A3412 100%);
+      color: #FEF3C7;
+      border: 2.5px solid #FDBA74;
+    }
+    .gold-cust-name {
+      margin: 2px 0 0;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--text-strong);
+      line-height: 1.3;
+      word-break: break-word;
+    }
+    .gold-cust-metric {
+      font-size: 13.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .gold-cust-metric strong {
+      color: var(--text-strong);
+      font-weight: 700;
+    }
+    .gold-metric-sep {
+      color: #C7BFB3;
+    }
+    .gold-cust-spent {
+      color: var(--fhs-red);
+      font-weight: 800;
+    }
+    .gold-perk-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .gold-perk-badge.is-top3 {
+      background: #FFF1F3;
+      color: #B52437;
+      border: 1px solid #F6C5CC;
+    }
+    .gold-perk-badge.is-other {
+      background: #ECFDF5;
+      color: #166534;
+      border: 1px solid #BBF7D0;
+    }
+
+    /* Danh sách Top 4–5 gọn gàng bên dưới */
+    .gold-list-wrap {
+      margin-top: 16px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .gold-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .gold-list-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: #FAF6F0;
+      border: 1px solid #ECE5DA;
+      border-radius: 16px;
+      padding: 12px 16px;
+      transition: background 0.16s, border-color 0.16s;
+    }
+    .gold-list-row:hover {
+      background: #FFFFFF;
+      border-color: #E6B85C;
+    }
+    .gold-list-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .gold-list-rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      height: 30px;
+      padding: 0 8px;
+      border-radius: 999px;
+      background: #245742;
+      color: #F7E1AC;
+      font-size: 12.5px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .gold-list-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 1.5px solid #E6B85C;
+      color: #245742;
+      font-family: var(--font-serif);
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .gold-list-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-strong);
+      white-space: nowrap;
+    }
+    .gold-list-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .gold-list-metric {
+      font-size: 13.5px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .gold-list-metric b {
+      color: var(--text-strong);
+    }
+
+    @media (max-width: 820px) {
+      .gold-podium-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .gold-podium-card.rank-1,
+      .gold-podium-card.rank-2,
+      .gold-podium-card.rank-3 {
+        order: initial;
+      }
+      .gold-podium-card.rank-1 {
+        margin-top: 8px;
+      }
+    }
+    @media (max-width: 680px) {
+      .gold-board-body {
+        padding: 16px 14px;
+      }
+      .gold-list-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 12px 14px;
+      }
+      .gold-list-right {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .gold-list-name {
+        white-space: normal;
+      }
+    }
   </style>
 </head>
 <body>
@@ -8346,6 +8667,99 @@
       </article>`;
     }
 
+    /* ============================================================
+       BẢNG VÀNG KHÁCH HÀNG — DỮ LIỆU MẪU (DỄ CHỈNH SỬA / KẾT NỐI)
+       Chỉ gồm: tên tài khoản (accountName), số đơn (orders), tổng tiền (totalSpent)
+       ============================================================ */
+    const TOP_CUSTOMERS_MONTH = [
+      { accountName: 'Nguyễn Minh Anh', orders: 9, totalSpent: 1680000 },
+      { accountName: 'Trần Quốc Bảo', orders: 8, totalSpent: 1250000 },
+      { accountName: 'Lê Thảo Nguyên', orders: 7, totalSpent: 980000 },
+      { accountName: 'Phạm Hoàng Nam', orders: 6, totalSpent: 790000 },
+      { accountName: 'Võ Khánh Linh', orders: 5, totalSpent: 645000 }
+    ];
+
+    function getGoldBoardPerk(rank) {
+      if (rank >= 1 && rank <= 3) return { icon: '🎁', text: 'Nhận Voucher 50K', cls: 'is-top3' };
+      return { icon: '🎟️', text: 'Nhận Voucher 20K', cls: 'is-other' };
+    }
+
+    function getCustomerInitials(name) {
+      const parts = String(name || 'L').trim().split(/\s+/).filter(Boolean);
+      if (parts.length >= 2) return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+      return (parts[0] || 'L').slice(0, 2).toUpperCase();
+    }
+
+    function renderGoldBoardSection() {
+      const sorted = (Array.isArray(TOP_CUSTOMERS_MONTH) ? TOP_CUSTOMERS_MONTH : [])
+        .slice()
+        .sort((a, b) => (Number(b.totalSpent) || 0) - (Number(a.totalSpent) || 0))
+        .slice(0, 5);
+      if (!sorted.length) return '';
+
+      const top3 = sorted.slice(0, 3);
+      const rest = sorted.slice(3, 5);
+      const medals = ['🥇 Top 1', '🥈 Top 2', '🥉 Top 3'];
+
+      return `
+        <!-- 8B. BẢNG VÀNG KHÁCH HÀNG (NGAY PHÍA TRÊN TOP MUA THÁNG NÀY) -->
+        <section class="fhs-block fhs-block-flush gold-board-block" aria-label="Bảng vàng khách hàng">
+          <div class="fhs-ribbon-head gold-board-head">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <span class="fhs-ribbon-ico gold-board-ico" aria-hidden="true">🏆</span>
+              <div>
+                <h2 class="fhs-block-title gold-board-title">🏆 BẢNG VÀNG KHÁCH HÀNG</h2>
+                <div class="gold-board-sub">Top khách hàng mua sắm nhiều nhất tháng</div>
+              </div>
+            </div>
+            <span class="gold-board-season-pill">🎄 Vinh danh Tháng 12/2026</span>
+          </div>
+
+          <div class="fhs-block-body gold-board-body">
+            <!-- Bục vinh danh Top 1–3 -->
+            <div class="gold-podium-grid">
+              ${top3.map((c, idx) => {
+                const rank = idx + 1;
+                const perk = getGoldBoardPerk(rank);
+                return `<article class="gold-podium-card rank-${rank}">
+                  ${rank === 1 ? '<span class="gold-crown" aria-hidden="true">👑</span>' : ''}
+                  <div class="gold-rank-pill rank-${rank}">${medals[idx]}</div>
+                  <div class="gold-avatar rank-${rank}" aria-hidden="true">${esc(getCustomerInitials(c.accountName))}</div>
+                  <h3 class="gold-cust-name">${esc(c.accountName)}</h3>
+                  <div class="gold-cust-metric">
+                    <strong>${Number(c.orders || 0)} đơn</strong>
+                    <span class="gold-metric-sep">–</span>
+                    <span class="gold-cust-spent">${fmt(c.totalSpent)}</span>
+                  </div>
+                  <div class="gold-perk-badge ${perk.cls}">${perk.icon} ${esc(perk.text)}</div>
+                </article>`;
+              }).join('')}
+            </div>
+
+            <!-- Danh sách Top 4–5 gọn gàng -->
+            ${rest.length ? `<div class="gold-list-wrap">
+              <div class="gold-list">
+                ${rest.map((c, idx) => {
+                  const rank = idx + 4;
+                  const perk = getGoldBoardPerk(rank);
+                  return `<div class="gold-list-row">
+                    <div class="gold-list-left">
+                      <span class="gold-list-rank">#${rank}</span>
+                      <span class="gold-list-avatar" aria-hidden="true">${esc(getCustomerInitials(c.accountName))}</span>
+                      <strong class="gold-list-name">${esc(c.accountName)}</strong>
+                    </div>
+                    <div class="gold-list-right">
+                      <span class="gold-list-metric"><b>${Number(c.orders || 0)} đơn</b> – <span class="gold-cust-spent">${fmt(c.totalSpent)}</span></span>
+                      <span class="gold-perk-badge ${perk.cls}">${perk.icon} ${esc(perk.text)}</span>
+                    </div>
+                  </div>`;
+                }).join('')}
+              </div>
+            </div>` : ''}
+          </div>
+        </section>`;
+    }
+
     function renderHome() {
       const flashProds = CATALOG.filter(p => !p.comingSoon && p.tags.includes('flash')).slice(0, 4);
       const xmasProds = CATALOG.filter(p => !p.comingSoon && (p.cat === 'Đồ trang trí và quà tặng' || p.cat === 'Combo tiết kiệm' || p.id === 'p14')).slice(0, 4);
@@ -8575,6 +8989,8 @@
           </div>
           <div class="prod-grid">${soonProds.map(p => renderProductCard(p, false)).join('')}</div>
         </section>
+
+        ${renderGoldBoardSection()}
 
         <!-- 9. TOP MUA THÁNG NÀY (NGAY PHÍA TRÊN ĐĂNG KÝ NHẬN BẢN TIN) -->
         <section class="fhs-block fhs-block-flush top-month-block">
@@ -11385,4 +11801,4 @@
   </script>
 
 </body></html>
-Đang hiển thị index-v8.html.
+Đang hiển thị index-v9.html.
