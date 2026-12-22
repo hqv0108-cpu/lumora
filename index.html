@@ -4677,47 +4677,80 @@
     }
 
     /* ============================================================
-       MAIN HEADER LUMORA: DẢI TRẮNG MỎNG GỌN + LOGONEW PHÓNG TO SẮC NÉT
+       MAIN HEADER LUMORA: LOGO TRONG SUỐT X3 + CỐ ĐỊNH KHÔNG ZOOM
        ============================================================ */
     .header-main {
       background: #FFFFFF;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
       border-bottom: 1px solid #EFEFEF;
       padding: 0;
+      position: relative;
       overflow: visible;
+    }
+    .header-main .header-noel-decor {
+      z-index: auto;
     }
     .header-main-inner {
       display: grid;
       grid-template-columns: 1fr minmax(300px, 420px) 1fr;
       align-items: center;
       gap: 20px;
-      min-height: 76px;
+      min-height: 94px;
       padding: 6px 0;
+      position: relative;
+      z-index: auto;
       overflow: visible;
     }
-    .brand.brand-full-logo {
+    .navbar {
+      position: relative;
+      z-index: 5;
+    }
+    .brand.brand-full-logo,
+    .brand.brand-full-logo:hover,
+    .brand.brand-full-logo:active,
+    .brand.brand-full-logo:focus,
+    .brand.brand-full-logo:focus-visible {
       justify-self: start;
       padding: 0;
       margin: 0;
       border: 0;
+      outline: none;
       background: transparent;
+      box-shadow: none;
       display: inline-flex;
       align-items: center;
       flex-shrink: 0;
-      overflow: visible;
+      max-width: 100%;
+      height: 84px;
+      overflow: hidden;
       line-height: 0;
+      transform: none;
+      transition: none;
+      animation: none;
     }
-    .brand-logo-wrap {
+    .brand-logo-wrap,
+    .brand.brand-full-logo:hover .brand-logo-wrap,
+    .brand.brand-full-logo:active .brand-logo-wrap,
+    .brand.brand-full-logo:focus .brand-logo-wrap {
       display: inline-flex;
       align-items: center;
       padding: 0;
       margin: 0;
+      height: 100%;
       border-radius: 0;
       overflow: visible;
       border: 0;
       background: transparent;
       box-shadow: none;
+      transform: none;
+      transition: none;
+      animation: none;
     }
-    .header-main .brand-logo-img {
+    .header-main .brand-logo-img,
+    .header-main .brand.brand-full-logo:hover .brand-logo-img,
+    .header-main .brand.brand-full-logo:active .brand-logo-img,
+    .header-main .brand.brand-full-logo:focus .brand-logo-img {
       height: 64px;
       width: auto;
       max-width: none;
@@ -4725,22 +4758,32 @@
       display: block;
       margin: 0;
       padding: 0;
-      transform: scale(1.3);
-      transform-origin: left center;
+      background: transparent;
       mix-blend-mode: multiply;
+      transform: scale(3);
+      transform-origin: left center;
       image-rendering: -webkit-optimize-contrast;
-      transition: transform 0.2s ease;
-      position: relative;
-      z-index: 3;
+      transition: none;
+      animation: none;
     }
-    .header-main .brand.brand-full-logo:hover .brand-logo-img {
-      transform: scale(1.35);
+    .header-main .brand-logo-img.logo-trimmed,
+    .header-main .brand.brand-full-logo:hover .brand-logo-img.logo-trimmed,
+    .header-main .brand.brand-full-logo:active .brand-logo-img.logo-trimmed,
+    .header-main .brand.brand-full-logo:focus .brand-logo-img.logo-trimmed {
+      height: 82px;
+      width: auto;
+      max-width: 360px;
+      transform: none;
+      transition: none;
+      animation: none;
     }
     .header-main .search-wrap {
       justify-self: center;
       width: 100%;
       max-width: 420px;
       margin: 0 auto;
+      position: relative;
+      z-index: 10;
     }
     .header-main .search-box {
       background: #F8FAFC;
@@ -4758,6 +4801,8 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      position: relative;
+      z-index: 10;
     }
     .header-main .fhs-icon-btn {
       background: #F8FAFC;
@@ -4780,29 +4825,46 @@
       overflow: visible;
     }
     .footer-logo-img {
-      height: 64px;
+      height: 68px;
       width: auto;
       max-width: 260px;
       object-fit: contain;
       display: block;
+      background: transparent;
       mix-blend-mode: multiply;
+      transform: none;
+      transition: none;
     }
     @media (max-width: 1024px) {
       .header-main-inner {
         grid-template-columns: 1fr minmax(240px, 340px) 1fr;
         gap: 12px;
-        min-height: 70px;
+        min-height: 82px;
         padding: 6px 0;
+      }
+      .brand.brand-full-logo,
+      .brand.brand-full-logo:hover,
+      .brand.brand-full-logo:active,
+      .brand.brand-full-logo:focus {
+        height: 72px;
       }
       .header-main .search-wrap {
         max-width: 340px;
       }
-      .header-main .brand-logo-img {
-        height: 58px;
-        transform: scale(1.3);
+      .header-main .brand-logo-img,
+      .header-main .brand.brand-full-logo:hover .brand-logo-img,
+      .header-main .brand.brand-full-logo:active .brand-logo-img,
+      .header-main .brand.brand-full-logo:focus .brand-logo-img {
+        height: 56px;
+        transform: scale(2.4);
       }
-      .header-main .brand.brand-full-logo:hover .brand-logo-img {
-        transform: scale(1.35);
+      .header-main .brand-logo-img.logo-trimmed,
+      .header-main .brand.brand-full-logo:hover .brand-logo-img.logo-trimmed,
+      .header-main .brand.brand-full-logo:active .brand-logo-img.logo-trimmed,
+      .header-main .brand.brand-full-logo:focus .brand-logo-img.logo-trimmed {
+        height: 70px;
+        max-width: 250px;
+        transform: none;
       }
     }
     @media (max-width: 680px) {
@@ -4814,17 +4876,35 @@
         padding: 6px 0 8px;
         gap: 8px;
       }
+      .brand.brand-full-logo,
+      .brand.brand-full-logo:hover,
+      .brand.brand-full-logo:active,
+      .brand.brand-full-logo:focus {
+        height: 58px;
+        max-width: 62%;
+      }
       .header-main .search-wrap {
         order: 3;
         flex: 1 0 100%;
         max-width: 100%;
       }
-      .header-main .brand-logo-img {
-        height: 50px;
-        transform: scale(1.22);
+      .header-main .brand-logo-img,
+      .header-main .brand.brand-full-logo:hover .brand-logo-img,
+      .header-main .brand.brand-full-logo:active .brand-logo-img,
+      .header-main .brand.brand-full-logo:focus .brand-logo-img {
+        height: 46px;
+        transform: scale(2);
+      }
+      .header-main .brand-logo-img.logo-trimmed,
+      .header-main .brand.brand-full-logo:hover .brand-logo-img.logo-trimmed,
+      .header-main .brand.brand-full-logo:active .brand-logo-img.logo-trimmed,
+      .header-main .brand.brand-full-logo:focus .brand-logo-img.logo-trimmed {
+        height: 54px;
+        max-width: 210px;
+        transform: none;
       }
       .footer-logo-img {
-        height: 52px;
+        height: 54px;
       }
     }
   </style>
@@ -5415,8 +5495,8 @@
       return `<svg viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(p.name)}">${core}${swatchDots}</svg>`;
     }
 
-    function processTransparentLogoImg(imgEl) {
-      if (!imgEl || imgEl.dataset.bgProcessed === '1') return;
+    function trimWhiteLogoImg(imgEl) {
+      if (!imgEl || imgEl.dataset.logoTrimmed === '1') return;
       const run = () => {
         if (!imgEl.naturalWidth || !imgEl.naturalHeight) return;
         try {
@@ -5430,48 +5510,64 @@
           const imgData = ctx.getImageData(0, 0, w, h);
           const d = imgData.data;
 
-          // Sample corner color as reference
-          const corners = [0, (w - 1) * 4, ((h - 1) * w) * 4, ((h - 1) * w + (w - 1)) * 4];
-          let bgR = 0, bgG = 0, bgB = 0;
-          for (const idx of corners) {
-            bgR += d[idx];
-            bgG += d[idx + 1];
-            bgB += d[idx + 2];
-          }
-          bgR /= 4; bgG /= 4; bgB /= 4;
+          // Edge BFS flood-fill: xoa nen trang tinh bao quanh logo ma van giu nguyen rau/mu trang cua ong gia Noel
+          const total = w * h;
+          const visited = new Uint8Array(total);
+          const queue = new Int32Array(total);
+          let head = 0, tail = 0;
 
-          // Remove ALL cream/beige/off-white background pixels (both outer & center radial patch)
+          const isOuterWhite = (idx) => {
+            const p = idx * 4;
+            if (d[p + 3] === 0) return true;
+            const r = d[p], g = d[p + 1], b = d[p + 2];
+            const mx = Math.max(r, g, b);
+            const mn = Math.min(r, g, b);
+            return (mn > 232 && (mx - mn) < 24);
+          };
+
+          const enqueue = (x, y) => {
+            const idx = y * w + x;
+            if (!visited[idx] && isOuterWhite(idx)) {
+              visited[idx] = 1;
+              queue[tail++] = idx;
+            }
+          };
+
+          for (let x = 0; x < w; x++) { enqueue(x, 0); enqueue(x, h - 1); }
+          for (let y = 0; y < h; y++) { enqueue(0, y); enqueue(w - 1, y); }
+
+          while (head < tail) {
+            const idx = queue[head++];
+            d[idx * 4 + 3] = 0;
+            const x = idx % w;
+            const y = (idx - x) / w;
+            if (x > 0) enqueue(x - 1, y);
+            if (x < w - 1) enqueue(x + 1, y);
+            if (y > 0) enqueue(x, y - 1);
+            if (y < h - 1) enqueue(x, y + 1);
+          }
+
+          // Lam min vien 1px tiep giap nen trang de khong bi rang cua
+          for (let y = 1; y < h - 1; y++) {
+            for (let x = 1; x < w - 1; x++) {
+              const idx = y * w + x;
+              if (visited[idx]) continue;
+              if (visited[idx - 1] || visited[idx + 1] || visited[idx - w] || visited[idx + w]) {
+                const p = idx * 4;
+                const r = d[p], g = d[p + 1], b = d[p + 2];
+                const mx = Math.max(r, g, b);
+                const mn = Math.min(r, g, b);
+                if (mn > 215 && (mx - mn) < 28) {
+                  d[p + 3] = Math.round(d[p + 3] * 0.35);
+                }
+              }
+            }
+          }
+
           let minX = w, minY = h, maxX = 0, maxY = 0;
           for (let y = 0; y < h; y++) {
             for (let x = 0; x < w; x++) {
-              const i = (y * w + x) * 4;
-              const a = d[i + 3];
-              if (a === 0) continue;
-              const r = d[i], g = d[i + 1], b = d[i + 2];
-              const mx = Math.max(r, g, b);
-              const mn = Math.min(r, g, b);
-              const delta = mx - mn;
-              const sat = mx > 0 ? delta / mx : 0;
-              const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-              const dr = r - bgR, dg = g - bgG, db = b - bgB;
-              const distBg = Math.sqrt(dr * dr + dg * dg + db * db);
-
-              // Cream / beige / pale warm background detection
-              const isCreamBg = (
-                (lum > 158 && mn > 118 && sat < 0.34 && delta < 76 && r >= g - 10 && g >= b - 12) ||
-                (distBg < 78 && sat < 0.36 && lum > 150) ||
-                (lum > 235 && sat < 0.14)
-              );
-
-              if (isCreamBg) {
-                d[i + 3] = 0;
-              } else if (lum > 150 && mn > 105 && sat < 0.42 && delta < 92 && r >= g - 8 && g >= b - 10) {
-                // Soft anti-aliased edge feathering to remove beige halo
-                const factor = Math.max(0, Math.min(1, (sat - 0.32) / 0.10));
-                d[i + 3] = Math.round(a * factor);
-              }
-
-              if (d[i + 3] > 28) {
+              if (d[(y * w + x) * 4 + 3] > 20) {
                 if (x < minX) minX = x;
                 if (y < minY) minY = y;
                 if (x > maxX) maxX = x;
@@ -5481,8 +5577,6 @@
           }
 
           ctx.putImageData(imgData, 0, 0);
-
-          // Auto-crop empty transparent margins so the logo & text maximize size
           if (maxX > minX && maxY > minY) {
             const pad = 2;
             const cx = Math.max(0, minX - pad);
@@ -5493,14 +5587,14 @@
             out.width = cw;
             out.height = ch;
             out.getContext('2d').drawImage(cv, cx, cy, cw, ch, 0, 0, cw, ch);
-            imgEl.dataset.bgProcessed = '1';
+            imgEl.dataset.logoTrimmed = '1';
+            imgEl.classList.add('logo-trimmed');
             imgEl.src = out.toDataURL('image/png');
           } else {
-            imgEl.dataset.bgProcessed = '1';
+            imgEl.dataset.logoTrimmed = '1';
           }
         } catch (err) {
-          imgEl.classList.add('blend-fallback');
-          imgEl.dataset.bgProcessed = '1';
+          imgEl.dataset.logoTrimmed = '1';
         }
       };
 
@@ -5513,6 +5607,7 @@
       const f = document.getElementById('footerLogoSlot');
       if (h && !h.querySelector('img')) h.innerHTML = renderLumoraEmblem(40);
       if (f && !f.querySelector('img')) f.innerHTML = renderLumoraEmblem(40);
+      document.querySelectorAll('.brand-logo-img').forEach(trimWhiteLogoImg);
     }
 
     /* ============================================================
@@ -9701,6 +9796,9 @@
         const fb = img.getAttribute('data-logo-fallback');
         img.removeAttribute('data-logo-fallback');
         if (fb && img.src !== fb) {
+          img.dataset.logoTrimmed = '';
+          img.crossOrigin = 'anonymous';
+          img.addEventListener('load', () => trimWhiteLogoImg(img), { once: true });
           img.src = fb;
           return;
         }
