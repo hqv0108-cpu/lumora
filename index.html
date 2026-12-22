@@ -1,3 +1,5 @@
+index-v14.html
+100%
 <!DOCTYPE html>
 <html lang="vi"><head>
   <meta charset="UTF-8">
@@ -5872,6 +5874,209 @@
     .footer-social-btn:active {
       transform: translateY(0) scale(0.97);
     }
+
+    /* ============================================================
+       V14 MOBILE RESPONSIVE FIX (<= 768px):
+       XU HƯỚNG MUA SẮM • BỘ SƯU TẬP MỚI • TOP MUA THÁNG NÀY
+       (Giữ nguyên hoàn toàn giao diện Desktop > 768px)
+       ============================================================ */
+    @media (max-width: 768px) {
+      /* 1. Nới rộng khung chứa trên mobile */
+      main.container {
+        padding-left: 8px;
+        padding-right: 8px;
+      }
+
+      /* Bỏ padding kép ở box ngoài của Xu hướng mua sắm & Top Mua Tháng Này */
+      .home-trend-block.fhs-block.fhs-block-flush,
+      .top-month-block.fhs-block.fhs-block-flush {
+        padding: 0;
+        border-radius: 16px;
+        overflow: hidden;
+      }
+      .home-trend-block .fhs-ribbon-head,
+      .top-month-block .fhs-ribbon-head {
+        padding: 12px 10px;
+        gap: 8px;
+      }
+      .home-trend-block .fhs-block-body,
+      .top-month-block .fhs-block-body {
+        padding: 12px 8px 14px;
+      }
+
+      /* Nới rộng khung Bộ Sưu Tập Mới */
+      .fhs-luxury-zone {
+        padding: 14px 8px;
+        border-radius: 16px;
+      }
+      .fhs-luxury-zone .fhs-xmas-head {
+        padding: 0 2px;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+
+      /* Đồng bộ lưới 2 cột đều nhau (minmax(0, 1fr)) giống trang Sản phẩm */
+      .prod-grid,
+      .home-trend-block .prod-grid,
+      .fhs-luxury-zone .prod-grid,
+      .top-month-block .top-month-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+      }
+
+      /* 2. Chống tràn & khuyết thông tin trong Product Card trên mobile */
+      .prod-card {
+        min-width: 0;
+        width: 100%;
+        border-radius: 14px;
+        overflow: hidden;
+      }
+      .prod-body {
+        padding: 9px 8px 10px;
+        min-width: 0;
+      }
+      .prod-name {
+        font-size: 13px;
+        line-height: 1.36;
+        min-height: 36px;
+        margin-bottom: 6px;
+        word-break: break-word;
+      }
+      .prod-price-row {
+        gap: 4px;
+        margin-bottom: 5px;
+      }
+      .prod-price-now {
+        font-size: 14.5px;
+      }
+      .prod-price-old {
+        font-size: 11px;
+      }
+      .prod-stock-line {
+        font-size: 11px;
+        line-height: 1.3;
+        margin-bottom: 4px;
+      }
+      .prod-foot {
+        gap: 6px;
+        padding-top: 2px;
+        min-width: 0;
+      }
+
+      /* Dòng đánh giá + đã bán / Nhận thông báo tự xuống dòng gọn gàng, không bị cắt cạnh phải */
+      .prod-rating-row {
+        flex-wrap: wrap;
+        white-space: normal;
+        font-size: 11px;
+        line-height: 1.3;
+        gap: 4px;
+        max-width: 100%;
+      }
+      .prod-rating-row .star {
+        font-size: 11px;
+      }
+
+      /* Hàng nút dưới đáy: Giỏ hàng + Mua ngay / Báo khi mở bán nằm gọn 100% trong thẻ */
+      .prod-card-actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        width: 100%;
+        min-width: 0;
+      }
+      .prod-cart-icon-btn {
+        width: 32px;
+        height: 32px;
+        flex-shrink: 0;
+        font-size: 14px;
+      }
+      .prod-buy-btn {
+        flex: 1;
+        min-width: 0;
+        height: auto;
+        min-height: 32px;
+        font-size: 12px;
+        line-height: 1.2;
+        padding: 8px 6px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      /* Gọn badge trên ảnh sản phẩm để không tràn trên màn hình nhỏ */
+      .prod-soon-badge,
+      .prod-disc-corner,
+      .prod-rank-badge,
+      .prod-bestseller-badge {
+        font-size: 9.5px;
+        padding: 3px 7px;
+        max-width: calc(100% - 14px);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .fav-btn {
+        width: 28px;
+        height: 28px;
+        top: 6px;
+        left: 6px;
+        font-size: 13px;
+      }
+
+      /* 3. Căn chỉnh thanh tab "Xu hướng mua sắm" & tiêu đề 3 section */
+      .home-trend-block .fhs-tabs,
+      .fhs-tabs {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 4px;
+        margin-bottom: 12px;
+      }
+      .home-trend-block .fhs-tabs::-webkit-scrollbar,
+      .fhs-tabs::-webkit-scrollbar {
+        display: none;
+      }
+      .home-trend-block .fhs-tab-btn,
+      .fhs-tab-btn {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        font-size: 13px;
+        padding: 8px 12px;
+      }
+
+      .home-trend-block .fhs-block-title,
+      .top-month-block .fhs-block-title,
+      .fhs-luxury-zone .fhs-xmas-title {
+        font-size: 17px;
+        line-height: 1.3;
+        white-space: normal;
+        word-break: break-word;
+      }
+    }
+
+    /* Tinh chỉnh thêm cho điện thoại màn hình rất nhỏ (<= 360px) */
+    @media (max-width: 360px) {
+      .home-trend-block .prod-grid,
+      .fhs-luxury-zone .prod-grid,
+      .top-month-block .top-month-grid {
+        gap: 8px;
+      }
+      .prod-body {
+        padding: 8px 7px 9px;
+      }
+      .prod-cart-icon-btn {
+        width: 30px;
+        height: 30px;
+        font-size: 13px;
+      }
+      .prod-buy-btn {
+        font-size: 11px;
+        padding: 7px 4px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -9286,7 +9491,7 @@
         </section>
 
         <!-- 6. XU HƯỚNG MUA SẮM -->
-        <section class="fhs-block fhs-block-flush">
+        <section class="fhs-block fhs-block-flush home-trend-block">
           <div class="fhs-ribbon-head rose">
             <div style="display:flex;align-items:center;gap:10px;">
               <span class="fhs-ribbon-ico">🔥</span>
@@ -12758,4 +12963,4 @@
   </script>
 
 </body></html>
-Đang hiển thị index-v13.html.
+Đang hiển thị index-v14.html.
