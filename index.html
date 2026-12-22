@@ -4922,27 +4922,16 @@
     }
 
     /* ============================================================
-       NOEL 2026 DECOR: TUYẾT TOÀN MÀN HÌNH + DÂY ĐÈN LED + SANTA
+       HIỆU ỨNG TUYẾT RƠI TOÀN MÀN HÌNH (CHẤM TRÒN + BÔNG TUYẾT XOAY)
        ============================================================ */
-    body.noel-off #snowOverlay,
-    body.noel-off .header-led-garland,
-    body.noel-off .santa-track {
+    body.noel-off #snowOverlay {
       display: none !important;
     }
     @media print {
-      #snowOverlay,
-      .header-led-garland,
-      .santa-track {
+      #snowOverlay {
         display: none !important;
       }
     }
-
-    /* Ẩn quả châu treo cũ trong Main Header để nhường chỗ gọn đẹp cho dây LED mới */
-    .header-main .header-noel-decor {
-      display: none !important;
-    }
-
-    /* 1. Tuyết rơi toàn màn hình (overlay fixed, pointer-events: none) */
     .snow-overlay {
       position: fixed;
       inset: 0;
@@ -5001,165 +4990,11 @@
       0% { transform: rotate(0deg); }
       100% { transform: rotate(360deg); }
     }
-
-    /* 2. Dây đèn LED nhiều màu dọc mép trên Main Header (không làm phình chiều cao) */
-    .header-led-garland {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 14px;
-      pointer-events: none;
-      z-index: 4;
-      overflow: hidden;
-    }
-    .header-led-garland .led-wire {
-      position: absolute;
-      top: 2px;
-      left: 0;
-      right: 0;
-      height: 1.5px;
-      background: linear-gradient(90deg, rgba(22, 101, 52, 0.55), rgba(30, 41, 59, 0.45), rgba(22, 101, 52, 0.55));
-    }
-    .header-led-garland .led-bulbs {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      padding: 2px 10px 0;
-      width: 100%;
-    }
-    .header-led-garland .led-bulb {
-      position: relative;
-      width: 7px;
-      height: 10px;
-      border-radius: 50% 50% 60% 60%;
-      flex-shrink: 0;
-      margin-top: 1px;
-      will-change: opacity, filter;
-    }
-    .header-led-garland .led-bulb::before {
-      content: '';
-      position: absolute;
-      top: -2px;
-      left: 1.5px;
-      width: 4px;
-      height: 2.5px;
-      border-radius: 1px;
-      background: #1E293B;
-    }
-    /* 5 màu: Đỏ, Vàng, Xanh lá, Xanh dương, Cam — nhấp nháy so le dịu mắt */
-    .header-led-garland .led-bulb.c0 {
-      background: #EF4444;
-      box-shadow: 0 0 6px rgba(239, 68, 68, 0.7);
-      animation: ledTwinkleA 2.2s ease-in-out infinite;
-    }
-    .header-led-garland .led-bulb.c1 {
-      background: #FACC15;
-      box-shadow: 0 0 6px rgba(250, 204, 21, 0.72);
-      animation: ledTwinkleB 2.2s ease-in-out infinite 0.45s;
-    }
-    .header-led-garland .led-bulb.c2 {
-      background: #22C55E;
-      box-shadow: 0 0 6px rgba(34, 197, 94, 0.68);
-      animation: ledTwinkleA 2.2s ease-in-out infinite 0.9s;
-    }
-    .header-led-garland .led-bulb.c3 {
-      background: #38BDF8;
-      box-shadow: 0 0 6px rgba(56, 189, 248, 0.7);
-      animation: ledTwinkleB 2.2s ease-in-out infinite 1.35s;
-    }
-    .header-led-garland .led-bulb.c4 {
-      background: #FB923C;
-      box-shadow: 0 0 6px rgba(251, 146, 60, 0.7);
-      animation: ledTwinkleA 2.2s ease-in-out infinite 1.8s;
-    }
-    @keyframes ledTwinkleA {
-      0%, 100% { opacity: 0.42; filter: brightness(0.88); }
-      50% { opacity: 0.98; filter: brightness(1.18); }
-    }
-    @keyframes ledTwinkleB {
-      0%, 100% { opacity: 0.95; filter: brightness(1.15); }
-      50% { opacity: 0.42; filter: brightness(0.88); }
-    }
-
-    /* 3. Ông già Noel cưỡi tuần lộc chạy qua chạy lại dọc mép trên Navbar */
-    .navbar .navbar-inner {
-      position: relative;
-      z-index: 6;
-    }
-    .santa-track {
-      position: absolute;
-      top: -19px;
-      left: 0;
-      right: 0;
-      height: 22px;
-      overflow: hidden;
-      pointer-events: none !important;
-      z-index: 4;
-    }
-    .santa-runner {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 22px;
-      will-change: transform;
-      animation: santaPatrolX 24s linear infinite;
-    }
-    .santa-sleigh {
-      display: inline-flex;
-      align-items: center;
-      line-height: 1;
-      will-change: transform;
-      animation: santaFlipDir 24s step-end infinite;
-    }
-    .santa-team {
-      display: inline-block;
-      font-size: 16px;
-      letter-spacing: -1px;
-      white-space: nowrap;
-      filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.22));
-      animation: santaBobY 1.5s ease-in-out infinite alternate;
-    }
-    @keyframes santaPatrolX {
-      0% { transform: translate3d(-120px, 0, 0); }
-      48% { transform: translate3d(calc(100% + 20px), 0, 0); }
-      52% { transform: translate3d(calc(100% + 20px), 0, 0); }
-      98% { transform: translate3d(-120px, 0, 0); }
-      100% { transform: translate3d(-120px, 0, 0); }
-    }
-    @keyframes santaFlipDir {
-      0% { transform: scaleX(-1); }
-      50% { transform: scaleX(1); }
-      100% { transform: scaleX(-1); }
-    }
-    @keyframes santaBobY {
-      0% { transform: translateY(1px); }
-      100% { transform: translateY(-2.5px); }
-    }
-    @media (max-width: 680px) {
-      .header-led-garland .led-bulb:nth-child(even) {
-        display: none;
-      }
-      .santa-track {
-        top: -16px;
-        height: 18px;
-      }
-      .santa-team {
-        font-size: 14px;
-      }
-      .santa-runner {
-        animation-duration: 18s;
-      }
-      .santa-sleigh {
-        animation-duration: 18s;
-      }
-    }
     @media (prefers-reduced-motion: reduce) {
-      .snow-fall, .snow-sway, .snow-icon, .santa-runner, .santa-sleigh, .santa-team, .header-led-garland .led-bulb {
+      .snow-fall, .snow-sway, .snow-icon {
         animation: none !important;
       }
-      .snow-overlay, .santa-track {
+      .snow-overlay {
         display: none !important;
       }
     }
@@ -5171,17 +5006,22 @@
     🎄 <strong class="">GIÁNG SINH RỰC RỠ LUMORA 2026</strong> — Nhập mã <strong>NOEL2026</strong> giảm 20K (đơn từ 100K) • <strong class="">LUMORA10</strong> giảm 10% • <strong class="">FREESHIP</strong> đơn từ 199K
   </div>
 
+  <!-- Christmas LED Lights -->
+  <div class="xmas-lights" aria-hidden="true">
+    <span class="bulb r"></span><span class="bulb g"></span><span class="bulb y"></span><span class="bulb b"></span>
+    <span class="bulb r"></span><span class="bulb g"></span><span class="bulb y"></span><span class="bulb b"></span>
+    <span class="bulb r"></span><span class="bulb g"></span><span class="bulb y"></span><span class="bulb b"></span>
+    <span class="bulb r"></span><span class="bulb g"></span><span class="bulb y"></span><span class="bulb b"></span>
+    <span class="bulb r"></span><span class="bulb g"></span><span class="bulb y"></span><span class="bulb b"></span>
+    <span class="bulb r"></span><span class="bulb g"></span><span class="bulb y"></span><span class="bulb b"></span>
+  </div>
+
   <!-- Full-Screen Snowfall Overlay (Dots + Rotating Snowflake Icons) -->
   <div id="snowOverlay" class="snow-overlay noel-only" aria-hidden="true"></div>
 
   <!-- Fahasa-Style Sticky Header -->
   <header class="site-header">
     <div class="header-main">
-      <!-- Dây đèn LED Giáng sinh nhiều màu dọc mép trên Main Header -->
-      <div class="header-led-garland noel-only" aria-hidden="true">
-        <div class="led-wire"></div>
-        <div class="led-bulbs"><span class="led-bulb c0"></span><span class="led-bulb c1"></span><span class="led-bulb c2"></span><span class="led-bulb c3"></span><span class="led-bulb c4"></span><span class="led-bulb c0"></span><span class="led-bulb c1"></span><span class="led-bulb c2"></span><span class="led-bulb c3"></span><span class="led-bulb c4"></span><span class="led-bulb c0"></span><span class="led-bulb c1"></span><span class="led-bulb c2"></span><span class="led-bulb c3"></span><span class="led-bulb c4"></span><span class="led-bulb c0"></span><span class="led-bulb c1"></span><span class="led-bulb c2"></span><span class="led-bulb c3"></span><span class="led-bulb c4"></span><span class="led-bulb c0"></span><span class="led-bulb c1"></span><span class="led-bulb c2"></span><span class="led-bulb c3"></span><span class="led-bulb c4"></span><span class="led-bulb c0"></span><span class="led-bulb c1"></span><span class="led-bulb c2"></span><span class="led-bulb c3"></span><span class="led-bulb c4"></span></div>
-      </div>
       <!-- Hiệu ứng trang trí Noel nổi bật: quả châu đung đưa, bông tuyết lấp lánh, viền kẹo gậy -->
       <div class="header-noel-decor noel-only" aria-hidden="true">
         <div class="header-noel-sheen"></div>
@@ -5289,14 +5129,6 @@
 
     <!-- Core Horizontal Menu Bar (Exact Order: Trang chủ | Giới thiệu | Sản phẩm...) -->
     <nav class="navbar" aria-label="Menu chính">
-      <!-- Ông già Noel cưỡi tuần lộc chạy qua chạy lại dọc mép trên Navbar -->
-      <div class="santa-track noel-only" aria-hidden="true">
-        <div class="santa-runner">
-          <div class="santa-sleigh">
-            <span class="santa-team" role="presentation">🦌🦌🛷🎅</span>
-          </div>
-        </div>
-      </div>
       <div class="container navbar-inner">
         <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Mở menu">
           <span class="mob-bars" aria-hidden="true"><span></span><span></span><span></span></span>
@@ -9983,7 +9815,7 @@
       const totalCount = isMob ? 28 : 48;
       const frag = document.createDocumentFragment();
       for (let i = 0; i < totalCount; i++) {
-        const isIcon = (i % 3 === 0); // Xen kẽ ~1/3 bông tuyết xoay & ~2/3 chấm tuyết tròn nhỏ
+        const isIcon = (i % 3 === 0);
         const fallWrap = document.createElement('span');
         fallWrap.className = 'snow-fall';
         const leftPct = (Math.random() * 100).toFixed(2);
@@ -10006,14 +9838,14 @@
         if (isIcon) {
           flake.className = 'snow-icon';
           flake.textContent = SNOW_ICONS[i % SNOW_ICONS.length];
-          const sz = Math.round(10 + Math.random() * 8); // 10px - 18px
+          const sz = Math.round(10 + Math.random() * 8);
           flake.style.fontSize = sz + 'px';
           flake.style.opacity = (0.58 + Math.random() * 0.34).toFixed(2);
           flake.style.animationDuration = (7 + Math.random() * 8).toFixed(2) + 's';
           if (i % 2 === 0) flake.style.animationDirection = 'reverse';
         } else {
           flake.className = 'snow-dot';
-          const sz = (2 + Math.random() * 4).toFixed(1); // 2px - 6px
+          const sz = (2 + Math.random() * 4).toFixed(1);
           flake.style.width = sz + 'px';
           flake.style.height = sz + 'px';
           flake.style.opacity = (0.48 + Math.random() * 0.42).toFixed(2);
@@ -11132,4 +10964,4 @@
   </script>
 
 </body></html>
-Đang hiển thị index-v5.html.
+Đang hiển thị index-v6.html.
