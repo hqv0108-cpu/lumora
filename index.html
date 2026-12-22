@@ -6548,6 +6548,260 @@
         gap: 4px 10px;
       }
     }
+
+    /* ============================================================
+       V18 UPGRADE: BỘ ICON VECTOR NÉT MẢNH LUCIDE ĐỒNG BỘ LUMORA
+       ============================================================ */
+    svg.lucide,
+    .lu-ico {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      vertical-align: -0.15em;
+      flex-shrink: 0;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      transition: color 0.18s ease, stroke 0.18s ease, fill 0.18s ease, transform 0.18s ease;
+    }
+    svg.lucide.lu-fill,
+    .lu-ico.lu-fill {
+      fill: currentColor;
+    }
+    svg.lucide.lu-sm { width: 14px; height: 14px; }
+    svg.lucide.lu-md { width: 16px; height: 16px; }
+    svg.lucide.lu-lg { width: 18px; height: 18px; }
+    svg.lucide.lu-xl { width: 24px; height: 24px; }
+    svg.lucide.lu-2xl { width: 38px; height: 38px; stroke-width: 1.6; }
+
+    /* Main Header (nền trắng/sáng): xám đậm #374151 -> hover đỏ Noel #c0262d */
+    .header-main .fhs-icon-btn .ico-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      color: #374151;
+    }
+    .header-main .fhs-icon-btn .ico-wrap svg.lucide {
+      width: 18px;
+      height: 18px;
+      color: #374151;
+    }
+    .header-main .fhs-icon-btn:hover .ico-wrap,
+    .header-main .fhs-icon-btn:hover .ico-wrap svg.lucide {
+      color: #c0262d;
+    }
+    .header-main .search-box button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .header-main .search-box button svg.lucide {
+      width: 16px;
+      height: 16px;
+      color: #ffffff;
+    }
+    .header-hotline-btn .hl-ico svg.lucide {
+      width: 13px;
+      height: 13px;
+      color: #ffffff;
+      stroke-width: 2;
+    }
+
+    /* Thanh Menu xanh lá đậm: icon trắng tinh #ffffff, kích thước 16px */
+    .navbar .nav-link svg.lucide,
+    .navbar .nav-auth-btn svg.lucide {
+      width: 16px;
+      height: 16px;
+      color: #ffffff;
+    }
+
+    /* Dropdown, Mega Menu & Mobile Drawer */
+    .dd-item svg.lucide,
+    .mob-link svg.lucide,
+    .mob-sublink svg.lucide {
+      width: 16px;
+      height: 16px;
+      color: #1b4d3e;
+    }
+    .dd-item:hover svg.lucide,
+    .mob-link:hover svg.lucide,
+    .mob-sublink:hover svg.lucide {
+      color: #c0262d;
+    }
+    .mob-drawer-head a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .mob-drawer-head svg.lucide {
+      width: 18px;
+      height: 18px;
+      color: #ffffff;
+    }
+    .mob-sublink {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .mob-auth-cta svg.lucide {
+      width: 17px;
+      height: 17px;
+      color: currentColor;
+    }
+
+    /* Tiêu đề Section đóng khung: icon đồng màu chữ tiêu đề */
+    .fhs-block-title svg.lucide,
+    .gold-board-title svg.lucide,
+    .fhs-xmas-title svg.lucide,
+    .fhs-flash-logo svg.lucide,
+    .section-title svg.lucide {
+      width: 18px;
+      height: 18px;
+      color: currentColor;
+    }
+    .fhs-ribbon-ico svg.lucide {
+      width: 18px;
+      height: 18px;
+      color: #ffffff;
+    }
+    .gold-board-ico svg.lucide {
+      color: #5C3A00;
+    }
+
+    /* Trang Giới thiệu (About) & 4 Ô Cam kết */
+    .about-hero .hero-emblem-card {
+      padding: 22px 20px;
+      gap: 6px;
+      min-height: 200px;
+      justify-content: center;
+    }
+    .about-commit-item {
+      align-items: flex-start;
+      gap: 12px;
+      padding: 15px 16px;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 1px solid #ece5da;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .about-commit-item:hover {
+      border-color: #fecaca;
+      box-shadow: 0 6px 16px rgba(192, 38, 45, 0.08);
+    }
+    .about-commit-ico {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: #fff5f5;
+      border: 1px solid #fecaca;
+      color: #c0262d;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .about-commit-ico svg.lucide {
+      width: 18px;
+      height: 18px;
+      color: #c0262d;
+    }
+
+    /* Product Cards & Badges */
+    .fav-btn svg.lucide {
+      width: 16px;
+      height: 16px;
+      color: #64748b;
+    }
+    .fav-btn:hover svg.lucide {
+      color: #c0262d;
+    }
+    .fav-btn.active svg.lucide {
+      color: #c0262d;
+      fill: #c0262d;
+    }
+    .prod-cart-icon-btn svg.lucide {
+      width: 16px;
+      height: 16px;
+      color: #1b4d3e;
+    }
+    .prod-cart-icon-btn:hover svg.lucide {
+      color: #ffffff;
+    }
+    .prod-buy-btn {
+      gap: 5px;
+    }
+    .prod-buy-btn svg.lucide {
+      width: 15px;
+      height: 15px;
+      color: currentColor;
+    }
+    .prod-rating-row .star {
+      display: inline-flex;
+      align-items: center;
+    }
+    .prod-rating-row .star svg.lucide {
+      width: 13px;
+      height: 13px;
+      color: #f59e0b;
+      fill: #f59e0b;
+    }
+    .fhs-mini-banner .fhs-mini-ico svg.lucide {
+      width: 20px;
+      height: 20px;
+      color: #c0262d;
+    }
+    .cat-card-ico svg.lucide {
+      width: 24px;
+      height: 24px;
+      color: #1b4d3e;
+    }
+    .cat-card:hover .cat-card-ico svg.lucide {
+      color: #c0262d;
+    }
+    .hero-pill,
+    .fhs-tab-btn,
+    .filter-pill,
+    .fhs-xmas-chip,
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .notif-item-ico svg.lucide,
+    .auth-gate-ico svg.lucide {
+      width: 16px;
+      height: 16px;
+      color: #c0262d;
+    }
+    .auth-gate-ico svg.lucide {
+      width: 26px;
+      height: 26px;
+    }
+    .modal-close {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-close svg.lucide {
+      width: 16px;
+      height: 16px;
+    }
+
+    @media (max-width: 768px) {
+      .header-main .fhs-icon-btn .ico-wrap svg.lucide {
+        width: 17px;
+        height: 17px;
+      }
+      .header-hotline-btn .hl-ico svg.lucide {
+        width: 13px;
+        height: 13px;
+      }
+    }
 </style>
 </head>
 <body>
@@ -6624,21 +6878,21 @@
             <div class="mega-grid">
               <div class="mega-col">
                 <h5>6 Danh mục sản phẩm</h5>
-                <button type="button" class="dd-item" data-nav="products" data-reset-filter="1">📚 Tất cả sản phẩm</button>
-                <button type="button" class="dd-item" data-nav="products" data-cat="Bút và dụng cụ ghi chép">🖊️ Bút và dụng cụ ghi chép</button>
-                <button type="button" class="dd-item" data-nav="products" data-cat="Sổ, vở và giấy">📄 Sổ, vở và giấy</button>
-                <button type="button" class="dd-item" data-nav="products" data-cat="Dụng cụ học tập">📐 Dụng cụ học tập</button>
-                <button type="button" class="dd-item" data-nav="products" data-cat="Mỹ thuật sáng tạo">🎨 Mỹ thuật sáng tạo</button>
-                <button type="button" class="dd-item" data-nav="products" data-cat="Đồ trang trí và quà tặng">🎀 Đồ trang trí và quà tặng</button>
-                <button type="button" class="dd-item" data-nav="products" data-cat="Combo tiết kiệm">🎁 Combo tiết kiệm</button>
+                <button type="button" class="dd-item" data-nav="products" data-reset-filter="1"><i data-lucide="layout-grid" class="lu-ico" aria-hidden="true"></i> Tất cả sản phẩm</button>
+                <button type="button" class="dd-item" data-nav="products" data-cat="Bút và dụng cụ ghi chép"><i data-lucide="pen-line" class="lu-ico" aria-hidden="true"></i> Bút và dụng cụ ghi chép</button>
+                <button type="button" class="dd-item" data-nav="products" data-cat="Sổ, vở và giấy"><i data-lucide="notebook-text" class="lu-ico" aria-hidden="true"></i> Sổ, vở và giấy</button>
+                <button type="button" class="dd-item" data-nav="products" data-cat="Dụng cụ học tập"><i data-lucide="ruler" class="lu-ico" aria-hidden="true"></i> Dụng cụ học tập</button>
+                <button type="button" class="dd-item" data-nav="products" data-cat="Mỹ thuật sáng tạo"><i data-lucide="palette" class="lu-ico" aria-hidden="true"></i> Mỹ thuật sáng tạo</button>
+                <button type="button" class="dd-item" data-nav="products" data-cat="Đồ trang trí và quà tặng"><i data-lucide="gift" class="lu-ico" aria-hidden="true"></i> Đồ trang trí và quà tặng</button>
+                <button type="button" class="dd-item" data-nav="products" data-cat="Combo tiết kiệm"><i data-lucide="package-open" class="lu-ico" aria-hidden="true"></i> Combo tiết kiệm</button>
               </div>
               <div class="mega-col">
                 <h5>Nổi bật Noel 2026</h5>
-                <button type="button" class="dd-item" data-nav="products" data-tag="flash">⚡ Flash Sale</button>
-                <button type="button" class="dd-item" data-nav="products" data-cat="Combo tiết kiệm">🎁 Combo Noel</button>
-                <button type="button" class="dd-item" data-nav="products" data-tag="soon">🕒 Sắp ra mắt</button>
-                <button type="button" class="dd-item" data-nav="products" data-sort="bestseller" data-reset-filter="1">🔥 Bán chạy nhất</button>
-                <button type="button" class="dd-item" data-nav="about">🏢 Về LUMORA JSC</button>
+                <button type="button" class="dd-item" data-nav="products" data-tag="flash"><i data-lucide="zap" class="lu-ico" aria-hidden="true"></i> Flash Sale</button>
+                <button type="button" class="dd-item" data-nav="products" data-cat="Combo tiết kiệm"><i data-lucide="gift" class="lu-ico" aria-hidden="true"></i> Combo Noel</button>
+                <button type="button" class="dd-item" data-nav="products" data-tag="soon"><i data-lucide="clock" class="lu-ico" aria-hidden="true"></i> Sắp ra mắt</button>
+                <button type="button" class="dd-item" data-nav="products" data-sort="bestseller" data-reset-filter="1"><i data-lucide="flame" class="lu-ico" aria-hidden="true"></i> Bán chạy nhất</button>
+                <button type="button" class="dd-item" data-nav="about"><i data-lucide="building-2" class="lu-ico" aria-hidden="true"></i> Về LUMORA JSC</button>
               </div>
             </div>
           </div>
@@ -6647,46 +6901,42 @@
         <div class="search-wrap">
           <form class="search-box" id="searchForm">
             <input type="text" id="searchInput" placeholder="Tìm bút bi đỏ BB-DO-01, giấy A4, sổ tay, combo Noel..." autocomplete="off" class="">
-            <button type="submit" aria-label="Tìm kiếm" class="">🔍 Tìm</button>
+            <button type="submit" aria-label="Tìm kiếm" class=""><i data-lucide="search" class="lu-ico" aria-hidden="true"></i> Tìm</button>
           </form>
           <div class="search-suggest" id="searchSuggest"></div>
         </div>
 
         <div class="top-actions">
           <a class="header-hotline-btn" href="tel:19004321" aria-label="Gọi Hotline 1900 4321" title="Hotline: 1900 4321">
-            <span class="hl-ico" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-              </svg>
-            </span>
+            <span class="hl-ico" aria-hidden="true"><i data-lucide="phone" class="lu-ico" aria-hidden="true"></i></span>
             <span class="hl-text"><span class="hl-lbl">Hotline:</span> <strong>1900 4321</strong></span>
           </a>
 
           <div class="dropdown-wrap" id="notifDropdown">
             <button type="button" class="fhs-icon-btn" data-action="toggle-dd" data-target="notifDropdown" aria-label="Thông báo">
-              <span class="ico-wrap">🔔<span class="badge notif-badge" id="notifBadge">3</span></span>
+              <span class="ico-wrap"><i data-lucide="bell" class="lu-ico" aria-hidden="true"></i><span class="badge notif-badge" id="notifBadge">3</span></span>
               <span class="ico-lbl">Thông báo</span>
             </button>
             <div class="dropdown-menu notif-dropdown-menu" id="notifDropdownMenu"></div>
           </div>
 
           <button type="button" class="fhs-icon-btn" data-nav="account" data-tab="favorites" aria-label="Yêu thích">
-            <span class="ico-wrap">❤️<span class="badge" id="favBadge">0</span></span>
+            <span class="ico-wrap"><i data-lucide="heart" class="lu-ico" aria-hidden="true"></i><span class="badge" id="favBadge">0</span></span>
             <span class="ico-lbl">Yêu thích</span>
           </button>
 
           <button type="button" class="fhs-icon-btn" data-nav="cart" aria-label="Giỏ hàng">
-            <span class="ico-wrap">🛒<span class="badge" id="cartBadge">0</span></span>
+            <span class="ico-wrap"><i data-lucide="shopping-cart" class="lu-ico" aria-hidden="true"></i><span class="badge" id="cartBadge">0</span></span>
             <span class="ico-lbl">Giỏ hàng</span>
           </button>
 
           <div class="dropdown-wrap" id="accDropdown">
             <button type="button" class="fhs-icon-btn" data-action="toggle-dd" data-target="accDropdown" aria-label="Tài khoản">
-              <span class="ico-wrap" id="accHeaderAvatar">👤</span>
+              <span class="ico-wrap" id="accHeaderAvatar"><i data-lucide="user" class="lu-ico" aria-hidden="true"></i></span>
               <span class="ico-lbl" id="accHeaderLbl">Tài khoản</span>
             </button>
             <div class="dropdown-menu" id="accDropdownMenu">
-              <button type="button" class="dd-item" data-nav="account" data-tab="overview">🔐 Đăng nhập / Đăng ký</button>
+              <button type="button" class="dd-item" data-nav="account" data-tab="overview"><i data-lucide="log-in" class="lu-ico" aria-hidden="true"></i> Đăng nhập / Đăng ký</button>
             </div>
           </div>
         </div>
@@ -6708,36 +6958,30 @@
             <div class="mega-grid">
               <div class="mega-col">
                 <h5>6 Danh mục</h5>
-                <button type="button" class="dd-item" data-nav="products" data-reset-filter="1">📚 Tất cả sản phẩm</button>
-                <button type="button" class="dd-item" data-nav="products" data-cat="Bút và dụng cụ ghi chép">🖊️ Bút và dụng cụ ghi chép</button>
-                <button type="button" class="dd-item" data-nav="products" data-cat="Sổ, vở và giấy">📄 Sổ, vở và giấy</button>
-                <button type="button" class="dd-item" data-nav="products" data-cat="Dụng cụ học tập">📐 Dụng cụ học tập</button>
-                <button type="button" class="dd-item" data-nav="products" data-cat="Mỹ thuật sáng tạo">🎨 Mỹ thuật sáng tạo</button>
-                <button type="button" class="dd-item" data-nav="products" data-cat="Đồ trang trí và quà tặng">🎀 Đồ trang trí và quà tặng</button>
-                <button type="button" class="dd-item" data-nav="products" data-cat="Combo tiết kiệm">🎁 Combo tiết kiệm</button>
+                <button type="button" class="dd-item" data-nav="products" data-reset-filter="1"><i data-lucide="layout-grid" class="lu-ico" aria-hidden="true"></i> Tất cả sản phẩm</button>
+                <button type="button" class="dd-item" data-nav="products" data-cat="Bút và dụng cụ ghi chép"><i data-lucide="pen-line" class="lu-ico" aria-hidden="true"></i> Bút và dụng cụ ghi chép</button>
+                <button type="button" class="dd-item" data-nav="products" data-cat="Sổ, vở và giấy"><i data-lucide="notebook-text" class="lu-ico" aria-hidden="true"></i> Sổ, vở và giấy</button>
+                <button type="button" class="dd-item" data-nav="products" data-cat="Dụng cụ học tập"><i data-lucide="ruler" class="lu-ico" aria-hidden="true"></i> Dụng cụ học tập</button>
+                <button type="button" class="dd-item" data-nav="products" data-cat="Mỹ thuật sáng tạo"><i data-lucide="palette" class="lu-ico" aria-hidden="true"></i> Mỹ thuật sáng tạo</button>
+                <button type="button" class="dd-item" data-nav="products" data-cat="Đồ trang trí và quà tặng"><i data-lucide="gift" class="lu-ico" aria-hidden="true"></i> Đồ trang trí và quà tặng</button>
+                <button type="button" class="dd-item" data-nav="products" data-cat="Combo tiết kiệm"><i data-lucide="package-open" class="lu-ico" aria-hidden="true"></i> Combo tiết kiệm</button>
               </div>
               <div class="mega-col">
                 <h5>Lối tắt</h5>
-                <button type="button" class="dd-item" data-nav="products" data-sort="bestseller" data-reset-filter="1">🔥 Bán chạy</button>
-                <button type="button" class="dd-item" data-nav="products" data-sort="rating" data-reset-filter="1">⭐ Đánh giá cao</button>
-                <button type="button" class="dd-item" data-nav="products" data-tag="flash">⚡ Flash Sale</button>
-                <button type="button" class="dd-item" data-nav="products" data-tag="soon">🕒 Sắp ra mắt</button>
+                <button type="button" class="dd-item" data-nav="products" data-sort="bestseller" data-reset-filter="1"><i data-lucide="flame" class="lu-ico" aria-hidden="true"></i> Bán chạy</button>
+                <button type="button" class="dd-item" data-nav="products" data-sort="rating" data-reset-filter="1"><i data-lucide="star" class="lu-ico" aria-hidden="true"></i> Đánh giá cao</button>
+                <button type="button" class="dd-item" data-nav="products" data-tag="flash"><i data-lucide="zap" class="lu-ico" aria-hidden="true"></i> Flash Sale</button>
+                <button type="button" class="dd-item" data-nav="products" data-tag="soon"><i data-lucide="clock" class="lu-ico" aria-hidden="true"></i> Sắp ra mắt</button>
               </div>
             </div>
           </div>
         </div>
-        <button type="button" class="nav-link" data-nav="products" data-cat="Combo tiết kiệm" data-nav-key="combo">🎁 Combo</button>
+        <button type="button" class="nav-link" data-nav="products" data-cat="Combo tiết kiệm" data-nav-key="combo"><i data-lucide="gift" class="lu-ico" aria-hidden="true"></i> Combo</button>
         <button type="button" class="nav-link" data-nav="products" data-tag="promo" data-nav-key="promo">Khuyến mãi <span class="hot-tag">HOT</span></button>
-        <button type="button" class="nav-link" data-action="open-track-modal">📦 Tra cứu đơn</button>
+        <button type="button" class="nav-link" data-action="open-track-modal"><i data-lucide="package-search" class="lu-ico" aria-hidden="true"></i> Tra cứu đơn</button>
         <button type="button" class="nav-link" data-nav="contact" data-nav-key="contact">Liên hệ</button>
         <button type="button" class="nav-auth-btn is-login" id="navAuthBtn" data-action="nav-auth-toggle" aria-label="Đăng nhập">
-          <span class="nav-auth-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
-              <polyline points="10 17 15 12 10 7"/>
-              <line x1="15" y1="12" x2="3" y2="12"/>
-            </svg>
-          </span>
+          <span class="nav-auth-ico" aria-hidden="true"><i data-lucide="log-in" class="lu-ico" aria-hidden="true"></i></span>
           <span class="nav-auth-lbl">Đăng nhập</span>
         </button>
       </div>
@@ -6748,32 +6992,26 @@
   <div class="mob-drawer-backdrop" id="mobDrawerBackdrop"></div>
   <aside class="mob-drawer" id="mobDrawer" aria-label="Menu di động">
     <div class="mob-drawer-head">
-      <a href="#trang-chu" data-nav="home" style="color:inherit;text-decoration:none;cursor:pointer;" title="Về Trang chủ LUMORA">🎄 Menu LUMORA</a>
-      <button type="button" class="mob-drawer-close" id="mobDrawerClose" aria-label="Đóng menu">✕</button>
+      <a href="#trang-chu" data-nav="home" style="color:inherit;text-decoration:none;cursor:pointer;" title="Về Trang chủ LUMORA"><i data-lucide="sparkles" class="lu-ico" aria-hidden="true"></i> Menu LUMORA</a>
+      <button type="button" class="mob-drawer-close" id="mobDrawerClose" aria-label="Đóng menu"><i data-lucide="x" class="lu-ico" aria-hidden="true"></i></button>
     </div>
     <div class="mob-drawer-body">
-      <button type="button" class="mob-link" data-nav="home">🏠 Trang chủ</button>
-      <button type="button" class="mob-link" data-nav="about">🏢 Giới thiệu</button>
-      <button type="button" class="mob-link" data-nav="products" data-reset-filter="1">📚 Tất cả sản phẩm</button>
+      <button type="button" class="mob-link" data-nav="home"><i data-lucide="home" class="lu-ico" aria-hidden="true"></i> Trang chủ</button>
+      <button type="button" class="mob-link" data-nav="about"><i data-lucide="building-2" class="lu-ico" aria-hidden="true"></i> Giới thiệu</button>
+      <button type="button" class="mob-link" data-nav="products" data-reset-filter="1"><i data-lucide="layout-grid" class="lu-ico" aria-hidden="true"></i> Tất cả sản phẩm</button>
       <div class="mob-subcats">
-        <button type="button" class="mob-sublink" data-nav="products" data-cat="Bút và dụng cụ ghi chép">🖊️ Bút và dụng cụ ghi chép</button>
-        <button type="button" class="mob-sublink" data-nav="products" data-cat="Sổ, vở và giấy">📄 Sổ, vở và giấy</button>
-        <button type="button" class="mob-sublink" data-nav="products" data-cat="Dụng cụ học tập">📐 Dụng cụ học tập</button>
-        <button type="button" class="mob-sublink" data-nav="products" data-cat="Mỹ thuật sáng tạo">🎨 Mỹ thuật sáng tạo</button>
-        <button type="button" class="mob-sublink" data-nav="products" data-cat="Đồ trang trí và quà tặng">🎀 Đồ trang trí và quà tặng</button>
-        <button type="button" class="mob-sublink" data-nav="products" data-cat="Combo tiết kiệm">🎁 Combo tiết kiệm</button>
+        <button type="button" class="mob-sublink" data-nav="products" data-cat="Bút và dụng cụ ghi chép"><i data-lucide="pen-line" class="lu-ico" aria-hidden="true"></i> Bút và dụng cụ ghi chép</button>
+        <button type="button" class="mob-sublink" data-nav="products" data-cat="Sổ, vở và giấy"><i data-lucide="notebook-text" class="lu-ico" aria-hidden="true"></i> Sổ, vở và giấy</button>
+        <button type="button" class="mob-sublink" data-nav="products" data-cat="Dụng cụ học tập"><i data-lucide="ruler" class="lu-ico" aria-hidden="true"></i> Dụng cụ học tập</button>
+        <button type="button" class="mob-sublink" data-nav="products" data-cat="Mỹ thuật sáng tạo"><i data-lucide="palette" class="lu-ico" aria-hidden="true"></i> Mỹ thuật sáng tạo</button>
+        <button type="button" class="mob-sublink" data-nav="products" data-cat="Đồ trang trí và quà tặng"><i data-lucide="gift" class="lu-ico" aria-hidden="true"></i> Đồ trang trí và quà tặng</button>
+        <button type="button" class="mob-sublink" data-nav="products" data-cat="Combo tiết kiệm"><i data-lucide="package-open" class="lu-ico" aria-hidden="true"></i> Combo tiết kiệm</button>
       </div>
-      <button type="button" class="mob-link" data-nav="products" data-tag="promo">🔥 Khuyến mãi <span class="hot-tag">HOT</span></button>
-      <button type="button" class="mob-link" data-action="open-track-modal">📦 Tra cứu đơn hàng</button>
-      <button type="button" class="mob-link" data-nav="contact">☎️ Liên hệ</button>
+      <button type="button" class="mob-link" data-nav="products" data-tag="promo"><i data-lucide="flame" class="lu-ico" aria-hidden="true"></i> Khuyến mãi <span class="hot-tag">HOT</span></button>
+      <button type="button" class="mob-link" data-action="open-track-modal"><i data-lucide="package-search" class="lu-ico" aria-hidden="true"></i> Tra cứu đơn hàng</button>
+      <button type="button" class="mob-link" data-nav="contact"><i data-lucide="phone" class="lu-ico" aria-hidden="true"></i> Liên hệ</button>
       <button type="button" class="mob-auth-cta is-login" id="mobAuthBtn" data-action="nav-auth-toggle" aria-label="Đăng nhập">
-        <span class="nav-auth-ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
-            <polyline points="10 17 15 12 10 7"/>
-            <line x1="15" y1="12" x2="3" y2="12"/>
-          </svg>
-        </span>
+        <span class="nav-auth-ico" aria-hidden="true"><i data-lucide="log-in" class="lu-ico" aria-hidden="true"></i></span>
         <span class="nav-auth-lbl">Đăng nhập</span>
       </button>
     </div>
@@ -6874,7 +7112,7 @@
             <button type="button" data-nav="about">Giới thiệu LUMORA JSC</button>
             <button type="button" data-nav="products" data-reset-filter="1">Tất cả sản phẩm (6 danh mục)</button>
             <button type="button" data-nav="products" data-tag="flash">⚡ Flash Sale Giáng sinh</button>
-            <button type="button" data-nav="products" data-cat="Combo tiết kiệm">🎁 Combo tiết kiệm</button>
+            <button type="button" data-nav="products" data-cat="Combo tiết kiệm"><i data-lucide="package-open" class="lu-ico" aria-hidden="true"></i> Combo tiết kiệm</button>
             <button type="button" data-nav="products" data-tag="soon">🕒 Sản phẩm sắp ra mắt (2027)</button>
           </div>
         </div>
@@ -6985,6 +7223,7 @@
     </form>
   </div>
 
+  <script src="https://unpkg.com/lucide@latest"></script>
   <script>
   (function () {
     'use strict';
@@ -7045,6 +7284,16 @@
 
     function esc(s) {
       return String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function li(name, cls) {
+      return `<i data-lucide="${name}" class="lu-ico${cls ? ' ' + cls : ''}" aria-hidden="true"></i>`;
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons({ attrs: { 'stroke-width': 1.8 } });
+      }
     }
 
     function fmt(n) {
@@ -7386,12 +7635,12 @@
     };
 
     const PRODUCT_CATEGORIES = [
-      { name: 'Bút và dụng cụ ghi chép', ico: '🖊️', bg: 'linear-gradient(135deg,#FEF3C7,#FDE68A)' },
-      { name: 'Sổ, vở và giấy', ico: '📄', bg: 'linear-gradient(135deg,#DBEAFE,#BFDBFE)' },
-      { name: 'Dụng cụ học tập', ico: '📐', bg: 'linear-gradient(135deg,#EDE9FE,#DDD6FE)' },
-      { name: 'Mỹ thuật sáng tạo', ico: '🎨', bg: 'linear-gradient(135deg,#FFEDD5,#FED7AA)' },
-      { name: 'Đồ trang trí và quà tặng', ico: '🎀', bg: 'linear-gradient(135deg,#FCE7F3,#FBCFE8)' },
-      { name: 'Combo tiết kiệm', ico: '🎁', bg: 'linear-gradient(135deg,#DCFCE7,#BBF7D0)' }
+      { name: 'Bút và dụng cụ ghi chép', ico: 'pen-line', bg: 'linear-gradient(135deg,#FEF3C7,#FDE68A)' },
+      { name: 'Sổ, vở và giấy', ico: 'notebook-text', bg: 'linear-gradient(135deg,#DBEAFE,#BFDBFE)' },
+      { name: 'Dụng cụ học tập', ico: 'ruler', bg: 'linear-gradient(135deg,#EDE9FE,#DDD6FE)' },
+      { name: 'Mỹ thuật sáng tạo', ico: 'palette', bg: 'linear-gradient(135deg,#FFEDD5,#FED7AA)' },
+      { name: 'Đồ trang trí và quà tặng', ico: 'gift', bg: 'linear-gradient(135deg,#FCE7F3,#FBCFE8)' },
+      { name: 'Combo tiết kiệm', ico: 'package-open', bg: 'linear-gradient(135deg,#DCFCE7,#BBF7D0)' }
     ];
 
     function mkProd(cfg) {
@@ -8321,6 +8570,7 @@
       if (!bd || !box) return;
       box.innerHTML = html;
       bd.classList.add('open');
+      refreshIcons();
     }
 
     function closeOverlays() {
@@ -8487,7 +8737,7 @@
         const st = orderStatusInfo(o.status);
         list.push({
           id: 'ord_' + o.id + '_' + o.status,
-          ico: '📦',
+          ico: 'package',
           title: `Đơn hàng #${o.id} — ${st.label}`,
           desc: `Tổng ${fmt(o.finalTotal)} • Đặt lúc ${o.date}`,
           nav: 'receipt',
@@ -8497,7 +8747,7 @@
       list.push(
         {
           id: 'promo_noel2026',
-          ico: '🎄',
+          ico: 'gift',
           title: 'Ưu đãi Giáng Sinh LUMORA 2026',
           desc: 'Nhập mã NOEL2026 giảm ngay 20.000đ cho đơn từ 100K + Freeship từ 199K.',
           nav: 'products',
@@ -8505,7 +8755,7 @@
         },
         {
           id: 'promo_flash_noel',
-          ico: '⚡',
+          ico: 'zap',
           title: 'Flash Sale Giáng Sinh đang diễn ra',
           desc: 'Săn ngay bút bi, sổ còng A5 và hộp quà Noel giảm sâu đến 30%.',
           nav: 'products',
@@ -8513,7 +8763,7 @@
         },
         {
           id: 'aura_daily_gift',
-          ico: '✨',
+          ico: 'sparkles',
           title: 'Điểm danh & Vòng quay Năng lượng Aura',
           desc: 'Nhận thưởng đến 10.000 Aura mỗi ngày, trừ trực tiếp vào hóa đơn.',
           nav: 'aura-hub'
@@ -8540,7 +8790,7 @@
       if (!menuEl) return;
 
       menuEl.innerHTML = `<div class="notif-head">
-          <strong>🔔 Thông báo (${unreadCount > 0 ? unreadCount + ' mới' : 'Đã xem hết'})</strong>
+          <strong style="display:inline-flex;align-items:center;gap:6px;">${li('bell')} Thông báo (${unreadCount > 0 ? unreadCount + ' mới' : 'Đã xem hết'})</strong>
           ${unreadCount > 0 ? '<button type="button" class="notif-read-all" data-action="notif-mark-all">Đánh dấu đã đọc</button>' : ''}
         </div>
         <div class="notif-list">
@@ -8550,7 +8800,7 @@
               ? `data-nav="${esc(it.nav)}" data-id="${esc(it.navId)}"`
               : (it.navTag ? `data-nav="${esc(it.nav)}" data-tag="${esc(it.navTag)}"` : `data-nav="${esc(it.nav)}"`);
             return `<button type="button" class="notif-item ${isUnread ? 'unread' : ''}" data-notif-id="${esc(it.id)}" ${attrs}>
-              <span class="notif-item-ico">${it.ico}</span>
+              <span class="notif-item-ico">${li(it.ico)}</span>
               <span class="notif-item-body">
                 <strong>${esc(it.title)}</strong>
                 <span>${esc(it.desc)}</span>
@@ -8559,13 +8809,14 @@
             </button>`;
           }).join('')}
         </div>`;
+      refreshIcons();
     }
 
     function syncHeaderAvatar(u) {
       const avSlot = document.getElementById('accHeaderAvatar');
       if (!avSlot) return;
       if (!u) {
-        avSlot.innerHTML = '👤';
+        avSlot.innerHTML = li('user'); refreshIcons();
         return;
       }
       const av = u.avatar ? String(u.avatar) : '';
@@ -8618,8 +8869,8 @@
       const hdrLbl = document.getElementById('accHeaderLbl');
       const ddMenu = document.getElementById('accDropdownMenu');
       const navAuraBal = document.getElementById('navAuraBal');
-      const logoutSvg = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>';
-      const loginSvg = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>';
+      const logoutSvg = li('log-out');
+      const loginSvg = li('log-in');
       [document.getElementById('navAuthBtn'), document.getElementById('mobAuthBtn')].forEach(btn => {
         if (!btn) return;
         const ico = btn.querySelector('.nav-auth-ico');
@@ -8656,22 +8907,23 @@
                 <div style="font-size:11px;color:var(--fhs-red);font-weight:700;">${isRegisteredUser(u) ? 'Thành viên LUMORA' : 'Chế độ trải nghiệm • LUMORA'}</div>
               </div>
             </div>
-            <button type="button" class="dd-item" data-nav="account" data-tab="overview">🏠 Tổng quan tài khoản</button>
-            <button type="button" class="dd-item" data-nav="account" data-tab="orders">📦 Lịch sử mua hàng</button>
-            <button type="button" class="dd-item" data-nav="account" data-tab="vouchers">🎟️ Mã giảm giá</button>
-            <button type="button" class="dd-item" data-nav="account" data-tab="aura">✨ Năng lượng Aura</button>
-            <button type="button" class="dd-item" data-nav="account" data-tab="favorites">❤️ Sản phẩm yêu thích</button>
-            <button type="button" class="dd-item" data-action="open-track-modal">🔎 Tra cứu đơn hàng</button>
-            <button type="button" class="dd-item" style="color:var(--fhs-red);" data-action="acc-logout">🚪 Đăng xuất</button>`;
+            <button type="button" class="dd-item" data-nav="account" data-tab="overview">${li('home')} Tổng quan tài khoản</button>
+            <button type="button" class="dd-item" data-nav="account" data-tab="orders">${li('package')} Lịch sử mua hàng</button>
+            <button type="button" class="dd-item" data-nav="account" data-tab="vouchers">${li('ticket')} Mã giảm giá</button>
+            <button type="button" class="dd-item" data-nav="account" data-tab="aura">${li('sparkles')} Năng lượng Aura</button>
+            <button type="button" class="dd-item" data-nav="account" data-tab="favorites">${li('heart')} Sản phẩm yêu thích</button>
+            <button type="button" class="dd-item" data-action="open-track-modal">${li('package-search')} Tra cứu đơn hàng</button>
+            <button type="button" class="dd-item" style="color:var(--fhs-red);" data-action="acc-logout">${li('log-out')} Đăng xuất</button>`;
         }
       } else {
         if (hdrLbl) hdrLbl.textContent = 'Tài khoản';
         if (navAuraBal) navAuraBal.style.display = 'none';
         if (ddMenu) {
-          ddMenu.innerHTML = `<button type="button" class="dd-item" data-action="goto-auth" data-mode="login">🔐 Đăng nhập</button>
-            <button type="button" class="dd-item" data-action="goto-auth" data-mode="register">✨ Đăng ký tài khoản</button>`;
+          ddMenu.innerHTML = `<button type="button" class="dd-item" data-action="goto-auth" data-mode="login">${li('log-in')} Đăng nhập</button>
+            <button type="button" class="dd-item" data-action="goto-auth" data-mode="register">${li('user-plus')} Đăng ký tài khoản</button>`;
         }
       }
+      refreshIcons();
     }
 
     /* ============================================================
@@ -9690,7 +9942,7 @@
       return `<article class="prod-card ${p.comingSoon ? 'is-soon' : ''}">
         <div class="prod-media" data-nav="detail" data-id="${esc(p.id)}">
           ${renderProductMedia(p, null)}
-          <button type="button" class="fav-btn ${isFav ? 'active' : ''}" data-action="toggle-fav" data-id="${esc(p.id)}" aria-label="Yêu thích">${isFav ? '❤️' : '🤍'}</button>
+          <button type="button" class="fav-btn ${isFav ? 'active' : ''}" data-action="toggle-fav" data-id="${esc(p.id)}" aria-label="Yêu thích">${li('heart')}</button>
           ${p.comingSoon
             ? `<span class="prod-soon-badge">🕒 Sắp ra mắt ${esc(p.releaseDate || '')}</span>`
             : (disc > 0 ? `<span class="prod-disc-corner">-${disc}%</span>` : '')}
@@ -9709,14 +9961,14 @@
           </div>
           <div class="prod-foot">
             <div class="prod-rating-row">
-              <span class="star">★</span><span>${p.rating.toFixed(1)}</span>
+              <span class="star">${li('star')}</span><span>${p.rating.toFixed(1)}</span>
               <span class="sep">|</span>
               <span>${p.comingSoon ? 'Nhận thông báo' : fmtSoldShort(p.sold)}</span>
             </div>
             <div class="prod-card-actions">
               ${p.comingSoon
                 ? `<button type="button" class="prod-buy-btn" style="background:linear-gradient(135deg,#6D28D9,#4F46E5);" data-action="notify-soon" data-name="${esc(p.name)}">🔔 Báo khi mở bán</button>`
-                : `<button type="button" class="prod-cart-icon-btn" data-action="quick-pick-variant" data-id="${esc(p.id)}" aria-label="Chọn loại thêm giỏ">🛒</button>
+                : `<button type="button" class="prod-cart-icon-btn" data-action="quick-pick-variant" data-id="${esc(p.id)}" aria-label="Chọn loại thêm giỏ">${li('shopping-cart')}</button>
                    <button type="button" class="prod-buy-btn" data-action="quick-buy-variant" data-id="${esc(p.id)}">Mua ngay</button>`}
             </div>
           </div>
@@ -9790,9 +10042,9 @@
         <section class="fhs-block fhs-block-flush gold-board-block" aria-label="Bảng vàng khách hàng">
           <div class="fhs-ribbon-head gold-board-head">
             <div style="display:flex;align-items:center;gap:12px;">
-              <span class="fhs-ribbon-ico gold-board-ico" aria-hidden="true">🏆</span>
+              <span class="fhs-ribbon-ico gold-board-ico" aria-hidden="true">${li('trophy')}</span>
               <div>
-                <h2 class="fhs-block-title gold-board-title sec-title-gold">🏆 BẢNG VÀNG KHÁCH HÀNG</h2>
+                <h2 class="fhs-block-title gold-board-title sec-title-gold">${li('trophy')} BẢNG VÀNG KHÁCH HÀNG</h2>
                 <div class="gold-board-sub">Top khách hàng mua sắm nhiều nhất tháng</div>
               </div>
             </div>
@@ -9947,19 +10199,19 @@
         <!-- 2. 4 MINI PROMO BANNERS -->
         <section class="fhs-4banner">
           <button type="button" class="fhs-mini-banner" data-nav="products" data-cat="Combo tiết kiệm">
-            <span class="fhs-mini-ico">🎁</span>
+            <span class="fhs-mini-ico">${li('gift')}</span>
             <div><strong>Combo Noel -30%</strong><span>Hộp quà buộc nơ sẵn</span></div>
           </button>
           <button type="button" class="fhs-mini-banner" data-nav="products" data-tag="promo">
-            <span class="fhs-mini-ico">🎟️</span>
+            <span class="fhs-mini-ico">${li('ticket')}</span>
             <div><strong>Săn Mã 50K</strong><span>Nhiệm vụ đổi mã cực dễ</span></div>
           </button>
           <button type="button" class="fhs-mini-banner" data-action="open-policy" data-policy="shipping">
-            <span class="fhs-mini-ico">🚚</span>
+            <span class="fhs-mini-ico">${li('truck')}</span>
             <div><strong>Freeship 199K</strong><span>Giao nhanh toàn quốc</span></div>
           </button>
           <button type="button" class="fhs-mini-banner" data-action="open-policy" data-policy="return">
-            <span class="fhs-mini-ico">🛡️</span>
+            <span class="fhs-mini-ico">${li('shield-check')}</span>
             <div><strong>Đổi trả 7 ngày</strong><span>100% hàng chính hãng</span></div>
           </button>
         </section>
@@ -9968,7 +10220,7 @@
         <section class="fhs-flash-block">
           <div class="fhs-flash-head">
             <div class="fhs-flash-title">
-              <span class="fhs-flash-logo">⚡ FLASH SALE GIÁNG SINH</span>
+              <span class="fhs-flash-logo">${li('zap')} FLASH SALE GIÁNG SINH</span>
               <span style="font-size:12px;font-weight:700;color:var(--muted);">Kết thúc sau:</span>
               <div class="cd-boxes" id="cdBoxes"></div>
             </div>
@@ -9980,14 +10232,14 @@
         <!-- 4. DANH MỤC SẢN PHẨM (5 DANH MỤC) -->
         <section class="fhs-block">
           <div class="fhs-block-head">
-            <h2 class="fhs-block-title">📚 Danh mục sản phẩm</h2>
+            <h2 class="fhs-block-title">${li('layout-grid')} Danh mục sản phẩm</h2>
             <button type="button" class="btn btn-outline btn-sm" data-nav="products" data-reset-filter="1">Tất cả sản phẩm →</button>
           </div>
           <div class="cat-grid">
             ${PRODUCT_CATEGORIES.map(c => {
               const cnt = CATALOG.filter(p => p.cat === c.name).length;
               return `<button type="button" class="cat-card" data-nav="products" data-cat="${esc(c.name)}">
-                <span class="cat-card-ico" style="background:${c.bg};">${c.ico}</span>
+                <span class="cat-card-ico" style="background:${c.bg};">${li(c.ico)}</span>
                 <strong>${esc(c.name)}</strong>
                 <small>${cnt} sản phẩm</small>
               </button>`;
@@ -10018,7 +10270,7 @@
         <section class="fhs-block fhs-block-flush home-trend-block">
           <div class="fhs-ribbon-head rose">
             <div style="display:flex;align-items:center;gap:10px;">
-              <span class="fhs-ribbon-ico">🔥</span>
+              <span class="fhs-ribbon-ico">${li('flame')}</span>
               <h2 class="fhs-block-title" style="color:#881337;">Xu hướng mua sắm</h2>
             </div>
             <button type="button" class="btn btn-outline btn-sm" data-nav="products" data-reset-filter="1">Xem thêm →</button>
@@ -10027,7 +10279,7 @@
             <div class="fhs-tabs">
               <button type="button" class="fhs-tab-btn ${homeTrendTab === 'daily' ? 'active' : ''}" data-action="home-tab" data-tab="daily">🔥 Bán chạy theo ngày</button>
               <button type="button" class="fhs-tab-btn ${homeTrendTab === 'hot' ? 'active' : ''}" data-action="home-tab" data-tab="hot">⚡ Giảm giá sốc</button>
-              <button type="button" class="fhs-tab-btn ${homeTrendTab === 'combo' ? 'active' : ''}" data-action="home-tab" data-tab="combo">🎁 Combo tiết kiệm</button>
+              <button type="button" class="fhs-tab-btn ${homeTrendTab === 'combo' ? 'active' : ''}" data-action="home-tab" data-tab="combo"><i data-lucide="package-open" class="lu-ico" aria-hidden="true"></i> Combo tiết kiệm</button>
             </div>
             <div class="prod-grid">${trendList.map(p => renderProductCard(p, false)).join('')}</div>
             <div style="text-align:center;margin-top:18px;">
@@ -10039,7 +10291,7 @@
         <!-- 7. KHO VOUCHER NOEL -->
         <section class="fhs-block">
           <div class="fhs-block-head">
-            <h2 class="fhs-block-title">🎟️ Kho Mã Giảm Giá LUMORA</h2>
+            <h2 class="fhs-block-title">${li('ticket')} Kho Mã Giảm Giá LUMORA</h2>
             <button type="button" class="btn btn-outline btn-sm" data-nav="products" data-tag="promo">Nhiệm vụ săn mã 50K →</button>
           </div>
           <div class="voucher-grid">
@@ -10082,9 +10334,9 @@
         <section class="fhs-block fhs-block-flush top-month-block">
           <div class="fhs-ribbon-head top-month-head">
             <div style="display:flex;align-items:center;gap:10px;">
-              <span class="fhs-ribbon-ico top-month-ico">🏆</span>
+              <span class="fhs-ribbon-ico top-month-ico">${li('trophy')}</span>
               <div>
-                <h2 class="fhs-block-title" style="color:#7C2D12;">🔥 TOP MUA THÁNG NÀY</h2>
+                <h2 class="fhs-block-title" style="color:#7C2D12;">${li('flame')} TOP MUA THÁNG NÀY</h2>
                 <div style="font-size:12.5px;color:#9A3412;margin-top:2px;">Top sản phẩm văn phòng phẩm được yêu thích và đặt mua nhiều nhất tháng này</div>
               </div>
             </div>
@@ -10115,7 +10367,7 @@
 
         <div class="fhs-block" style="margin-top:0;margin-bottom:16px;border:1.5px solid #FDBA74;background:linear-gradient(180deg,#FFFDF7 0%,#FFFFFF 100%);">
           <div class="fhs-block-head" style="margin-bottom:12px;">
-            <h2 class="fhs-block-title">🎄 Voucher Săn Giờ Vàng Giáng Sinh (Lưu trước • Dùng đúng giờ)</h2>
+            <h2 class="fhs-block-title">${li('sparkles')} Voucher Săn Giờ Vàng Giáng Sinh (Lưu trước • Dùng đúng giờ)</h2>
             <span class="tag tag-red">⏳ Đếm ngược mở khóa</span>
           </div>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px;">
@@ -10154,7 +10406,7 @@
 
         <div class="fhs-block" style="margin-top:0;margin-bottom:16px;">
           <div class="fhs-block-head" style="margin-bottom:12px;">
-            <h2 class="fhs-block-title">🎟️ Kho mã giảm giá lưu nhanh</h2>
+            <h2 class="fhs-block-title">${li('ticket')} Kho mã giảm giá lưu nhanh</h2>
           </div>
           <div class="voucher-grid">
             ${quickVouchers.map(v => {
@@ -10177,7 +10429,7 @@
 
         <div class="fhs-block" style="margin-top:0;margin-bottom:16px;">
           <div class="fhs-block-head" style="margin-bottom:12px;">
-            <h2 class="fhs-block-title">🎯 Nhiệm vụ tích lũy nhận voucher</h2>
+            <h2 class="fhs-block-title">${li('target')} Nhiệm vụ tích lũy nhận voucher</h2>
             <span class="tag tag-amber">Ngày • Tuần • Tháng</span>
           </div>
           <div class="promo-mission-grid">
@@ -10236,19 +10488,19 @@
       const activeList = list.filter(p => !p.comingSoon);
       const soonList = list.filter(p => p.comingSoon);
 
-      let heading = '📚 Tất cả sản phẩm LUMORA';
-      if (prodFilter.q) heading = `🔍 Kết quả tìm kiếm: "${prodFilter.q}"`;
-      else if (prodFilter.cat) heading = prodFilter.cat;
-      else if (prodFilter.tag === 'flash') heading = '⚡ Flash Sale Giáng sinh 2026';
-      else if (prodFilter.tag === 'promo') heading = '🔥 Khuyến mãi HOT & Săn Voucher';
-      else if (prodFilter.tag === 'soon') heading = '🕒 Sản phẩm sắp ra mắt (2027)';
+      let heading = `${li('layout-grid')} Tất cả sản phẩm LUMORA`;
+      if (prodFilter.q) heading = `${li('search')} Kết quả tìm kiếm: "${esc(prodFilter.q)}"`;
+      else if (prodFilter.cat) heading = `${li('layout-grid')} ${esc(prodFilter.cat)}`;
+      else if (prodFilter.tag === 'flash') heading = `${li('zap')} Flash Sale Giáng sinh 2026`;
+      else if (prodFilter.tag === 'promo') heading = `${li('flame')} Khuyến mãi HOT & Săn Voucher`;
+      else if (prodFilter.tag === 'soon') heading = `${li('clock')} Sản phẩm sắp ra mắt (2027)`;
 
       return `<section class="section">
         ${prodFilter.tag === 'promo' ? renderPromoHubSection() : ''}
         <div class="fhs-block" style="margin-top:0;">
           <div class="fhs-block-head">
             <div>
-              <h1 class="section-title">${esc(heading)}</h1>
+              <h1 class="section-title">${heading}</h1>
               <div class="section-sub">Hiển thị ${list.length} sản phẩm chính hãng LUMORA</div>
             </div>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -10265,8 +10517,8 @@
 
           <div class="filter-pills">
             <button type="button" class="filter-pill ${!prodFilter.cat && !prodFilter.tag ? 'active' : ''}" data-nav="products" data-reset-filter="1">Tất cả</button>
-            ${PRODUCT_CATEGORIES.map(c => `<button type="button" class="filter-pill ${prodFilter.cat === c.name ? 'active' : ''}" data-nav="products" data-cat="${esc(c.name)}">${c.ico} ${esc(c.name)}</button>`).join('')}
-            <button type="button" class="filter-pill ${prodFilter.tag === 'soon' ? 'active' : ''}" data-nav="products" data-tag="soon">🕒 Sắp ra mắt</button>
+            ${PRODUCT_CATEGORIES.map(c => `<button type="button" class="filter-pill ${prodFilter.cat === c.name ? 'active' : ''}" data-nav="products" data-cat="${esc(c.name)}">${li(c.ico, 'lu-sm')} ${esc(c.name)}</button>`).join('')}
+            <button type="button" class="filter-pill ${prodFilter.tag === 'soon' ? 'active' : ''}" data-nav="products" data-tag="soon"><i data-lucide="clock" class="lu-ico" aria-hidden="true"></i> Sắp ra mắt</button>
           </div>
 
           ${activeList.length ? `<div class="prod-grid">${activeList.map(p => renderProductCard(p, prodFilter.tag === 'flash')).join('')}</div>` : ''}
@@ -10416,19 +10668,19 @@
         </div>
 
         <div class="fhs-block">
-          <div class="fhs-block-head"><h2 class="fhs-block-title">📋 Thông số chi tiết</h2></div>
+          <div class="fhs-block-head"><h2 class="fhs-block-title">${li('clipboard-list')} Thông số chi tiết</h2></div>
           <table class="specs-table">
             ${specRows.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}
           </table>
         </div>
 
         ${related.length ? `<div class="fhs-block">
-          <div class="fhs-block-head"><h2 class="fhs-block-title">✨ Sản phẩm tương tự</h2></div>
+          <div class="fhs-block-head"><h2 class="fhs-block-title">${li('sparkles')} Sản phẩm tương tự</h2></div>
           <div class="prod-grid">${related.map(x => renderProductCard(x, false)).join('')}</div>
         </div>` : ''}
 
         <div class="fhs-block">
-          <div class="fhs-block-head"><h2 class="fhs-block-title">⭐ Đánh giá khách hàng (${allReviews.length})</h2></div>
+          <div class="fhs-block-head"><h2 class="fhs-block-title">${li('star')} Đánh giá khách hàng (${allReviews.length})</h2></div>
           <div class="review-grid" style="margin-bottom:14px;">
             ${allReviews.map(r => `<div class="review-card">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
@@ -10465,7 +10717,7 @@
 
       return `<section class="section">
         <div class="fhs-block-head" style="background:#FFF;padding:14px 18px;border-radius:12px;box-shadow:var(--shadow);">
-          <h1 class="section-title">🛒 Giỏ hàng của bạn (${t.items.reduce((s, i) => s + i.qty, 0)} sản phẩm)</h1>
+          <h1 class="section-title">${li('shopping-cart')} Giỏ hàng của bạn (${t.items.reduce((s, i) => s + i.qty, 0)} sản phẩm)</h1>
           <button type="button" class="btn btn-outline btn-sm" data-nav="products" data-reset-filter="1">← Tiếp tục mua sắm</button>
         </div>
         <div class="cart-layout">
@@ -10580,7 +10832,7 @@
 
       return `<section class="section">
         <div class="fhs-block-head" style="background:#FFF;padding:14px 18px;border-radius:12px;box-shadow:var(--shadow);">
-          <h1 class="section-title">💳 Thanh toán đơn hàng</h1>
+          <h1 class="section-title">${li('credit-card')} Thanh toán đơn hàng</h1>
           <button type="button" class="btn btn-outline btn-sm" data-nav="cart">← Quay lại giỏ hàng</button>
         </div>
 
@@ -11273,25 +11525,25 @@
         </div>
         <div class="about-hero">
           <div>
-            <div class="hero-pill">🏢 VỀ CHÚNG TÔI • LUMORA JSC</div>
+            <div class="hero-pill">${li('building-2', 'lu-sm')} VỀ CHÚNG TÔI • LUMORA JSC</div>
             <h1 style="font-family:var(--font-serif);margin:0 0 10px;font-size:clamp(22px,2.8vw,32px);">Thắp sáng tri thức • Khơi nguồn sáng tạo</h1>
             <p style="margin:0 0 16px;color:#E2E8F0;font-size:13.5px;line-height:1.65;"><strong>${esc(COMPANY_INFO.name)}</strong> chuyên phân phối văn phòng phẩm, dụng cụ học tập, đồ trang trí và quà tặng chính hãng từ Thiên Long, Deli, Hồng Hà, STAEDTLER, Pentel và Hải Tiến với trải nghiệm mua sắm trực tuyến nhanh gọn, minh bạch.</p>
-            <button type="button" class="btn btn-gold" data-nav="products" data-reset-filter="1">📚 Khám phá sản phẩm LUMORA</button>
+            <button type="button" class="btn btn-gold" data-nav="products" data-reset-filter="1">${li('sparkles')} Khám phá sản phẩm LUMORA ${li('arrow-right', 'lu-sm')}</button>
           </div>
           <div class="hero-emblem-card">
             ${renderLumoraEmblem(76)}
-            <div style="font-family:var(--font-serif);font-size:18px;font-weight:800;color:#FEF08A;margin-top:10px;">LUMORA JSC</div>
-            <div style="font-size:11.5px;color:#E2E8F0;margin-top:4px;">${esc(COMPANY_INFO.address)}</div>
+            <div style="font-family:var(--font-serif);font-size:18px;font-weight:800;color:#FEF08A;margin-top:8px;">LUMORA JSC</div>
+            <div style="font-size:12px;color:#E2E8F0;line-height:1.5;max-width:250px;">${esc(COMPANY_INFO.address)}</div>
           </div>
         </div>
 
         <div class="fhs-block">
-          <div class="fhs-block-head"><h2 class="fhs-block-title">💎 Cam kết chất lượng LUMORA</h2></div>
+          <div class="fhs-block-head"><h2 class="fhs-block-title">${li('shield-check')} Cam kết chất lượng LUMORA</h2></div>
           <div class="about-commit-list">
-            <div class="about-commit-item"><span class="about-commit-ico">✓</span><div><strong>100% hàng chính hãng</strong><div style="color:var(--muted);margin-top:2px;">Nguồn gốc rõ ràng, hóa đơn minh bạch từ các thương hiệu văn phòng phẩm hàng đầu.</div></div></div>
-            <div class="about-commit-item"><span class="about-commit-ico">✓</span><div><strong>Giá niêm yết cạnh tranh</strong><div style="color:var(--muted);margin-top:2px;">Nhiều combo tiết kiệm, kho voucher và hệ thống tích điểm Năng lượng Aura giảm thêm 30%.</div></div></div>
-            <div class="about-commit-item"><span class="about-commit-ico">✓</span><div><strong>Thanh toán an toàn, hiện đại</strong><div style="color:var(--muted);margin-top:2px;">Hỗ trợ cả COD kiểm tra hàng lẫn VietQR tự động đối soát tức thì.</div></div></div>
-            <div class="about-commit-item"><span class="about-commit-ico">✓</span><div><strong>Đổi trả linh hoạt 7 ngày</strong><div style="color:var(--muted);margin-top:2px;">Đội ngũ chăm sóc khách hàng hỗ trợ nhanh qua Hotline & Chat 24/7.</div></div></div>
+            <div class="about-commit-item"><span class="about-commit-ico">${li('badge-check')}</span><div><strong>100% hàng chính hãng</strong><div style="color:var(--muted);margin-top:2px;">Nguồn gốc rõ ràng, hóa đơn minh bạch từ các thương hiệu văn phòng phẩm hàng đầu.</div></div></div>
+            <div class="about-commit-item"><span class="about-commit-ico">${li('tag')}</span><div><strong>Giá niêm yết cạnh tranh</strong><div style="color:var(--muted);margin-top:2px;">Nhiều combo tiết kiệm, kho voucher và hệ thống tích điểm Năng lượng Aura giảm thêm 30%.</div></div></div>
+            <div class="about-commit-item"><span class="about-commit-ico">${li('credit-card')}</span><div><strong>Thanh toán an toàn, hiện đại</strong><div style="color:var(--muted);margin-top:2px;">Hỗ trợ cả COD kiểm tra hàng lẫn VietQR tự động đối soát tức thì.</div></div></div>
+            <div class="about-commit-item"><span class="about-commit-ico">${li('refresh-cw')}</span><div><strong>Đổi trả linh hoạt 7 ngày</strong><div style="color:var(--muted);margin-top:2px;">Đội ngũ chăm sóc khách hàng hỗ trợ nhanh qua Hotline & Chat 24/7.</div></div></div>
           </div>
         </div>
       </section>`;
@@ -11490,6 +11742,7 @@
       if (app && mode !== 'top') app.style.minHeight = app.offsetHeight + 'px';
 
       renderFn();
+      refreshIcons();
 
       if (mode === 'top') {
         if (app) app.style.minHeight = '';
@@ -13446,6 +13699,8 @@
     applyBrandLogos();
     applyNoelState();
     updateBadges();
+    refreshIcons();
+    window.addEventListener('load', refreshIcons);
     (function bootFromHash() {
       const parsed = parseRouteFromHash(window.location.hash);
       const bootOpts = Object.assign({}, parsed.opts, {
@@ -13514,4 +13769,4 @@
   </script>
 
 </body></html>
-Đang hiển thị index-v17.html.
+Đang hiển thị index-v18.html.
