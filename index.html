@@ -19218,6 +19218,10 @@
       set(k, v) {
         ramStorage[k] = String(v);
         try { window.localStorage.setItem(k, String(v)); } catch (e) {}
+      },
+      remove(k) {
+        try { delete ramStorage[k]; } catch (e) {}
+        try { window.localStorage.removeItem(k); } catch (e) {}
       }
     };
 
@@ -22212,12 +22216,14 @@
     }
 
     const CLEAN_ZERO_KEY = 'lumora_clean_zero_v66';
-    if (!safeStorage.get(CLEAN_ZERO_KEY)) {
-      safeStorage.remove(STORE_KEY);
-      safeStorage.remove('lumora_users');
-      safeStorage.remove('lumora_current_user');
-      safeStorage.set(CLEAN_ZERO_KEY, '1');
-    }
+    try {
+      if (!safeStorage.get(CLEAN_ZERO_KEY)) {
+        safeStorage.remove(STORE_KEY);
+        safeStorage.remove('lumora_users');
+        safeStorage.remove('lumora_current_user');
+        safeStorage.set(CLEAN_ZERO_KEY, '1');
+      }
+    } catch (e) {}
     let state = safeJsonParse(safeStorage.get(STORE_KEY), null) || defaultState();
     if (!Array.isArray(state.cart)) state.cart = [];
     if (!Array.isArray(state.favorites)) state.favorites = [];
@@ -31451,7 +31457,7 @@
       for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
       return h;
     }
-    function parseOrderDateObj(dStr) {
+    function parseOrderStepDateObj(dStr) {
       if (!dStr) return null;
       if (dStr instanceof Date && !isNaN(dStr.getTime())) return new Date(dStr.getTime());
       const m = String(dStr).trim().match(/(\d{2})\/(\d{2})\/(\d{4})[,\s]+(\d{2}):(\d{2})(?::(\d{2}))?/);
@@ -31482,36 +31488,36 @@
     }
     function computeOrderStepTimes(o, isQr) {
       const h = orderHashInt(o && o.id);
-      const base = parseOrderDateObj(o && o.date) || new Date();
+      const base = parseOrderStepDateObj(o && o.date) || new Date();
       const t1 = new Date(base.getTime());
       if (isQr) {
-        const rawPaid = parseOrderDateObj(o.paidAt);
+        const rawPaid = parseOrderStepDateObj(o.paidAt);
         const t2 = (rawPaid && rawPaid.getTime() >= t1.getTime() + 60000)
           ? rawPaid
           : new Date(t1.getTime() + (1 + (h % 2)) * 60000);
-        const rawProc = parseOrderDateObj(o.processingAt);
+        const rawProc = parseOrderStepDateObj(o.processingAt);
         const t3 = (rawProc && rawProc.getTime() >= t2.getTime() + 30 * 60000)
           ? rawProc
           : calcNextProcessingDate(t2, h);
-        const rawPick = parseOrderDateObj(o.pickupAt);
+        const rawPick = parseOrderStepDateObj(o.pickupAt);
         const t4 = (rawPick && rawPick.getTime() >= t3.getTime() + 4 * 3600000)
           ? rawPick
           : new Date(t3.getTime() + (4 + (h % 9)) * 3600000);
-        const rawDeliv = parseOrderDateObj(o.deliveredAt || o.shippingAt);
+        const rawDeliv = parseOrderStepDateObj(o.deliveredAt || o.shippingAt);
         const t5 = (rawDeliv && rawDeliv.getTime() >= t4.getTime() + 12 * 3600000)
           ? rawDeliv
           : new Date(t4.getTime() + (24 + (h % 25)) * 3600000);
         return [t1, t2, t3, t4, t5];
       }
-      const rawProc = parseOrderDateObj(o.processingAt);
+      const rawProc = parseOrderStepDateObj(o.processingAt);
       const t2 = (rawProc && rawProc.getTime() >= t1.getTime() + 30 * 60000)
         ? rawProc
         : calcNextProcessingDate(t1, h);
-      const rawPick = parseOrderDateObj(o.pickupAt);
+      const rawPick = parseOrderStepDateObj(o.pickupAt);
       const t3 = (rawPick && rawPick.getTime() >= t2.getTime() + 4 * 3600000)
         ? rawPick
         : new Date(t2.getTime() + (4 + (h % 9)) * 3600000);
-      const rawDeliv = parseOrderDateObj(o.deliveredAt || o.shippingAt);
+      const rawDeliv = parseOrderStepDateObj(o.deliveredAt || o.shippingAt);
       const t4 = (rawDeliv && rawDeliv.getTime() >= t3.getTime() + 12 * 3600000)
         ? rawDeliv
         : new Date(t3.getTime() + (24 + (h % 25)) * 3600000);
@@ -34633,7 +34639,7 @@
           o.shippingAt = fmtOrderDateObj(stTimes[isTransfer ? 4 : 3]);
           toast(`[Giả lập] Đơn #${oid} đã chuyển sang: ${t('ord_tl_s_shipping')}`);
         } else if (o.status === 'shipping') {
-          const prevShip = parseOrderDateObj(o.shippingAt) || stTimes[isTransfer ? 4 : 3];
+          const prevShip = parseOrderStepDateObj(o.shippingAt) || stTimes[isTransfer ? 4 : 3];
           const delivDt = new Date(prevShip.getTime() + 60 * 60000);
           o.status = 'delivered';
           o.deliveredAt = fmtOrderDateObj(delivDt);
@@ -36483,4 +36489,4 @@
   </script>
 
 </body></html>
-Đang hiển thị index-v66.html.
+Đang hiển thị index-v66-fixed.html.
