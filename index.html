@@ -2,8 +2,8 @@
 <html lang="vi"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- LUMORA Version: V70 (2026-12-23) -->
-  <meta name="lumora-version" content="V70">
+  <!-- LUMORA Version: V71 (2026-12-23) -->
+  <meta name="lumora-version" content="V71">
   <title>Văn phòng phẩm Lumora</title>
   <link rel="icon" type="image/webp" href="images/logonoel.webp">
   <link rel="shortcut icon" type="image/webp" href="images/logonoel.webp">
@@ -19189,6 +19189,267 @@
       }
     }
 
+
+    /* ============================================================
+       V71 UPGRADE (2026-12-23) — LÀM ĐẬM & SẮC NÉT CHỮ NỘI DUNG (QUICKSAND + LORA)
+       1. Tăng font-weight mặc định: 500 (body, văn bản, input/select/textarea), 600 (label, menu, nút), 700 (giá tiền, thanh toán, tiêu đề nhỏ)
+       2. Loại bỏ font-style: italic ngoài ý muốn trên nội dung, menu, nút bấm & ô nhập liệu
+       3. Tăng độ tương phản màu chữ: #1f2937 (chính), #111827 (nhấn mạnh), #4b5563 (chữ phụ/mô tả), #6b7280 (placeholder)
+       4. Giữ nguyên 100% bộ font Lora + Quicksand, ảnh poster/banner/logo & đa ngôn ngữ VI / EN / CN
+       ============================================================ */
+    :root {
+      --text: #1f2937;
+      --text-strong: #111827;
+      --muted: #4b5563;
+    }
+
+    /* Nét chữ sắc rõ, không làm mỏng nét trên màn hình nền sáng/kem */
+    html, body {
+      color: #1f2937 !important;
+      font-weight: 500;
+      font-style: normal;
+      line-height: 1.58;
+      -webkit-font-smoothing: auto;
+      -moz-osx-font-smoothing: auto;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* Chữ nội dung mặc định 500, bỏ hoàn toàn in nghiêng */
+    p, li, td, th, dd, dt {
+      font-weight: 500;
+      font-style: normal;
+    }
+    span {
+      font-style: normal;
+    }
+
+    /* Ô nhập liệu (input, select, textarea): rõ nét 500, màu đen xám đậm, không nghiêng */
+    input, select, textarea, option,
+    .field input, .field select, .field textarea,
+    .search-box input, .coupon-row input,
+    .ship-prov-select, .acc-channel-select,
+    .qty-direct-input, .fhs-news-form input,
+    .chat-form input, #sortSelect {
+      font-family: var(--font-sans) !important;
+      font-weight: 500 !important;
+      font-style: normal !important;
+      color: #1f2937 !important;
+    }
+
+    /* Placeholder đọc rõ trên cả nền trắng & nền kem */
+    input::placeholder,
+    textarea::placeholder,
+    .field input::placeholder,
+    .field textarea::placeholder,
+    .search-box input::placeholder,
+    .coupon-row input::placeholder,
+    .fhs-news-form input::placeholder,
+    .chat-form input::placeholder {
+      color: #6b7280 !important;
+      opacity: 1 !important;
+      font-weight: 500 !important;
+      font-style: normal !important;
+    }
+
+    /* Nhãn (label), Menu, Dropdown, Nút bấm & Tab -> font-weight: 600, không nghiêng */
+    label,
+    .field label,
+    button,
+    .btn,
+    .btn-outline,
+    .btn-fhs-more,
+    .navbar .nav-link,
+    .mob-link,
+    .mob-sublink,
+    .dd-item,
+    .mega-sub-list .dd-item,
+    .fhs-icon-btn,
+    .fhs-icon-btn .ico-lbl,
+    .header-hotline-btn .hl-lbl,
+    .fhs-tab-btn,
+    .filter-pill,
+    .rev-pill-btn,
+    .variant-btn,
+    .acc-side-btn,
+    .acc-quick-btn,
+    .footer-links button,
+    .about-breadcrumb button,
+    .lang-option-btn {
+      font-style: normal !important;
+    }
+
+    label,
+    .field label {
+      font-weight: 600 !important;
+      color: #1f2937 !important;
+    }
+    .btn,
+    .btn-outline,
+    .btn-fhs-more,
+    .fhs-icon-btn .ico-lbl,
+    .header-hotline-btn .hl-lbl,
+    .dd-item,
+    .mega-sub-list .dd-item,
+    .mob-link,
+    .mob-sublink,
+    .acc-side-btn,
+    .acc-quick-btn,
+    .fhs-tab-btn,
+    .filter-pill,
+    .rev-pill-btn,
+    .variant-btn,
+    .footer-links button {
+      font-weight: 600;
+    }
+    .fhs-icon-btn .ico-lbl,
+    .header-hotline-btn .hl-lbl,
+    .mega-sub-list .dd-item,
+    .dd-item,
+    .mob-link,
+    .mob-sublink,
+    .acc-side-btn,
+    .acc-quick-btn,
+    .variant-btn:not(.selected):not(.out-of-stock),
+    .btn-outline:not(:hover) {
+      color: #1f2937;
+    }
+    .navbar .nav-link,
+    .btn-red,
+    .btn-gold,
+    .btn-navy,
+    .prod-buy-btn {
+      font-weight: 700 !important;
+    }
+
+    /* Tiêu đề nhỏ, giá tiền & thông tin quan trọng (Cần thanh toán, Tạm tính, Phí vận chuyển, 29.500đ...) -> 700 */
+    strong, b,
+    .prod-price-now,
+    .suggest-price-now,
+    .sr-tt-price,
+    .hof-tt-price,
+    .sg-ac-price,
+    .pay-option-title,
+    .cod-info-item strong,
+    .bank-table td:last-child,
+    .specs-table td:first-child,
+    .rcp-table th,
+    .rcp-sum-row strong,
+    .rcp-sum-row > span:first-child,
+    .rcp-sum-row.total,
+    .rcp-sum-row.total span,
+    #checkoutForm .card h3,
+    #checkoutForm .card strong,
+    #checkoutForm .card > div > span:first-child,
+    .cart-layout .card h3,
+    .cart-layout .card strong,
+    .cart-layout .card > div > span:first-child,
+    .ship-calc-head,
+    .coupon-box > strong,
+    .aura-switch-btn,
+    .acc-mini-stat strong,
+    .mega-col-title,
+    .voucher-body strong,
+    .notif-head strong,
+    .notif-item-body strong,
+    .ord-tl-step-title,
+    .ord-tl-code {
+      font-weight: 700 !important;
+      font-style: normal !important;
+    }
+
+    /* Đảm bảo trang Giỏ hàng & Thanh toán cực kỳ sắc nét trên nền trắng/kem */
+    #checkoutForm .card,
+    .cart-layout .card,
+    .rcp-summary,
+    .rcp-table,
+    .rcp-info-box {
+      color: #1f2937;
+    }
+    #checkoutForm .card > div,
+    .cart-layout .card > div {
+      font-weight: 500;
+    }
+    .fhs-flash-logo {
+      font-style: normal !important;
+    }
+
+    /* Tăng độ tương phản chữ phụ & mô tả nhỏ -> #4b5563 (đậm vừa phải, đọc rõ trên nền trắng & kem) */
+    .section-sub,
+    .pay-option-desc,
+    .cod-info-item,
+    .gb-outer-subbar,
+    .prod-rating-row,
+    .blog-meta,
+    .blog-excerpt,
+    .notif-item-body span,
+    .sr-tt-desc,
+    .pw-rule-hint,
+    .acc-top-notice,
+    .acc-rule-item,
+    .about-ov-lbl,
+    .about-core-card p,
+    .about-commit-card p,
+    .about-vm-card p,
+    .about-story-desc,
+    .contact-light-card .contact-lux-sub,
+    .contact-light-card .contact-glass-lbl,
+    .specs-table td:first-child,
+    .bank-table td:first-child,
+    .rcp-table th,
+    .ord-tl-step-desc,
+    .ord-tl-step-time,
+    .ord-tl-prod-meta,
+    .footer-links button,
+    .footer-bottom,
+    .footer-bottom-course,
+    .footer-bottom-member,
+    .footer-bottom-members-title,
+    .about-breadcrumb,
+    .about-breadcrumb button,
+    .shoppable-room-sub,
+    .suggest-head-sub,
+    .detail-thumb-lbl {
+      color: #4b5563 !important;
+      font-weight: 500;
+      font-style: normal;
+    }
+    .prod-rating-row,
+    .blog-meta,
+    .footer-links button,
+    .about-ov-lbl,
+    .detail-thumb-lbl,
+    .gb-outer-subbar {
+      font-weight: 600 !important;
+    }
+    .footer-links button:hover {
+      color: var(--fhs-red) !important;
+    }
+    .prod-price-old,
+    .suggest-price-old {
+      color: #6b7280 !important;
+      font-weight: 500 !important;
+    }
+
+    /* Chữ nội dung trong modal, review, chat, bảng thông số -> #1f2937 sắc nét */
+    .modal-box,
+    .review-card,
+    .specs-table td:last-child,
+    .blog-modal-article p,
+    .blog-modal-article ul,
+    .chat-msg.bot,
+    .about-ov-val,
+    .about-contact-row {
+      color: #1f2937 !important;
+      font-weight: 500;
+    }
+    .acc-side-btn:hover,
+    .acc-side-btn.active,
+    .acc-quick-btn:hover,
+    .acc-quick-btn.active {
+      color: var(--fhs-red) !important;
+      font-weight: 700 !important;
+    }
+
   </style>
 </head>
 <body>
@@ -37665,4 +37926,4 @@
   </script>
 
 </body></html>
-Đang hiển thị index-v70.html.
+Đang hiển thị index-v71.html.
