@@ -16271,6 +16271,192 @@
       .vqr-info-val { text-align: left; }
     }
 
+  
+    /* ============================================================
+       V60 UPGRADE:
+       - Scrollbar mảnh & giới hạn 4 đơn hàng trong Tài khoản -> Đơn hàng của tôi
+       - Logo logonoel.webp sắc nét trên thẻ mã giảm giá
+       - Hiệu ứng làm sáng + nhãn tên vùng (pill) cho Khám phá Góc Giáng Sinh (GPU nhẹ)
+       - Căn giữa tiêu đề sau khi xóa phụ đề hướng dẫn
+       - Căn phải gọn gàng thông tin CK Trang 2 VietQR
+       ============================================================ */
+    /* 3. Giới hạn tối đa 4 thẻ đơn hàng + thanh cuộn mảnh đồng màu LUMORA */
+    .acc-orders-scroll {
+      max-height: 496px;
+      overflow-y: auto;
+      padding-right: 6px;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: #D4AF37 #F4ECDF;
+    }
+    .acc-orders-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .acc-orders-scroll::-webkit-scrollbar-track {
+      background: #F4ECDF;
+      border-radius: 999px;
+    }
+    .acc-orders-scroll::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #D4AF37 0%, #C92127 100%);
+      border-radius: 999px;
+    }
+    .acc-orders-scroll::-webkit-scrollbar-thumb:hover {
+      background: #B52437;
+    }
+    @media (max-width: 680px) {
+      .acc-orders-scroll {
+        max-height: 540px;
+        padding-right: 4px;
+      }
+    }
+
+    /* 4. Logo logonoel.webp đồng bộ trên tất cả thẻ mã giảm giá */
+    .voucher-stub-logo {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 3px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.94);
+      padding: 2px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+    }
+    @media (max-width: 680px) {
+      .voucher-stub-logo {
+        width: 30px;
+        height: 30px;
+      }
+    }
+
+    /* 5. Nâng cấp hiệu ứng làm sáng vùng chọn & nhãn tên vùng (pill) — GPU nhẹ, không blur */
+    .sr-zones-layer {
+      display: block;
+    }
+    .sr-zone-btn {
+      position: absolute;
+      top: 0;
+      height: 100%;
+      border: 2px solid transparent;
+      border-radius: 10px;
+      background-color: rgba(255, 240, 190, 0);
+      box-shadow: none;
+      opacity: 1;
+      transition:
+        background-color 0.24s ease,
+        border-color 0.24s ease,
+        box-shadow 0.26s ease,
+        opacity 0.24s ease;
+    }
+    .sr-zones-layer.has-active-zone .sr-zone-btn:not(.is-zone-active) {
+      background-color: rgba(15, 10, 6, 0.22);
+      border-color: transparent;
+      box-shadow: none;
+    }
+    .sr-zone-btn.is-zone-active,
+    .sr-zone-btn:focus-visible {
+      z-index: 3;
+      background-color: rgba(255, 244, 200, 0.14) !important;
+      border-color: rgba(254, 240, 138, 0.92) !important;
+      box-shadow:
+        inset 0 0 28px rgba(255, 224, 130, 0.42),
+        0 0 20px rgba(250, 204, 21, 0.55) !important;
+    }
+    .sr-zone-pill {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translate3d(-50%, -6px, 0) scale(0.95);
+      opacity: 0;
+      pointer-events: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(20, 62, 46, 0.94) 0%, rgba(15, 46, 36, 0.96) 100%);
+      border: 1.5px solid #FEF08A;
+      color: #FFFBEB;
+      font-size: 12.5px;
+      font-weight: 800;
+      line-height: 1.2;
+      white-space: nowrap;
+      max-width: calc(100% - 12px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.34);
+      will-change: transform, opacity;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+    .sr-zone-btn.is-zone-active .sr-zone-pill,
+    .sr-zone-btn:focus-visible .sr-zone-pill {
+      opacity: 1;
+      transform: translate3d(-50%, 0, 0) scale(1);
+    }
+    @media (max-width: 768px) {
+      .sr-zone-pill {
+        top: 8px;
+        padding: 5px 9px;
+        font-size: 10.5px;
+        max-width: calc(100% - 8px);
+      }
+      .sr-zone-btn[data-zone-id="desk"] .sr-zone-pill {
+        left: 6px;
+        transform: translate3d(0, -5px, 0) scale(0.95);
+      }
+      .sr-zone-btn[data-zone-id="desk"].is-zone-active .sr-zone-pill {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      .sr-zone-btn[data-zone-id="tree"] .sr-zone-pill {
+        left: auto;
+        right: 6px;
+        transform: translate3d(0, -5px, 0) scale(0.95);
+      }
+      .sr-zone-btn[data-zone-id="tree"].is-zone-active .sr-zone-pill {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+    }
+
+    /* 6. Căn giữa dọc icon + tiêu đề gọn đẹp sau khi xóa dòng phụ đề hướng dẫn */
+    .sg-ribbon-head,
+    .shoppable-room-head {
+      align-items: center !important;
+    }
+    .shoppable-room-title-wrap {
+      align-items: center !important;
+    }
+
+    /* 7. Trang 2 VietQR gọn sạch: giá trị căn phải sát mép, không khoảng trống thừa */
+    .vqr-info-val-wrap {
+      justify-content: flex-end;
+      gap: 0;
+    }
+    .vqr-info-val {
+      text-align: right;
+      margin-left: auto;
+    }
+    @media (max-width: 640px) {
+      .vqr-info-row {
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 10px !important;
+      }
+      .vqr-info-val-wrap {
+        width: auto !important;
+        justify-content: flex-end !important;
+      }
+      .vqr-info-val {
+        text-align: right !important;
+        font-size: 13.5px !important;
+      }
+      .vqr-info-val.is-amount {
+        font-size: 15.5px !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -17186,6 +17372,10 @@
         short_soon: 'Sắp ra mắt',
         sec_snowglobe: 'MỘT SỐ SẢN PHẨM NỔI BẬT',
         vqr_create_btn: 'Tạo đơn & Thanh toán VietQR',
+        lbl_ship_discount: 'Giảm phí vận chuyển',
+        room_zone_desk: 'Góc Bàn Học',
+        room_zone_shelf: 'Kệ Sách Giáng Sinh',
+        room_zone_tree: 'Cây Thông Noel',
         vqr_step_badge: 'BƯỚC 2 / 3 • THANH TOÁN VIETQR',
         vqr_page_title: 'Quét mã VietQR để thanh toán',
         vqr_status_pending: 'Chờ thanh toán',
@@ -17197,10 +17387,6 @@
         vqr_acc_name: 'Chủ tài khoản',
         vqr_amount: 'Số tiền',
         vqr_memo: 'Nội dung CK',
-        vqr_copy: 'Sao chép',
-        vqr_copied_prefix: 'Đã sao chép',
-        vqr_auto_lock_note: 'Hệ thống tự động đồng bộ giao dịch ngân hàng (SePay / VietQR) mỗi 5 giây. Vui lòng giữ nguyên số tiền và nội dung chuyển khoản; ngay khi nhận đủ tiền, hệ thống sẽ tự động chuyển sang Phiếu xác nhận đơn hàng.',
-        vqr_sync_now: 'Đồng bộ trạng thái ngay',
         vqr_guard_blocked: 'Đơn hàng chưa được xác nhận thanh toán VietQR. Vui lòng hoàn tất quét mã tại bước 2!',
         vqr_paid_auto_redirect: 'Đã nhận thanh toán VietQR thành công! Đang chuyển sang phiếu xác nhận đơn hàng...',
         vqr_still_waiting: 'Chưa ghi nhận giao dịch khớp mã đơn & số tiền — hệ thống vẫn đang theo dõi tự động.',
@@ -17217,10 +17403,8 @@
         aria_back_top: 'Lên đầu trang',
         sg_prev: 'Quay sang trái',
         sg_next: 'Quay sang phải',
-        sec_snowglobe_sub: 'Kéo ngang hoặc chạm vào từng quả cầu tuyết 3D để xoay ngắm 9 sản phẩm nổi bật',
         sec_flash: 'FLASH SALE GIÁNG SINH',
         sec_room_title: 'KHÁM PHÁ GÓC GIÁNG SINH LUMORA',
-        sec_room_sub: 'Bấm vào từng góc phòng để khám phá các sản phẩm độc đáo',
         btn_room_back: '← Quay lại',
         btn_room_detail: 'Xem chi tiết →',
         sec_ends_in: 'Kết thúc sau:',
@@ -17241,7 +17425,6 @@
         sec_soon: 'Bộ Sưu Tập Mới — Đặt Lịch Nhận Thông Báo',
         sec_goldboard: 'SỔ VÀNG VINH DANH',
         gb_cover_title: 'SỔ VÀNG VINH DANH',
-        gb_tap_open: 'Chạm để mở Sổ Vàng',
         gb_rank: 'Hạng',
         gb_rank_1: 'Hạng 1',
         gb_rank_2: 'Hạng 2',
@@ -17347,6 +17530,10 @@
         short_soon: 'Coming Soon',
         sec_snowglobe: 'FEATURED PRODUCTS',
         vqr_create_btn: 'Create Order & Pay via VietQR',
+        lbl_ship_discount: 'Shipping discount',
+        room_zone_desk: 'Study Desk Corner',
+        room_zone_shelf: 'Christmas Bookshelf',
+        room_zone_tree: 'Christmas Tree Corner',
         vqr_step_badge: 'STEP 2 / 3 • VIETQR PAYMENT',
         vqr_page_title: 'Scan VietQR to Pay',
         vqr_status_pending: 'Awaiting Payment',
@@ -17358,10 +17545,6 @@
         vqr_acc_name: 'Account Holder',
         vqr_amount: 'Amount',
         vqr_memo: 'Transfer Memo',
-        vqr_copy: 'Copy',
-        vqr_copied_prefix: 'Copied',
-        vqr_auto_lock_note: 'The system automatically syncs bank transactions (SePay / VietQR) every 5 seconds. Please keep the exact amount and transfer memo; once verified, you will be redirected to the Order Confirmation automatically.',
-        vqr_sync_now: 'Sync status now',
         vqr_guard_blocked: 'VietQR payment has not been confirmed yet. Please complete Step 2 first!',
         vqr_paid_auto_redirect: 'VietQR payment confirmed! Redirecting to your order confirmation...',
         vqr_still_waiting: 'No matching transaction detected yet — automatic monitoring is still active.',
@@ -17378,10 +17561,8 @@
         aria_back_top: 'Back to top',
         sg_prev: 'Rotate left',
         sg_next: 'Rotate right',
-        sec_snowglobe_sub: 'Drag horizontally or tap any 3D snow globe to explore 9 featured products',
         sec_flash: 'CHRISTMAS FLASH SALE',
         sec_room_title: 'EXPLORE LUMORA CHRISTMAS CORNER',
-        sec_room_sub: 'Tap any room zone to explore unique festive stationery',
         btn_room_back: '← Back',
         btn_room_detail: 'View details →',
         sec_ends_in: 'Ends in:',
@@ -17402,7 +17583,6 @@
         sec_soon: 'New 2027 Collection — Pre-Notify',
         sec_goldboard: 'GOLDEN HONOR BOOK',
         gb_cover_title: 'GOLDEN HONOR BOOK',
-        gb_tap_open: 'Tap to open Golden Book',
         gb_rank: 'Rank',
         gb_rank_1: 'Rank 1',
         gb_rank_2: 'Rank 2',
@@ -17508,6 +17688,10 @@
         short_soon: '即将上市',
         sec_snowglobe: '精选热门商品',
         vqr_create_btn: '创建订单并 VietQR 支付',
+        lbl_ship_discount: '运费减免',
+        room_zone_desk: '书桌学习角',
+        room_zone_shelf: '圣诞书架角',
+        room_zone_tree: '圣诞树角',
         vqr_step_badge: '第 2 / 3 步 • VietQR 支付',
         vqr_page_title: '扫描 VietQR 二维码支付',
         vqr_status_pending: '待支付',
@@ -17519,10 +17703,6 @@
         vqr_acc_name: '收款户名',
         vqr_amount: '支付金额',
         vqr_memo: '转账备注',
-        vqr_copy: '复制',
-        vqr_copied_prefix: '已复制',
-        vqr_auto_lock_note: '系统每 5 秒自动同步银行交易状态（SePay / VietQR）。请保持准确的转账金额与备注，确认收款后将自动跳转至订单确认单。',
-        vqr_sync_now: '立即同步支付状态',
         vqr_guard_blocked: '该订单尚未完成 VietQR 支付确认，请先在第 2 步完成扫码付款！',
         vqr_paid_auto_redirect: 'VietQR 支付已确认成功！正在跳转至订单确认单...',
         vqr_still_waiting: '暂未检测到匹配订单号与金额的收款记录，系统仍在自动监测中。',
@@ -17539,10 +17719,8 @@
         aria_back_top: '返回顶部',
         sg_prev: '向左旋转',
         sg_next: '向右旋转',
-        sec_snowglobe_sub: '左右拖动或点击任意 3D 水晶球，浏览 9 款精选悬浮好物',
         sec_flash: '圣诞限时闪购',
         sec_room_title: '探索 LUMORA 圣诞互动空间',
-        sec_room_sub: '点击房间不同角落，探索独具特色的圣诞文具好物',
         btn_room_back: '← 返回',
         btn_room_detail: '查看详情 →',
         sec_ends_in: '距结束:',
@@ -17563,7 +17741,6 @@
         sec_soon: '2027新品系列 — 预约开售提醒',
         sec_goldboard: '荣誉金册',
         gb_cover_title: '荣誉金册',
-        gb_tap_open: '点击翻开荣誉金册',
         gb_rank: '第',
         gb_rank_suffix: '名',
         gb_rank_1: '第1名',
@@ -17800,8 +17977,9 @@
       'Trừ Năng lượng Aura': ['Aura Energy Discount', 'Aura 积分抵扣'],
       'Năng lượng Aura': ['Aura Energy', 'Aura 能量'],
       'Dùng Năng lượng Aura': ['Use Aura Energy', '使用 Aura 能量'],
-      'Ước tính phí ship từ Gia Lai': ['Estimate shipping from Gia Lai', '估算嘉莱省发货运费'],
+      'Ước tính phí vận chuyển': ['Estimate shipping from Gia Lai', '估算嘉莱省发货运费'],
       'Phí vận chuyển': ['Shipping Fee', '运费'],
+      'Giảm phí vận chuyển': ['Shipping discount', '运费减免'],
       '0đ (Miễn phí vận chuyển)': ['0đ (Free Shipping)', '0đ（免运费）'],
       'Miễn phí': ['Free', '免运费'],
       'Áp dụng đơn sau giảm từ 199.000đ': ['Applies to orders from 199,000đ after discount', '折后满 199,000đ 自动免运费'],
@@ -18033,14 +18211,12 @@
       'Chủ nhật': ['Sun', '周日'],
       'VÒNG QUAY ÁNH SÁNG LUMORA NOEL 2026': ['LUMORA NOEL 2026 LUCKY WHEEL', 'LUMORA 2026 圣诞幸运大转盘'],
       'Thể lệ Vòng quay 8 ô Noel': ['8-Slot Christmas Wheel Rules', '8格圣诞幸运转盘规则'],
-      'Nhấn QUAY để thử vận may nhận đến +10.000 Aura!': ['Press SPIN to win up to +10,000 Aura!', '点击“旋转”试试手气，最高赢 +10,000 Aura！'],
       'Chúc bạn': ['Better', '祝您'],
       'may mắn': ['luck', '下次'],
       'lần sau': ['next time', '好运'],
       'ĐIỂM HIỆN TẠI': ['SCORE', '当前得分'],
       'THỜI GIAN': ['TIME', '剩余时间'],
       'KỶ LỤC': ['BEST', '最高纪录'],
-      'Kéo xe trượt tuyết Ông già Noel bằng chuột, cảm ứng hoặc phím mũi tên trái/phải để hứng quà Noel và tránh bom trong 30 giây!': ['Slide Santa\'s sleigh using mouse, touch, or Left/Right arrow keys to catch Christmas gifts and avoid bombs in 30 seconds!', '用鼠标、触屏或左右方向键滑动圣诞老人雪橇，在30秒内接住礼物并躲避炸弹！'],
       'Hết lượt chơi hôm nay': ['No plays left today', '今日游戏次数已用完'],
       'Bảng điểm quy đổi Aura': ['Aura Scoring & Conversion', 'Aura 积分兑换表'],
       'Tia sáng Aura': ['Aura Spark', 'Aura 星光'],
@@ -18229,8 +18405,6 @@
       'Tích lũy điểm mỗi ngày — Quy đổi trực tiếp': ['Earn points daily — Direct redemption', '每日积攒积分 — 直接兑换'],
       '(giảm tối đa 30% đơn hàng).': ['(up to 30% off your order).', '（最高抵扣订单总额30%）。'],
       '1.000 Aura = 1.000đ • Dùng trừ trực tiếp tại Giỏ hàng & Thanh toán': ['1,000 Aura = 1,000đ • Redeem directly at Cart & Checkout', '1,000 Aura = 1,000đ • 购物车与结算页直接抵扣'],
-      'Thứ 2–Thứ 6 nhận': ['Mon–Fri earn', '周一至周五领'],
-      '• Thứ 7 & Chủ nhật thưởng kép': ['• Sat & Sun double bonus', '• 周六与周日双倍奖励'],
       'Vòng quay gồm': ['The wheel has', '转盘共含'],
       '8 ô xen kẽ': ['8 alternating slots', '8个交替奖格'],
       ': 4 ô trúng thưởng': [': 4 winning slots', '：4个中奖格'],
@@ -18415,7 +18589,6 @@
       [/^Giỏ hàng của bạn \((\d+) sản phẩm\)$/, ['Your Cart ($1 items)', '您的购物车（$1 件商品）']],
       [/^Chọn từ Sổ địa chỉ của tôi \((\d+)\)$/, ['Choose from My Addresses ($1)', '从我的地址簿选择 ($1)']],
       [/^Đơn hàng #([A-Z0-9]+)$/, ['Order #$1', '订单 #$1']],
-      [/^Từ Gia Lai • (.+)$/, ['From Gia Lai • $1', '嘉莱省发货 • $1']],
       [/^Mua thêm (.+) để được 0đ \(Miễn phí vận chuyển\)!$/, ['Add $1 more for 0đ (Free Shipping)!', '再购 $1 即可享 0đ（免运费）！']],
       [/^Mua thêm (.+) để nhận Freeship 0đ!$/, ['Add $1 more for Free Shipping (0đ)!', '再购 $1 即可免运费（0đ）！']],
       [/^Mã của tôi \((\d+)\)$/, ['My Codes ($1)', '我的优惠码 ($1)']],
@@ -21665,13 +21838,62 @@
     async function fetchRemoteOrderStatus(orderId) {
       if (!isSyncApiConfigured() || !orderId) return null;
       try {
-        const url = `${GOOGLE_SHEET_API_URL}?orderId=${encodeURIComponent(orderId)}&_t=${Date.now()}`;
-        const res = await fetch(url, { method: 'GET' });
+        const sep = GOOGLE_SHEET_API_URL.includes('?') ? '&' : '?';
+        const url = `${GOOGLE_SHEET_API_URL}${sep}orderId=${encodeURIComponent(orderId)}&t=${Date.now()}`;
+        const res = await fetch(url, { method: 'GET', cache: 'no-store' });
         if (!res.ok) return null;
         return await res.json();
       } catch (e) {
+        console.log('[LUMORA VietQR Poll] Fetch error:', orderId, e);
         return null;
       }
+    }
+
+    function parseSafeVqrAmount(rawVal) {
+      if (rawVal == null || rawVal === '') return null;
+      if (typeof rawVal === 'number' && !isNaN(rawVal)) return Math.round(rawVal);
+      const cleaned = String(rawVal).replace(/[.,đĐ\s]|VND|vnd/g, '').replace(/[^\d-]/g, '');
+      if (!cleaned) return null;
+      const num = Number(cleaned);
+      return isNaN(num) ? null : Math.round(num);
+    }
+
+    function isPaidRemoteStatus(rawStatus) {
+      const s = String(rawStatus == null ? '' : rawStatus).toLowerCase().trim().replace(/\s+/g, ' ');
+      if (!s) return false;
+      const noAccent = s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+      const paidKeywords = ['paid', 'success', 'completed', 'confirmed', 'da thanh toan', 'hoan tat', 'thanh cong'];
+      return paidKeywords.some(k => noAccent === k || noAccent.includes(k));
+    }
+
+    function extractMatchingRemoteRecord(remote, orderId) {
+      if (!remote) return null;
+      const targetId = String(orderId || '').toUpperCase().trim();
+      if (!targetId) return null;
+
+      const list = Array.isArray(remote)
+        ? remote
+        : (Array.isArray(remote.data) ? remote.data
+          : (Array.isArray(remote.orders) ? remote.orders
+            : (Array.isArray(remote.rows) ? remote.rows : null)));
+
+      const candidates = list ? list : [remote];
+      const matchRecord = (rec) => {
+        if (!rec || typeof rec !== 'object') return false;
+        const fields = [
+          rec.orderId, rec.id, rec.order_id, rec.orderCode, rec.order_code, rec.code,
+          rec.memo, rec.content, rec.description, rec.transferContent, rec.addInfo,
+          rec.noiDung, rec.noi_dung, rec.maDon, rec.ma_don, rec.maDonHang
+        ];
+        const hasAnyIdField = fields.some(v => v != null && String(v).trim() !== '');
+        if (!hasAnyIdField) return Boolean(rec.found);
+        return fields.some(v => v != null && String(v).toUpperCase().trim().includes(targetId));
+      };
+
+      for (let i = 0; i < candidates.length; i++) {
+        if (matchRecord(candidates[i])) return candidates[i];
+      }
+      return (!list && remote.found) ? remote : null;
     }
 
     let vqrCountdownTimer = null;
@@ -21729,38 +21951,27 @@
       paymentPollInFlight = true;
       try {
         const remote = await fetchRemoteOrderStatus(orderId);
-        if (remote && remote.found && remote.status) {
-          const remoteOrderId = String(remote.orderId || remote.id || orderId).trim();
-          const expectedAmt = Math.max(0, Math.round(Number(order.finalTotal) || 0));
-          const rawPaidAmt = remote.paidAmount != null ? remote.paidAmount : (remote.amount != null ? remote.amount : null);
-          const amountMatched = rawPaidAmt == null ? true : (Math.round(Number(rawPaidAmt) || 0) >= expectedAmt);
-          const idMatched = remoteOrderId.toUpperCase() === String(orderId).trim().toUpperCase();
+        console.log('[LUMORA VietQR Poll]', orderId, remote);
+        const rec = extractMatchingRemoteRecord(remote, orderId);
+        if (rec) {
+          const rawStatus = rec.status != null ? rec.status : (rec.paymentStatus != null ? rec.paymentStatus : (rec.trangThai != null ? rec.trangThai : (rec.paid ? 'paid' : '')));
+          const paidFlag = isPaidRemoteStatus(rawStatus) || rec.paid === true;
+          const expectedAmt = parseSafeVqrAmount(order.finalTotal) || 0;
+          const rawPaidAmt = rec.paidAmount != null ? rec.paidAmount
+            : (rec.transferAmount != null ? rec.transferAmount
+              : (rec.amount != null ? rec.amount
+                : (rec.soTien != null ? rec.soTien
+                  : (rec.total != null ? rec.total : null))));
+          const parsedPaidAmt = parseSafeVqrAmount(rawPaidAmt);
+          const amountMatched = (parsedPaidAmt == null) ? true : (parsedPaidAmt >= expectedAmt);
 
-          if (remote.status === 'paid' && idMatched && amountMatched) {
+          if (paidFlag && amountMatched) {
             const changed = order.status !== 'paid';
             order.status = 'paid';
-            if (remote.paidAt) order.paidAt = remote.paidAt;
-            if (remote.bankRef) order.bankRef = remote.bankRef;
+            order.paidAt = rec.paidAt || rec.paid_at || rec.transactionDate || nowStr();
+            if (rec.bankRef || rec.referenceCode) order.bankRef = rec.bankRef || rec.referenceCode;
             persist();
-            // KHÓA CHẶT BƯỚC 2 -> BƯỚC 3 CHO VIETQR (Chặn gõ trực tiếp URL #xac-nhan-don/{id} hoặc reload khi chưa thanh toán)
-      if (targetPage === 'receipt') {
-        const guardOrd = cleanOpts.id ? state.orders.find(x => x.id === cleanOpts.id) : state.orders[0];
-        if (isVietQrOrderUnpaid(guardOrd)) {
-          toast(t('vqr_guard_blocked'));
-          navigate('vietqr-pay', { id: guardOrd.id, replaceHistory: true });
-          return;
-        }
-      }
-      if (targetPage === 'vietqr-pay' && cleanOpts.id) {
-        const vqrOrd = state.orders.find(x => x.id === cleanOpts.id);
-        if (vqrOrd && ['paid', 'shipping', 'delivered'].includes(vqrOrd.status)) {
-          navigate('receipt', { id: vqrOrd.id, replaceHistory: true });
-          return;
-        }
-      }
-
-      stopPaymentPolling();
-      stopVietQrCountdown();
+            stopPaymentPolling();
             stopVietQrCountdown();
             if (changed) toast(t('vqr_paid_auto_redirect'));
             if (currentRoute.page === 'vietqr-pay' && currentRoute.opts.id === orderId) {
@@ -21768,10 +21979,9 @@
             } else if (currentRoute.page === 'receipt' && currentRoute.opts.id === orderId) {
               renderWithScroll(() => { document.getElementById('app').innerHTML = renderReceipt(orderId); }, 'preserve');
             }
-          } else if (remote.status !== 'paid' && remote.status !== order.status && ['shipping', 'delivered'].includes(remote.status)) {
-            order.status = remote.status;
-            if (remote.paidAt) order.paidAt = remote.paidAt;
-            if (remote.bankRef) order.bankRef = remote.bankRef;
+          } else if (rawStatus && ['shipping', 'delivered'].includes(String(rawStatus).toLowerCase().trim())) {
+            order.status = String(rawStatus).toLowerCase().trim();
+            if (rec.paidAt) order.paidAt = rec.paidAt;
             persist();
             stopPaymentPolling();
             stopVietQrCountdown();
@@ -21795,13 +22005,11 @@
       stopPaymentPolling();
       const order = state.orders.find(o => o.id === orderId);
       if (!order || order.status !== 'pending_transfer' || !isSyncApiConfigured()) return;
-      // Kiểm tra ngay một nhịp đầu tiên + định kỳ mỗi 5 giây
       checkAndSyncOrderPayment(orderId, false);
       paymentPollTimer = setInterval(() => {
         checkAndSyncOrderPayment(orderId, false);
       }, PAYMENT_POLL_INTERVAL_MS);
     }
-
     function getNotificationsList() {
       const list = [];
       (state.orders || []).slice(0, 2).forEach(o => {
@@ -22276,19 +22484,21 @@
       const afterDiscount = Math.max(0, subtotal - discount);
       const shipProvince = getActiveShippingProvince();
       const shipMeta = calcShippingByProvince(shipProvince);
+      const origShipFee = subtotal === 0 ? 0 : shipMeta.fee;
       const isFreeShip = subtotal === 0 || afterDiscount >= FREESHIP_MIN || freeShipByCoupon;
-      const shipFee = isFreeShip ? 0 : shipMeta.fee;
+      const shipDiscount = (subtotal > 0 && isFreeShip) ? origShipFee : 0;
+      const shipFee = Math.max(0, origShipFee - shipDiscount);
 
       const u = getCurrentUser();
       const auraBalance = u ? Number(ensureAuraData(u).balance || 0) : 0;
       const maxAuraUsable = Math.floor(subtotal * 0.3);
       const auraUsable = Math.min(auraBalance, maxAuraUsable, afterDiscount);
       const auraUsed = (u && state.useAura && auraUsable > 0) ? auraUsable : 0;
-      const finalTotal = Math.max(0, afterDiscount - auraUsed + shipFee);
+      const finalTotal = Math.max(0, afterDiscount - auraUsed + origShipFee - shipDiscount);
 
       return {
         items, subtotal, afterDiscount,
-        shipFee, shipProvince, shipZoneLabel: shipMeta.zoneLabel, shipHasProvince: shipMeta.hasProvince, isFreeShip,
+        origShipFee, shipDiscount, shipFee, shipProvince, shipZoneLabel: shipMeta.zoneLabel, shipHasProvince: shipMeta.hasProvince, isFreeShip,
         discount, coupon, couponMsg, auraBalance, auraUsable, auraUsed, finalTotal
       };
     }
@@ -22391,7 +22601,7 @@
     let wheelAngle = 0;
     let wheelSpinning = false;
     let wheelTimer = null;
-    let wheelLastMsg = 'Nhấn QUAY để thử vận may nhận đến +10.000 Aura!';
+    let wheelLastMsg = '';
 
     let auraGameRaf = null;
     let auraGameActive = false;
@@ -23153,7 +23363,6 @@
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
               <div>
                 <h2 style="margin:0;font-size:19px;font-family:var(--font-serif);color:#1b4d3e;">Chuỗi điểm danh Noel tuần này (${checkedCount}/7 ngày)</h2>
-                <div style="font-size:12.5px;color:var(--muted);margin-top:3px;">Thứ 2–Thứ 6 nhận <strong>+100 Aura</strong> • Thứ 7 &amp; Chủ nhật thưởng kép <strong>+200 Aura</strong>.</div>
               </div>
               <button type="button" class="btn btn-red" data-action="aura-checkin-claim" ${alreadyToday ? 'disabled' : ''}>
                 ${alreadyToday ? `${li('check-circle-2', 'lu-sm')} Đã điểm danh hôm nay` : `${li('gift', 'lu-sm')} Điểm danh nhận +${todayItem ? todayItem.reward : 100} Aura`}
@@ -23307,8 +23516,7 @@
                   <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
                     ${auraSvgSticker('gift', 36)}${auraSvgSticker('spark', 36)}${auraSvgSticker('star', 34)}
                   </div>
-                  <h3 style="margin:0 0 6px;color:#FEF08A;font-family:var(--font-serif);">Game Hứng Quà Noel</h3>
-                  <p style="margin:0 0 16px;font-size:13px;max-width:340px;color:#E2E8F0;">Kéo xe trượt tuyết Ông già Noel bằng chuột, cảm ứng hoặc phím mũi tên trái/phải để hứng quà Noel và tránh bom trong 30 giây!</p>
+                  <h3 style="margin:0 0 14px;color:#FEF08A;font-family:var(--font-serif);">Game Hứng Quà Noel</h3>
                   <button type="button" class="btn btn-gold" data-action="aura-game-start" ${noPlays ? 'disabled' : ''}>
                     ${noPlays ? 'Hết lượt chơi hôm nay' : `${li('play', 'lu-sm')} Bắt đầu chơi (Còn ${aura.gamePlays} lượt)`}
                   </button>
@@ -23969,7 +24177,7 @@
       ].filter(c => top3[c.idx]);
 
       const coverTitle = t('gb_cover_title') || 'SỔ VÀNG VINH DANH';
-      const tapOpenText = t('gb_tap_open') || 'Chạm để mở Sổ Vàng';
+      const tapOpenText = coverTitle;
       const spentLabel = t('gb_spent') || 'Đã mua:';
       const closeLabel = t('gb_close_book') || 'Đóng sổ';
       const logoFallbackAttr = `onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='images/logonew.webp';}"`;
@@ -24080,7 +24288,7 @@
               </div>
 
               <div class="gb-book-tremor">
-                <div class="gb-book-3d" id="gbBook3D" role="button" tabindex="0" aria-expanded="false" aria-label="${esc(tapOpenText)}" data-i18n-aria="gb_tap_open" onclick="window.lumoraGoldenBookOpen && window.lumoraGoldenBookOpen()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.lumoraGoldenBookOpen && window.lumoraGoldenBookOpen();}">
+                <div class="gb-book-3d" id="gbBook3D" role="button" tabindex="0" aria-expanded="false" aria-label="${esc(coverTitle)}" data-i18n-aria="gb_cover_title" onclick="window.lumoraGoldenBookOpen && window.lumoraGoldenBookOpen()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.lumoraGoldenBookOpen && window.lumoraGoldenBookOpen();}">
                   <div class="gb-book-body">
                     <!-- Độ dày gáy sổ 3D -->
                     <div class="gb-spine-thickness" aria-hidden="true"></div>
@@ -24163,11 +24371,7 @@
 
             <!-- Thanh nút mở sổ / đóng sổ -->
             <div class="gb-controls-bar">
-              <button type="button" class="gb-open-prompt" id="gbOpenPromptBtn" onclick="window.lumoraGoldenBookOpen && window.lumoraGoldenBookOpen()">
-                <span class="gb-star-ic" aria-hidden="true">✦</span>
-                <span data-i18n="gb_tap_open">${esc(tapOpenText)}</span>
-                <span class="gb-star-ic" aria-hidden="true">✦</span>
-              </button>
+
 
               <button type="button" class="gb-close-btn" id="gbCloseBookBtn" onclick="window.lumoraGoldenBookClose && window.lumoraGoldenBookClose()">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -24219,7 +24423,7 @@
     {
       "meta": {
         "title": "KHÁM PHÁ GÓC GIÁNG SINH LUMORA",
-        "subtitle": "Bấm vào từng góc phòng để khám phá các sản phẩm độc đáo",
+        "subtitle": "",
         "backLabel": "← Quay lại",
         "ctaLabel": "Xem chi tiết →",
         "githubRawBase": "https://raw.githubusercontent.com/hqv0108-cpu/lumora/main/"
@@ -24233,19 +24437,22 @@
         "zones": [
           {
             "id": "desk",
-            "label": "Góc Bàn Học Tập",
+            "label": "Góc Bàn Học",
+            "i18nKey": "room_zone_desk",
             "left": 0,
             "width": 33
           },
           {
             "id": "shelf",
-            "label": "Góc Tủ Trưng Bày",
+            "label": "Kệ Sách Giáng Sinh",
+            "i18nKey": "room_zone_shelf",
             "left": 33,
             "width": 33
           },
           {
             "id": "tree",
-            "label": "Góc Cây Thông Noel",
+            "label": "Cây Thông Noel",
+            "i18nKey": "room_zone_tree",
             "left": 66,
             "width": 34
           }
@@ -25857,10 +26064,7 @@
           <div class="shoppable-room-head">
             <div class="shoppable-room-title-wrap">
               <span class="shoppable-room-ico" aria-hidden="true">${svgIcon('sparkles', 20)}</span>
-              <div>
-                <h2 class="shoppable-room-title" data-i18n="sec_room_title">KHÁM PHÁ GÓC GIÁNG SINH LUMORA</h2>
-                <p class="shoppable-room-sub" data-i18n="sec_room_sub">Bấm vào từng góc phòng để khám phá các sản phẩm độc đáo</p>
-              </div>
+              <h2 class="shoppable-room-title" data-i18n="sec_room_title">KHÁM PHÁ GÓC GIÁNG SINH LUMORA</h2>
             </div>
           </div>
 
@@ -26163,19 +26367,63 @@
         positionTooltip(item);
       }
 
-      /* Cấp 1: 3 vùng bấm tàng hình không hiện nhãn chữ hay chấm tròn */
+      /* Cấp 1: 3 vùng khám phá — làm sáng viền + tỏa ánh vàng ấm + hiện nhãn pill tên vùng khi hover/chạm */
+      let activeOverviewZoneId = null;
+
+      function setOverviewZoneHighlight(zoneId) {
+        activeOverviewZoneId = zoneId || null;
+        zonesLayer.classList.toggle('has-active-zone', Boolean(activeOverviewZoneId));
+        zonesLayer.querySelectorAll('.sr-zone-btn').forEach((b) => {
+          b.classList.toggle('is-zone-active', b.dataset.zoneId === activeOverviewZoneId);
+        });
+      }
+
       function renderOverviewZones() {
         zonesLayer.innerHTML = '';
+        activeOverviewZoneId = null;
+        zonesLayer.classList.remove('has-active-zone');
         (LUMORA_NOEL_ROOM_JSON.overview.zones || []).forEach((z) => {
+          const i18nKey = z.i18nKey || ('room_zone_' + z.id);
+          const localizedLabel = (typeof t === 'function') ? t(i18nKey, z.label) : z.label;
+
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'sr-zone-btn';
           btn.dataset.zoneId = z.id;
           btn.style.left = z.left + '%';
           btn.style.width = z.width + '%';
-          btn.setAttribute('aria-label', z.label);
+          btn.setAttribute('aria-label', localizedLabel);
+          btn.setAttribute('data-i18n-aria', i18nKey);
+
+          const pill = document.createElement('span');
+          pill.className = 'sr-zone-pill';
+          pill.setAttribute('data-i18n', i18nKey);
+          pill.textContent = localizedLabel;
+          btn.appendChild(pill);
+
+          btn.addEventListener('mouseenter', () => {
+            if (window.matchMedia('(hover: hover)').matches) {
+              setOverviewZoneHighlight(z.id);
+            }
+          });
+          btn.addEventListener('mouseleave', () => {
+            if (window.matchMedia('(hover: hover)').matches && activeOverviewZoneId === z.id) {
+              setOverviewZoneHighlight(null);
+            }
+          });
+          btn.addEventListener('focus', () => setOverviewZoneHighlight(z.id));
+          btn.addEventListener('blur', () => {
+            if (activeOverviewZoneId === z.id) setOverviewZoneHighlight(null);
+          });
           btn.addEventListener('click', (e) => {
             e.stopPropagation();
+            const isHoverCapable = window.matchMedia('(hover: hover)').matches;
+            if (!isHoverCapable && activeOverviewZoneId !== z.id) {
+              // Trên Mobile/Touch: chạm lần 1 làm sáng nổi bật vùng & hiện nhãn tên vùng; chạm lần 2 mở góc phòng
+              setOverviewZoneHighlight(z.id);
+              return;
+            }
+            setOverviewZoneHighlight(null);
             switchView(z.id, 'in');
           });
           zonesLayer.appendChild(btn);
@@ -27308,10 +27556,7 @@
           <div class="fhs-ribbon-head sg-ribbon-head">
             <div style="display:flex;align-items:center;gap:10px;">
               <span class="fhs-ribbon-ico sg-ribbon-ico">${li('gift')}</span>
-              <div>
-                <h2 class="fhs-block-title" style="color:#991B1B;">${li('sparkles')} <span data-i18n="sec_snowglobe">MỘT SỐ SẢN PHẨM NỔI BẬT</span></h2>
-                <div style="font-size:12.5px;color:#7C2D12;margin-top:2px;" data-i18n="sec_snowglobe_sub">Kéo ngang hoặc chạm vào từng quả cầu tuyết 3D để xoay ngắm 9 sản phẩm nổi bật</div>
-              </div>
+              <h2 class="fhs-block-title" style="color:#991B1B;">${li('sparkles')} <span data-i18n="sec_snowglobe">MỘT SỐ SẢN PHẨM NỔI BẬT</span></h2>
             </div>
             <button type="button" class="btn btn-outline btn-sm" data-nav="products" data-reset-filter="1" data-i18n="btn_view_all">Xem tất cả →</button>
           </div>
@@ -27972,7 +28217,7 @@
               const isSaved = savedSet.has(v.code);
               return `<div class="voucher-card">
                 <div class="voucher-stub">
-                  ${svgIcon('ticket', 20, 'ico-crimson')}
+                  <img src="images/logonoel.webp" alt="LUMORA" class="voucher-stub-logo" loading="lazy" decoding="async" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='logonoel.webp';}" />
                   <strong style="font-size:11px;margin-top:2px;">${esc(v.code)}</strong>
                 </div>
                 <div class="voucher-body">
@@ -28098,7 +28343,7 @@
               const checkNow = checkVoucherEligibility(v, 200000);
               return `<div class="voucher-card" style="border-width:2px;">
                 <div class="voucher-stub" style="width:94px;">
-                  <span style="font-size:22px;">${isNoel50 ? svgIcon('zap', 20, 'ico-crimson') : svgIcon('tree-pine', 20, 'ico-pine')}</span>
+                  <img src="images/logonoel.webp" alt="LUMORA" class="voucher-stub-logo" loading="lazy" decoding="async" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='logonoel.webp';}" />
                   <strong style="font-size:13px;margin-top:2px;">-${v.value}%</strong>
                   <span style="font-size:10px;opacity:0.92;">${esc(v.code)}</span>
                 </div>
@@ -28131,7 +28376,7 @@
             ${quickVouchers.map(v => {
               const isSaved = savedSet.has(v.code);
               return `<div class="voucher-card">
-                <div class="voucher-stub"><span>${svgIcon('gift', 20)}</span><strong style="font-size:10.5px;margin-top:2px;">${esc(v.code)}</strong></div>
+                <div class="voucher-stub"><img src="images/logonoel.webp" alt="LUMORA" class="voucher-stub-logo" loading="lazy" decoding="async" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='logonoel.webp';}" /><strong style="font-size:10.5px;margin-top:2px;">${esc(v.code)}</strong></div>
                 <div class="voucher-body">
                   <div>
                     <div style="font-size:13px;font-weight:800;color:var(--text-strong);">${esc(v.code)}</div>
@@ -28548,13 +28793,14 @@
                 ${renderProvinceOptions(t.shipProvince)}
               </select>
             </div>
-            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;font-size:13.5px;margin-bottom:6px;">
-              <div>
-                <span>Phí vận chuyển</span>
-                <div style="font-size:11px;color:var(--muted);margin-top:2px;">${t.shipFee === 0 ? 'Áp dụng đơn sau giảm từ 199.000đ' : esc(t.shipZoneLabel)}</div>
-              </div>
-              <strong style="white-space:nowrap;">${t.shipFee === 0 ? '<span style="color:var(--pine);">0đ (Miễn phí vận chuyển)</span>' : fmt(t.shipFee)}</strong>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13.5px;margin-bottom:6px;">
+              <span>Phí vận chuyển</span>
+              <strong style="white-space:nowrap;">${fmt(t.origShipFee)}</strong>
             </div>
+            ${t.shipDiscount > 0 ? `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13.5px;color:var(--pine);margin-bottom:6px;">
+              <span data-i18n="lbl_ship_discount">Giảm phí vận chuyển</span>
+              <strong style="white-space:nowrap;">-${fmt(t.shipDiscount)}</strong>
+            </div>` : ''}
             ${t.afterDiscount < FREESHIP_MIN && t.shipFee > 0 ? `<div style="font-size:11.5px;color:var(--muted);margin-bottom:8px;">Mua thêm <strong>${fmt(FREESHIP_MIN - t.afterDiscount)}</strong> để được <strong>0đ (Miễn phí vận chuyển)</strong>!</div>` : ''}
             <div style="display:flex;justify-content:space-between;align-items:baseline;padding-top:10px;border-top:1.5px solid #EFEFEF;margin-bottom:12px;">
               <strong style="font-size:15px;">Tổng cộng</strong>
@@ -28730,13 +28976,14 @@
             <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;"><span>Tạm tính</span><strong>${fmt(t.subtotal)}</strong></div>
             ${t.discount > 0 ? `<div style="display:flex;justify-content:space-between;font-size:13px;color:var(--pine);margin-bottom:6px;"><span>Mã giảm giá</span><strong>-${fmt(t.discount)}</strong></div>` : ''}
             ${t.auraUsed > 0 ? `<div style="display:flex;justify-content:space-between;font-size:13px;color:#B45309;margin-bottom:6px;"><span>${svgIcon('sparkles', 14, 'ico-gold')} Năng lượng Aura</span><strong>-${fmt(t.auraUsed)}</strong></div>` : ''}
-            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;font-size:13px;margin-bottom:8px;">
-              <div>
-                <span>Phí vận chuyển</span>
-                <div style="font-size:11px;color:var(--muted);margin-top:2px;">${t.shipFee === 0 ? 'Miễn phí từ 199.000đ (sau giảm giá)' : `Từ Gia Lai • ${esc(t.shipZoneLabel)}`}</div>
-              </div>
-              <strong style="white-space:nowrap;">${t.shipFee === 0 ? '<span style="color:var(--pine);">0đ (Miễn phí vận chuyển)</span>' : fmt(t.shipFee)}</strong>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;margin-bottom:6px;">
+              <span>Phí vận chuyển</span>
+              <strong style="white-space:nowrap;">${fmt(t.origShipFee)}</strong>
             </div>
+            ${t.shipDiscount > 0 ? `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--pine);margin-bottom:8px;">
+              <span data-i18n="lbl_ship_discount">Giảm phí vận chuyển</span>
+              <strong style="white-space:nowrap;">-${fmt(t.shipDiscount)}</strong>
+            </div>` : ''}
             ${t.afterDiscount < FREESHIP_MIN && t.shipFee > 0 ? `<div style="font-size:11.5px;color:var(--muted);margin-bottom:8px;">Mua thêm <strong>${fmt(FREESHIP_MIN - t.afterDiscount)}</strong> để nhận <strong>Freeship 0đ</strong>!</div>` : ''}
             <div style="display:flex;justify-content:space-between;align-items:baseline;padding-top:10px;border-top:1.5px solid #EFEFEF;">
               <strong style="font-size:15px;">Cần thanh toán</strong>
@@ -28812,59 +29059,32 @@
                   <span class="vqr-info-lbl" data-i18n="vqr_acc_no">Số tài khoản</span>
                   <div class="vqr-info-val-wrap">
                     <span class="vqr-info-val" data-no-i18n="1">${esc(SHOP_BANK.accountNo)}</span>
-                    <button type="button" class="vqr-copy-btn" data-action="copy-vqr-field" data-copy-val="${esc(SHOP_BANK.accountNo)}" data-copy-lbl="vqr_acc_no">
-                      ${svgIcon('check', 13)} <span data-i18n="vqr_copy">Sao chép</span>
-                    </button>
                   </div>
                 </div>
                 <div class="vqr-info-row">
                   <span class="vqr-info-lbl" data-i18n="vqr_acc_name">Chủ tài khoản</span>
                   <div class="vqr-info-val-wrap">
                     <span class="vqr-info-val" data-no-i18n="1">${esc(SHOP_BANK.accountName)}</span>
-                    <button type="button" class="vqr-copy-btn" data-action="copy-vqr-field" data-copy-val="${esc(SHOP_BANK.accountName)}" data-copy-lbl="vqr_acc_name">
-                      ${svgIcon('check', 13)} <span data-i18n="vqr_copy">Sao chép</span>
-                    </button>
                   </div>
                 </div>
                 <div class="vqr-info-row">
                   <span class="vqr-info-lbl" data-i18n="vqr_amount">Số tiền</span>
                   <div class="vqr-info-val-wrap">
                     <span class="vqr-info-val is-amount" data-no-i18n="1">${fmt(amtNum)}</span>
-                    <button type="button" class="vqr-copy-btn" data-action="copy-vqr-field" data-copy-val="${amtNum}" data-copy-lbl="vqr_amount">
-                      ${svgIcon('check', 13)} <span data-i18n="vqr_copy">Sao chép</span>
-                    </button>
                   </div>
                 </div>
                 <div class="vqr-info-row">
                   <span class="vqr-info-lbl" data-i18n="vqr_memo">Nội dung CK</span>
                   <div class="vqr-info-val-wrap">
                     <code class="vqr-info-val is-memo" data-no-i18n="1">${esc(memo)}</code>
-                    <button type="button" class="vqr-copy-btn" data-action="copy-vqr-field" data-copy-val="${esc(memo)}" data-copy-lbl="vqr_memo">
-                      ${svgIcon('check', 13)} <span data-i18n="vqr_copy">Sao chép</span>
-                    </button>
                   </div>
                 </div>
-              </div>
-
-              <div class="vqr-lock-note">
-                ${svgIcon('shield-check', 18)}
-                <span data-i18n="vqr_auto_lock_note">Hệ thống tự động đồng bộ giao dịch ngân hàng (SePay / VietQR) mỗi 5 giây. Vui lòng giữ nguyên số tiền và nội dung chuyển khoản; ngay khi nhận đủ tiền, hệ thống sẽ tự động chuyển sang Phiếu xác nhận đơn hàng.</span>
-              </div>
-
-              <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:100%;">
-                <button type="button" class="btn btn-outline btn-sm" data-action="check-payment-now" data-id="${esc(o.id)}">
-                  ${svgIcon('refresh-cw', 14)} <span data-i18n="vqr_sync_now">Đồng bộ trạng thái ngay</span>
-                </button>
-                <button type="button" class="btn btn-outline btn-sm" data-action="open-track-modal">
-                  ${svgIcon('package-search', 14)} <span data-i18n="vqr_track_order">Tra cứu đơn hàng</span>
-                </button>
               </div>
             </div>
           </div>
         </div>
       </section>`;
     }
-
     function renderReceipt(orderId) {
       const o = orderId ? state.orders.find(x => x.id === orderId) : state.orders[0];
       if (!o) {
@@ -28914,6 +29134,11 @@
 
       const itemsSubtotal = (o.items || []).reduce((s, it) => s + (Number(it.price) || 0) * (Number(it.qty) || 1), 0);
       const shipFee = Number(o.shipFee != null ? o.shipFee : Math.max(0, (Number(o.finalTotal) || 0) - itemsSubtotal + (Number(o.discount) || 0) + (Number(o.auraUsed) || 0)));
+      const inferredBaseShip = (o.origShipFee != null && Number(o.origShipFee) >= shipFee)
+        ? Number(o.origShipFee)
+        : (shipFee === 0 ? calcShippingByProvince((o.customer && (o.customer.province || o.customer.address)) || '').fee : shipFee);
+      const origShipFee = itemsSubtotal > 0 ? inferredBaseShip : 0;
+      const shipDiscount = (o.shipDiscount != null) ? Math.max(0, Number(o.shipDiscount)) : Math.max(0, origShipFee - shipFee);
       if (!o.reviewedItems || typeof o.reviewedItems !== 'object') o.reviewedItems = {};
 
       return `<section class="rcp-wrap">
@@ -29004,7 +29229,8 @@
               <div class="rcp-sum-row"><span>Tạm tính hàng hóa</span><strong>${fmt(itemsSubtotal)}</strong></div>
               ${Number(o.discount) > 0 ? `<div class="rcp-sum-row" style="color:var(--pine);"><span>Giảm giá voucher</span><strong>-${fmt(o.discount)}</strong></div>` : ''}
               ${Number(o.auraUsed) > 0 ? `<div class="rcp-sum-row" style="color:#B45309;"><span>${svgIcon('sparkles', 14, 'ico-gold')} Trừ Năng lượng Aura</span><strong>-${fmt(o.auraUsed)}</strong></div>` : ''}
-              <div class="rcp-sum-row"><span>Phí vận chuyển</span><strong>${shipFee === 0 ? '<span style="color:var(--pine);">Miễn phí</span>' : fmt(shipFee)}</strong></div>
+              <div class="rcp-sum-row"><span>Phí vận chuyển</span><strong>${fmt(origShipFee)}</strong></div>
+              ${shipDiscount > 0 ? `<div class="rcp-sum-row" style="color:var(--pine);"><span data-i18n="lbl_ship_discount">Giảm phí vận chuyển</span><strong>-${fmt(shipDiscount)}</strong></div>` : ''}
               <div class="rcp-sum-row total"><span>Tổng thanh toán</span><span style="color:var(--fhs-red);font-size:20px;">${fmt(o.finalTotal)}</span></div>
             </div>
 
@@ -29233,6 +29459,7 @@
             <button type="button" class="filter-pill ${accountOrderFilter === 'pending' ? 'active' : ''}" data-action="acc-order-filter" data-filter="pending">Chờ thanh toán / xác nhận</button>
             <button type="button" class="filter-pill ${accountOrderFilter === 'paid' ? 'active' : ''}" data-action="acc-order-filter" data-filter="paid">Đã thanh toán / Hoàn tất</button>
           </div>
+          <div class="acc-orders-scroll">
           ${filtered.length ? filtered.map(o => {
             const st = orderStatusInfo(o.status);
             return `<div style="border:1px solid #EAEAEA;border-radius:10px;padding:12px 14px;margin-bottom:10px;">
@@ -29251,6 +29478,7 @@
               </div>
             </div>`;
           }).join('') : '<div style="text-align:center;padding:28px 12px;color:var(--muted);font-size:13px;">Chưa có đơn hàng nào trong mục này.</div>'}
+          </div>
         </div>`;
       } else if (activeTab === 'vouchers') {
         const curApplied = (state.couponCode || '').trim().toUpperCase();
@@ -29266,7 +29494,7 @@
             const isApplied = curApplied === v.code;
             return `<div class="voucher-card" style="margin-bottom:10px;">
               <div class="voucher-stub">
-                ${svgIcon('ticket', 20, 'ico-crimson')}
+                <img src="images/logonoel.webp" alt="LUMORA" class="voucher-stub-logo" loading="lazy" decoding="async" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='logonoel.webp';}" />
                 <strong style="font-size:10.5px;margin-top:2px;">${esc(v.code)}</strong>
               </div>
               <div class="voucher-body" style="flex-wrap:wrap;">
@@ -30664,7 +30892,25 @@
 
       const nextHash = buildHashFromRoute(targetPage, cleanOpts, prodFilter);
 
+      // KHÓA CHẶT BƯỚC 2 -> BƯỚC 3 CHO VIETQR (Chặn gõ URL #xac-nhan-don/{id} hoặc tải lại khi chưa thanh toán)
+      if (targetPage === 'receipt') {
+        const guardOrd = cleanOpts.id ? state.orders.find(x => x.id === cleanOpts.id) : state.orders[0];
+        if (isVietQrOrderUnpaid(guardOrd)) {
+          toast(t('vqr_guard_blocked'));
+          navigate('vietqr-pay', { id: guardOrd.id, replaceHistory: true });
+          return;
+        }
+      }
+      if (targetPage === 'vietqr-pay' && cleanOpts.id) {
+        const vqrOrd = state.orders.find(x => x.id === cleanOpts.id);
+        if (vqrOrd && ['paid', 'shipping', 'delivered'].includes(vqrOrd.status)) {
+          navigate('receipt', { id: vqrOrd.id, replaceHistory: true });
+          return;
+        }
+      }
+
       stopPaymentPolling();
+      stopVietQrCountdown();
       stopAuraGame();
       if (wheelTimer) { clearTimeout(wheelTimer); wheelTimer = null; }
       wheelSpinning = false;
@@ -32940,6 +33186,8 @@
           subtotal: t.subtotal,
           discount: t.discount,
           auraUsed: t.auraUsed || 0,
+          origShipFee: t.origShipFee,
+          shipDiscount: t.shipDiscount,
           shipFee: t.shipFee,
           finalTotal: t.finalTotal,
           couponCode: t.coupon ? t.coupon.code : '',
@@ -33472,4 +33720,4 @@
   </script>
 
 </body></html>
-Đang hiển thị index-v59.html.
+Đang hiển thị index-v60.html.
