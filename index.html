@@ -11623,7 +11623,7 @@
        ============================================================ */
     html,
     body {
-      overflow-x: hidden;
+      overflow-x: clip;
       max-width: 100%;
     }
 
@@ -11909,6 +11909,134 @@
         height: 34px;
       }
     }
+
+    /* ============================================================
+       V44 UPGRADE:
+       1. Cố định (sticky) cụm Header (.sticky-header-group: đèn LED + Logo/Search/Icons + Menu xanh lá)
+       2. Nút Lên đầu trang (#backToTopBtn) góc dưới bên phải, nằm ngay trên nút Chat LUMORA
+       ============================================================ */
+    .sticky-header-group {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      width: 100%;
+      background: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+    .sticky-header-group .xmas-lights {
+      background: #245742;
+    }
+    .sticky-header-group .site-header {
+      position: relative !important;
+      top: auto !important;
+      z-index: auto !important;
+      background: #FFFFFF !important;
+      box-shadow: none !important;
+    }
+    .sticky-header-group .header-main {
+      background: #FFFFFF !important;
+    }
+    .sticky-header-group .navbar {
+      background: #245742 !important;
+    }
+
+    /* Đảm bảo Popup, Modal, Mobile Drawer, Chat Panel & Toast luôn nổi trên Sticky Header */
+    .chat-fab {
+      z-index: 995 !important;
+    }
+    .chat-panel {
+      z-index: 1015 !important;
+    }
+    .mob-drawer-backdrop {
+      z-index: 1040 !important;
+    }
+    .mob-drawer {
+      z-index: 1045 !important;
+    }
+    .modal-backdrop {
+      z-index: 1060 !important;
+    }
+    .welcome-popup-backdrop {
+      z-index: 1080 !important;
+    }
+    #toastBox {
+      bottom: 132px;
+      z-index: 1090 !important;
+    }
+
+    /* Nút Lên đầu trang (Back to Top) — Đồng bộ tông Đỏ/Cam Noel LUMORA */
+    .back-to-top-btn {
+      position: fixed;
+      right: 16px;
+      bottom: 76px;
+      z-index: 990;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border-radius: 12px;
+      border: 1.5px solid rgba(247, 225, 172, 0.78);
+      background: linear-gradient(135deg, #D63649 0%, #EA580C 100%);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(201, 33, 39, 0.34);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.26s ease, transform 0.26s ease, visibility 0.26s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .back-to-top-btn svg {
+      width: 20px;
+      height: 20px;
+      display: block;
+      stroke: #FFFFFF;
+    }
+    .back-to-top-btn.show {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    .back-to-top-btn:hover {
+      background: linear-gradient(135deg, #B52437 0%, #C92127 100%);
+      box-shadow: 0 8px 22px rgba(201, 33, 39, 0.44);
+      transform: translateY(-2px);
+    }
+    .back-to-top-btn:active {
+      transform: translateY(0) scale(0.95);
+    }
+
+    @media (max-width: 768px) {
+      .sticky-header-group {
+        z-index: 1000 !important;
+      }
+      .sticky-header-group .site-header {
+        z-index: auto !important;
+      }
+      .back-to-top-btn {
+        width: 40px;
+        height: 40px;
+        right: 16px;
+        bottom: 74px;
+        border-radius: 10px;
+      }
+      .back-to-top-btn svg {
+        width: 18px;
+        height: 18px;
+      }
+      #toastBox {
+        bottom: 126px;
+      }
+    }
+
+    @media print {
+      .sticky-header-group,
+      .back-to-top-btn {
+        display: none !important;
+      }
+    }
 </style>
 </head>
 <body>
@@ -11921,21 +12049,23 @@
     </div>
   </div>
 
-  <!-- Christmas LED Lights -->
-  <div class="xmas-lights" aria-hidden="true">
-    <span class="bulb r"></span><span class="bulb g"></span><span class="bulb y"></span><span class="bulb b"></span>
-    <span class="bulb r"></span><span class="bulb g"></span><span class="bulb y"></span><span class="bulb b"></span>
-    <span class="bulb r"></span><span class="bulb g"></span><span class="bulb y"></span><span class="bulb b"></span>
-    <span class="bulb r"></span><span class="bulb g"></span><span class="bulb y"></span><span class="bulb b"></span>
-    <span class="bulb r"></span><span class="bulb g"></span><span class="bulb y"></span><span class="bulb b"></span>
-    <span class="bulb r"></span><span class="bulb g"></span><span class="bulb y"></span><span class="bulb b"></span>
-  </div>
-
   <!-- Full-Screen Snowfall Overlay (Dots + Rotating Snowflake Icons) -->
   <div id="snowOverlay" class="snow-overlay noel-only" aria-hidden="true"></div>
 
-  <!-- Fahasa-Style Sticky Header -->
-  <header class="site-header">
+  <!-- Nhóm Header cố định (Sticky): Dải đèn LED Noel + Logo/Search/Icons + Thanh Menu xanh lá -->
+  <div class="sticky-header-group">
+    <!-- Christmas LED Lights -->
+    <div class="xmas-lights" aria-hidden="true">
+      <span class="bulb r"></span><span class="bulb g"></span><span class="bulb y"></span><span class="bulb b"></span>
+      <span class="bulb r"></span><span class="bulb g"></span><span class="bulb y"></span><span class="bulb b"></span>
+      <span class="bulb r"></span><span class="bulb g"></span><span class="bulb y"></span><span class="bulb b"></span>
+      <span class="bulb r"></span><span class="bulb g"></span><span class="bulb y"></span><span class="bulb b"></span>
+      <span class="bulb r"></span><span class="bulb g"></span><span class="bulb y"></span><span class="bulb b"></span>
+      <span class="bulb r"></span><span class="bulb g"></span><span class="bulb y"></span><span class="bulb b"></span>
+    </div>
+
+    <!-- Fahasa-Style Sticky Header -->
+    <header class="site-header">
     <div class="header-main">
       <!-- Hiệu ứng trang trí Noel nổi bật: quả châu đung đưa, bông tuyết lấp lánh, viền kẹo gậy -->
       <div class="header-noel-decor noel-only" aria-hidden="true">
@@ -12120,7 +12250,8 @@
 
       </div>
     </nav>
-  </header>
+    </header>
+  </div>
 
   <!-- Modern Slide-out Mobile Drawer -->
   <div class="mob-drawer-backdrop" id="mobDrawerBackdrop"></div>
@@ -12338,6 +12469,11 @@
   <audio id="lumoraBgMusic" src="images/lumora-bg.mp3" data-fallback-src="https://raw.githubusercontent.com/hqv0108-cpu/lumora/main/images/lumora-bg.mp3" loop autoplay preload="auto"></audio>
   <button type="button" class="bg-music-btn" id="bgMusicBtn" data-i18n-title="aria_music" data-i18n-aria="aria_music" title="Bật/tắt nhạc nền LUMORA" aria-label="Bật/tắt nhạc nền LUMORA" aria-pressed="false">
     <i data-lucide="volume-x" class="lu-ico" aria-hidden="true"></i>
+  </button>
+
+  <!-- Nút Lên đầu trang (Back to Top) -->
+  <button type="button" class="back-to-top-btn" id="backToTopBtn" aria-label="Lên đầu trang" title="Lên đầu trang">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
   </button>
 
   <!-- Live Chat Assistant -->
@@ -21321,7 +21457,7 @@
     }
 
     function getStickyHeaderOffset() {
-      const header = document.querySelector('.site-header');
+      const header = document.querySelector('.sticky-header-group') || document.querySelector('.site-header');
       return (header ? header.getBoundingClientRect().height : 70) + 12;
     }
 
@@ -24135,10 +24271,37 @@
       }
     })();
 
+    // Nút Lên đầu trang (Back to Top): hiện khi cuộn > 300px, cuộn mượt lên top = 0
+    (function initBackToTopButton() {
+      const btn = document.getElementById('backToTopBtn');
+      if (!btn) return;
+      const SHOW_AFTER_PX = 300;
+      let ticking = false;
+
+      function updateVisibility() {
+        const y = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+        btn.classList.toggle('show', y > SHOW_AFTER_PX);
+        ticking = false;
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateVisibility);
+        }
+      }, { passive: true });
+
+      btn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      updateVisibility();
+    })();
+
     // Khởi tạo ngôn ngữ đã lưu (mặc định lần đầu là 'vi')
     setLanguage(safeStorage.get(LANG_STORAGE_KEY) || 'vi');
   })();
   </script>
 
 </body></html>
-Đang hiển thị index-v43.html.
+Đang hiển thị index-v44.html.
