@@ -17339,6 +17339,554 @@
       }
     }
 
+  
+    /* ============================================================
+       V65 — PHẦN 1: TOP BAR XANH LÁ NHẠT, DÂY THÔNG DÍNH MÉP TRÊN,
+       CHUYỂN ĐỘNG 60FPS & TƯƠNG TÁC ÂM THANH (KHÔNG FILE MP3 NGOÀI)
+       ============================================================ */
+
+    /* Thu ngắn thanh top bar xanh lá vừa thân dây thông + hạ sắc độ xanh nhạt/lợt dịu mắt */
+    .sticky-header-group .xmas-lights.xmas-garland-bar {
+      height: 54px !important;
+      min-height: 54px !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      overflow: visible !important;
+      pointer-events: none !important;
+      z-index: 30 !important;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.34), transparent 64%),
+        linear-gradient(180deg, #c2e0d4 0%, #d8ede4 100%) !important;
+      border-bottom: 1.5px solid rgba(132, 182, 161, 0.68) !important;
+      box-shadow: 0 3px 12px rgba(24, 68, 50, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.65) !important;
+    }
+
+    /* Nền dây thông luôn pointer-events: none để không cản bấm nút header */
+    .xmas-garland-bar .garland-stage,
+    .xmas-garland-bar .garland-base-track,
+    .xmas-garland-bar .garland-base-img,
+    .xmas-garland-bar .garland-leds,
+    .xmas-garland-bar .gled,
+    .xmas-garland-bar .garland-ornaments,
+    .xmas-garland-bar .garland-orn-anchor,
+    .xmas-garland-bar .garland-orn-sway,
+    .xmas-garland-bar .garland-orn-sprite {
+      pointer-events: none !important;
+    }
+
+    /* Kéo dây thông sát mép trên top: 0 (bù đúng khoảng rỗng 12–14px trong sprite gốc) */
+    .garland-base-track {
+      top: -13px !important;
+      height: 98px !important;
+    }
+
+    /* Hai chùm lá thông rủ nhẹ qua mép dưới, khẽ lay theo gió & bật tương tác nghe xột xoạt */
+    .xmas-garland-bar .garland-corner-drape {
+      top: 42px !important;
+      height: 48px !important;
+      pointer-events: auto !important;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .xmas-garland-bar .garland-corner-drape.is-leaf-flutter {
+      animation: lumoraLeafFlutter 0.72s ease-in-out 1 !important;
+    }
+    @keyframes lumoraLeafFlutter {
+      0%   { transform: rotate(0deg); }
+      22%  { transform: rotate(-6deg); }
+      52%  { transform: rotate(5deg); }
+      78%  { transform: rotate(-2.5deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    /* Đồng bộ độ dịch -15px cho 19 bóng LED & 15 món đồ treo để dính chuẩn xác lên cành thông */
+    .gled {
+      margin-top: -15px !important;
+    }
+    .garland-orn-anchor {
+      margin-top: -15px !important;
+      height: calc(var(--orn-h, 46px) * 0.84) !important;
+    }
+
+    /* Bật pointer-events: auto riêng cho từng món treo (hover / tap phấp phới + nghe tiếng) */
+    .garland-orn-hit {
+      pointer-events: auto !important;
+    }
+    .garland-orn-hit:hover,
+    .garland-orn-hit:active,
+    .garland-orn-hit.is-fluttering {
+      animation: lumoraOrnamentFlutter 1.65s cubic-bezier(0.25, 0.46, 0.45, 0.94) 1 !important;
+    }
+
+    /* Căn chỉnh khoảng thở Header & ưu tiên z-index cao cho dropdown Thông báo / Tài khoản */
+    .header-main-inner {
+      min-height: 134px !important;
+      padding-top: 24px !important;
+      padding-bottom: 16px !important;
+    }
+    .header-main #notifDropdown,
+    .header-main #accDropdown {
+      z-index: 95 !important;
+    }
+    .header-main #notifDropdown .notif-dropdown-menu,
+    .header-main #accDropdown .dropdown-menu {
+      z-index: 155 !important;
+    }
+    .xmas-side-decor {
+      top: 198px !important;
+    }
+
+    /* Laptop (961px - 1160px) */
+    @media (max-width: 1160px) and (min-width: 961px) {
+      .sticky-header-group .xmas-lights.xmas-garland-bar {
+        height: 50px !important;
+        min-height: 50px !important;
+      }
+      .garland-base-track {
+        top: -12px !important;
+        height: 90px !important;
+      }
+      .xmas-garland-bar .garland-corner-drape {
+        top: 38px !important;
+        height: 44px !important;
+      }
+      .gled {
+        margin-top: -14px !important;
+      }
+      .garland-orn-anchor {
+        margin-top: -14px !important;
+        height: calc(var(--orn-h, 46px) * 0.78) !important;
+      }
+      .header-main-inner {
+        min-height: 122px !important;
+        padding-top: 22px !important;
+      }
+    }
+
+    /* Tablet (769px - 960px) */
+    @media (max-width: 960px) and (min-width: 769px) {
+      .sticky-header-group .xmas-lights.xmas-garland-bar {
+        height: 46px !important;
+        min-height: 46px !important;
+      }
+      .garland-base-track {
+        top: -11px !important;
+        height: 82px !important;
+      }
+      .xmas-garland-bar .garland-corner-drape {
+        top: 34px !important;
+        height: 38px !important;
+      }
+      .gled {
+        margin-top: -12px !important;
+      }
+      .garland-orn-anchor {
+        margin-top: -12px !important;
+        height: calc(var(--orn-h, 46px) * 0.72) !important;
+      }
+      .header-main-inner {
+        min-height: 112px !important;
+        padding-top: 20px !important;
+      }
+    }
+
+    /* Mobile (<= 768px) */
+    @media (max-width: 768px) {
+      .sticky-header-group .xmas-lights.xmas-garland-bar {
+        height: 40px !important;
+        min-height: 40px !important;
+      }
+      .garland-base-track {
+        top: -9px !important;
+        height: 64px !important;
+      }
+      .xmas-garland-bar .garland-corner-drape {
+        top: 26px !important;
+        height: 30px !important;
+      }
+      .gled {
+        margin-top: -10px !important;
+        top: 25px !important;
+      }
+      .garland-orn-anchor {
+        margin-top: -10px !important;
+        top: 31px !important;
+        height: calc(var(--orn-h, 46px) * 0.64) !important;
+      }
+      .header-main-inner {
+        padding-top: 20px !important;
+        padding-bottom: 10px !important;
+      }
+      #notifDropdown .notif-dropdown-menu,
+      #accDropdown .dropdown-menu {
+        top: 98px !important;
+        z-index: 155 !important;
+      }
+    }
+
+    /* ============================================================
+       V65 — PHẦN 2: TRẠNG THÁI ĐƠN HÀNG (TIMELINE DỌC: QR 5 BƯỚC / COD 4 BƯỚC)
+       2 thẻ bo góc nền trắng sạch sẽ, đổ bóng cực nhẹ
+       ============================================================ */
+    .rcp-wrap {
+      max-width: 660px !important;
+    }
+    .ord-tl-shell {
+      width: 100%;
+      max-width: 660px;
+      margin: 6px auto 14px;
+      box-sizing: border-box;
+    }
+    .ord-tl-shell.is-in-modal {
+      max-width: 100%;
+      margin: 0;
+    }
+
+    /* Thanh tiêu đề: nút mũi tên < bên trái + tiêu đề "Đơn hàng" căn giữa */
+    .ord-tl-topbar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      margin-bottom: 12px;
+      padding: 0 44px;
+    }
+    .ord-tl-back {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid #e5e7eb;
+      background: #ffffff;
+      color: #111827;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+    }
+    .ord-tl-back:hover {
+      background: #f3f4f6;
+      border-color: #d1d5db;
+    }
+    .ord-tl-back:active {
+      transform: translateY(-50%) scale(0.95);
+    }
+    .ord-tl-title {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 17px;
+      font-weight: 800;
+      color: #111827;
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    /* 2 thẻ bo góc nền trắng sạch sẽ, đổ bóng cực nhẹ */
+    .ord-tl-card {
+      background: #ffffff !important;
+      border: 1px solid #eceef1 !important;
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.045);
+      margin-bottom: 12px;
+    }
+
+    /* Thẻ 1: Tóm tắt sản phẩm */
+    .ord-tl-prod-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .ord-tl-thumb {
+      width: 68px;
+      height: 68px;
+      border-radius: 12px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #f3f4f6;
+      border: 1px solid #e5e7eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #6b7280;
+    }
+    .ord-tl-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    .ord-tl-thumb .prod-media-inner {
+      width: 100%;
+      height: 100%;
+      padding: 4px;
+    }
+    .ord-tl-prod-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .ord-tl-prod-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #111827;
+      line-height: 1.38;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: break-word;
+    }
+    .ord-tl-prod-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+    .ord-tl-qty-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #f3f4f6;
+      color: #374151;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    .ord-tl-more-items {
+      font-size: 12px;
+      color: #6b7280;
+      white-space: nowrap;
+    }
+
+    /* Thẻ 2: Trạng thái đơn hàng (Timeline dọc) */
+    .ord-tl-sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .ord-tl-sec-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #111827;
+    }
+    .ord-tl-code {
+      font-size: 12px;
+      font-weight: 700;
+      color: #6b7280;
+      font-variant-numeric: tabular-nums;
+    }
+    .ord-tl-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .ord-tl-item {
+      position: relative;
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      column-gap: 14px;
+      padding-bottom: 22px;
+    }
+    .ord-tl-item:last-child {
+      padding-bottom: 2px;
+    }
+    .ord-tl-rail {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .ord-tl-node {
+      position: relative;
+      z-index: 2;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-sizing: border-box;
+    }
+    /* Bước đã hoàn tất: vòng tròn xanh lá + dấu tích trắng */
+    .ord-tl-item.is-done .ord-tl-node {
+      background: #16a34a;
+      color: #ffffff;
+    }
+    /* Bước hiện tại: vòng tròn đen + tia xoay trắng mượt 60fps */
+    .ord-tl-item.is-current .ord-tl-node {
+      background: #111827;
+      color: #ffffff;
+      box-shadow: 0 0 0 4px rgba(17, 24, 39, 0.08);
+    }
+    /* Bước chưa tới: vòng tròn xám nhạt */
+    .ord-tl-item.is-pending .ord-tl-node {
+      background: #e5e7eb;
+      border: 2px solid #e5e7eb;
+    }
+    .ord-tl-spinner {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.28);
+      border-top-color: #ffffff;
+      will-change: transform;
+      animation: ordTlSpin 0.85s linear infinite;
+    }
+    @keyframes ordTlSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Đoạn kẻ dọc nối giữa các bước */
+    .ord-tl-line {
+      position: absolute;
+      top: 24px;
+      bottom: -22px;
+      left: 50%;
+      width: 2px;
+      transform: translateX(-50%);
+      z-index: 1;
+    }
+    .ord-tl-item:last-child .ord-tl-line {
+      display: none;
+    }
+    .ord-tl-item.is-done .ord-tl-line {
+      background: #16a34a;
+    }
+    .ord-tl-item.is-current .ord-tl-line {
+      background: linear-gradient(180deg, #111827 0%, rgba(17, 24, 39, 0.22) 55%, #e5e7eb 100%);
+    }
+    .ord-tl-item.is-pending .ord-tl-line {
+      background: transparent;
+      border-left: 2px dashed #e5e7eb;
+      width: 0;
+    }
+
+    .ord-tl-body {
+      min-width: 0;
+      padding-top: 1px;
+    }
+    .ord-tl-step-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ord-tl-step-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #111827;
+    }
+    .ord-tl-item.is-done .ord-tl-step-title {
+      color: #15803d;
+    }
+    .ord-tl-item.is-current .ord-tl-step-title {
+      color: #111827;
+      font-weight: 800;
+    }
+    .ord-tl-item.is-pending .ord-tl-step-title {
+      color: #9ca3af;
+      font-weight: 600;
+    }
+    .ord-tl-step-time {
+      font-size: 12px;
+      color: #6b7280;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .ord-tl-step-desc {
+      margin-top: 4px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #4b5563;
+    }
+    .ord-tl-item.is-pending .ord-tl-step-desc {
+      color: #b0b7c3;
+    }
+
+    .ord-tl-foot-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #f3f4f6;
+    }
+
+    /* Chi tiết phiếu đơn gọn dưới 2 thẻ Timeline */
+    .rcp-card.rcp-card-details {
+      background: #ffffff !important;
+      border: 1px solid #eceef1 !important;
+      border-radius: 16px !important;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.045) !important;
+    }
+    .rcp-card.rcp-card-details .rcp-header {
+      padding: 16px 20px !important;
+    }
+    .rcp-card.rcp-card-details .rcp-body {
+      padding: 18px 20px 20px !important;
+    }
+
+    @media (max-width: 768px) {
+      .rcp-wrap {
+        max-width: 100% !important;
+      }
+      .ord-tl-shell {
+        max-width: 100%;
+        padding: 0;
+        margin: 4px auto 12px;
+      }
+      .ord-tl-card {
+        border-radius: 14px;
+        padding: 14px;
+      }
+      .ord-tl-thumb {
+        width: 58px;
+        height: 58px;
+        border-radius: 10px;
+      }
+      .ord-tl-prod-name {
+        font-size: 13.5px;
+      }
+      .ord-tl-step-title {
+        font-size: 14px;
+      }
+      .ord-tl-step-desc {
+        font-size: 12.5px;
+      }
+      .rcp-card.rcp-card-details .rcp-header,
+      .rcp-card.rcp-card-details .rcp-body {
+        padding: 14px !important;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ord-tl-spinner,
+      .xmas-garland-bar .garland-corner-drape.is-leaf-flutter {
+        animation: none !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -18453,6 +19001,31 @@
         btn_room_detail: 'Xem chi tiết →',
         sec_ends_in: 'Kết thúc sau:',
         btn_view_all: 'Xem tất cả →',
+        ord_tl_page_title: 'Đơn hàng',
+        ord_tl_status_title: 'Trạng thái đơn hàng',
+        ord_tl_unit_item: 'sản phẩm',
+        ord_tl_unit_item_sg: 'sản phẩm',
+        ord_tl_more_items: 'sản phẩm khác',
+        ord_tl_back: 'Quay lại',
+        ord_tl_s_placed: 'Đặt hàng thành công',
+        ord_tl_d_placed_qr: 'Đơn hàng đã được tạo thành công trên hệ thống LUMORA.',
+        ord_tl_d_placed_cod: 'Đơn hàng COD đã được tạo thành công trên hệ thống LUMORA.',
+        ord_tl_s_paid: 'Thanh toán thành công',
+        ord_tl_d_paid: 'Đã xác nhận thanh toán thành công qua VietQR / SePay.',
+        ord_tl_d_paid_wait: 'Đang chờ xác nhận thanh toán qua VietQR / SePay.',
+        ord_tl_s_processing: 'Đang xử lý',
+        ord_tl_d_processing: 'Đơn hàng đang được chuẩn bị tại kho LUMORA, kiểm tra, đóng gói và dán nhãn giao hàng.',
+        ord_tl_s_pickup: 'Lấy hàng',
+        ord_tl_d_pickup: 'Đơn vị vận chuyển đang đến lấy hàng tại kho.',
+        ord_tl_s_shipping: 'Giao hàng',
+        ord_tl_d_shipping_qr: 'Giao hàng đến người nhận.',
+        ord_tl_d_shipping_cod: 'Giao hàng và thu tiền mặt khi nhận hàng.',
+        ord_tl_btn_status: 'Xem trạng thái',
+        ord_tl_all_done_qr: 'Đã hoàn tất cả 5 bước',
+        ord_tl_all_done_cod: 'Đã hoàn tất cả 4 bước',
+        ord_tl_sim_pickup: 'Hoàn thành: Lấy hàng',
+        ord_tl_sim_shipping: 'Hoàn thành: Giao hàng',
+        ord_tl_sim_delivered: 'Hoàn thành: Đã giao',
         sec_categories: 'Danh mục sản phẩm',
         btn_all_prods: 'Tất cả sản phẩm →',
         unit_prods: 'sản phẩm',
@@ -18611,6 +19184,31 @@
         btn_room_detail: 'View details →',
         sec_ends_in: 'Ends in:',
         btn_view_all: 'View All →',
+        ord_tl_page_title: 'Order',
+        ord_tl_status_title: 'Order Status',
+        ord_tl_unit_item: 'items',
+        ord_tl_unit_item_sg: 'item',
+        ord_tl_more_items: 'more items',
+        ord_tl_back: 'Back',
+        ord_tl_s_placed: 'Order Placed',
+        ord_tl_d_placed_qr: 'Your order has been successfully created on LUMORA.',
+        ord_tl_d_placed_cod: 'Your COD order has been successfully created on LUMORA.',
+        ord_tl_s_paid: 'Payment Confirmed',
+        ord_tl_d_paid: 'Payment has been confirmed via VietQR / SePay.',
+        ord_tl_d_paid_wait: 'Waiting for payment confirmation via VietQR / SePay.',
+        ord_tl_s_processing: 'Processing',
+        ord_tl_d_processing: 'Your order is being prepared, inspected, packed, and labeled at LUMORA warehouse.',
+        ord_tl_s_pickup: 'Carrier Pickup',
+        ord_tl_d_pickup: 'The shipping carrier is picking up your parcel at the warehouse.',
+        ord_tl_s_shipping: 'Delivery',
+        ord_tl_d_shipping_qr: 'Delivering to the recipient.',
+        ord_tl_d_shipping_cod: 'Delivering and collecting cash on delivery.',
+        ord_tl_btn_status: 'Track status',
+        ord_tl_all_done_qr: 'All 5 steps completed',
+        ord_tl_all_done_cod: 'All 4 steps completed',
+        ord_tl_sim_pickup: 'Complete: Pickup',
+        ord_tl_sim_shipping: 'Complete: Delivery',
+        ord_tl_sim_delivered: 'Complete: Delivered',
         sec_categories: 'Product Categories',
         btn_all_prods: 'All Products →',
         unit_prods: 'items',
@@ -18769,6 +19367,31 @@
         btn_room_detail: '查看详情 →',
         sec_ends_in: '距结束:',
         btn_view_all: '查看全部 →',
+        ord_tl_page_title: '订单',
+        ord_tl_status_title: '订单状态',
+        ord_tl_unit_item: '件商品',
+        ord_tl_unit_item_sg: '件商品',
+        ord_tl_more_items: '件其他商品',
+        ord_tl_back: '返回',
+        ord_tl_s_placed: '下单成功',
+        ord_tl_d_placed_qr: '订单已在 LUMORA 系统成功创建。',
+        ord_tl_d_placed_cod: '货到付款订单已在 LUMORA 系统成功创建。',
+        ord_tl_s_paid: '支付成功',
+        ord_tl_d_paid: '已通过 VietQR / SePay 确认付款成功。',
+        ord_tl_d_paid_wait: '正在等待通过 VietQR / SePay 确认付款。',
+        ord_tl_s_processing: '处理中',
+        ord_tl_d_processing: '订单正在 LUMORA 仓库备货、质检、打包并粘贴运单。',
+        ord_tl_s_pickup: '揽收中',
+        ord_tl_d_pickup: '快递员正在前往仓库取件。',
+        ord_tl_s_shipping: '配送中',
+        ord_tl_d_shipping_qr: '正在配送给收件人。',
+        ord_tl_d_shipping_cod: '配送中，收货时请支付现金。',
+        ord_tl_btn_status: '查看状态',
+        ord_tl_all_done_qr: '已完成全部 5 个步骤',
+        ord_tl_all_done_cod: '已完成全部 4 个步骤',
+        ord_tl_sim_pickup: '完成：揽收中',
+        ord_tl_sim_shipping: '完成：配送中',
+        ord_tl_sim_delivered: '完成：已送达',
         sec_categories: '产品分类',
         btn_all_prods: '全部产品 →',
         unit_prods: '件商品',
@@ -19101,6 +19724,8 @@
       'Đang ở bước Xác nhận (COD)': ['Pending Confirmation (COD)', '待确认 (COD)'],
       'Đã thanh toán': ['Paid', '已支付'],
       'Đang xử lý': ['Processing', '处理中'],
+      'Lấy hàng': ['Carrier Pickup', '揽收中'],
+      'Xem trạng thái': ['Track status', '查看状态'],
       'Giao hàng thành công!': ['Delivered Successfully!', '配送已完成！'],
       'Đã xác nhận thanh toán thành công!': ['Payment Confirmed Successfully!', '付款已确认成功！'],
       'Kiểm tra ngay': ['Check Now', '立即核验'],
@@ -19885,7 +20510,7 @@
         else if (page === 'checkout') { app.innerHTML = getCurrentUser() ? renderCheckout() : renderAccountAuth('overview'); }
         else if (page === 'vietqr-pay') {
           const vOrd = state.orders.find(x => x.id === opts.id);
-          if (vOrd && ['paid', 'shipping', 'delivered'].includes(vOrd.status)) {
+          if (vOrd && ['paid', 'processing', 'pickup', 'shipping', 'delivered'].includes(vOrd.status)) {
             app.innerHTML = renderReceipt(opts.id);
           } else {
             app.innerHTML = renderVietQrPayPage(opts.id);
@@ -19942,6 +20567,15 @@
         const mbd = document.getElementById('modalBackdrop');
         if (mbd && mbd.classList.contains('open') && typeof openBlogPostModal === 'function') {
           openBlogPostModal(activeBlogModalId);
+        }
+      }
+      if (typeof activeOrderTimelineId !== 'undefined' && activeOrderTimelineId) {
+        const mbd = document.getElementById('modalBackdrop');
+        if (mbd && mbd.classList.contains('open')) {
+          const tlOrd = (state.orders || []).find(x => x.id === activeOrderTimelineId);
+          if (tlOrd && typeof renderOrderTimelineView === 'function') {
+            openModal(renderOrderTimelineView(tlOrd, { inModal: true, backAction: activeOrderTimelineBack || 'open-track-modal' }));
+          }
         }
       }
       refreshIcons();
@@ -22713,6 +23347,7 @@
 
     function closeOverlays() {
       if (typeof activeBlogModalId !== 'undefined') activeBlogModalId = '';
+      if (typeof activeOrderTimelineId !== 'undefined') { activeOrderTimelineId = ''; activeOrderTimelineBack = 'open-track-modal'; }
       const bd = document.getElementById('modalBackdrop');
       if (bd) bd.classList.remove('open');
       document.querySelectorAll('.dropdown-wrap.open').forEach(x => x.classList.remove('open'));
@@ -22757,8 +23392,9 @@
               </div>
             </div>
             <div class="track-order-actions">
+              <button type="button" class="btn btn-outline btn-sm ico-inline" style="gap:5px;" data-action="open-order-timeline" data-id="${esc(o.id)}" data-tl-back="open-track-modal">${svgIcon('clock', 14)}<span data-i18n="ord_tl_btn_status">${esc(t('ord_tl_btn_status'))}</span></button>
               ${isVietQrOrderUnpaid(o)
-                ? `<button type="button" class="btn btn-red btn-sm ico-inline" style="gap:6px;" data-nav="vietqr-pay" data-id="${esc(o.id)}">${svgIcon('qr-code', 14)}<span data-i18n="vqr_pay_now">Quét QR thanh toán</span></button>`
+                ? `<button type="button" class="btn btn-red btn-sm ico-inline" style="gap:6px;" data-nav="vietqr-pay" data-id="${esc(o.id)}">${svgIcon('qr-code', 14)}<span data-i18n="vqr_pay_now">${esc(t('vqr_pay_now'))}</span></button>`
                 : `<button type="button" class="btn btn-red btn-sm ico-inline" style="gap:6px;" data-nav="receipt" data-id="${esc(o.id)}"><span>Xem chi tiết</span>${svgIcon('arrow-right', 14)}</button>`}
             </div>
           </div>`;
@@ -22830,10 +23466,12 @@
     function orderStatusInfo(status) {
       const map = {
         pending_transfer: { label: 'Chờ thanh toán', cls: 'tag-red', step: 2 },
-        pending_cod: { label: 'Đang ở bước Xác nhận (COD)', cls: 'tag-blue', step: 2 },
+        pending_cod: { label: 'Đang xử lý', cls: 'tag-blue', step: 2 },
         paid: { label: 'Đã thanh toán', cls: 'tag-green', step: 2 },
-        shipping: { label: 'Giao hàng', cls: 'tag-blue', step: 3 },
-        delivered: { label: 'Hoàn tất nhận hàng', cls: 'tag-green', step: 4 }
+        processing: { label: 'Đang xử lý', cls: 'tag-blue', step: 3 },
+        pickup: { label: 'Lấy hàng', cls: 'tag-blue', step: 4 },
+        shipping: { label: 'Giao hàng', cls: 'tag-blue', step: 5 },
+        delivered: { label: 'Hoàn tất nhận hàng', cls: 'tag-green', step: 5 }
       };
       return map[status] || { label: 'Đang xử lý', cls: 'tag-slate', step: 1 };
     }
@@ -30377,7 +31015,7 @@
         </div></section>`;
       }
 
-      if (['paid', 'shipping', 'delivered'].includes(o.status)) {
+      if (['paid', 'processing', 'pickup', 'shipping', 'delivered'].includes(o.status)) {
         setTimeout(() => navigate('receipt', { id: o.id, replaceHistory: true }), 0);
         return renderReceipt(o.id);
       }
@@ -30454,6 +31092,156 @@
         </div>
       </section>`;
     }
+    let activeOrderTimelineId = '';
+    let activeOrderTimelineBack = 'open-track-modal';
+
+    /* V65: Định dạng thời gian DD/MM/YYYY HH:mm */
+    function formatOrderShortTime(dStr) {
+      if (!dStr) return '';
+      const m = String(dStr).match(/(\d{2}\/\d{2}\/\d{4})\s+(\d{2}:\d{2})/);
+      if (m) return `${m[1]} ${m[2]}`;
+      const d = new Date(dStr);
+      if (!isNaN(d.getTime())) {
+        const pad = n => String(n).padStart(2, '0');
+        return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      }
+      return String(dStr);
+    }
+
+    function isQrOnlineOrder(o) {
+      if (!o) return false;
+      const pm = String(o.payMethod || '').toLowerCase();
+      return pm === 'vietqr' || pm === 'qr' || pm === 'online';
+    }
+
+    /* Lấy thumbnail thật từ CATALOG (hỗ trợ cả variant, fallback SVG) */
+    function renderOrderSummaryThumb(item) {
+      const matched = item ? CATALOG.find(x => x.id === item.id || (item.sku && x.sku === item.sku)) : null;
+      if (matched) {
+        let variant = null;
+        if (item.variantLabel && Array.isArray(matched.variants)) {
+          variant = matched.variants.find(v => v.label === item.variantLabel) || null;
+        }
+        const imgUrl = (variant && variant.image && variant.image.trim())
+          || (matched.image && matched.image.trim())
+          || (matched.variants && matched.variants[0] && matched.variants[0].image)
+          || '';
+        if (imgUrl) {
+          return `<img src="${esc(imgUrl)}" alt="${esc(item.name)}" loading="lazy" />`;
+        }
+        return `<div class="prod-media-inner">${renderProductVisual(matched, variant)}</div>`;
+      }
+      return svgIcon('package', 26);
+    }
+
+    /* V65: Render 2 thẻ bo góc Timeline dọc (QR/Online 5 bước | COD 4 bước) */
+    function renderOrderTimelineView(o, opts) {
+      const cfg = opts || {};
+      const isModal = Boolean(cfg.inModal);
+      const backAction = cfg.backAction || 'ord-tl-back-home';
+      const isQr = isQrOnlineOrder(o);
+      const status = String(o.status || (isQr ? 'pending_transfer' : 'pending_cod'));
+      const isPaid = ['paid', 'processing', 'pickup', 'shipping', 'delivered'].includes(status);
+
+      const items = Array.isArray(o.items) ? o.items : [];
+      const firstItem = items[0] || { name: 'Đơn hàng LUMORA', qty: 1 };
+      const totalQty = items.reduce((s, it) => s + (Number(it.qty) || 1), 0) || 1;
+      const extraCount = Math.max(0, items.length - 1);
+      const unitLbl = (totalQty === 1 && currentLang === 'en') ? t('ord_tl_unit_item_sg', 'item') : t('ord_tl_unit_item', 'sản phẩm');
+
+      const checkSvg = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`;
+
+      // Xác định trạng thái từng bước: 'done' | 'current' | 'pending'
+      function stateAt(stepIdx) {
+        if (isQr) {
+          // QR / Online (5 bước): 0 Đặt hàng, 1 Thanh toán, 2 Đang xử lý, 3 Lấy hàng, 4 Giao hàng
+          if (status === 'pending_transfer') return stepIdx === 0 ? 'done' : (stepIdx === 1 ? 'current' : 'pending');
+          if (status === 'paid' || status === 'processing') return stepIdx <= 1 ? 'done' : (stepIdx === 2 ? 'current' : 'pending');
+          if (status === 'pickup') return stepIdx <= 2 ? 'done' : (stepIdx === 3 ? 'current' : 'pending');
+          if (status === 'shipping') return stepIdx <= 3 ? 'done' : 'current';
+          if (status === 'delivered') return 'done';
+          return stepIdx === 0 ? 'done' : 'pending';
+        }
+        // COD (4 bước): 0 Đặt hàng, 1 Đang xử lý, 2 Lấy hàng, 3 Giao hàng
+        if (status === 'pending_cod' || status === 'processing') return stepIdx === 0 ? 'done' : (stepIdx === 1 ? 'current' : 'pending');
+        if (status === 'pickup') return stepIdx <= 1 ? 'done' : (stepIdx === 2 ? 'current' : 'pending');
+        if (status === 'shipping') return stepIdx <= 2 ? 'done' : 'current';
+        if (status === 'delivered') return 'done';
+        return stepIdx === 0 ? 'done' : 'pending';
+      }
+
+      const steps = isQr ? [
+        { title: t('ord_tl_s_placed'),     time: formatOrderShortTime(o.date),                       desc: t('ord_tl_d_placed_qr') },
+        { title: t('ord_tl_s_paid'),       time: isPaid ? formatOrderShortTime(o.paidAt || o.date) : '', desc: isPaid ? t('ord_tl_d_paid') : t('ord_tl_d_paid_wait') },
+        { title: t('ord_tl_s_processing'), time: formatOrderShortTime(o.processingAt),               desc: t('ord_tl_d_processing') },
+        { title: t('ord_tl_s_pickup'),     time: formatOrderShortTime(o.pickupAt),                   desc: t('ord_tl_d_pickup') },
+        { title: t('ord_tl_s_shipping'),   time: formatOrderShortTime(o.deliveredAt || o.shippingAt), desc: t('ord_tl_d_shipping_qr') }
+      ] : [
+        { title: t('ord_tl_s_placed'),     time: formatOrderShortTime(o.date),                       desc: t('ord_tl_d_placed_cod') },
+        { title: t('ord_tl_s_processing'), time: formatOrderShortTime(o.processingAt),               desc: t('ord_tl_d_processing') },
+        { title: t('ord_tl_s_pickup'),     time: formatOrderShortTime(o.pickupAt),                   desc: t('ord_tl_d_pickup') },
+        { title: t('ord_tl_s_shipping'),   time: formatOrderShortTime(o.deliveredAt || o.shippingAt), desc: t('ord_tl_d_shipping_cod') }
+      ];
+
+      return `<div class="ord-tl-shell ${isModal ? 'is-in-modal' : ''}">
+        <div class="ord-tl-topbar">
+          <button type="button" class="ord-tl-back" data-action="${esc(backAction)}" data-id="${esc(o.id)}" data-i18n-aria="ord_tl_back" aria-label="${esc(t('ord_tl_back'))}">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <h2 class="ord-tl-title" data-i18n="ord_tl_page_title">${esc(t('ord_tl_page_title'))}</h2>
+        </div>
+
+        <!-- Thẻ 1: Tóm tắt sản phẩm -->
+        <div class="ord-tl-card">
+          <div class="ord-tl-prod-row">
+            <div class="ord-tl-thumb">${renderOrderSummaryThumb(firstItem)}</div>
+            <div class="ord-tl-prod-info">
+              <div class="ord-tl-prod-name" data-no-i18n="1">${esc(firstItem.name)}</div>
+              <div class="ord-tl-prod-meta">
+                <span class="ord-tl-qty-badge">x${totalQty} <span data-no-i18n="1">${esc(unitLbl)}</span></span>
+                ${extraCount > 0 ? `<span class="ord-tl-more-items">(+${extraCount} <span data-no-i18n="1">${esc(t('ord_tl_more_items'))}</span>)</span>` : ''}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Thẻ 2: Trạng thái đơn hàng (Timeline dọc) -->
+        <div class="ord-tl-card">
+          <div class="ord-tl-sec-head">
+            <h3 class="ord-tl-sec-title" data-i18n="ord_tl_status_title">${esc(t('ord_tl_status_title'))}</h3>
+            <span class="ord-tl-code">#${esc(o.id)}</span>
+          </div>
+          <ol class="ord-tl-list">
+            ${steps.map((s, idx) => {
+              const stCls = stateAt(idx);
+              const iconHtml = stCls === 'done'
+                ? checkSvg
+                : (stCls === 'current' ? '<span class="ord-tl-spinner" aria-hidden="true"></span>' : '');
+              return `<li class="ord-tl-item is-${stCls}">
+                <div class="ord-tl-rail">
+                  <span class="ord-tl-node">${iconHtml}</span>
+                  ${idx < steps.length - 1 ? '<span class="ord-tl-line" aria-hidden="true"></span>' : ''}
+                </div>
+                <div class="ord-tl-body">
+                  <div class="ord-tl-step-head">
+                    <span class="ord-tl-step-title" data-no-i18n="1">${esc(s.title)}</span>
+                    ${s.time ? `<span class="ord-tl-step-time">${esc(s.time)}</span>` : ''}
+                  </div>
+                  <div class="ord-tl-step-desc" data-no-i18n="1">${esc(s.desc)}</div>
+                </div>
+              </li>`;
+            }).join('')}
+          </ol>
+          ${isQr && status === 'pending_transfer' ? `<div class="ord-tl-foot-actions no-print">
+            <span class="tag tag-red" data-i18n="vqr_status_pending">${esc(t('vqr_status_pending'))}</span>
+            <button type="button" class="btn btn-red btn-sm ico-inline" data-nav="vietqr-pay" data-id="${esc(o.id)}">
+              ${svgIcon('qr-code', 14)}<span data-i18n="vqr_pay_now">${esc(t('vqr_pay_now'))}</span>
+            </button>
+          </div>` : ''}
+        </div>
+      </div>`;
+    }
+
     function renderReceipt(orderId) {
       const o = orderId ? state.orders.find(x => x.id === orderId) : state.orders[0];
       if (!o) {
@@ -30470,36 +31258,16 @@
       }
 
       const st = orderStatusInfo(o.status);
-      const isPaid = ['paid', 'shipping', 'delivered'].includes(o.status);
+      const isPaid = ['paid', 'processing', 'pickup', 'shipping', 'delivered'].includes(o.status);
       const isDelivered = o.status === 'delivered';
-      const isTransfer = o.payMethod === 'vietqr';
+      const isTransfer = isQrOnlineOrder(o);
       const payDisplayLabel = isTransfer ? 'VietQR' : o.payLabel;
-      const steps = isTransfer
-        ? ['Đặt hàng', 'Xác nhận thanh toán', 'Giao hàng', 'Hoàn tất nhận hàng']
-        : ['Đặt hàng', 'Xác nhận', 'Giao hàng', 'Hoàn tất nhận hàng'];
-
-      function stepClass(idx) {
-        const stepNum = idx + 1;
-        if (stepNum === 1) return 'done';
-        if (stepNum === 2) {
-          if (isTransfer) return isPaid ? 'done' : 'current';
-          return (o.status === 'shipping' || o.status === 'delivered') ? 'done' : 'current';
-        }
-        if (stepNum === 3) {
-          if (o.status === 'delivered') return 'done';
-          if (o.status === 'shipping') return 'current';
-          return '';
-        }
-        if (stepNum === 4) {
-          return o.status === 'delivered' ? 'done' : '';
-        }
-        return '';
-      }
 
       let nextStepLbl = '';
-      if (!isTransfer && o.status === 'pending_cod') nextStepLbl = 'Hoàn thành: Xác nhận';
-      else if (o.status === 'paid') nextStepLbl = 'Hoàn thành: Giao hàng';
-      else if (o.status === 'shipping') nextStepLbl = 'Hoàn thành: Hoàn tất nhận hàng';
+      if (!isTransfer && (o.status === 'pending_cod' || o.status === 'processing')) nextStepLbl = t('ord_tl_sim_pickup');
+      else if (o.status === 'paid' || o.status === 'processing') nextStepLbl = t('ord_tl_sim_pickup');
+      else if (o.status === 'pickup') nextStepLbl = t('ord_tl_sim_shipping');
+      else if (o.status === 'shipping') nextStepLbl = t('ord_tl_sim_delivered');
 
       const itemsSubtotal = (o.items || []).reduce((s, it) => s + (Number(it.price) || 0) * (Number(it.qty) || 1), 0);
       const shipFee = Number(o.shipFee != null ? o.shipFee : Math.max(0, (Number(o.finalTotal) || 0) - itemsSubtotal + (Number(o.discount) || 0) + (Number(o.auraUsed) || 0)));
@@ -30511,29 +31279,21 @@
       if (!o.reviewedItems || typeof o.reviewedItems !== 'object') o.reviewedItems = {};
 
       return `<section class="rcp-wrap">
-        <div class="rcp-card">
+        ${renderOrderTimelineView(o, { inModal: false, backAction: 'ord-tl-back-home' })}
+        <div class="rcp-card rcp-card-details">
           <div class="rcp-header">
             <div class="rcp-header-left">
-              <span class="rcp-logo-box">${renderLumoraEmblem(50)}</span>
+              <span class="rcp-logo-box">${renderLumoraEmblem(44)}</span>
               <div>
-                <div style="font-size:11px;font-weight:800;color:#FEF08A;letter-spacing:0.8px;">PHIẾU XÁC NHẬN ĐƠN HÀNG • LUMORA</div>
-                <h1 style="margin:2px 0 0;font-size:22px;font-family:var(--font-serif);color:#FFFFFF;">Đơn hàng #${esc(o.id)}</h1>
-                <div style="font-size:12px;opacity:0.9;margin-top:2px;">Đặt lúc: ${esc(o.date)} • ${esc(payDisplayLabel)}</div>
+                <div style="font-size:10.5px;font-weight:800;color:#FEF08A;letter-spacing:0.8px;">PHIẾU XÁC NHẬN ĐƠN HÀNG • LUMORA</div>
+                <h1 style="margin:2px 0 0;font-size:18px;font-family:var(--font-serif);color:#FFFFFF;">#${esc(o.id)}</h1>
+                <div style="font-size:12px;opacity:0.9;margin-top:2px;">${esc(o.date)} • <span data-no-i18n="${isTransfer ? '1' : '0'}">${esc(payDisplayLabel)}</span></div>
               </div>
             </div>
-            <span class="tag ${st.cls}" style="font-size:12.5px;padding:6px 14px;font-weight:800;">${esc(st.label)}</span>
+            <span class="tag ${st.cls}" style="font-size:12px;padding:5px 12px;font-weight:800;">${esc(st.label)}</span>
           </div>
 
           <div class="rcp-body">
-            <div class="rcp-stepper">
-              ${steps.map((s, i) => {
-                const cls = stepClass(i);
-                return `<div class="rcp-step ${cls}">
-                  <span class="rcp-step-num">${cls === 'done' ? '✓' : (i + 1)}</span>
-                  <span>${s}</span>
-                </div>`;
-              }).join('')}
-            </div>
 
             ${isTransfer && isPaid ? `<div class="rcp-step2-done-banner">
               <span class="rcp-step2-done-ico">${svgIcon('check', 22)}</span>
@@ -30647,7 +31407,7 @@
               </div>
               ${nextStepLbl ? `<button type="button" class="rcp-sim-btn" data-action="sim-next-step" data-id="${esc(o.id)}" title="Nút giả lập test quy trình đơn hàng">
                 <span>✓</span> <span>Giả lập: ${nextStepLbl}</span>
-              </button>` : `<span class="tag tag-green">✓ Đã hoàn tất cả 4 bước</span>`}
+              </button>` : `<span class="tag tag-green" data-no-i18n="1">✓ ${esc(t(isTransfer ? 'ord_tl_all_done_qr' : 'ord_tl_all_done_cod'))}</span>`}
             </div>
           </div>
         </div>
@@ -30811,14 +31571,14 @@
             const st = orderStatusInfo(o.status);
             return `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid #EFEFEF;border-radius:10px;margin-bottom:8px;flex-wrap:wrap;">
               <div><strong>#${esc(o.id)}</strong> <span style="font-size:12px;color:var(--muted);">• ${esc(o.date)}</span><div style="font-size:12px;color:var(--muted);margin-top:2px;">${o.items.length} sản phẩm • <strong style="color:var(--fhs-red);">${fmt(o.finalTotal)}</strong></div></div>
-              <div style="display:flex;align-items:center;gap:8px;"><span class="tag ${st.cls}">${esc(st.label)}</span>${isVietQrOrderUnpaid(o) ? `<button type="button" class="btn btn-red btn-sm" data-nav="vietqr-pay" data-id="${esc(o.id)}" data-i18n="vqr_pay_now">Quét QR thanh toán</button>` : `<button type="button" class="btn btn-outline btn-sm" data-nav="receipt" data-id="${esc(o.id)}">Chi tiết</button>`}</div>
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><span class="tag ${st.cls}">${esc(st.label)}</span><button type="button" class="btn btn-outline btn-sm ico-inline" style="gap:4px;" data-action="open-order-timeline" data-id="${esc(o.id)}" data-tl-back="close-overlays">${svgIcon('clock', 13)}<span data-i18n="ord_tl_btn_status">${esc(t('ord_tl_btn_status'))}</span></button>${isVietQrOrderUnpaid(o) ? `<button type="button" class="btn btn-red btn-sm" data-nav="vietqr-pay" data-id="${esc(o.id)}" data-i18n="vqr_pay_now">${esc(t('vqr_pay_now'))}</button>` : `<button type="button" class="btn btn-outline btn-sm" data-nav="receipt" data-id="${esc(o.id)}">Chi tiết</button>`}</div>
             </div>`;
           }).join('') : '<div style="font-size:13px;color:var(--muted);padding:12px 0;">Bạn chưa có đơn hàng nào. Hãy bắt đầu mua sắm tại LUMORA nhé!</div>'}
         </div>`;
       } else if (activeTab === 'orders') {
         const filtered = stats.myOrders.filter(o => {
           if (accountOrderFilter === 'pending') return o.status === 'pending_transfer' || o.status === 'pending_cod';
-          if (accountOrderFilter === 'paid') return o.status === 'paid' || o.status === 'shipping' || o.status === 'delivered';
+          if (accountOrderFilter === 'paid') return o.status === 'paid' || o.status === 'processing' || o.status === 'pickup' || o.status === 'shipping' || o.status === 'delivered';
           return true;
         });
         panelHtml = `<div class="acc-panel">
@@ -30839,9 +31599,10 @@
               <div style="font-size:12.5px;color:#4B5563;margin-bottom:8px;">${o.items.map(i => `${esc(i.name)} × ${i.qty}`).join(' • ')}</div>
               <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
                 <span>Tổng tiền: <strong style="color:var(--fhs-red);font-size:15px;">${fmt(o.finalTotal)}</strong></span>
-                <div style="display:flex;gap:6px;">
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-outline btn-sm ico-inline" style="gap:5px;" data-action="open-order-timeline" data-id="${esc(o.id)}" data-tl-back="close-overlays">${svgIcon('clock', 14)}<span data-i18n="ord_tl_btn_status">${esc(t('ord_tl_btn_status'))}</span></button>
                   ${isVietQrOrderUnpaid(o)
-                    ? `<button type="button" class="btn btn-red btn-sm" data-nav="vietqr-pay" data-id="${esc(o.id)}">${svgIcon('qr-code', 14)} <span data-i18n="vqr_pay_now">Quét QR thanh toán</span></button>`
+                    ? `<button type="button" class="btn btn-red btn-sm" data-nav="vietqr-pay" data-id="${esc(o.id)}">${svgIcon('qr-code', 14)} <span data-i18n="vqr_pay_now">${esc(t('vqr_pay_now'))}</span></button>`
                     : `<button type="button" class="btn btn-red btn-sm" data-nav="receipt" data-id="${esc(o.id)}">Xem phiếu đơn</button>`}
                 </div>
               </div>
@@ -32272,7 +33033,7 @@
       }
       if (targetPage === 'vietqr-pay' && cleanOpts.id) {
         const vqrOrd = state.orders.find(x => x.id === cleanOpts.id);
-        if (vqrOrd && ['paid', 'shipping', 'delivered'].includes(vqrOrd.status)) {
+        if (vqrOrd && ['paid', 'processing', 'pickup', 'shipping', 'delivered'].includes(vqrOrd.status)) {
           navigate('receipt', { id: vqrOrd.id, replaceHistory: true });
           return;
         }
@@ -33430,22 +34191,42 @@
         const lblKey = actEl.getAttribute('data-copy-lbl') || '';
         copyTextSafe(copyVal);
         toast(`${t('vqr_copied_prefix')} ${lblKey ? t(lblKey) : copyVal}`);
+      } else if (act === 'open-order-timeline') {
+        const oid = actEl.getAttribute('data-id');
+        const backAct = actEl.getAttribute('data-tl-back') || 'open-track-modal';
+        const o = state.orders.find(x => x.id === oid);
+        if (!o) return;
+        activeOrderTimelineId = oid;
+        activeOrderTimelineBack = backAct;
+        openModal(renderOrderTimelineView(o, { inModal: true, backAction: backAct }));
+      } else if (act === 'ord-tl-back-home') {
+        closeOverlays();
+        navigate('home');
       } else if (act === 'sim-next-step') {
         const oid = actEl.getAttribute('data-id');
         const o = state.orders.find(x => x.id === oid);
         if (!o) return;
-        const isTransfer = o.payMethod === 'vietqr';
+        const isTransfer = isQrOnlineOrder(o);
         if (isTransfer && o.status === 'pending_transfer') {
           toast(t('vqr_guard_blocked'));
           return;
-        } else if (!isTransfer && o.status === 'pending_cod') {
+        } else if (!isTransfer && (o.status === 'pending_cod' || o.status === 'processing')) {
+          o.processingAt = o.processingAt || o.date || nowStr();
+          o.status = 'pickup';
+          o.pickupAt = nowStr();
+          toast(`[Giả lập] Đơn #${oid} đã chuyển sang: ${t('ord_tl_s_pickup')}`);
+        } else if (o.status === 'paid' || o.status === 'processing') {
+          o.processingAt = o.processingAt || o.paidAt || o.date || nowStr();
+          o.status = 'pickup';
+          o.pickupAt = nowStr();
+          toast(`[Giả lập] Đơn #${oid} đã chuyển sang: ${t('ord_tl_s_pickup')}`);
+        } else if (o.status === 'pickup') {
           o.status = 'shipping';
-          toast(`[Giả lập] Đơn #${oid} đã chuyển sang: Giao hàng`);
-        } else if (o.status === 'paid') {
-          o.status = 'shipping';
-          toast(`[Giả lập] Đơn #${oid} đã chuyển sang: Giao hàng`);
+          o.shippingAt = nowStr();
+          toast(`[Giả lập] Đơn #${oid} đã chuyển sang: ${t('ord_tl_s_shipping')}`);
         } else if (o.status === 'shipping') {
           o.status = 'delivered';
+          o.deliveredAt = nowStr();
           toast(`[Giả lập] Đơn #${oid} đã Hoàn tất nhận hàng! Bạn có thể đánh giá sản phẩm.`);
         }
         persist();
@@ -35087,41 +35868,144 @@
     setLanguage(safeStorage.get(LANG_STORAGE_KEY) || 'vi');
   })();
   
-    /* V63: Hiệu ứng phấp phới khi di chuột (PC) hoặc chạm tay (Mobile) vào từng món đồ treo trên dây thông */
-    (function initLumoraGarlandFlutterV63() {
-      const wrap = document.querySelector('.garland-ornaments');
-      if (!wrap || wrap.dataset.flutterReady === '1') return;
-      wrap.dataset.flutterReady = '1';
+    /* V65: Hiệu ứng phấp phới + âm thanh tương tác bằng Web Audio API (không cần file MP3 ngoài) */
+    (function initLumoraGarlandV65() {
+      const bar = document.querySelector('.xmas-garland-bar');
+      if (!bar || bar.dataset.v65Ready === '1') return;
+      bar.dataset.v65Ready = '1';
 
-      const triggerFlutter = (btn) => {
-        if (!btn) return;
-        btn.classList.remove('is-fluttering');
-        // Force reflow để khởi động lại animation mượt mà khi chạm/di chuột liên tiếp
-        void btn.offsetWidth;
-        btn.classList.add('is-fluttering');
-        clearTimeout(btn._lumoraFlutterTimer);
-        btn._lumoraFlutterTimer = setTimeout(() => {
-          btn.classList.remove('is-fluttering');
-        }, 1680);
-      };
+      let audioCtx = null;
+      let noiseBuffer = null;
+      let lastSoundAt = 0;
 
-      wrap.addEventListener('pointerenter', (e) => {
+      function ensureAudioCtx() {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      // Chuông vàng "leng keng" (OscillatorNode 1480Hz + 2180Hz tắt mượt ~0.42s)
+      function playBellJingle() {
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const tones = [
+          { f: 1480, g: 0.08, d: 0.42, type: 'sine' },
+          { f: 2180, g: 0.045, d: 0.34, type: 'triangle' }
+        ];
+        tones.forEach((cfg) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = cfg.type;
+          osc.frequency.setValueAtTime(cfg.f, now);
+          osc.frequency.exponentialRampToValueAtTime(cfg.f * 1.012, now + 0.06);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(cfg.g, now + 0.009);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + cfg.d);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + cfg.d + 0.02);
+        });
+      }
+
+      // Tiếng xột xoạt nhẹ (white noise qua BiquadFilterNode bandpass ~0.16s, êm dịu)
+      function playSoftRustle() {
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const dur = 0.16;
+
+        if (!noiseBuffer) {
+          const len = Math.floor(ctx.sampleRate * dur);
+          noiseBuffer = ctx.createBuffer(1, len, ctx.sampleRate);
+          const data = noiseBuffer.getChannelData(0);
+          for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+        }
+
+        const src = ctx.createBufferSource();
+        src.buffer = noiseBuffer;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(1900 + Math.random() * 700, now);
+        filter.Q.setValueAtTime(1.6, now);
+
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.055, now + 0.018);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+        src.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        src.start(now);
+        src.stop(now + dur + 0.01);
+      }
+
+      function playGarlandSound(kind) {
+        const nowMs = Date.now();
+        if (nowMs - lastSoundAt < 250) return; // Throttle ~250ms chống spam
+        lastSoundAt = nowMs;
+        if (kind === 'bell') playBellJingle();
+        else playSoftRustle();
+      }
+
+      function isBellButton(btn) {
+        if (!btn) return false;
+        const lbl = (btn.getAttribute('aria-label') || '').toLowerCase();
+        const spr = btn.querySelector('.garland-orn-sprite');
+        return lbl.includes('chuông') || Boolean(spr && spr.className.includes('spr-bell'));
+      }
+
+      function triggerFlutter(el, clsName) {
+        if (!el) return;
+        el.classList.remove(clsName);
+        void el.offsetWidth;
+        el.classList.add(clsName);
+        clearTimeout(el._lumoraFxTimer);
+        el._lumoraFxTimer = setTimeout(() => {
+          el.classList.remove(clsName);
+        }, clsName === 'is-fluttering' ? 1680 : 740);
+      }
+
+      // Di chuột trên PC -> phấp phới nhanh hơn (-14deg <-> +14deg) rồi êm dần
+      bar.addEventListener('pointerenter', (e) => {
         const btn = e.target && e.target.closest ? e.target.closest('.garland-orn-hit') : null;
-        if (btn) triggerFlutter(btn);
+        if (btn) triggerFlutter(btn, 'is-fluttering');
       }, true);
 
-      wrap.addEventListener('touchstart', (e) => {
-        const btn = e.target && e.target.closest ? e.target.closest('.garland-orn-hit') : null;
-        if (btn) triggerFlutter(btn);
-      }, { passive: true });
-
-      wrap.addEventListener('click', (e) => {
+      // Chạm/click -> phấp phới + phát âm thanh (Web Audio kích hoạt đúng sau tương tác đầu tiên)
+      bar.addEventListener('click', (e) => {
         const btn = e.target && e.target.closest ? e.target.closest('.garland-orn-hit') : null;
         if (btn) {
           e.preventDefault();
-          triggerFlutter(btn);
+          triggerFlutter(btn, 'is-fluttering');
+          playGarlandSound(isBellButton(btn) ? 'bell' : 'rustle');
+          return;
+        }
+        const drape = e.target && e.target.closest ? e.target.closest('.garland-corner-drape') : null;
+        if (drape) {
+          triggerFlutter(drape, 'is-leaf-flutter');
+          playGarlandSound('rustle');
         }
       });
+
+      bar.addEventListener('touchstart', (e) => {
+        const btn = e.target && e.target.closest ? e.target.closest('.garland-orn-hit') : null;
+        if (btn) {
+          triggerFlutter(btn, 'is-fluttering');
+          return;
+        }
+        const drape = e.target && e.target.closest ? e.target.closest('.garland-corner-drape') : null;
+        if (drape) triggerFlutter(drape, 'is-leaf-flutter');
+      }, { passive: true });
     })();
 
   </script>
