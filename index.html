@@ -17323,7 +17323,6 @@
       }
       #notifDropdown .notif-dropdown-menu,
       #accDropdown .dropdown-menu {
-        top: 118px !important;
         z-index: 145 !important;
       }
     }
@@ -17520,7 +17519,6 @@
       }
       #notifDropdown .notif-dropdown-menu,
       #accDropdown .dropdown-menu {
-        top: 98px !important;
         z-index: 155 !important;
       }
     }
@@ -17883,6 +17881,324 @@
     @media (prefers-reduced-motion: reduce) {
       .ord-tl-spinner,
       .xmas-garland-bar .garland-corner-drape.is-leaf-flutter {
+        animation: none !important;
+      }
+    }
+
+
+    /* ============================================================
+       V66 — 1. STICKY HEADER THU GỌN (60fps, PC & MOBILE, CHỐNG GIẬT)
+       ============================================================ */
+    .sticky-header-spacer {
+      height: 0;
+      margin: 0;
+      padding: 0;
+      pointer-events: none;
+    }
+    .sticky-header-group {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      width: 100%;
+      background: #FAF3E8 !important;
+      transition: box-shadow 0.22s ease;
+    }
+    .sticky-header-group .xmas-lights.xmas-garland-bar {
+      max-height: 54px;
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      transition:
+        max-height 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.18s ease,
+        transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, opacity;
+    }
+    .sticky-header-group .header-main-inner {
+      transition:
+        min-height 0.22s ease,
+        padding-top 0.22s ease,
+        padding-bottom 0.22s ease,
+        gap 0.22s ease;
+    }
+    .sticky-header-group .brand.brand-full-logo,
+    .sticky-header-group .header-main .brand-logo-img {
+      transition: height 0.22s ease, max-height 0.22s ease, max-width 0.22s ease;
+    }
+    .sticky-header-group .header-main .search-box,
+    .sticky-header-group .header-main .header-hotline-btn,
+    .sticky-header-group .header-main .fhs-icon-btn {
+      transition: padding 0.2s ease, height 0.2s ease, font-size 0.2s ease;
+    }
+
+    /* Khi cuộn xuống > 80px: ẩn dây thông Noel & thanh thông báo tuyết rơi, giữ header thu gọn + menu xanh lá */
+    .sticky-header-group.is-scrolled {
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      width: 100% !important;
+      z-index: 1000 !important;
+      box-shadow: 0 6px 20px rgba(42, 30, 18, 0.14) !important;
+    }
+    .sticky-header-group.is-scrolled .xmas-lights.xmas-garland-bar {
+      height: 0 !important;
+      min-height: 0 !important;
+      max-height: 0 !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border: 0 !important;
+      opacity: 0 !important;
+      overflow: hidden !important;
+      transform: translate3d(0, -100%, 0) !important;
+      pointer-events: none !important;
+    }
+    .sticky-header-group.is-scrolled .xmas-lights.xmas-garland-bar .garland-corner-drape,
+    .sticky-header-group.is-scrolled .xmas-lights.xmas-garland-bar .garland-orn-anchor,
+    .sticky-header-group.is-scrolled .xmas-lights.xmas-garland-bar .gled {
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+    .sticky-header-group.is-scrolled .header-main-inner {
+      min-height: 54px !important;
+      padding-top: 6px !important;
+      padding-bottom: 6px !important;
+      gap: 14px !important;
+    }
+    .sticky-header-group.is-scrolled .brand.brand-full-logo,
+    .sticky-header-group.is-scrolled .brand.brand-full-logo:hover,
+    .sticky-header-group.is-scrolled .brand.brand-full-logo:active,
+    .sticky-header-group.is-scrolled .brand.brand-full-logo:focus {
+      height: 44px !important;
+      min-height: 44px !important;
+      max-height: 44px !important;
+    }
+    .sticky-header-group.is-scrolled .header-main .brand-logo-img,
+    .sticky-header-group.is-scrolled .header-main .brand.brand-full-logo:hover .brand-logo-img,
+    .sticky-header-group.is-scrolled .header-main .brand-logo-img.logo-trimmed,
+    .sticky-header-group.is-scrolled .header-main .brand.brand-full-logo:hover .brand-logo-img.logo-trimmed {
+      height: 42px !important;
+      max-height: 44px !important;
+      max-width: 170px !important;
+    }
+    .sticky-header-group.is-scrolled .header-main .search-box {
+      height: 36px !important;
+    }
+    .sticky-header-group.is-scrolled .header-main .search-box input {
+      padding-top: 6px !important;
+      padding-bottom: 6px !important;
+      font-size: 13px !important;
+    }
+    .sticky-header-group.is-scrolled .header-main .search-box button {
+      padding: 0 12px !important;
+      font-size: 12.5px !important;
+    }
+    .sticky-header-group.is-scrolled .header-main .header-hotline-btn {
+      padding: 5px 10px !important;
+      font-size: 12px !important;
+    }
+    .sticky-header-group.is-scrolled .header-main .fhs-icon-btn {
+      padding: 4px 8px !important;
+      gap: 2px !important;
+    }
+    .sticky-header-group.is-scrolled .header-main .fhs-icon-btn .ico-lbl {
+      font-size: 10.5px !important;
+    }
+    .sticky-header-group .header-main #notifDropdown .notif-dropdown-menu,
+    .sticky-header-group .header-main #accDropdown .dropdown-menu {
+      z-index: 1060 !important;
+    }
+    body.is-scrolled .top-promo-strip.top-promo-winter {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+    }
+
+    @media (max-width: 768px) {
+      .sticky-header-group.is-scrolled .header-main-inner {
+        min-height: auto !important;
+        padding-top: 6px !important;
+        padding-bottom: 6px !important;
+        gap: 6px !important;
+      }
+      .sticky-header-group.is-scrolled .brand.brand-full-logo,
+      .sticky-header-group.is-scrolled .brand.brand-full-logo:hover,
+      .sticky-header-group.is-scrolled .brand.brand-full-logo:active,
+      .sticky-header-group.is-scrolled .brand.brand-full-logo:focus {
+        height: 38px !important;
+        min-height: 38px !important;
+        max-height: 38px !important;
+        max-width: 48% !important;
+      }
+      .sticky-header-group.is-scrolled .header-main .brand-logo-img,
+      .sticky-header-group.is-scrolled .header-main .brand.brand-full-logo:hover .brand-logo-img,
+      .sticky-header-group.is-scrolled .header-main .brand-logo-img.logo-trimmed,
+      .sticky-header-group.is-scrolled .header-main .brand.brand-full-logo:hover .brand-logo-img.logo-trimmed {
+        height: 36px !important;
+        max-height: 38px !important;
+        max-width: 145px !important;
+      }
+      .sticky-header-group.is-scrolled .header-main .fhs-icon-btn {
+        padding: 4px 6px !important;
+      }
+      .sticky-header-group.is-scrolled .header-main .search-wrap {
+        order: 3 !important;
+        margin-top: 2px !important;
+      }
+      .sticky-header-group.is-scrolled .header-main .search-box {
+        height: 34px !important;
+      }
+      .sticky-header-group.is-scrolled .navbar-inner {
+        min-height: 42px !important;
+        padding-top: 5px !important;
+        padding-bottom: 5px !important;
+      }
+      #notifDropdown .notif-dropdown-menu,
+      #accDropdown .dropdown-menu {
+        z-index: 1060 !important;
+      }
+    }
+
+    /* ============================================================
+       V66 — 2. Ô BỌC RIÊNG (PILL) CHO TỪNG MỤC TRÊN THANH MENU XANH LÁ
+       ============================================================ */
+    .sticky-header-group .navbar {
+      position: relative !important;
+      z-index: 35 !important;
+      overflow: visible !important;
+      background: #245742 !important;
+    }
+    .sticky-header-group .navbar-inner {
+      display: flex !important;
+      align-items: center !important;
+      gap: 8px !important;
+      padding-top: 7px !important;
+      padding-bottom: 7px !important;
+      min-height: 48px !important;
+      overflow: visible !important;
+    }
+    @media (min-width: 961px) {
+      .sticky-header-group .navbar .nav-link {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+        border-radius: 999px !important;
+        background: rgba(255, 255, 255, 0.12) !important;
+        border: 1px solid rgba(255, 255, 255, 0.18) !important;
+        color: #FFFFFF !important;
+        padding: 7px 14px !important;
+        font-size: 13px !important;
+        font-weight: 700 !important;
+        line-height: 1.2 !important;
+        white-space: nowrap !important;
+        transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease !important;
+      }
+      .sticky-header-group .navbar .nav-link:hover {
+        background: rgba(255, 255, 255, 0.22) !important;
+        border-color: rgba(255, 255, 255, 0.35) !important;
+        color: #FFFFFF !important;
+      }
+      .sticky-header-group .navbar .nav-link.active {
+        background: #FEF3C7 !important;
+        border-color: #FDE047 !important;
+        color: #163C2E !important;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+      }
+      .sticky-header-group .navbar .nav-link.active svg.lucide,
+      .sticky-header-group .navbar .nav-link.active .lu-ico {
+        color: #163C2E !important;
+        stroke: #163C2E !important;
+      }
+      .sticky-header-group .navbar .nav-link.active::after {
+        display: none !important;
+      }
+    }
+    .sticky-header-group .navbar .hot-tag {
+      background: #FACC15 !important;
+      color: #111827 !important;
+      font-size: 9px !important;
+      font-weight: 900 !important;
+      padding: 2px 6px !important;
+      border-radius: 999px !important;
+      letter-spacing: 0.2px;
+    }
+    .sticky-header-group #prodDropdown {
+      position: relative !important;
+      z-index: 60 !important;
+    }
+    .sticky-header-group #prodDropdown .mega-menu {
+      z-index: 1040 !important;
+      top: calc(100% + 6px) !important;
+    }
+    @media (max-width: 1220px) and (min-width: 961px) {
+      .sticky-header-group .navbar-inner {
+        gap: 6px !important;
+      }
+      .sticky-header-group .navbar .nav-link {
+        padding: 6px 10px !important;
+        font-size: 12px !important;
+      }
+    }
+    @media (max-width: 960px) {
+      .sticky-header-group .navbar .nav-link,
+      .sticky-header-group .navbar #prodDropdown,
+      .sticky-header-group .navbar .nav-aura-btn {
+        display: none !important;
+      }
+      .sticky-header-group .navbar .mobile-menu-btn {
+        border-radius: 999px !important;
+        background: rgba(255, 255, 255, 0.14) !important;
+        border: 1px solid rgba(255, 255, 255, 0.26) !important;
+        padding: 0 13px !important;
+        white-space: nowrap !important;
+      }
+    }
+
+    /* ============================================================
+       V66 — 3. BANNER BẦU TRỜI MÙA ĐÔNG TUYẾT RƠI CHO .rcp-header
+       ============================================================ */
+    .rcp-card.rcp-card-details .rcp-header,
+    .rcp-header {
+      position: relative !important;
+      overflow: hidden !important;
+      background: linear-gradient(135deg, #0c3c78 0%, #2e86c1 60%, #7ec8e3 100%) !important;
+      color: #FFFFFF !important;
+      border-bottom: 3px solid #F3D37A !important;
+    }
+    .rcp-winter-fx {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .rcp-header > *:not(.rcp-winter-fx) {
+      position: relative;
+      z-index: 2;
+    }
+    .rcp-header h1,
+    .rcp-header-left div {
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+    }
+    .rcp-header > .tag {
+      background: rgba(255, 255, 255, 0.94) !important;
+      color: #0c3c78 !important;
+      border: 1px solid rgba(255, 255, 255, 0.95) !important;
+      border-radius: 999px !important;
+      box-shadow: 0 2px 8px rgba(12, 60, 120, 0.22);
+    }
+    .rcp-header > .tag.tag-green {
+      color: #15803d !important;
+    }
+    .rcp-header > .tag.tag-amber {
+      color: #b45309 !important;
+    }
+    .rcp-header > .tag.tag-red {
+      color: #b91c1c !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .rcp-winter-fx .ws-star,
+      .rcp-winter-fx .ws-flake {
         animation: none !important;
       }
     }
@@ -18588,6 +18904,7 @@
     </nav>
     </header>
   </div>
+  <div id="stickyHeaderSpacer" class="sticky-header-spacer" aria-hidden="true"></div>
 
   <!-- Modern Slide-out Mobile Drawer -->
   <div class="mob-drawer-backdrop" id="mobDrawerBackdrop"></div>
@@ -19007,6 +19324,7 @@
         ord_tl_unit_item_sg: 'sản phẩm',
         ord_tl_more_items: 'sản phẩm khác',
         ord_tl_back: 'Quay lại',
+        ord_tl_est_prefix: 'Dự kiến',
         ord_tl_s_placed: 'Đặt hàng thành công',
         ord_tl_d_placed_qr: 'Đơn hàng đã được tạo thành công trên hệ thống LUMORA.',
         ord_tl_d_placed_cod: 'Đơn hàng COD đã được tạo thành công trên hệ thống LUMORA.',
@@ -19190,6 +19508,7 @@
         ord_tl_unit_item_sg: 'item',
         ord_tl_more_items: 'more items',
         ord_tl_back: 'Back',
+        ord_tl_est_prefix: 'Est.',
         ord_tl_s_placed: 'Order Placed',
         ord_tl_d_placed_qr: 'Your order has been successfully created on LUMORA.',
         ord_tl_d_placed_cod: 'Your COD order has been successfully created on LUMORA.',
@@ -19373,6 +19692,7 @@
         ord_tl_unit_item_sg: '件商品',
         ord_tl_more_items: '件其他商品',
         ord_tl_back: '返回',
+        ord_tl_est_prefix: '预计',
         ord_tl_s_placed: '下单成功',
         ord_tl_d_placed_qr: '订单已在 LUMORA 系统成功创建。',
         ord_tl_d_placed_cod: '货到付款订单已在 LUMORA 系统成功创建。',
@@ -20091,8 +20411,8 @@
       'ở trên để tiếp tục.': ['above to continue.', '以继续下单。'],
       'Cảm ơn bạn đã mua sắm tại': ['Thank you for shopping at', '感谢您在'],
       '. Hãy để lại đánh giá sao và nhận xét cho từng sản phẩm bên dưới nhé!': ['. Please leave a star rating and review for each item below!', '购物！欢迎在下方为每件商品评分并发表评价！'],
-      'Hoặc dùng ngay tài khoản trải nghiệm có sẵn': ['Or try the instant demo account with', '或立即使用内置演示账号，含'],
-      '500 Aura & 2 lượt quay': ['500 Aura & 2 free spins', '500 Aura 与 2 次抽奖'],
+      'Hoặc dùng ngay tài khoản trải nghiệm': ['Or try the instant demo account', '或立即使用体验账号'],
+      '(bắt đầu từ 0 Aura, 0 lượt quay & 0đ)': ['(starts at 0 Aura, 0 spins & 0đ)', '（初始为 0 Aura、0 次抽奖及 0đ）'],
       'Mỗi mã giới thiệu giảm ngay': ['Each referral code gives', '每个推荐码立减'],
       'cho đơn từ 100.000đ (HSD 30 ngày).': ['off orders from 100,000đ (valid 30 days).', '（满100,000đ可用，有效期30天）。'],
       'Tài khoản thành viên LUMORA được tạo tối đa': ['Each LUMORA member can create up to', '每位 LUMORA 会员每年最多可创建'],
@@ -21835,9 +22155,9 @@
             avatar: '',
             addresses: [],
             aura: {
-              balance: 500,
-              spins: 2,
-              gamePlays: 2,
+              balance: 0,
+              spins: 0,
+              gamePlays: 0,
               lastLoginSpinDate: '',
               checkinDates: [],
               gameLastRewardDate: '',
@@ -21847,16 +22167,7 @@
               taskOrdersToday: 0,
               claimedWheelTasks: [],
               claimedGameTasks: [],
-              history: [
-                {
-                  id: 'ah_welcome',
-                  date: nowStr(),
-                  delta: 500,
-                  spinDelta: 0,
-                  reason: 'Quà chào mừng tài khoản trải nghiệm LUMORA',
-                  balanceAfter: 500
-                }
-              ]
+              history: []
             }
           }
         ]
@@ -21900,6 +22211,13 @@
       return num.toLocaleString('vi-VN') + ' đã bán';
     }
 
+    const CLEAN_ZERO_KEY = 'lumora_clean_zero_v66';
+    if (!safeStorage.get(CLEAN_ZERO_KEY)) {
+      safeStorage.remove(STORE_KEY);
+      safeStorage.remove('lumora_users');
+      safeStorage.remove('lumora_current_user');
+      safeStorage.set(CLEAN_ZERO_KEY, '1');
+    }
     let state = safeJsonParse(safeStorage.get(STORE_KEY), null) || defaultState();
     if (!Array.isArray(state.cart)) state.cart = [];
     if (!Array.isArray(state.favorites)) state.favorites = [];
@@ -24298,7 +24616,7 @@
       const today = getTodayKey();
       if (!u.aura || typeof u.aura !== 'object') {
         u.aura = {
-          balance: 0, spins: 1, gamePlays: 2, lastLoginSpinDate: '', checkinDates: [],
+          balance: 0, spins: 0, gamePlays: 0, lastLoginSpinDate: '', checkinDates: [],
           gameLastRewardDate: '', gameBestScore: 0, taskDay: today, taskViewedToday: false,
           taskOrdersToday: 0, claimedWheelTasks: [], claimedGameTasks: [], history: []
         };
@@ -24308,15 +24626,14 @@
       if (!Array.isArray(a.history)) a.history = [];
       if (!Array.isArray(a.claimedWheelTasks)) a.claimedWheelTasks = [];
       if (!Array.isArray(a.claimedGameTasks)) a.claimedGameTasks = [];
-      if (typeof a.spins !== 'number') a.spins = 1;
-      if (typeof a.gamePlays !== 'number') a.gamePlays = 2;
+      if (typeof a.spins !== 'number') a.spins = 0;
+      if (typeof a.gamePlays !== 'number') a.gamePlays = 0;
       if (a.taskDay !== today) {
         a.taskDay = today;
         a.taskViewedToday = false;
         a.taskOrdersToday = 0;
         a.claimedWheelTasks = [];
         a.claimedGameTasks = [];
-        if (a.gamePlays < 2) a.gamePlays = 2;
       }
       return a;
     }
@@ -24371,14 +24688,7 @@
     }
 
     function grantDailyLoginSpin(u) {
-      const a = ensureAuraData(u);
-      if (!a) return false;
-      const today = getTodayKey();
-      if (a.lastLoginSpinDate !== today) {
-        a.lastLoginSpinDate = today;
-        addAuraSpins(u, 1, 'Tặng +1 lượt quay khi đăng nhập hôm nay');
-        return true;
-      }
+      ensureAuraData(u);
       return false;
     }
 
@@ -31134,6 +31444,80 @@
       return svgIcon('package', 26);
     }
 
+    /* V66: Tính mốc thời gian hợp lý, đơn điệu tăng dần, không trùng phút giữa các bước */
+    function orderHashInt(str) {
+      const s = String(str || 'LM');
+      let h = 0;
+      for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+      return h;
+    }
+    function parseOrderDateObj(dStr) {
+      if (!dStr) return null;
+      if (dStr instanceof Date && !isNaN(dStr.getTime())) return new Date(dStr.getTime());
+      const m = String(dStr).trim().match(/(\d{2})\/(\d{2})\/(\d{4})[,\s]+(\d{2}):(\d{2})(?::(\d{2}))?/);
+      if (m) return new Date(+m[3], +m[2] - 1, +m[1], +m[4], +m[5], +(m[6] || 0), 0);
+      const d = new Date(dStr);
+      return isNaN(d.getTime()) ? null : d;
+    }
+    function fmtOrderDateObj(d) {
+      if (!d || isNaN(d.getTime())) return '';
+      const p = n => String(n).padStart(2, '0');
+      return `${p(d.getDate())}/${p(d.getMonth() + 1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;
+    }
+    function calcNextProcessingDate(refDate, hVal) {
+      const d = new Date(refDate.getTime());
+      const hr = d.getHours();
+      const mn = d.getMinutes();
+      if (hr >= 18) {
+        d.setDate(d.getDate() + 1);
+        d.setHours(8, 30, 0, 0);
+        return d;
+      }
+      if (hr < 7 || (hr === 7 && mn < 30)) {
+        d.setHours(8, 30, 0, 0);
+        return d;
+      }
+      d.setMinutes(mn + 30 + (hVal % 31));
+      return d;
+    }
+    function computeOrderStepTimes(o, isQr) {
+      const h = orderHashInt(o && o.id);
+      const base = parseOrderDateObj(o && o.date) || new Date();
+      const t1 = new Date(base.getTime());
+      if (isQr) {
+        const rawPaid = parseOrderDateObj(o.paidAt);
+        const t2 = (rawPaid && rawPaid.getTime() >= t1.getTime() + 60000)
+          ? rawPaid
+          : new Date(t1.getTime() + (1 + (h % 2)) * 60000);
+        const rawProc = parseOrderDateObj(o.processingAt);
+        const t3 = (rawProc && rawProc.getTime() >= t2.getTime() + 30 * 60000)
+          ? rawProc
+          : calcNextProcessingDate(t2, h);
+        const rawPick = parseOrderDateObj(o.pickupAt);
+        const t4 = (rawPick && rawPick.getTime() >= t3.getTime() + 4 * 3600000)
+          ? rawPick
+          : new Date(t3.getTime() + (4 + (h % 9)) * 3600000);
+        const rawDeliv = parseOrderDateObj(o.deliveredAt || o.shippingAt);
+        const t5 = (rawDeliv && rawDeliv.getTime() >= t4.getTime() + 12 * 3600000)
+          ? rawDeliv
+          : new Date(t4.getTime() + (24 + (h % 25)) * 3600000);
+        return [t1, t2, t3, t4, t5];
+      }
+      const rawProc = parseOrderDateObj(o.processingAt);
+      const t2 = (rawProc && rawProc.getTime() >= t1.getTime() + 30 * 60000)
+        ? rawProc
+        : calcNextProcessingDate(t1, h);
+      const rawPick = parseOrderDateObj(o.pickupAt);
+      const t3 = (rawPick && rawPick.getTime() >= t2.getTime() + 4 * 3600000)
+        ? rawPick
+        : new Date(t2.getTime() + (4 + (h % 9)) * 3600000);
+      const rawDeliv = parseOrderDateObj(o.deliveredAt || o.shippingAt);
+      const t4 = (rawDeliv && rawDeliv.getTime() >= t3.getTime() + 12 * 3600000)
+        ? rawDeliv
+        : new Date(t3.getTime() + (24 + (h % 25)) * 3600000);
+      return [t1, t2, t3, t4];
+    }
+
     /* V65: Render 2 thẻ bo góc Timeline dọc (QR/Online 5 bước | COD 4 bước) */
     function renderOrderTimelineView(o, opts) {
       const cfg = opts || {};
@@ -31170,17 +31554,27 @@
         return stepIdx === 0 ? 'done' : 'pending';
       }
 
+      const estPrefix = t('ord_tl_est_prefix', currentLang === 'en' ? 'Est.' : (currentLang === 'cn' ? '预计' : 'Dự kiến'));
+      const stepDates = computeOrderStepTimes(o, isQr);
+      const fmtStepTime = (idx) => {
+        const stCls = stateAt(idx);
+        const dt = stepDates[idx];
+        if (!dt) return '';
+        if (stCls === 'done' || stCls === 'current') return fmtOrderDateObj(dt);
+        const p = n => String(n).padStart(2, '0');
+        return `${estPrefix} ${p(dt.getDate())}/${p(dt.getMonth() + 1)}/${dt.getFullYear()}`;
+      };
       const steps = isQr ? [
-        { title: t('ord_tl_s_placed'),     time: formatOrderShortTime(o.date),                       desc: t('ord_tl_d_placed_qr') },
-        { title: t('ord_tl_s_paid'),       time: isPaid ? formatOrderShortTime(o.paidAt || o.date) : '', desc: isPaid ? t('ord_tl_d_paid') : t('ord_tl_d_paid_wait') },
-        { title: t('ord_tl_s_processing'), time: formatOrderShortTime(o.processingAt),               desc: t('ord_tl_d_processing') },
-        { title: t('ord_tl_s_pickup'),     time: formatOrderShortTime(o.pickupAt),                   desc: t('ord_tl_d_pickup') },
-        { title: t('ord_tl_s_shipping'),   time: formatOrderShortTime(o.deliveredAt || o.shippingAt), desc: t('ord_tl_d_shipping_qr') }
+        { title: t('ord_tl_s_placed'),     time: fmtStepTime(0), desc: t('ord_tl_d_placed_qr') },
+        { title: t('ord_tl_s_paid'),       time: fmtStepTime(1), desc: isPaid ? t('ord_tl_d_paid') : t('ord_tl_d_paid_wait') },
+        { title: t('ord_tl_s_processing'), time: fmtStepTime(2), desc: t('ord_tl_d_processing') },
+        { title: t('ord_tl_s_pickup'),     time: fmtStepTime(3), desc: t('ord_tl_d_pickup') },
+        { title: t('ord_tl_s_shipping'),   time: fmtStepTime(4), desc: t('ord_tl_d_shipping_qr') }
       ] : [
-        { title: t('ord_tl_s_placed'),     time: formatOrderShortTime(o.date),                       desc: t('ord_tl_d_placed_cod') },
-        { title: t('ord_tl_s_processing'), time: formatOrderShortTime(o.processingAt),               desc: t('ord_tl_d_processing') },
-        { title: t('ord_tl_s_pickup'),     time: formatOrderShortTime(o.pickupAt),                   desc: t('ord_tl_d_pickup') },
-        { title: t('ord_tl_s_shipping'),   time: formatOrderShortTime(o.deliveredAt || o.shippingAt), desc: t('ord_tl_d_shipping_cod') }
+        { title: t('ord_tl_s_placed'),     time: fmtStepTime(0), desc: t('ord_tl_d_placed_cod') },
+        { title: t('ord_tl_s_processing'), time: fmtStepTime(1), desc: t('ord_tl_d_processing') },
+        { title: t('ord_tl_s_pickup'),     time: fmtStepTime(2), desc: t('ord_tl_d_pickup') },
+        { title: t('ord_tl_s_shipping'),   time: fmtStepTime(3), desc: t('ord_tl_d_shipping_cod') }
       ];
 
       return `<div class="ord-tl-shell ${isModal ? 'is-in-modal' : ''}">
@@ -31282,6 +31676,18 @@
         ${renderOrderTimelineView(o, { inModal: false, backAction: 'ord-tl-back-home' })}
         <div class="rcp-card rcp-card-details">
           <div class="rcp-header">
+            <div class="rcp-winter-fx" aria-hidden="true">
+              <span class="ws-star" style="left:6%;top:20%;--sdur:2.5s;--sdel:0s;">✦</span>
+              <span class="ws-star" style="left:24%;top:64%;--sdur:3.1s;--sdel:-0.9s;">✧</span>
+              <span class="ws-star" style="left:46%;top:18%;--sdur:2.8s;--sdel:-1.5s;">✦</span>
+              <span class="ws-star" style="left:68%;top:58%;--sdur:3.3s;--sdel:-0.6s;">✧</span>
+              <span class="ws-star" style="left:86%;top:22%;--sdur:2.6s;--sdel:-1.2s;">✦</span>
+              <span class="ws-flake" style="left:12%;--fsize:3px;--fdur:5.4s;--fdel:-0.8s;--fdrift:8px;"></span>
+              <span class="ws-flake" style="left:36%;--fsize:3.5px;--fdur:6.2s;--fdel:-2.2s;--fdrift:-7px;"></span>
+              <span class="ws-flake" style="left:58%;--fsize:2.8px;--fdur:5.8s;--fdel:-3.1s;--fdrift:9px;"></span>
+              <span class="ws-flake" style="left:79%;--fsize:3.6px;--fdur:6.5s;--fdel:-1.4s;--fdrift:-8px;"></span>
+              <span class="ws-flake" style="left:93%;--fsize:3px;--fdur:5.6s;--fdel:-2.7s;--fdrift:7px;"></span>
+            </div>
             <div class="rcp-header-left">
               <span class="rcp-logo-box">${renderLumoraEmblem(44)}</span>
               <div>
@@ -31518,7 +31924,7 @@
           </form>`}
 
           <div style="margin-top:14px;padding-top:14px;border-top:1px dashed #E5E7EB;text-align:center;">
-            <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">Hoặc dùng ngay tài khoản trải nghiệm có sẵn <strong>500 Aura & 2 lượt quay</strong>:</div>
+            <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">Hoặc dùng ngay tài khoản trải nghiệm <strong>(bắt đầu từ 0 Aura, 0 lượt quay & 0đ)</strong>:</div>
             <button type="button" class="btn btn-gold" style="width:100%;" data-action="acc-demo-login">${svgIcon('zap', 16)} Trải nghiệm ngay (Tài khoản Lumer)</button>
           </div>
         </div>
@@ -31573,7 +31979,7 @@
               <div><strong>#${esc(o.id)}</strong> <span style="font-size:12px;color:var(--muted);">• ${esc(o.date)}</span><div style="font-size:12px;color:var(--muted);margin-top:2px;">${o.items.length} sản phẩm • <strong style="color:var(--fhs-red);">${fmt(o.finalTotal)}</strong></div></div>
               <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><span class="tag ${st.cls}">${esc(st.label)}</span><button type="button" class="btn btn-outline btn-sm ico-inline" style="gap:4px;" data-action="open-order-timeline" data-id="${esc(o.id)}" data-tl-back="close-overlays">${svgIcon('clock', 13)}<span data-i18n="ord_tl_btn_status">${esc(t('ord_tl_btn_status'))}</span></button>${isVietQrOrderUnpaid(o) ? `<button type="button" class="btn btn-red btn-sm" data-nav="vietqr-pay" data-id="${esc(o.id)}" data-i18n="vqr_pay_now">${esc(t('vqr_pay_now'))}</button>` : `<button type="button" class="btn btn-outline btn-sm" data-nav="receipt" data-id="${esc(o.id)}">Chi tiết</button>`}</div>
             </div>`;
-          }).join('') : '<div style="font-size:13px;color:var(--muted);padding:12px 0;">Bạn chưa có đơn hàng nào. Hãy bắt đầu mua sắm tại LUMORA nhé!</div>'}
+          }).join('') : '<div style="font-size:13px;color:var(--muted);padding:12px 0;">Chưa có đơn hàng nào. Hãy bắt đầu mua sắm tại LUMORA nhé!</div>'}
         </div>`;
       } else if (activeTab === 'orders') {
         const filtered = stats.myOrders.filter(o => {
@@ -31607,7 +32013,7 @@
                 </div>
               </div>
             </div>`;
-          }).join('') : '<div style="text-align:center;padding:28px 12px;color:var(--muted);font-size:13px;">Chưa có đơn hàng nào trong mục này.</div>'}
+          }).join('') : '<div style="text-align:center;padding:28px 12px;color:var(--muted);font-size:13px;">Chưa có đơn hàng nào.</div>'}
           </div>
         </div>`;
       } else if (activeTab === 'vouchers') {
@@ -34207,26 +34613,30 @@
         const o = state.orders.find(x => x.id === oid);
         if (!o) return;
         const isTransfer = isQrOnlineOrder(o);
+        const stTimes = computeOrderStepTimes(o, isTransfer);
         if (isTransfer && o.status === 'pending_transfer') {
           toast(t('vqr_guard_blocked'));
           return;
         } else if (!isTransfer && (o.status === 'pending_cod' || o.status === 'processing')) {
-          o.processingAt = o.processingAt || o.date || nowStr();
+          o.processingAt = fmtOrderDateObj(stTimes[1]);
           o.status = 'pickup';
-          o.pickupAt = nowStr();
+          o.pickupAt = fmtOrderDateObj(stTimes[2]);
           toast(`[Giả lập] Đơn #${oid} đã chuyển sang: ${t('ord_tl_s_pickup')}`);
         } else if (o.status === 'paid' || o.status === 'processing') {
-          o.processingAt = o.processingAt || o.paidAt || o.date || nowStr();
+          o.paidAt = fmtOrderDateObj(stTimes[1]);
+          o.processingAt = fmtOrderDateObj(stTimes[2]);
           o.status = 'pickup';
-          o.pickupAt = nowStr();
+          o.pickupAt = fmtOrderDateObj(stTimes[3]);
           toast(`[Giả lập] Đơn #${oid} đã chuyển sang: ${t('ord_tl_s_pickup')}`);
         } else if (o.status === 'pickup') {
           o.status = 'shipping';
-          o.shippingAt = nowStr();
+          o.shippingAt = fmtOrderDateObj(stTimes[isTransfer ? 4 : 3]);
           toast(`[Giả lập] Đơn #${oid} đã chuyển sang: ${t('ord_tl_s_shipping')}`);
         } else if (o.status === 'shipping') {
+          const prevShip = parseOrderDateObj(o.shippingAt) || stTimes[isTransfer ? 4 : 3];
+          const delivDt = new Date(prevShip.getTime() + 60 * 60000);
           o.status = 'delivered';
-          o.deliveredAt = nowStr();
+          o.deliveredAt = fmtOrderDateObj(delivDt);
           toast(`[Giả lập] Đơn #${oid} đã Hoàn tất nhận hàng! Bạn có thể đánh giá sản phẩm.`);
         }
         persist();
@@ -36008,7 +36418,69 @@
       }, { passive: true });
     })();
 
+
+    /* V66: Sticky Header thu gọn mượt 60fps với requestAnimationFrame & spacer chống giật */
+    (function initStickyHeaderCollapseV66() {
+      const headerGroup = document.querySelector('.sticky-header-group');
+      const spacer = document.getElementById('stickyHeaderSpacer');
+      if (!headerGroup || !spacer) return;
+
+      let ticking = false;
+      let isScrolled = false;
+      let fullHeight = headerGroup.offsetHeight || 0;
+
+      function syncOpenMobileDropdownTop() {
+        if (window.innerWidth > 768) return;
+        const openDd = document.querySelector('#notifDropdown.open, #accDropdown.open');
+        if (!openDd) return;
+        const btn = openDd.querySelector('[data-action="toggle-dd"]');
+        const menu = openDd.querySelector('.dropdown-menu');
+        if (btn && menu) {
+          menu.style.top = Math.max(48, Math.round(btn.getBoundingClientRect().bottom + 6)) + 'px';
+        }
+      }
+
+      function applyScrollState() {
+        ticking = false;
+        const y = window.scrollY || window.pageYOffset || 0;
+        const next = isScrolled ? y > 48 : y > 80;
+        if (!isScrolled && !next) {
+          fullHeight = headerGroup.offsetHeight || fullHeight;
+        }
+        if (next !== isScrolled) {
+          isScrolled = next;
+          if (next) {
+            fullHeight = headerGroup.offsetHeight || fullHeight;
+            spacer.style.height = fullHeight + 'px';
+            headerGroup.classList.add('is-scrolled');
+            document.body.classList.add('is-scrolled');
+          } else {
+            headerGroup.classList.remove('is-scrolled');
+            document.body.classList.remove('is-scrolled');
+            spacer.style.height = '0px';
+          }
+          requestAnimationFrame(syncOpenMobileDropdownTop);
+        }
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(applyScrollState);
+        }
+      }, { passive: true });
+
+      window.addEventListener('resize', () => {
+        if (!isScrolled) {
+          fullHeight = headerGroup.offsetHeight || fullHeight;
+        }
+        syncOpenMobileDropdownTop();
+      }, { passive: true });
+
+      applyScrollState();
+    })();
+
   </script>
 
 </body></html>
-Đang hiển thị index.html.
+Đang hiển thị index-v66.html.
