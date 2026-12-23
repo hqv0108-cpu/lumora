@@ -2,8 +2,8 @@
 <html lang="vi"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- LUMORA Version: V68 (2026-12-23) -->
-  <meta name="lumora-version" content="V68">
+  <!-- LUMORA Version: V69 (2026-12-23) -->
+  <meta name="lumora-version" content="V69">
   <title>Văn phòng phẩm Lumora</title>
   <link rel="icon" type="image/webp" href="images/logonoel.webp">
   <link rel="shortcut icon" type="image/webp" href="images/logonoel.webp">
@@ -18544,6 +18544,484 @@
       }
     }
 
+
+    /* ============================================================
+       V69 UPGRADE (2026-12-23):
+       1. Đồng bộ thanh tiêu đề chuẩn mặc định (.lumora-sec-head) cho Bảng Vàng & toàn bộ mục Trang chủ
+       2. Căn đều thanh Menu xanh lá sau khi gỡ Hot, Tra cứu đơn, Liên hệ
+       3. Dropdown Sản phẩm phân cấp rõ 6 DANH MỤC (Tất cả sản phẩm nổi bật + con thụt lề) & LỐI TẮT
+       4. Căn chỉnh Badge số đỏ nằm gọn trong ô nút Header & ẩn hoàn toàn khi = 0 (.is-hidden)
+       ============================================================ */
+
+    /* 1. CHUẨN THANH TIÊU ĐỀ SECTION ĐỒNG BỘ TOÀN TRANG CHỦ */
+    .lumora-sec-head,
+    .fhs-ribbon-head.lumora-sec-head {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      flex-wrap: wrap !important;
+      gap: 10px 14px !important;
+      padding: 13px 18px !important;
+      background: linear-gradient(90deg, #FCDDEC 0%, #FFE4E6 52%, #FEF3C7 100%) !important;
+      border-bottom: 1px solid #FECDD3 !important;
+    }
+    .lumora-sec-head-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      min-width: 0;
+    }
+    .lumora-sec-head .fhs-ribbon-ico,
+    .lumora-sec-ico {
+      width: 36px !important;
+      height: 36px !important;
+      border-radius: 10px !important;
+      background: linear-gradient(135deg, #D63649 0%, #C0262D 100%) !important;
+      color: #FFFFFF !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      flex-shrink: 0 !important;
+      box-shadow: 0 3px 10px rgba(201, 33, 39, 0.25) !important;
+    }
+    .lumora-sec-head .fhs-ribbon-ico svg,
+    .lumora-sec-ico svg {
+      width: 18px !important;
+      height: 18px !important;
+      color: #FFFFFF !important;
+      stroke: #FFFFFF !important;
+    }
+    .lumora-sec-head .fhs-block-title,
+    .lumora-sec-title {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 8px !important;
+      margin: 0 !important;
+      font-family: var(--font-serif) !important;
+      font-size: clamp(16.5px, 2vw, 20.5px) !important;
+      font-weight: 800 !important;
+      line-height: 1.28 !important;
+      letter-spacing: 0.15px !important;
+      text-transform: none !important;
+      color: #C0262D !important;
+      background: #FFFBF4 !important;
+      border: 1px solid #FECACA !important;
+      border-left: 4px solid #C0262D !important;
+      border-radius: 11px !important;
+      padding: 7px 15px !important;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04) !important;
+    }
+    .lumora-sec-head .fhs-block-title svg,
+    .lumora-sec-title svg {
+      width: 17px !important;
+      height: 17px !important;
+      color: #C0262D !important;
+      stroke: #C0262D !important;
+    }
+    .lumora-sec-head .btn-outline,
+    .lumora-sec-btn {
+      background: #FFFFFF !important;
+      border: 1.5px solid #E5D6C3 !important;
+      color: #1F1B18 !important;
+      border-radius: 999px !important;
+      padding: 7px 15px !important;
+      font-size: 13px !important;
+      font-weight: 700 !important;
+      white-space: nowrap !important;
+      box-shadow: 0 2px 6px rgba(55, 42, 30, 0.05) !important;
+    }
+    .lumora-sec-head .btn-outline:hover,
+    .lumora-sec-btn:hover {
+      background: #C0262D !important;
+      border-color: #C0262D !important;
+      color: #FFFFFF !important;
+    }
+    /* Flash Sale tích hợp thanh tiêu đề chuẩn .lumora-sec-head */
+    .fhs-flash-block.has-std-head {
+      padding: 0 !important;
+      overflow: hidden !important;
+    }
+    .fhs-flash-block.has-std-head .fhs-flash-body {
+      padding: 16px 18px 18px;
+    }
+    .lumora-flash-cd-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-left: 4px;
+    }
+    /* Shoppable Room & Kho Voucher dùng thanh tiêu đề chuẩn tràn ngang khung */
+    .shoppable-room-block.has-std-head {
+      padding: 0 !important;
+      overflow: hidden !important;
+    }
+    .shoppable-room-block.has-std-head .shoppable-room-body {
+      padding: 16px 18px 18px;
+    }
+    /* Bảng Vàng Khách Hàng: khung ngoài đồng bộ chuẩn, tiêu đề & mô tả nằm hoàn toàn NGOÀI phía trên ảnh */
+    .gb-outer-block {
+      margin-top: 22px !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+      border: 1.5px solid #EBD39D !important;
+    }
+    .gb-outer-subbar {
+      background: #FFFBF4;
+      border-bottom: 1px solid #EFE4D2;
+      padding: 9px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #6B635B;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      line-height: 1.45;
+    }
+    .gb-outer-subbar svg {
+      color: #D4AF37;
+      flex-shrink: 0;
+    }
+    .gb-outer-block .gb-book-section {
+      margin-top: 0 !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+    }
+    /* Modal Bảng Vàng Khách Hàng đầy đủ (Top 5) */
+    .gb-full-modal-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 12px;
+    }
+    .gb-full-modal-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: #FAF6F0;
+      border: 1px solid #E8DEC8;
+    }
+    .gb-full-modal-row.is-top1 {
+      background: linear-gradient(90deg, #FFFBEB 0%, #FFF7ED 100%);
+      border-color: #E6B85C;
+    }
+    .gb-full-modal-row.is-me {
+      box-shadow: 0 0 0 2px rgba(214, 54, 73, 0.28);
+    }
+    .gb-full-modal-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .gb-full-modal-rank {
+      min-width: 32px;
+      height: 28px;
+      padding: 0 7px;
+      border-radius: 999px;
+      background: #1B4D3E;
+      color: #FEF08A;
+      font-size: 12px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .gb-full-modal-row.is-top1 .gb-full-modal-rank {
+      background: linear-gradient(135deg, #D4AF37 0%, #B45309 100%);
+      color: #FFFFFF;
+    }
+    .gb-full-modal-av {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1.5px solid #E6B85C;
+      background: #FFFBF4;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gb-full-modal-av img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    @media (max-width: 768px) {
+      .lumora-sec-head,
+      .fhs-ribbon-head.lumora-sec-head {
+        padding: 11px 12px !important;
+        gap: 8px !important;
+      }
+      .lumora-sec-head .fhs-ribbon-ico,
+      .lumora-sec-ico {
+        width: 30px !important;
+        height: 30px !important;
+        border-radius: 8px !important;
+      }
+      .lumora-sec-head .fhs-ribbon-ico svg,
+      .lumora-sec-ico svg {
+        width: 15px !important;
+        height: 15px !important;
+      }
+      .lumora-sec-head .fhs-block-title,
+      .lumora-sec-title {
+        font-size: 14.5px !important;
+        padding: 6px 11px !important;
+        border-radius: 9px !important;
+        gap: 6px !important;
+      }
+      .lumora-sec-head .btn-outline,
+      .lumora-sec-btn {
+        font-size: 12px !important;
+        padding: 5px 11px !important;
+      }
+      .gb-outer-subbar {
+        padding: 8px 12px;
+        font-size: 12px;
+      }
+      .fhs-flash-block.has-std-head .fhs-flash-body,
+      .shoppable-room-block.has-std-head .shoppable-room-body {
+        padding: 12px 10px 14px;
+      }
+    }
+
+    /* 2. CĂN ĐỀU THANH MENU XANH LÁ (5 MỤC CHÍNH CÂN ĐỐI) */
+    .sticky-header-group .navbar-inner {
+      gap: 10px !important;
+      padding-top: 7px !important;
+      padding-bottom: 7px !important;
+    }
+    @media (min-width: 961px) {
+      .sticky-header-group .navbar .nav-link {
+        padding: 7px 16px !important;
+        font-size: 13.5px !important;
+      }
+    }
+    @media (max-width: 1180px) and (min-width: 961px) {
+      .sticky-header-group .navbar-inner {
+        gap: 8px !important;
+      }
+      .sticky-header-group .navbar .nav-link {
+        padding: 7px 13px !important;
+        font-size: 13px !important;
+      }
+    }
+
+    /* 4. PHÂN CẤP RÕ RÀNG TRONG DROPDOWN "SẢN PHẨM" */
+    .sticky-header-group #prodDropdown .mega-menu {
+      min-width: 500px !important;
+      padding: 14px !important;
+      border-radius: 16px !important;
+      border: 1.5px solid #E5D9C3 !important;
+      box-shadow: 0 18px 42px rgba(24, 34, 28, 0.16) !important;
+      background: #FFFBF4 !important;
+    }
+    @media (hover: hover) and (min-width: 961px) {
+      .sticky-header-group #prodDropdown:hover .mega-menu {
+        display: block;
+      }
+      .sticky-header-group #prodDropdown::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 100%;
+        height: 10px;
+      }
+    }
+    .mega-grid.mega-grid-v69 {
+      display: grid !important;
+      grid-template-columns: 1.25fr 0.85fr !important;
+      gap: 14px !important;
+      align-items: start !important;
+    }
+    .mega-col.mega-col-cats {
+      padding-right: 4px;
+    }
+    .mega-col.mega-col-shortcuts {
+      border-left: 1px solid #E6DAC6;
+      padding: 8px 8px 8px 14px;
+      background: #F6EFE2;
+      border-radius: 12px;
+      height: 100%;
+    }
+    .mega-col-title {
+      margin: 0 0 8px !important;
+      padding: 0 6px !important;
+      font-size: 11.5px !important;
+      font-weight: 900 !important;
+      text-transform: uppercase !important;
+      letter-spacing: 0.65px !important;
+      color: #145338 !important;
+    }
+    .mega-col-cats .dd-item.dd-item-all {
+      background: #EDF7F1 !important;
+      border: 1px solid #CBE7D6 !important;
+      color: #145338 !important;
+      font-weight: 800 !important;
+      border-radius: 10px !important;
+      padding: 9px 12px !important;
+      margin-bottom: 8px !important;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease !important;
+    }
+    .mega-col-cats .dd-item.dd-item-all svg,
+    .mega-col-cats .dd-item.dd-item-all .lu-ico {
+      color: #145338 !important;
+      stroke: #145338 !important;
+    }
+    .mega-col-cats .dd-item.dd-item-all:hover,
+    .mega-col-cats .dd-item.dd-item-all.is-active {
+      background: #DCF2E5 !important;
+      border-color: #86D1A5 !important;
+      color: #0F3D29 !important;
+    }
+    .mega-sub-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin-left: 10px;
+      padding-left: 10px;
+      border-left: 2px solid rgba(20, 83, 56, 0.16);
+    }
+    .mega-sub-list.is-shortcut {
+      margin-left: 6px;
+      padding-left: 8px;
+      border-left: 2px solid rgba(20, 83, 56, 0.14);
+    }
+    .mega-sub-list .dd-item {
+      padding: 8px 12px 8px 12px !important;
+      border-radius: 10px !important;
+      font-size: 13.5px !important;
+      font-weight: 600 !important;
+      color: #37312B !important;
+      background: transparent !important;
+      transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease !important;
+    }
+    .mega-sub-list .dd-item svg,
+    .mega-sub-list .dd-item .lu-ico {
+      color: #1B4D3E !important;
+      stroke: #1B4D3E !important;
+      flex-shrink: 0;
+    }
+    .mega-sub-list .dd-item:hover,
+    .mega-sub-list .dd-item.is-active {
+      background: #E8F5EE !important;
+      color: #145338 !important;
+      font-weight: 800 !important;
+    }
+    .mega-sub-list .dd-item:hover svg,
+    .mega-sub-list .dd-item:hover .lu-ico,
+    .mega-sub-list .dd-item.is-active svg,
+    .mega-sub-list .dd-item.is-active .lu-ico {
+      color: #145338 !important;
+      stroke: #145338 !important;
+    }
+
+    /* 5. CĂN CHỈNH BADGE SỐ ĐỎ NẰM GỌN TRONG Ô NÚT HEADER (KHÔNG TRÀN BORDER) + ẨN KHI = 0 */
+    .sticky-header-group .header-main .top-actions {
+      gap: 7px !important;
+      padding-top: 2px !important;
+      padding-bottom: 2px !important;
+    }
+    .sticky-header-group .header-main .fhs-icon-btn {
+      position: relative !important;
+      padding: 10px 13px 6px !important;
+      min-width: 66px !important;
+      border-radius: 13px !important;
+      overflow: hidden !important;
+      gap: 3px !important;
+    }
+    .sticky-header-group .header-main .fhs-icon-btn .ico-wrap {
+      position: static !important;
+      width: 20px !important;
+      height: 20px !important;
+      margin-top: 1px !important;
+    }
+    .sticky-header-group .header-main .fhs-icon-btn .badge,
+    .sticky-header-group .header-main .fhs-icon-btn .notif-badge {
+      position: absolute !important;
+      top: 4px !important;
+      right: 6px !important;
+      min-width: 16px !important;
+      height: 16px !important;
+      padding: 0 4px !important;
+      font-size: 10px !important;
+      font-weight: 800 !important;
+      line-height: 16px !important;
+      border-radius: 999px !important;
+      border: 1.5px solid #FFFFFF !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      box-sizing: border-box !important;
+      pointer-events: none !important;
+      z-index: 4 !important;
+      box-shadow: 0 1px 4px rgba(201, 33, 39, 0.35) !important;
+    }
+    .sticky-header-group .header-main .fhs-icon-btn .badge.is-hidden,
+    .sticky-header-group .header-main .fhs-icon-btn .notif-badge.is-hidden,
+    .badge.is-hidden,
+    .notif-badge.is-hidden {
+      display: none !important;
+      visibility: hidden !important;
+      opacity: 0 !important;
+    }
+    @media (max-width: 1120px) and (min-width: 769px) {
+      .sticky-header-group .header-main .fhs-icon-btn {
+        min-width: 58px !important;
+        padding: 10px 9px 5px !important;
+      }
+      .sticky-header-group .header-main .fhs-icon-btn .badge,
+      .sticky-header-group .header-main .fhs-icon-btn .notif-badge {
+        top: 3px !important;
+        right: 4px !important;
+      }
+    }
+    @media (max-width: 768px) {
+      .sticky-header-group .header-main .fhs-icon-btn {
+        width: 38px !important;
+        height: 38px !important;
+        min-width: 38px !important;
+        padding: 4px 0 0 !important;
+        border-radius: 11px !important;
+        overflow: hidden !important;
+      }
+      .sticky-header-group .header-main .header-hotline-btn {
+        width: 38px !important;
+        height: 38px !important;
+        border-radius: 11px !important;
+      }
+      .sticky-header-group .header-main .fhs-icon-btn .badge,
+      .sticky-header-group .header-main .fhs-icon-btn .notif-badge {
+        top: 2px !important;
+        right: 2px !important;
+        min-width: 15px !important;
+        height: 15px !important;
+        padding: 0 3px !important;
+        font-size: 9px !important;
+        line-height: 15px !important;
+        border-width: 1.2px !important;
+      }
+    }
+    @media (max-width: 400px) {
+      .sticky-header-group .header-main .fhs-icon-btn,
+      .sticky-header-group .header-main .header-hotline-btn {
+        width: 34px !important;
+        height: 34px !important;
+        min-width: 34px !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -19151,7 +19629,7 @@
 
           <div class="dropdown-wrap" id="notifDropdown">
             <button type="button" class="fhs-icon-btn" data-action="toggle-dd" data-target="notifDropdown" data-i18n-aria="hdr_notif" aria-label="Thông báo">
-              <span class="ico-wrap"><i data-lucide="bell" class="lu-ico" aria-hidden="true"></i><span class="badge notif-badge" id="notifBadge">3</span></span>
+              <span class="ico-wrap"><i data-lucide="bell" class="lu-ico" aria-hidden="true"></i><span class="badge notif-badge is-hidden" id="notifBadge">0</span></span>
               <span class="ico-lbl" data-i18n="hdr_notif">Thông báo</span>
             </button>
             <div class="dropdown-menu notif-dropdown-menu" id="notifDropdownMenu"></div>
@@ -19192,32 +19670,33 @@
         <div class="dropdown-wrap" id="prodDropdown">
           <button type="button" class="nav-link" data-action="toggle-dd" data-target="prodDropdown" data-nav-key="products"><span data-i18n="nav_products">Sản phẩm</span> ▾</button>
           <div class="mega-menu">
-            <div class="mega-grid">
-              <div class="mega-col">
-                <h5 data-i18n="mega_cats">6 Danh mục</h5>
-                <button type="button" class="dd-item" data-nav="products" data-reset-filter="1"><i data-lucide="layout-grid" class="lu-ico" aria-hidden="true"></i> <span data-i18n="cat_all">Tất cả sản phẩm</span></button>
-                <button type="button" class="dd-item" data-nav="products" data-cat="Bút và dụng cụ ghi chép"><i data-lucide="pen-line" class="lu-ico" aria-hidden="true"></i> <span data-i18n="cat_pens">Bút và dụng cụ ghi chép</span></button>
-                <button type="button" class="dd-item" data-nav="products" data-cat="Sổ, vở và giấy"><i data-lucide="notebook-text" class="lu-ico" aria-hidden="true"></i> <span data-i18n="cat_paper">Sổ, vở và giấy</span></button>
-                <button type="button" class="dd-item" data-nav="products" data-cat="Dụng cụ học tập"><i data-lucide="ruler" class="lu-ico" aria-hidden="true"></i> <span data-i18n="cat_school">Dụng cụ học tập</span></button>
-                <button type="button" class="dd-item" data-nav="products" data-cat="Mỹ thuật sáng tạo"><i data-lucide="palette" class="lu-ico" aria-hidden="true"></i> <span data-i18n="cat_art">Mỹ thuật sáng tạo</span></button>
-                <button type="button" class="dd-item" data-nav="products" data-cat="Đồ trang trí và quà tặng"><i data-lucide="gift" class="lu-ico" aria-hidden="true"></i> <span data-i18n="cat_decor">Đồ trang trí và quà tặng</span></button>
-                <button type="button" class="dd-item" data-nav="products" data-cat="Combo tiết kiệm"><i data-lucide="package-open" class="lu-ico" aria-hidden="true"></i> <span data-i18n="cat_combo">Combo tiết kiệm</span></button>
+            <div class="mega-grid mega-grid-v69">
+              <div class="mega-col mega-col-cats">
+                <h5 class="mega-col-title" data-i18n="mega_cats">6 Danh mục</h5>
+                <button type="button" class="dd-item dd-item-all" data-nav="products" data-reset-filter="1" data-mega-key="all"><i data-lucide="layout-grid" class="lu-ico" aria-hidden="true"></i> <span data-i18n="cat_all">Tất cả sản phẩm</span></button>
+                <div class="mega-sub-list">
+                  <button type="button" class="dd-item" data-nav="products" data-cat="Bút và dụng cụ ghi chép" data-mega-key="cat:Bút và dụng cụ ghi chép"><i data-lucide="pen-line" class="lu-ico" aria-hidden="true"></i> <span data-i18n="cat_pens">Bút và dụng cụ ghi chép</span></button>
+                  <button type="button" class="dd-item" data-nav="products" data-cat="Sổ, vở và giấy" data-mega-key="cat:Sổ, vở và giấy"><i data-lucide="notebook-text" class="lu-ico" aria-hidden="true"></i> <span data-i18n="cat_paper">Sổ, vở và giấy</span></button>
+                  <button type="button" class="dd-item" data-nav="products" data-cat="Dụng cụ học tập" data-mega-key="cat:Dụng cụ học tập"><i data-lucide="ruler" class="lu-ico" aria-hidden="true"></i> <span data-i18n="cat_school">Dụng cụ học tập</span></button>
+                  <button type="button" class="dd-item" data-nav="products" data-cat="Mỹ thuật sáng tạo" data-mega-key="cat:Mỹ thuật sáng tạo"><i data-lucide="palette" class="lu-ico" aria-hidden="true"></i> <span data-i18n="cat_art">Mỹ thuật sáng tạo</span></button>
+                  <button type="button" class="dd-item" data-nav="products" data-cat="Đồ trang trí và quà tặng" data-mega-key="cat:Đồ trang trí và quà tặng"><i data-lucide="gift" class="lu-ico" aria-hidden="true"></i> <span data-i18n="cat_decor">Đồ trang trí và quà tặng</span></button>
+                  <button type="button" class="dd-item" data-nav="products" data-cat="Combo tiết kiệm" data-mega-key="cat:Combo tiết kiệm"><i data-lucide="package-open" class="lu-ico" aria-hidden="true"></i> <span data-i18n="cat_combo">Combo tiết kiệm</span></button>
+                </div>
               </div>
-              <div class="mega-col">
-                <h5 data-i18n="mega_shortcuts">Lối tắt</h5>
-                <button type="button" class="dd-item" data-nav="products" data-sort="bestseller" data-reset-filter="1"><i data-lucide="flame" class="lu-ico" aria-hidden="true"></i> <span data-i18n="short_bestseller">Bán chạy</span></button>
-                <button type="button" class="dd-item" data-nav="products" data-sort="rating" data-reset-filter="1"><i data-lucide="star" class="lu-ico" aria-hidden="true"></i> <span data-i18n="short_toprated">Đánh giá cao</span></button>
-                <button type="button" class="dd-item" data-nav="products" data-tag="flash"><i data-lucide="zap" class="lu-ico" aria-hidden="true"></i> <span data-i18n="short_flash">Flash Sale</span></button>
-                <button type="button" class="dd-item" data-nav="products" data-tag="soon"><i data-lucide="clock" class="lu-ico" aria-hidden="true"></i> <span data-i18n="short_soon">Sắp ra mắt</span></button>
+              <div class="mega-col mega-col-shortcuts">
+                <h5 class="mega-col-title" data-i18n="mega_shortcuts">Lối tắt</h5>
+                <div class="mega-sub-list is-shortcut">
+                  <button type="button" class="dd-item" data-nav="products" data-sort="bestseller" data-reset-filter="1" data-mega-key="sort:bestseller"><i data-lucide="flame" class="lu-ico" aria-hidden="true"></i> <span data-i18n="short_bestseller">Bán chạy</span></button>
+                  <button type="button" class="dd-item" data-nav="products" data-sort="rating" data-reset-filter="1" data-mega-key="sort:rating"><i data-lucide="star" class="lu-ico" aria-hidden="true"></i> <span data-i18n="short_toprated">Đánh giá cao</span></button>
+                  <button type="button" class="dd-item" data-nav="products" data-tag="flash" data-mega-key="tag:flash"><i data-lucide="zap" class="lu-ico" aria-hidden="true"></i> <span data-i18n="short_flash">Flash Sale</span></button>
+                  <button type="button" class="dd-item" data-nav="products" data-tag="soon" data-mega-key="tag:soon"><i data-lucide="clock" class="lu-ico" aria-hidden="true"></i> <span data-i18n="short_soon">Sắp ra mắt</span></button>
+                </div>
               </div>
             </div>
           </div>
         </div>
-        <button type="button" class="nav-link" data-nav="products" data-cat="Combo tiết kiệm" data-nav-key="combo"><i data-lucide="flame" class="lu-ico" aria-hidden="true"></i> <span data-i18n="nav_combo">Hot</span></button>
         <button type="button" class="nav-link" data-nav="products" data-tag="promo" data-nav-key="promo"><span data-i18n="nav_promo">Khuyến mãi</span> <span class="hot-tag">HOT</span></button>
-        <button type="button" class="nav-link" data-action="open-track-modal"><i data-lucide="package-search" class="lu-ico" aria-hidden="true"></i> <span data-i18n="nav_track">Tra cứu đơn</span></button>
         <button type="button" class="nav-link" data-nav="blog" data-nav-key="blog"><i data-lucide="book-open" class="lu-ico" aria-hidden="true"></i> <span data-i18n="nav_blog">Góc học tập</span></button>
-        <button type="button" class="nav-link" data-nav="contact" data-nav-key="contact"><span data-i18n="nav_contact">Liên hệ</span></button>
 
         <!-- Bộ chọn 3 ngôn ngữ dạng Dropdown có lá cờ SVG (VI / EN / CN) -->
         <div class="dropdown-wrap lang-dropdown-wrap" id="langDropdown">
@@ -19265,11 +19744,8 @@
         <button type="button" class="mob-sublink" data-nav="products" data-cat="Đồ trang trí và quà tặng"><i data-lucide="gift" class="lu-ico" aria-hidden="true"></i> <span data-i18n="cat_decor">Đồ trang trí và quà tặng</span></button>
         <button type="button" class="mob-sublink" data-nav="products" data-cat="Combo tiết kiệm"><i data-lucide="package-open" class="lu-ico" aria-hidden="true"></i> <span data-i18n="cat_combo">Combo tiết kiệm</span></button>
       </div>
-      <button type="button" class="mob-link" data-nav="products" data-cat="Combo tiết kiệm"><i data-lucide="flame" class="lu-ico" aria-hidden="true"></i> <span data-i18n="nav_combo">Hot</span></button>
       <button type="button" class="mob-link" data-nav="products" data-tag="promo"><i data-lucide="flame" class="lu-ico" aria-hidden="true"></i> <span data-i18n="nav_promo">Khuyến mãi</span> <span class="hot-tag">HOT</span></button>
-      <button type="button" class="mob-link" data-action="open-track-modal"><i data-lucide="package-search" class="lu-ico" aria-hidden="true"></i> <span data-i18n="nav_track_full">Tra cứu đơn hàng</span></button>
       <button type="button" class="mob-link" data-nav="blog"><i data-lucide="book-open" class="lu-ico" aria-hidden="true"></i> <span data-i18n="nav_blog">Góc học tập</span></button>
-      <button type="button" class="mob-link" data-nav="contact"><i data-lucide="phone" class="lu-ico" aria-hidden="true"></i> <span data-i18n="nav_contact">Liên hệ</span></button>
       <button type="button" class="mob-auth-cta is-login" id="mobAuthBtn" data-action="nav-auth-toggle" aria-label="Đăng nhập">
         <span class="nav-auth-ico" aria-hidden="true"><i data-lucide="log-in" class="lu-ico" aria-hidden="true"></i></span>
         <span class="nav-auth-lbl">Đăng nhập</span>
@@ -20899,9 +21375,9 @@
       "Menu LUMORA": ["LUMORA Menu", "LUMORA 菜单"],
       "GIÁNG SINH RỰC RỠ LUMORA 2026": ["SPARKLING CHRISTMAS LUMORA 2026", "璀璨圣诞 LUMORA 2026"],
       "Đổi trả": ["Returns", "退换政策"],
-      "TOP 1 • ĐẾ VÀNG ĐỒNG": ["TOP 1 • GOLD PEDESTAL", "第1名 • 鎏金底座"],
-      "TOP 2 • ĐẾ ĐỎ": ["TOP 2 • RED PEDESTAL", "第2名 • 圣诞红底座"],
-      "TOP 3 • ĐẾ XANH LÁ": ["TOP 3 • PINE PEDESTAL", "第3名 • 松绿底座"],
+      "TOP 1": ["TOP 1", "TOP 1"],
+      "TOP 2": ["TOP 2", "TOP 2"],
+      "TOP 3": ["TOP 3", "TOP 3"],
       "Góc Bàn Học Tập": ["Study Desk Corner", "学习书桌角落"],
       "Góc Tủ Trưng Bày": ["Display Shelf Corner", "展示书架角落"],
       "Góc Cây Thông Noel": ["Christmas Tree Corner", "圣诞树角落"],
@@ -22637,7 +23113,14 @@
         u.addresses = u.addresses.filter(a => a && a.id !== 'addr_demo_1' && a.label !== 'Địa chỉ mẫu');
       }
     });
+    const NOTIF_READ_STORAGE_KEY = 'lumora_notif_read_ids_v69';
     if (!Array.isArray(state.notifReadIds)) state.notifReadIds = [];
+    try {
+      const savedNotifReads = safeJsonParse(safeStorage.get(NOTIF_READ_STORAGE_KEY), []);
+      if (Array.isArray(savedNotifReads) && savedNotifReads.length) {
+        state.notifReadIds = Array.from(new Set(state.notifReadIds.concat(savedNotifReads)));
+      }
+    } catch (e) {}
     if (typeof state.phoneMasked !== 'boolean') state.phoneMasked = true;
     if (!state.memberChannel) state.memberChannel = 'LUMORA Official';
     if (!Array.isArray(state.referralVouchers)) state.referralVouchers = [];
@@ -23066,6 +23549,7 @@
       snapshotCurrentUserData();
       state.users.forEach(enrichUserNormFields);
       safeStorage.set(STORE_KEY, JSON.stringify(state));
+      try { safeStorage.set(NOTIF_READ_STORAGE_KEY, JSON.stringify(Array.isArray(state.notifReadIds) ? state.notifReadIds : [])); } catch (e) {}
       syncUsersToAuthStorage();
       const curU = state.currentUserId ? state.users.find(u => u.id === state.currentUserId) : null;
       if (curU) saveCurrentUserSession(curU);
@@ -24599,11 +25083,15 @@
       const unreadCount = items.filter(it => !readSet.has(it.id)).length;
 
       if (badgeEl) {
+        const displayCount = unreadCount > 99 ? '99+' : String(unreadCount);
+        badgeEl.textContent = displayCount;
+        badgeEl.setAttribute('data-count', String(unreadCount));
         if (unreadCount > 0) {
-          badgeEl.textContent = String(unreadCount);
-          badgeEl.style.display = 'inline-block';
+          badgeEl.classList.remove('is-hidden');
+          badgeEl.style.setProperty('display', 'inline-flex', 'important');
         } else {
-          badgeEl.style.display = 'none';
+          badgeEl.classList.add('is-hidden');
+          badgeEl.style.setProperty('display', 'none', 'important');
         }
       }
       if (!menuEl) return;
@@ -24681,8 +25169,14 @@
       const favCount = Array.isArray(state.favorites) ? state.favorites.length : 0;
       const cartEl = document.getElementById('cartBadge');
       const favEl = document.getElementById('favBadge');
-      if (cartEl) cartEl.textContent = String(totalQty);
-      if (favEl) favEl.textContent = String(favCount);
+      if (cartEl) {
+        cartEl.textContent = totalQty > 99 ? '99+' : String(totalQty);
+        cartEl.setAttribute('data-count', String(totalQty));
+      }
+      if (favEl) {
+        favEl.textContent = favCount > 99 ? '99+' : String(favCount);
+        favEl.setAttribute('data-count', String(favCount));
+      }
       renderNotifications();
       syncHeaderAvatar(u);
 
@@ -27021,17 +27515,20 @@
       const logoFallbackAttr = `onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='images/logonew.webp';}"`;
 
       return `
-        <!-- 8B. BẢNG VÀNG KHÁCH HÀNG — TIÊU ĐỀ NGOÀI KHUNG ẢNH (V68) -->
-        <section class="gb-outer-wrap" id="goldBoardSection" aria-label="${esc(boardTitle)}" data-i18n-aria="gb_board_title">
-          <div class="gb-outer-header">
-            <div class="gb-outer-title-row">
-              <span class="gb-outer-title-ico">${svgIcon('trophy', 18)}</span>
-              <h2 class="gb-outer-title" data-i18n="gb_board_title">${esc(boardTitle)}</h2>
+        <!-- 8B. BẢNG VÀNG KHÁCH HÀNG — ĐỒNG BỘ THANH TIÊU ĐỀ CHUẨN NGOÀI ẢNH (V69) -->
+        <section class="fhs-block fhs-block-flush gb-outer-block" id="goldBoardSection" aria-label="${esc(boardTitle)}" data-i18n-aria="gb_board_title">
+          <div class="fhs-ribbon-head rose lumora-sec-head">
+            <div class="lumora-sec-head-left">
+              <span class="fhs-ribbon-ico lumora-sec-ico">${svgIcon('trophy', 18)}</span>
+              <h2 class="fhs-block-title lumora-sec-title" data-i18n="gb_board_title">${esc(boardTitle)}</h2>
             </div>
-            <div class="gb-outer-rule" aria-hidden="true"></div>
-            <p class="gb-outer-sub" data-i18n="gb_board_sub">${esc(boardSub)}</p>
+            <button type="button" class="btn btn-outline btn-sm lumora-sec-btn" data-action="open-goldboard-modal" data-i18n="btn_view_more">${esc(t('btn_view_more') || 'Xem thêm →')}</button>
           </div>
-          <div class="fhs-block fhs-block-flush gb-book-section">
+          <div class="gb-outer-subbar">
+            ${svgIcon('sparkles', 14)}
+            <span data-i18n="gb_board_sub">${esc(boardSub)}</span>
+          </div>
+          <div class="gb-book-section">
           <div class="gb-book-stage" id="gbBookStage" data-state="closed">
             <!-- Ảnh nền Giáng sinh bảng vàng -->
             <div class="gb-photo-bg" aria-hidden="true"></div>
@@ -27250,6 +27747,42 @@
       }
     }
     window.updateLumoraGoldBoard = refreshGoldBoardLive;
+
+    function openGoldBoardModal() {
+      const top5 = getDynamicGoldBoardTop5();
+      const boardTitle = t('gb_board_title') || 'Bảng Vàng Khách Hàng';
+      const boardSub = t('gb_board_sub') || 'Cảm ơn những khách hàng đã tin tưởng và đồng hành cùng LUMORA.';
+      const spentLbl = t('gb_spent') || 'Đã mua:';
+      openModal(`<div style="padding:2px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid #EFE7DC;">
+          <div style="display:inline-flex;align-items:center;gap:9px;">
+            <span class="lumora-sec-ico" style="width:32px;height:32px;">${svgIcon('trophy', 16)}</span>
+            <h3 style="margin:0;font-size:17px;color:#1B4D3E;" data-i18n="gb_board_title">${esc(boardTitle)}</h3>
+          </div>
+          <button type="button" class="modal-close" data-action="close-overlays" aria-label="${esc(t('aria_close'))}">${svgIcon('x', 16)}</button>
+        </div>
+        <p style="margin:10px 0 4px;font-size:13px;color:var(--muted);line-height:1.5;" data-i18n="gb_board_sub">${esc(boardSub)}</p>
+        <div class="gb-full-modal-list">
+          ${top5.map((u, idx) => {
+            const rank = idx + 1;
+            const rankTxt = currentLang === 'en' ? ('#' + rank) : (currentLang === 'cn' ? ('第' + rank + '名') : ('Top ' + rank));
+            return `<div class="gb-full-modal-row ${rank === 1 ? 'is-top1' : ''} ${u.isCurrentUser ? 'is-me' : ''}">
+              <div class="gb-full-modal-left">
+                <span class="gb-full-modal-rank" data-no-i18n="1">${esc(rankTxt)}</span>
+                <span class="gb-full-modal-av">${renderGoldBoardAvatarContent(u, 38)}</span>
+                <div style="min-width:0;">
+                  <div style="font-size:14.5px;font-weight:800;color:var(--text-strong);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" data-no-i18n="1">${esc(u.name)}${u.isCurrentUser ? ' <span class="gold-me-tag">' + esc(currentLang === 'en' ? 'You' : (currentLang === 'cn' ? '我' : 'Bạn')) + '</span>' : ''}</div>
+                </div>
+              </div>
+              <div style="text-align:right;flex-shrink:0;font-size:13px;color:var(--muted);">
+                <span data-i18n="gb_spent">${esc(spentLbl)}</span>
+                <strong style="color:var(--fhs-red);font-size:14.5px;margin-left:3px;" data-no-i18n="1">${formatCurrency(u.total_spent)}đ</strong>
+              </div>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>`);
+    }
 
 
     /* ============================================================
@@ -28907,14 +29440,15 @@
       const filterId = 'lumoraGoldGlow_' + key;
       return `
         <!-- GÓC KHÁM PHÁ LUMORA NOEL (INTERACTIVE SHOPPABLE ROOM — REUSABLE) -->
-        <section class="fhs-block shoppable-room-block" id="shoppableRoomSection_${key}" data-sr-root="1" data-sr-key="${key}" data-sr-filter="${filterId}" aria-label="Khám Phá Góc Giáng Sinh LUMORA">
-          <div class="shoppable-room-head">
-            <div class="shoppable-room-title-wrap">
-              <span class="shoppable-room-ico" aria-hidden="true">${svgIcon('sparkles', 20)}</span>
-              <h2 class="shoppable-room-title" data-i18n="sec_room_title">KHÁM PHÁ GÓC GIÁNG SINH LUMORA</h2>
+        <section class="fhs-block fhs-block-flush shoppable-room-block has-std-head" id="shoppableRoomSection_${key}" data-sr-root="1" data-sr-key="${key}" data-sr-filter="${filterId}" aria-label="Khám Phá Góc Giáng Sinh LUMORA">
+          <div class="fhs-ribbon-head rose lumora-sec-head">
+            <div class="lumora-sec-head-left">
+              <span class="fhs-ribbon-ico lumora-sec-ico" aria-hidden="true">${svgIcon('sparkles', 18)}</span>
+              <h2 class="fhs-block-title lumora-sec-title" data-i18n="sec_room_title">KHÁM PHÁ GÓC GIÁNG SINH LUMORA</h2>
             </div>
+            <button type="button" class="btn btn-outline btn-sm lumora-sec-btn" data-nav="products" data-cat="Đồ trang trí và quà tặng" data-i18n="btn_view_more">Xem thêm →</button>
           </div>
-
+          <div class="shoppable-room-body">
           <div class="shoppable-room-stage" id="shoppableRoomStage_${key}" data-sr-role="stage">
             <div class="sr-scene-layer" data-sr-role="scene">
               <img
@@ -28950,6 +29484,7 @@
             <button type="button" class="sr-back-btn is-hidden" data-sr-role="back" data-i18n="btn_room_back">← Quay lại</button>
             <div class="sr-hotspots-layer is-hidden" data-sr-role="hotspots"></div>
             <div class="sr-tooltip" data-sr-role="tooltip" role="dialog" aria-hidden="true"></div>
+          </div>
           </div>
         </section>
       `;
@@ -29640,7 +30175,7 @@
       "items": [
         {
           "rank": 1,
-          "rankLabel": "TOP 1 • ĐẾ VÀNG ĐỒNG",
+          "rankLabel": "TOP 1",
           "theme": "gold",
           "id": "p1",
           "name": "Bút bi Thiên Long (TL-027)",
@@ -29676,7 +30211,7 @@
         },
         {
           "rank": 2,
-          "rankLabel": "TOP 2 • ĐẾ ĐỎ",
+          "rankLabel": "TOP 2",
           "theme": "red",
           "id": "p22",
           "name": "Bộ 100 tấm Sticker nhãn dán CORTIS",
@@ -29712,7 +30247,7 @@
         },
         {
           "rank": 3,
-          "rankLabel": "TOP 3 • ĐẾ XANH LÁ",
+          "rankLabel": "TOP 3",
           "theme": "green",
           "id": "p25",
           "name": "Móc khóa lốp xe 3D",
@@ -29753,12 +30288,12 @@
       return `
         <!-- 9. BẢNG VINH DANH TOP 3 LUMORA (HALL OF FAME 3D) -->
         <section class="fhs-block fhs-block-flush top-month-block hof-block" id="hallOfFameSection" aria-label="Bảng Vinh Danh Top 3 LUMORA">
-          <div class="fhs-ribbon-head top-month-head">
-            <div class="hof-title-wrap">
-              <span class="fhs-ribbon-ico top-month-ico">${li('trophy')}</span>
-              <h2 class="fhs-block-title" style="color:#7C2D12;">${li('flame')} <span data-i18n="sec_topmonth">BẢNG VINH DANH TOP 3 LUMORA</span></h2>
+          <div class="fhs-ribbon-head rose lumora-sec-head top-month-head">
+            <div class="lumora-sec-head-left hof-title-wrap">
+              <span class="fhs-ribbon-ico lumora-sec-ico">${svgIcon('trophy', 18)}</span>
+              <h2 class="fhs-block-title lumora-sec-title"><span data-i18n="sec_topmonth">BẢNG VINH DANH TOP 3 LUMORA</span></h2>
             </div>
-            <button type="button" class="btn btn-outline btn-sm" data-nav="products" data-sort="bestseller" data-reset-filter="1" data-i18n="btn_view_bestseller">Xem tất cả bán chạy →</button>
+            <button type="button" class="btn btn-outline btn-sm lumora-sec-btn" data-nav="products" data-sort="bestseller" data-reset-filter="1" data-i18n="btn_view_bestseller">Xem tất cả bán chạy →</button>
           </div>
           <div class="fhs-block-body hof-body" id="hofBlockBody">
             <div class="hof-stage" id="hofStage">
@@ -30395,12 +30930,12 @@
       return `
         <!-- 2. MỘT SỐ SẢN PHẨM NỔI BẬT (9 QUẢ CẦU TUYẾT 3D THƯA THOÁNG • ẢNH HD 420PX LƠ LỬNG) -->
         <section class="fhs-block fhs-block-flush sg-section-block" id="snowGlobeSection" aria-label="Một số sản phẩm nổi bật" data-i18n-aria="sec_snowglobe">
-          <div class="fhs-ribbon-head sg-ribbon-head">
-            <div style="display:flex;align-items:center;gap:10px;">
-              <span class="fhs-ribbon-ico sg-ribbon-ico">${li('gift')}</span>
-              <h2 class="fhs-block-title" style="color:#991B1B;">${li('sparkles')} <span data-i18n="sec_snowglobe">MỘT SỐ SẢN PHẨM NỔI BẬT</span></h2>
+          <div class="fhs-ribbon-head rose lumora-sec-head sg-ribbon-head">
+            <div class="lumora-sec-head-left">
+              <span class="fhs-ribbon-ico lumora-sec-ico">${svgIcon('gift', 18)}</span>
+              <h2 class="fhs-block-title lumora-sec-title"><span data-i18n="sec_snowglobe">MỘT SỐ SẢN PHẨM NỔI BẬT</span></h2>
             </div>
-            <button type="button" class="btn btn-outline btn-sm" data-nav="products" data-reset-filter="1" data-i18n="btn_view_all">Xem tất cả →</button>
+            <button type="button" class="btn btn-outline btn-sm lumora-sec-btn" data-nav="products" data-reset-filter="1" data-i18n="btn_view_all">Xem tất cả →</button>
           </div>
 
           <div class="fhs-block-body sg-section-body">
@@ -30983,16 +31518,21 @@
         ${renderSnowGlobeSection()}
 
         <!-- 3. FLASH SALE GIÁNG SINH -->
-        <section class="fhs-flash-block">
-          <div class="fhs-flash-head">
-            <div class="fhs-flash-title">
-              <span class="fhs-flash-logo">${li('zap')} <span data-i18n="sec_flash">FLASH SALE GIÁNG SINH</span></span>
-              <span style="font-size:12px;font-weight:700;color:var(--muted);" data-i18n="sec_ends_in">Kết thúc sau:</span>
-              <div class="cd-boxes" id="cdBoxes"></div>
+        <section class="fhs-flash-block has-std-head">
+          <div class="fhs-ribbon-head rose lumora-sec-head">
+            <div class="lumora-sec-head-left">
+              <span class="fhs-ribbon-ico lumora-sec-ico">${svgIcon('zap', 18)}</span>
+              <h2 class="fhs-block-title lumora-sec-title"><span data-i18n="sec_flash">FLASH SALE GIÁNG SINH</span></h2>
+              <div class="lumora-flash-cd-wrap">
+                <span style="font-size:12px;font-weight:700;color:var(--muted);" data-i18n="sec_ends_in">Kết thúc sau:</span>
+                <div class="cd-boxes" id="cdBoxes"></div>
+              </div>
             </div>
-            <button type="button" class="btn btn-outline btn-sm" data-nav="products" data-tag="flash" data-i18n="btn_view_all">Xem tất cả →</button>
+            <button type="button" class="btn btn-outline btn-sm lumora-sec-btn" data-nav="products" data-tag="flash" data-i18n="btn_view_all">Xem tất cả →</button>
           </div>
-          <div class="prod-grid">${flashProds.map(p => renderProductCard(p, true)).join('')}</div>
+          <div class="fhs-flash-body">
+            <div class="prod-grid">${flashProds.map(p => renderProductCard(p, true)).join('')}</div>
+          </div>
         </section>
 
         ${renderShoppableRoomSection('home')}
@@ -31018,12 +31558,12 @@
 
         <!-- 6. XU HƯỚNG MUA SẮM -->
         <section class="fhs-block fhs-block-flush home-trend-block">
-          <div class="fhs-ribbon-head rose">
-            <div style="display:flex;align-items:center;gap:10px;">
-              <span class="fhs-ribbon-ico">${li('flame')}</span>
-              <h2 class="fhs-block-title" style="color:#881337;" data-i18n="sec_trends">Xu hướng mua sắm</h2>
+          <div class="fhs-ribbon-head rose lumora-sec-head">
+            <div class="lumora-sec-head-left">
+              <span class="fhs-ribbon-ico lumora-sec-ico">${svgIcon('flame', 18)}</span>
+              <h2 class="fhs-block-title lumora-sec-title" data-i18n="sec_trends">Xu hướng mua sắm</h2>
             </div>
-            <button type="button" class="btn btn-outline btn-sm" data-nav="products" data-reset-filter="1" data-i18n="btn_view_more">Xem thêm →</button>
+            <button type="button" class="btn btn-outline btn-sm lumora-sec-btn" data-nav="products" data-reset-filter="1" data-i18n="btn_view_more">Xem thêm →</button>
           </div>
           <div class="fhs-block-body">
             <div class="fhs-tabs">
@@ -31039,11 +31579,15 @@
         </section>
 
         <!-- 7. KHO VOUCHER NOEL -->
-        <section class="fhs-block">
-          <div class="fhs-block-head">
-            <h2 class="fhs-block-title">${li('ticket')} <span data-i18n="sec_vouchers">Kho Mã Giảm Giá LUMORA</span></h2>
-            <button type="button" class="btn btn-outline btn-sm" data-nav="products" data-tag="promo" data-i18n="btn_hunt_50k">Nhiệm vụ săn mã 50K →</button>
+        <section class="fhs-block fhs-block-flush">
+          <div class="fhs-ribbon-head rose lumora-sec-head">
+            <div class="lumora-sec-head-left">
+              <span class="fhs-ribbon-ico lumora-sec-ico">${svgIcon('ticket', 18)}</span>
+              <h2 class="fhs-block-title lumora-sec-title" data-i18n="sec_vouchers">Kho Mã Giảm Giá LUMORA</h2>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm lumora-sec-btn" data-nav="products" data-tag="promo" data-i18n="btn_hunt_50k">Nhiệm vụ săn mã 50K →</button>
           </div>
+          <div class="fhs-block-body">
           <div class="voucher-grid">
             ${homeVouchers.map(v => {
               const isSaved = savedSet.has(v.code);
@@ -31063,6 +31607,7 @@
                 </div>
               </div>`;
             }).join('')}
+          </div>
           </div>
         </section>
 
@@ -31272,10 +31817,8 @@
       const activeList = list.filter(p => !p.comingSoon);
       const soonList = list.filter(p => p.comingSoon);
 
-      const isComboView = prodFilter.cat === 'Combo tiết kiệm' && !prodFilter.q && !prodFilter.tag;
       let heading = `${li('layout-grid')} Tất cả sản phẩm LUMORA`;
       if (prodFilter.q) heading = `${li('search')} Kết quả tìm kiếm: "${esc(prodFilter.q)}"`;
-      else if (isComboView) heading = `${li('sparkles')} Mới ra lò`;
       else if (prodFilter.cat) heading = `${li('layout-grid')} ${esc(prodFilter.cat)}`;
       else if (prodFilter.tag === 'flash') heading = `${li('zap')} Flash Sale Giáng sinh 2026`;
       else if (prodFilter.tag === 'promo') heading = `${li('flame')} Khuyến mãi HOT & Săn Voucher`;
@@ -31327,41 +31870,6 @@
 
         ${renderShoppableRoomSection('products')}
 
-        ${isComboView ? (() => {
-          const comboSoonList = CATALOG.filter(p => p.comingSoon);
-          const comboSuggestList = CATALOG
-            .filter(p => !p.comingSoon && p.cat !== 'Combo tiết kiệm')
-            .slice()
-            .sort((a, b) => (b.sold || 0) - (a.sold || 0))
-            .slice(0, 8);
-          return `
-            <div class="fhs-block">
-              <div class="combo-extra-head">
-                <h2 class="combo-extra-title">
-                  <span class="combo-extra-ico is-crimson">${li('clock')}</span>
-                  <span>Sản phẩm sắp ra mắt</span>
-                </h2>
-                <button type="button" class="btn btn-outline btn-sm" data-nav="products" data-tag="soon">Xem tất cả ${li('arrow-right', 'lu-sm')}</button>
-              </div>
-              <div class="prod-grid">
-                ${comboSoonList.map(p => renderProductCard(p, false)).join('')}
-              </div>
-            </div>
-
-            <div class="fhs-block">
-              <div class="combo-extra-head">
-                <h2 class="combo-extra-title">
-                  <span class="combo-extra-ico">${li('sparkles')}</span>
-                  <span>Sản phẩm gợi ý</span>
-                </h2>
-                <button type="button" class="btn btn-outline btn-sm" data-nav="products" data-sort="bestseller" data-reset-filter="1">Khám phá thêm ${li('arrow-right', 'lu-sm')}</button>
-              </div>
-              <div class="prod-grid">
-                ${comboSuggestList.map(p => renderProductCard(p, false)).join('')}
-              </div>
-            </div>
-          `;
-        })() : ''}
       </section>`;
     }
 
@@ -33835,7 +34343,7 @@
       } else if (page === 'products') {
         const lbl = prodFilter.q
           ? `${t('btn_search')} "${prodFilter.q}"`
-          : translateText((prodFilter.cat === 'Combo tiết kiệm' ? 'Mới ra lò' : prodFilter.cat) || (prodFilter.tag === 'flash' ? 'Flash Sale Giáng sinh 2026' : (prodFilter.tag === 'promo' ? 'Khuyến mãi HOT & Săn Voucher' : (prodFilter.tag === 'soon' ? 'Sản phẩm sắp ra mắt (2027)' : 'Tất cả sản phẩm'))));
+          : translateText(prodFilter.cat || (prodFilter.tag === 'flash' ? 'Flash Sale Giáng sinh 2026' : (prodFilter.tag === 'promo' ? 'Khuyến mãi HOT & Săn Voucher' : (prodFilter.tag === 'soon' ? 'Sản phẩm sắp ra mắt (2027)' : 'Tất cả sản phẩm'))));
         document.title = `${lbl} — ${base}`;
       } else {
         document.title = titles[page] || titles.home;
@@ -33909,8 +34417,7 @@
     function updateActiveNav() {
       let activeKey = currentRoute.page;
       if (currentRoute.page === 'products') {
-        if (prodFilter.tag === 'flash' || prodFilter.tag === 'promo') activeKey = 'promo';
-        else if (prodFilter.cat === 'Combo tiết kiệm' || prodFilter.tag === 'combo') activeKey = 'combo';
+        if (prodFilter.tag === 'promo') activeKey = 'promo';
         else activeKey = 'products';
       } else if (currentRoute.page === 'detail') {
         activeKey = 'products';
@@ -33923,6 +34430,19 @@
       }
       document.querySelectorAll('.navbar [data-nav-key]').forEach(el => {
         el.classList.toggle('active', el.getAttribute('data-nav-key') === activeKey);
+      });
+      // Đồng bộ trạng thái đang chọn trong dropdown Sản phẩm
+      let megaActiveKey = '';
+      if (currentRoute.page === 'products') {
+        if (prodFilter.cat) megaActiveKey = 'cat:' + prodFilter.cat;
+        else if (prodFilter.tag === 'flash') megaActiveKey = 'tag:flash';
+        else if (prodFilter.tag === 'soon') megaActiveKey = 'tag:soon';
+        else if (prodFilter.sort === 'bestseller' && !prodFilter.tag && !prodFilter.q) megaActiveKey = 'sort:bestseller';
+        else if (prodFilter.sort === 'rating' && !prodFilter.tag && !prodFilter.q) megaActiveKey = 'sort:rating';
+        else if (!prodFilter.tag && !prodFilter.q) megaActiveKey = 'all';
+      }
+      document.querySelectorAll('#prodDropdown [data-mega-key]').forEach(el => {
+        el.classList.toggle('is-active', Boolean(megaActiveKey) && el.getAttribute('data-mega-key') === megaActiveKey);
       });
     }
 
@@ -34672,7 +35192,7 @@
         if (!quickBox || quickBox.getAttribute('data-lumora-chips') === '1') return;
         const chips = [
           { icon: svgIcon('book-open', 14), label: t('nav_products', 'Sản phẩm'), q: 'Sản phẩm' },
-          { icon: svgIcon('flame', 14), label: t('nav_combo') || 'Hot', q: 'Combo' },
+          { icon: svgIcon('package-open', 14), label: t('cat_combo') || 'Combo tiết kiệm', q: 'Combo' },
           { icon: svgIcon('ticket', 14), label: translateText('Mã giảm giá'), q: 'Mã giảm giá' },
           { icon: svgIcon('landmark', 14), label: 'VietQR BIDV', q: 'VietQR BIDV' },
           { icon: svgIcon('refresh-cw', 14), label: currentLang === 'en' ? 'Returns' : (currentLang === 'cn' ? '退换货' : 'Đổi trả'), q: 'Đổi trả' },
@@ -35056,7 +35576,13 @@
         if (langWrap) langWrap.classList.remove('open');
         if (langTrig) langTrig.setAttribute('aria-expanded', 'false');
       } else if (act === 'notif-mark-all') {
-        state.notifReadIds = getNotificationsList().map(x => x.id);
+        const allItems = getNotificationsList();
+        const mergedSet = new Set(Array.isArray(state.notifReadIds) ? state.notifReadIds : []);
+        allItems.forEach(x => { if (x && x.id) mergedSet.add(x.id); });
+        state.notifReadIds = Array.from(mergedSet);
+        if (Array.isArray(state.customNotifs)) {
+          state.customNotifs.forEach(n => { if (n) n.read = true; });
+        }
         persist();
         renderNotifications();
         toast('✓ Đã đánh dấu tất cả thông báo là đã đọc.');
@@ -35376,6 +35902,8 @@
         navigate(currentRoute.page, Object.assign({}, currentRoute.opts, { scrollMode: 'preserve' }));
       } else if (act === 'open-track-modal') {
         openTrackModal();
+      } else if (act === 'open-goldboard-modal') {
+        openGoldBoardModal();
       } else if (act === 'ask-cancel-order') {
         openCancelOrderConfirm(actEl.getAttribute('data-id'), actEl.getAttribute('data-cancel-from') || '');
       } else if (act === 'confirm-cancel-order') {
@@ -36970,4 +37498,4 @@
   </script>
 
 </body></html>
-Đang hiển thị index-v68.html.
+Đang hiển thị index-v69.html.
