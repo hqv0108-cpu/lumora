@@ -11615,6 +11615,300 @@
         border-radius: 18px !important;
       }
     }
+
+    /* ============================================================
+       V43 MOBILE-ONLY FIX (<= 768px & <= 480px) — GIỮ NGUYÊN 100% DESKTOP
+       1. Chặn tràn ngang trang Chi tiết sản phẩm (.detail-grid / .detail-gallery-main / .detail-thumbs)
+       2. Thu gọn & căn giữa Vòng quay ánh sáng Lumora Noel 2026 (.aura-wheel-noel-panel / .aura-wheel-stage)
+       ============================================================ */
+    html,
+    body {
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+
+    @media (max-width: 768px) {
+      /* ----- 1. TRANG CHI TIẾT SẢN PHẨM ----- */
+      #app,
+      #app > .section,
+      .card:has(.detail-grid) {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        overflow-x: hidden;
+      }
+
+      .card:has(.detail-grid) {
+        padding: 12px;
+      }
+
+      .about-breadcrumb {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+      }
+
+      .detail-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+      }
+
+      .detail-grid > * {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+      }
+
+      .detail-gallery-main {
+        position: relative;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        overflow: hidden;
+        box-sizing: border-box;
+      }
+
+      .detail-gallery-main img {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      .detail-gallery-main img.prod-photo {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .detail-gallery-main .prod-media-inner {
+        width: 100%;
+        max-width: 100%;
+        height: 100%;
+        box-sizing: border-box;
+      }
+
+      /* Giữ nhãn -10%, chỉ số 1/5 và nút mũi tên < > gọn trong khung ảnh */
+      .detail-gallery-main .prod-disc-corner,
+      .detail-gallery-main .prod-soon-badge {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        max-width: calc(100% - 16px);
+        z-index: 4;
+      }
+
+      .detail-gallery-main .detail-gallery-nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 32px;
+        height: 32px;
+        font-size: 18px;
+        z-index: 4;
+      }
+
+      .detail-gallery-main .detail-gallery-nav.prev {
+        left: 8px;
+      }
+
+      .detail-gallery-main .detail-gallery-nav.next {
+        right: 8px;
+      }
+
+      .detail-gallery-main .detail-gallery-counter {
+        position: absolute;
+        right: 8px;
+        bottom: 8px;
+        font-size: 11px;
+        padding: 3px 8px;
+        z-index: 4;
+      }
+
+      /* Hàng ảnh thumbnail chia đều 4 cột vừa khít chiều ngang */
+      .detail-thumbs {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 6px;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        margin-top: 8px;
+      }
+
+      .detail-thumb-btn {
+        min-width: 0;
+        width: 100%;
+        max-width: 100%;
+        padding: 3px;
+        box-sizing: border-box;
+      }
+
+      .detail-thumb-img {
+        width: 100%;
+        max-width: 100%;
+        aspect-ratio: 1 / 1;
+        overflow: hidden;
+      }
+
+      .detail-thumb-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .detail-promo-slider {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        overflow: hidden;
+      }
+
+      /* ----- 2. VÒNG QUAY ÁNH SÁNG LUMORA NOEL 2026 ----- */
+      .aura-page-shell,
+      .aura-page-shell .card,
+      .aura-wheel-layout,
+      .aura-wheel-layout > * {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+      }
+
+      .aura-page-shell .card {
+        padding: 12px;
+      }
+
+      .aura-wheel-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+      }
+
+      .aura-wheel-noel-panel {
+        width: 100%;
+        max-width: 100%;
+        padding: 20px 12px;
+        box-sizing: border-box;
+        overflow: hidden;
+      }
+
+      .aura-wheel-stage {
+        position: relative;
+        width: 100%;
+        max-width: 280px;
+        height: auto;
+        aspect-ratio: 1 / 1;
+        margin: 18px auto 12px;
+        box-sizing: border-box;
+      }
+
+      .aura-wheel-ring,
+      .aura-wheel-ring.noel-ring {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        aspect-ratio: 1 / 1;
+        padding: 13px;
+        box-sizing: border-box;
+        box-shadow: 0 0 0 2px rgba(201, 33, 39, 0.25), 0 10px 24px rgba(11, 18, 33, 0.28);
+      }
+
+      .aura-wheel-bulbs {
+        position: absolute;
+        inset: 0;
+      }
+
+      .aura-wheel-bulb {
+        width: 8px;
+        height: 8px;
+      }
+
+      .aura-wheel-rotor {
+        width: 100%;
+        height: 100%;
+        box-sizing: border-box;
+      }
+
+      .aura-wheel-rotor svg,
+      .aura-wheel-rotor canvas {
+        width: 100% !important;
+        height: 100% !important;
+        display: block;
+      }
+
+      .aura-wheel-center-btn {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 58px;
+        height: 58px;
+        font-size: 11.5px;
+        border-width: 2.5px;
+      }
+
+      .aura-wheel-star-pointer {
+        position: absolute;
+        top: -15px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 34px;
+        height: 38px;
+      }
+
+      .aura-wheel-star-pointer svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .detail-thumbs {
+        gap: 5px;
+      }
+
+      .detail-thumb-lbl {
+        font-size: 9.5px;
+      }
+
+      .aura-wheel-noel-panel {
+        padding: 20px 12px;
+      }
+
+      .aura-wheel-stage {
+        max-width: 256px;
+        margin: 16px auto 10px;
+      }
+
+      .aura-wheel-ring.noel-ring {
+        padding: 11px;
+      }
+
+      .aura-wheel-bulb {
+        width: 7px;
+        height: 7px;
+      }
+
+      .aura-wheel-center-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 10.5px;
+      }
+
+      .aura-wheel-star-pointer {
+        top: -13px;
+        width: 30px;
+        height: 34px;
+      }
+    }
 </style>
 </head>
 <body>
@@ -23847,4 +24141,4 @@
   </script>
 
 </body></html>
-Đang hiển thị index.html.
+Đang hiển thị index-v43.html.
