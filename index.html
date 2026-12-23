@@ -2,8 +2,8 @@
 <html lang="vi"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- LUMORA Version: V71 (2026-12-23) -->
-  <meta name="lumora-version" content="V71">
+  <!-- LUMORA Version: V72 (2026-12-23) -->
+  <meta name="lumora-version" content="V72">
   <title>Văn phòng phẩm Lumora</title>
   <link rel="icon" type="image/webp" href="images/logonoel.webp">
   <link rel="shortcut icon" type="image/webp" href="images/logonoel.webp">
@@ -19450,6 +19450,101 @@
       font-weight: 700 !important;
     }
 
+
+    /* ============================================================
+       V72 UPGRADE (2026-12-23) — 5 POSTER CHÍNH TRANG CHỦ CHUẨN TỶ LỆ, KHÔNG CẮT, SẮC NÉT TỐI ĐA
+       - Thay nguyên bản 5 ảnh gốc không nén lại, không can thiệp nội dung, bỏ lớp phủ bokeh mờ
+       - Khớp tỷ lệ gốc 1024:438, giới hạn tối đa đúng 1024px trên PC để hiển thị nét 1:1 không bị kéo mờ
+       - Dùng object-fit: contain và bỏ max-height xung đột để 100% không cắt mất mép trên/dưới/trái/phải
+       ============================================================ */
+    .fhs-hero-bento {
+      display: flex !important;
+      justify-content: center !important;
+      align-items: center !important;
+      width: 100% !important;
+      margin-top: 14px !important;
+      gap: 0 !important;
+    }
+    .hero-carousel.hero-banner-carousel {
+      width: 100% !important;
+      max-width: 1024px !important;
+      aspect-ratio: 1024 / 438 !important;
+      height: auto !important;
+      max-height: none !important;
+      margin: 0 auto !important;
+      border-radius: 18px !important;
+      overflow: hidden !important;
+      background: #143d30 !important;
+      border: 1.5px solid rgba(230, 184, 92, 0.55) !important;
+      box-shadow: 0 12px 30px rgba(31, 27, 24, 0.14) !important;
+      touch-action: pan-y;
+    }
+    @media (min-width: 769px) {
+      .hero-carousel.hero-banner-carousel {
+        width: min(100%, 1024px, calc(66vh * 1024 / 438)) !important;
+        max-width: 1024px !important;
+        max-height: none !important;
+      }
+      @supports (height: 100dvh) {
+        .hero-carousel.hero-banner-carousel {
+          width: min(100%, 1024px, calc(66dvh * 1024 / 438)) !important;
+        }
+      }
+    }
+    .hero-banner-carousel .hero-slides {
+      display: flex !important;
+      align-items: center !important;
+      width: 100% !important;
+      height: 100% !important;
+      will-change: transform;
+    }
+    .hero-banner-carousel .hero-slide.hero-banner-slide {
+      flex: 0 0 100% !important;
+      min-width: 100% !important;
+      width: 100% !important;
+      height: 100% !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      overflow: hidden !important;
+    }
+    .hero-banner-carousel .hero-slide.hero-banner-slide.b1 { background: #5a0a10 !important; }
+    .hero-banner-carousel .hero-slide.hero-banner-slide.b2 { background: #143a2b !important; }
+    .hero-banner-carousel .hero-slide.hero-banner-slide.b3 { background: #0a223d !important; }
+    .hero-banner-carousel .hero-slide.hero-banner-slide.b4 { background: #174934 !important; }
+    .hero-banner-carousel .hero-slide.hero-banner-slide.b5 { background: #14442e !important; }
+    .hero-banner-carousel .hero-banner-img {
+      width: 100% !important;
+      height: 100% !important;
+      max-width: 100% !important;
+      max-height: 100% !important;
+      object-fit: contain !important;
+      object-position: center center !important;
+      display: block !important;
+      image-rendering: -webkit-optimize-contrast;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      transform: translateZ(0);
+    }
+    .hero-banner-carousel .hero-bokeh-layer {
+      display: none !important;
+    }
+    @media (max-width: 768px) {
+      .fhs-hero-bento {
+        margin-top: 10px !important;
+      }
+      .hero-carousel.hero-banner-carousel {
+        width: 100% !important;
+        max-width: 100% !important;
+        aspect-ratio: 1024 / 438 !important;
+        height: auto !important;
+        max-height: none !important;
+        border-radius: 14px !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -27324,6 +27419,8 @@
     const HERO_BANNERS = [
       {
         cls: 'b1',
+        w: 1023,
+        h: 438,
         href: '#san-pham?tag=promo',
         attrs: 'data-nav="products" data-tag="promo"',
         alt: 'LUMORA — Giáng Sinh Rực Rỡ 2026, ưu đãi đến 30%, mã NOEL2026 giảm 20K',
@@ -27332,6 +27429,8 @@
       },
       {
         cls: 'b2',
+        w: 1024,
+        h: 439,
         href: '#san-pham?cat=Combo+ti%E1%BA%BFt+ki%E1%BB%87m',
         attrs: 'data-nav="products" data-cat="Combo tiết kiệm"',
         alt: 'LUMORA — Combo Quà Tặng & Học Tập, tiết kiệm hơn 30%, hộp quà buộc nơ sẵn',
@@ -27340,6 +27439,8 @@
       },
       {
         cls: 'b3',
+        w: 1024,
+        h: 437,
         href: '#san-pham?tag=soon',
         attrs: 'data-nav="products" data-tag="soon"',
         alt: 'LUMORA — Bộ Sưu Tập Mới 2027 sắp ra mắt: màu nước, sổ tay, nến thơm decor',
@@ -27348,6 +27449,8 @@
       },
       {
         cls: 'b4',
+        w: 1024,
+        h: 437,
         href: '#san-pham?sort=bestseller',
         attrs: 'data-nav="products" data-sort="bestseller" data-reset-filter="1"',
         alt: 'LUMORA — 100% Chính Hãng, Top bán chạy, đổi trả linh hoạt 7 ngày',
@@ -27356,6 +27459,8 @@
       },
       {
         cls: 'b5',
+        w: 1024,
+        h: 437,
         href: '#san-pham?tag=promo',
         attrs: 'data-nav="products" data-tag="promo"',
         alt: 'LUMORA — Freeship toàn quốc, Săn Voucher 50K, đơn từ 199K, tích điểm Aura',
@@ -31921,18 +32026,11 @@
       const homeVouchers = [COUPONS.LUMORA10, COUPONS.NOEL2026, COUPONS.FREESHIP];
 
       return `
-        <!-- 1. HERO BANNER 1 CỘT FULL-WIDTH (5 BANNER GỐC NGUYÊN BẢN — V68) -->
+        <!-- 1. HERO BANNER CHUẨN TỶ LỆ GỐC 1024×438 (5 POSTER NGUYÊN BẢN SẮC NÉT — V72) -->
         <section class="fhs-hero-bento">
           <div class="hero-carousel hero-banner-carousel" id="heroBannerCarousel" aria-label="Banner nổi bật LUMORA">
             <div class="hero-slides" id="heroSlides">
-              ${HERO_BANNERS.map(b => `<a href="${b.href}" class="hero-slide hero-banner-slide ${b.cls}" ${b.attrs} aria-label="${esc(b.title)}" title="${esc(b.title)}"><img class="hero-banner-img" src="${b.src}" alt="${esc(b.alt)}" draggable="false" /></a>`).join('')}
-            </div>
-
-            <div class="hero-bokeh-layer" aria-hidden="true">
-              <span class="bokeh-orb b1"></span><span class="bokeh-orb b2"></span><span class="bokeh-orb b3"></span>
-              <span class="bokeh-orb b4"></span><span class="bokeh-orb b5"></span><span class="bokeh-orb b6"></span>
-              <span class="bokeh-orb b7"></span><span class="bokeh-orb b8"></span><span class="bokeh-orb b9"></span>
-              <span class="bokeh-orb b10"></span>
+              ${HERO_BANNERS.map((b, i) => `<a href="${b.href}" class="hero-slide hero-banner-slide ${b.cls}" ${b.attrs} aria-label="${esc(b.title)}" title="${esc(b.title)}"><img class="hero-banner-img" src="${b.src}" width="${b.w || 1024}" height="${b.h || 438}" loading="eager" decoding="sync"${i === 0 ? ' fetchpriority="high"' : ''} alt="${esc(b.alt)}" draggable="false" /></a>`).join('')}
             </div>
 
             <button type="button" class="hero-nav-btn prev" data-action="hero-prev" aria-label="Banner trước" title="Banner trước">‹</button>
@@ -37926,4 +38024,4 @@
   </script>
 
 </body></html>
-Đang hiển thị index-v71.html.
+Đang hiển thị index-v72.html.
