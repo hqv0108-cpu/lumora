@@ -16065,6 +16065,212 @@
       }
     }
 
+  
+    /* ============================================================
+       V59 UPGRADE: LUỒNG VIETQR 3 TRANG ĐỘC LẬP & KHÓA CHẶT BƯỚC 2
+       ============================================================ */
+    .vqr-page-wrap {
+      max-width: 780px;
+      margin: 18px auto 0;
+    }
+    .vqr-card {
+      background: #FFFBF4;
+      border: 1.5px solid #E8DEC8;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(55, 42, 30, 0.09);
+    }
+    .vqr-head {
+      background: linear-gradient(125deg, #0B1221 0%, #1B4D3E 54%, #991B1B 100%);
+      color: #FFFFFF;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 3px solid #F3D37A;
+    }
+    .vqr-body {
+      padding: 24px 24px 26px;
+    }
+    .vqr-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: #FFF7ED;
+      border: 1.5px solid #FDBA74;
+      margin-bottom: 18px;
+    }
+    .vqr-status-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #9A3412;
+    }
+    .vqr-timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #1E293B;
+      color: #FEF08A;
+      font-size: 13px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .vqr-timer-pill.is-expired {
+      background: #DC2626;
+      color: #FFFFFF;
+    }
+    .vqr-main-layout {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+    .vqr-qr-frame {
+      width: min(290px, 78vw);
+      aspect-ratio: 1 / 1;
+      background: #FFFFFF;
+      border: 2.5px solid #1B4D3E;
+      border-radius: 18px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 28px rgba(27, 77, 62, 0.14);
+    }
+    .vqr-qr-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .vqr-info-table {
+      width: 100%;
+      border: 1px solid #E8DEC8;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+    .vqr-info-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px dashed #ECE5DA;
+    }
+    .vqr-info-row:last-child {
+      border-bottom: 0;
+    }
+    .vqr-info-lbl {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .vqr-info-val-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      flex: 1;
+      min-width: 0;
+    }
+    .vqr-info-val {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text-strong);
+      text-align: right;
+      word-break: break-word;
+    }
+    .vqr-info-val.is-amount {
+      color: #DC2626;
+      font-size: 17px;
+      font-variant-numeric: tabular-nums;
+    }
+    .vqr-info-val.is-memo {
+      background: #FFF1F2;
+      color: #991B1B;
+      padding: 3px 9px;
+      border-radius: 7px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .vqr-copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      color: #1B4D3E;
+      font-size: 11.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+    .vqr-copy-btn:hover {
+      background: #1B4D3E;
+      border-color: #1B4D3E;
+      color: #FFFFFF;
+    }
+    .vqr-lock-note {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #F0FDF4;
+      border: 1px solid #86EFAC;
+      color: #166534;
+      font-size: 12.5px;
+      line-height: 1.55;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .rcp-step2-done-banner {
+      background: linear-gradient(135deg, #ECFDF5 0%, #DCFCE7 100%);
+      border: 2px solid #22C55E;
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      color: #14532D;
+    }
+    .rcp-step2-done-ico {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #16A34A;
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.28);
+    }
+    @media (max-width: 640px) {
+      .vqr-body { padding: 16px 14px 20px; }
+      .vqr-head { padding: 16px 14px; }
+      .vqr-info-row { flex-direction: column; align-items: flex-start; gap: 6px; padding: 11px 12px; }
+      .vqr-info-val-wrap { width: 100%; justify-content: space-between; }
+      .vqr-info-val { text-align: left; }
+    }
+
   </style>
 </head>
 <body>
@@ -16979,6 +17185,34 @@
         short_flash: 'Flash Sale',
         short_soon: 'Sắp ra mắt',
         sec_snowglobe: 'MỘT SỐ SẢN PHẨM NỔI BẬT',
+        vqr_create_btn: 'Tạo đơn & Thanh toán VietQR',
+        vqr_step_badge: 'BƯỚC 2 / 3 • THANH TOÁN VIETQR',
+        vqr_page_title: 'Quét mã VietQR để thanh toán',
+        vqr_status_pending: 'Chờ thanh toán',
+        vqr_waiting_sync: 'Đang chờ xác nhận thanh toán...',
+        vqr_hold_time: 'Giữ đơn:',
+        vqr_expired_msg: 'Hết thời gian giữ đơn — hệ thống vẫn tiếp tục kiểm tra nếu bạn vừa chuyển khoản.',
+        vqr_bank_lbl: 'Ngân hàng',
+        vqr_acc_no: 'Số tài khoản',
+        vqr_acc_name: 'Chủ tài khoản',
+        vqr_amount: 'Số tiền',
+        vqr_memo: 'Nội dung CK',
+        vqr_copy: 'Sao chép',
+        vqr_copied_prefix: 'Đã sao chép',
+        vqr_auto_lock_note: 'Hệ thống tự động đồng bộ giao dịch ngân hàng (SePay / VietQR) mỗi 5 giây. Vui lòng giữ nguyên số tiền và nội dung chuyển khoản; ngay khi nhận đủ tiền, hệ thống sẽ tự động chuyển sang Phiếu xác nhận đơn hàng.',
+        vqr_sync_now: 'Đồng bộ trạng thái ngay',
+        vqr_guard_blocked: 'Đơn hàng chưa được xác nhận thanh toán VietQR. Vui lòng hoàn tất quét mã tại bước 2!',
+        vqr_paid_auto_redirect: 'Đã nhận thanh toán VietQR thành công! Đang chuyển sang phiếu xác nhận đơn hàng...',
+        vqr_still_waiting: 'Chưa ghi nhận giao dịch khớp mã đơn & số tiền — hệ thống vẫn đang theo dõi tự động.',
+        vqr_syncing_retry: 'Đang đồng bộ trạng thái thanh toán, vui lòng thử lại sau vài giây.',
+        vqr_api_not_ready: 'Chưa cấu hình API đồng bộ thanh toán tự động.',
+        vqr_step2_done_title: 'Đã hoàn thành bước 2 — Đã thanh toán đơn hàng',
+        vqr_step2_done_sub: 'Hệ thống đã tự động xác nhận giao dịch VietQR cho đơn hàng',
+        vqr_track_order: 'Tra cứu đơn hàng',
+        vqr_go_home: 'Về trang chủ',
+        vqr_not_found: 'Không tìm thấy đơn hàng thanh toán VietQR',
+        vqr_pay_now: 'Quét QR thanh toán',
+
         gb_you: 'Bạn',
         aria_back_top: 'Lên đầu trang',
         sg_prev: 'Quay sang trái',
@@ -17112,6 +17346,34 @@
         short_flash: 'Flash Sale',
         short_soon: 'Coming Soon',
         sec_snowglobe: 'FEATURED PRODUCTS',
+        vqr_create_btn: 'Create Order & Pay via VietQR',
+        vqr_step_badge: 'STEP 2 / 3 • VIETQR PAYMENT',
+        vqr_page_title: 'Scan VietQR to Pay',
+        vqr_status_pending: 'Awaiting Payment',
+        vqr_waiting_sync: 'Waiting for payment confirmation...',
+        vqr_hold_time: 'Order hold:',
+        vqr_expired_msg: 'Hold time expired — still checking automatically if you have just transferred.',
+        vqr_bank_lbl: 'Bank',
+        vqr_acc_no: 'Account Number',
+        vqr_acc_name: 'Account Holder',
+        vqr_amount: 'Amount',
+        vqr_memo: 'Transfer Memo',
+        vqr_copy: 'Copy',
+        vqr_copied_prefix: 'Copied',
+        vqr_auto_lock_note: 'The system automatically syncs bank transactions (SePay / VietQR) every 5 seconds. Please keep the exact amount and transfer memo; once verified, you will be redirected to the Order Confirmation automatically.',
+        vqr_sync_now: 'Sync status now',
+        vqr_guard_blocked: 'VietQR payment has not been confirmed yet. Please complete Step 2 first!',
+        vqr_paid_auto_redirect: 'VietQR payment confirmed! Redirecting to your order confirmation...',
+        vqr_still_waiting: 'No matching transaction detected yet — automatic monitoring is still active.',
+        vqr_syncing_retry: 'Syncing payment status, please try again in a few seconds.',
+        vqr_api_not_ready: 'Automatic payment sync API is not configured.',
+        vqr_step2_done_title: 'Step 2 Completed — Order Paid',
+        vqr_step2_done_sub: 'The system has automatically confirmed the VietQR payment for order',
+        vqr_track_order: 'Track Order',
+        vqr_go_home: 'Back to Home',
+        vqr_not_found: 'VietQR payment order not found',
+        vqr_pay_now: 'Scan QR to Pay',
+
         gb_you: 'You',
         aria_back_top: 'Back to top',
         sg_prev: 'Rotate left',
@@ -17245,6 +17507,34 @@
         short_flash: '限时闪购',
         short_soon: '即将上市',
         sec_snowglobe: '精选热门商品',
+        vqr_create_btn: '创建订单并 VietQR 支付',
+        vqr_step_badge: '第 2 / 3 步 • VietQR 支付',
+        vqr_page_title: '扫描 VietQR 二维码支付',
+        vqr_status_pending: '待支付',
+        vqr_waiting_sync: '正在等待支付确认...',
+        vqr_hold_time: '订单保留：',
+        vqr_expired_msg: '订单保留时间已到——如果您刚刚转账，系统仍在自动核验中。',
+        vqr_bank_lbl: '收款银行',
+        vqr_acc_no: '收款账号',
+        vqr_acc_name: '收款户名',
+        vqr_amount: '支付金额',
+        vqr_memo: '转账备注',
+        vqr_copy: '复制',
+        vqr_copied_prefix: '已复制',
+        vqr_auto_lock_note: '系统每 5 秒自动同步银行交易状态（SePay / VietQR）。请保持准确的转账金额与备注，确认收款后将自动跳转至订单确认单。',
+        vqr_sync_now: '立即同步支付状态',
+        vqr_guard_blocked: '该订单尚未完成 VietQR 支付确认，请先在第 2 步完成扫码付款！',
+        vqr_paid_auto_redirect: 'VietQR 支付已确认成功！正在跳转至订单确认单...',
+        vqr_still_waiting: '暂未检测到匹配订单号与金额的收款记录，系统仍在自动监测中。',
+        vqr_syncing_retry: '正在同步支付状态，请几秒后再试。',
+        vqr_api_not_ready: '尚未配置自动支付同步接口。',
+        vqr_step2_done_title: '已完成第 2 步 — 订单已支付',
+        vqr_step2_done_sub: '系统已自动确认该订单的 VietQR 付款：',
+        vqr_track_order: '查询订单',
+        vqr_go_home: '返回首页',
+        vqr_not_found: '未找到该 VietQR 支付订单',
+        vqr_pay_now: '扫码支付',
+
         gb_you: '您',
         aria_back_top: '返回顶部',
         sg_prev: '向左旋转',
@@ -17581,6 +17871,11 @@
       'Giao hàng': ['Shipping', '配送中'],
       'Hoàn tất nhận hàng': ['Delivered', '已签收完成'],
       'Chờ xác nhận thanh toán': ['Awaiting Payment Confirmation', '等待确认付款'],
+      'Chờ thanh toán': ['Awaiting Payment', '待支付'],
+      'Đã hoàn thành bước 2 — Đã thanh toán đơn hàng': ['Step 2 Completed — Order Paid', '已完成第 2 步 — 订单已支付'],
+      'Đang chờ xác nhận thanh toán...': ['Waiting for payment confirmation...', '正在等待支付确认...'],
+      'Quét QR thanh toán': ['Scan QR to Pay', '扫码支付'],
+      'Thanh toán VietQR': ['VietQR Payment', 'VietQR 支付'],
       'Đang ở bước Xác nhận (COD)': ['Pending Confirmation (COD)', '待确认 (COD)'],
       'Đã thanh toán': ['Paid', '已支付'],
       'Đang xử lý': ['Processing', '处理中'],
@@ -18090,6 +18385,7 @@
 
     const I18N_PATTERNS = [
       [/^Quả cầu (\d+) \/ (\d+)$/, ['Globe $1 / $2', '水晶球 $1 / $2']],
+      [/^Đã tạo đơn #([A-Z0-9-]+) — Vui lòng quét mã VietQR để hoàn tất thanh toán\.$/, ['Order #$1 created — Please scan VietQR to complete payment.', '已创建订单 #$1 — 请扫描 VietQR 完成支付。']],
       [/^Đã bán ([\d.,]+\+?)$/, ['$1 sold', '已售 $1']],
       [/^Kết quả gợi ý \((\d+)\)$/, ['Suggested results ($1)', '推荐结果 ($1)']],
       [/^Xem kho mã của tôi \((\d+)\)$/, ['View My Vouchers ($1)', '查看我的优惠券 ($1)']],
@@ -18368,7 +18664,26 @@
         else if (page === 'detail') { app.innerHTML = renderDetail(opts.id); setDetailBannerSlide(detailBannerIdx); startDetailBannerAuto(); }
         else if (page === 'cart') { app.innerHTML = getCurrentUser() ? renderCart() : renderAccountAuth('overview'); }
         else if (page === 'checkout') { app.innerHTML = getCurrentUser() ? renderCheckout() : renderAccountAuth('overview'); }
-        else if (page === 'receipt') { app.innerHTML = renderReceipt(opts.id); }
+        else if (page === 'vietqr-pay') {
+          const vOrd = state.orders.find(x => x.id === opts.id);
+          if (vOrd && ['paid', 'shipping', 'delivered'].includes(vOrd.status)) {
+            app.innerHTML = renderReceipt(opts.id);
+          } else {
+            app.innerHTML = renderVietQrPayPage(opts.id);
+            startVietQrCountdown(opts.id);
+            startPaymentPolling(opts.id);
+          }
+        }
+        else if (page === 'receipt') {
+          const rOrd = state.orders.find(x => x.id === opts.id) || (!opts.id ? state.orders[0] : null);
+          if (isVietQrOrderUnpaid(rOrd)) {
+            app.innerHTML = renderVietQrPayPage(rOrd.id);
+            startVietQrCountdown(rOrd.id);
+            startPaymentPolling(rOrd.id);
+          } else {
+            app.innerHTML = renderReceipt(opts.id);
+          }
+        }
         else if (page === 'account') { app.innerHTML = renderAccount(opts.tab); }
         else if (page === 'aura-hub') { app.innerHTML = renderAuraHubPage(); }
         else if (page === 'aura-checkin' || page === 'aura-wheel' || page === 'aura-game') {
@@ -21223,7 +21538,9 @@
               </div>
             </div>
             <div class="track-order-actions">
-              <button type="button" class="btn btn-red btn-sm ico-inline" style="gap:6px;" data-nav="receipt" data-id="${esc(o.id)}"><span>Xem chi tiết</span>${svgIcon('arrow-right', 14)}</button>
+              ${isVietQrOrderUnpaid(o)
+                ? `<button type="button" class="btn btn-red btn-sm ico-inline" style="gap:6px;" data-nav="vietqr-pay" data-id="${esc(o.id)}">${svgIcon('qr-code', 14)}<span data-i18n="vqr_pay_now">Quét QR thanh toán</span></button>`
+                : `<button type="button" class="btn btn-red btn-sm ico-inline" style="gap:6px;" data-nav="receipt" data-id="${esc(o.id)}"><span>Xem chi tiết</span>${svgIcon('arrow-right', 14)}</button>`}
             </div>
           </div>`;
         }).join('')}
@@ -21287,9 +21604,13 @@
       return `LUMORA ${String(orderId || '').trim()}`;
     }
 
+    function isVietQrOrderUnpaid(order) {
+      return Boolean(order && order.payMethod === 'vietqr' && order.status === 'pending_transfer');
+    }
+
     function orderStatusInfo(status) {
       const map = {
-        pending_transfer: { label: 'Chờ xác nhận thanh toán', cls: 'tag-red', step: 2 },
+        pending_transfer: { label: 'Chờ thanh toán', cls: 'tag-red', step: 2 },
         pending_cod: { label: 'Đang ở bước Xác nhận (COD)', cls: 'tag-blue', step: 2 },
         paid: { label: 'Đã thanh toán', cls: 'tag-green', step: 2 },
         shipping: { label: 'Giao hàng', cls: 'tag-blue', step: 3 },
@@ -21353,6 +21674,42 @@
       }
     }
 
+    let vqrCountdownTimer = null;
+
+    function stopVietQrCountdown() {
+      if (vqrCountdownTimer) {
+        clearInterval(vqrCountdownTimer);
+        vqrCountdownTimer = null;
+      }
+    }
+
+    function startVietQrCountdown(orderId) {
+      stopVietQrCountdown();
+      const order = state.orders.find(o => o.id === orderId);
+      if (!order || order.status !== 'pending_transfer') return;
+      if (!order.qrExpiresAt) {
+        order.qrExpiresAt = Date.now() + 15 * 60 * 1000;
+        persist();
+      }
+      function updateClock() {
+        const el = document.getElementById('vqrCountdownVal');
+        const pill = document.getElementById('vqrTimerPill');
+        if (!el) { stopVietQrCountdown(); return; }
+        const leftMs = Math.max(0, Number(order.qrExpiresAt) - Date.now());
+        const mins = Math.floor(leftMs / 60000);
+        const secs = Math.floor((leftMs % 60000) / 1000);
+        el.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        if (pill) pill.classList.toggle('is-expired', leftMs <= 0);
+        if (leftMs <= 0) {
+          const stEl = document.getElementById('vqrStatusText');
+          if (stEl) stEl.textContent = t('vqr_expired_msg');
+          stopVietQrCountdown();
+        }
+      }
+      updateClock();
+      vqrCountdownTimer = setInterval(updateClock, 1000);
+    }
+
     function stopPaymentPolling() {
       if (paymentPollTimer) {
         clearInterval(paymentPollTimer);
@@ -21366,31 +21723,68 @@
       const order = state.orders.find(o => o.id === orderId);
       if (!order) return;
       if (!isSyncApiConfigured()) {
-        if (showMsg) toast('Chưa cấu hình liên kết Google Sheets.');
+        if (showMsg) toast(t('vqr_api_not_ready'));
         return;
       }
       paymentPollInFlight = true;
       try {
         const remote = await fetchRemoteOrderStatus(orderId);
         if (remote && remote.found && remote.status) {
-          const changed = remote.status !== order.status;
-          order.status = remote.status;
-          if (remote.paidAt) order.paidAt = remote.paidAt;
-          if (remote.bankRef) order.bankRef = remote.bankRef;
-          persist();
-          if (changed) {
-            if (remote.status === 'paid') {
-              toast(`Đơn #${orderId} đã nhận thanh toán VietQR thành công!`);
-              stopPaymentPolling();
+          const remoteOrderId = String(remote.orderId || remote.id || orderId).trim();
+          const expectedAmt = Math.max(0, Math.round(Number(order.finalTotal) || 0));
+          const rawPaidAmt = remote.paidAmount != null ? remote.paidAmount : (remote.amount != null ? remote.amount : null);
+          const amountMatched = rawPaidAmt == null ? true : (Math.round(Number(rawPaidAmt) || 0) >= expectedAmt);
+          const idMatched = remoteOrderId.toUpperCase() === String(orderId).trim().toUpperCase();
+
+          if (remote.status === 'paid' && idMatched && amountMatched) {
+            const changed = order.status !== 'paid';
+            order.status = 'paid';
+            if (remote.paidAt) order.paidAt = remote.paidAt;
+            if (remote.bankRef) order.bankRef = remote.bankRef;
+            persist();
+            // KHÓA CHẶT BƯỚC 2 -> BƯỚC 3 CHO VIETQR (Chặn gõ trực tiếp URL #xac-nhan-don/{id} hoặc reload khi chưa thanh toán)
+      if (targetPage === 'receipt') {
+        const guardOrd = cleanOpts.id ? state.orders.find(x => x.id === cleanOpts.id) : state.orders[0];
+        if (isVietQrOrderUnpaid(guardOrd)) {
+          toast(t('vqr_guard_blocked'));
+          navigate('vietqr-pay', { id: guardOrd.id, replaceHistory: true });
+          return;
+        }
+      }
+      if (targetPage === 'vietqr-pay' && cleanOpts.id) {
+        const vqrOrd = state.orders.find(x => x.id === cleanOpts.id);
+        if (vqrOrd && ['paid', 'shipping', 'delivered'].includes(vqrOrd.status)) {
+          navigate('receipt', { id: vqrOrd.id, replaceHistory: true });
+          return;
+        }
+      }
+
+      stopPaymentPolling();
+      stopVietQrCountdown();
+            stopVietQrCountdown();
+            if (changed) toast(t('vqr_paid_auto_redirect'));
+            if (currentRoute.page === 'vietqr-pay' && currentRoute.opts.id === orderId) {
+              navigate('receipt', { id: orderId, replaceHistory: true });
+            } else if (currentRoute.page === 'receipt' && currentRoute.opts.id === orderId) {
+              renderWithScroll(() => { document.getElementById('app').innerHTML = renderReceipt(orderId); }, 'preserve');
             }
-            if (currentRoute.page === 'receipt' && currentRoute.opts.id === orderId) {
+          } else if (remote.status !== 'paid' && remote.status !== order.status && ['shipping', 'delivered'].includes(remote.status)) {
+            order.status = remote.status;
+            if (remote.paidAt) order.paidAt = remote.paidAt;
+            if (remote.bankRef) order.bankRef = remote.bankRef;
+            persist();
+            stopPaymentPolling();
+            stopVietQrCountdown();
+            if (currentRoute.page === 'vietqr-pay' && currentRoute.opts.id === orderId) {
+              navigate('receipt', { id: orderId, replaceHistory: true });
+            } else if (currentRoute.page === 'receipt' && currentRoute.opts.id === orderId) {
               renderWithScroll(() => { document.getElementById('app').innerHTML = renderReceipt(orderId); }, 'preserve');
             }
           } else if (showMsg) {
-            toast(order.status === 'paid' ? 'Đơn hàng đã được xác nhận thanh toán.' : 'Chưa ghi nhận giao dịch mới — hệ thống vẫn đang theo dõi tự động.');
+            toast(t('vqr_still_waiting'));
           }
         } else if (showMsg) {
-          toast('Đang đồng bộ trạng thái đơn hàng, vui lòng thử lại sau vài giây.');
+          toast(t('vqr_syncing_retry'));
         }
       } finally {
         paymentPollInFlight = false;
@@ -21401,6 +21795,8 @@
       stopPaymentPolling();
       const order = state.orders.find(o => o.id === orderId);
       if (!order || order.status !== 'pending_transfer' || !isSyncApiConfigured()) return;
+      // Kiểm tra ngay một nhịp đầu tiên + định kỳ mỗi 5 giây
+      checkAndSyncOrderPayment(orderId, false);
       paymentPollTimer = setInterval(() => {
         checkAndSyncOrderPayment(orderId, false);
       }, PAYMENT_POLL_INTERVAL_MS);
@@ -21415,7 +21811,7 @@
           ico: 'package',
           title: `Đơn hàng #${o.id} — ${st.label}`,
           desc: `Tổng ${fmt(o.finalTotal)} • Đặt lúc ${o.date}`,
-          nav: 'receipt',
+          nav: isVietQrOrderUnpaid(o) ? 'vietqr-pay' : 'receipt',
           navId: o.id
         });
       });
@@ -28316,9 +28712,7 @@
               </div>
             </div>` : ''}
 
-            ${checkoutDraft.payMethod === 'vietqr' ? `<div class="pay-detail-panel">
-              ${renderTransferCard(SHOP_BANK, t.finalTotal, memo)}
-            </div>` : ''}
+
 
             ${!checkoutDraft.payMethod ? `<div style="margin-top:12px;padding:11px 13px;border-radius:8px;background:#FFFBEB;border:1px dashed #F59E0B;font-size:12.5px;color:#92400E;font-weight:600;">
               ${svgIcon('pointer', 15)} Vui lòng bấm chọn <strong>Thanh toán khi nhận hàng (COD)</strong> hoặc <strong>VietQR</strong> ở trên để tiếp tục.
@@ -28351,25 +28745,146 @@
             ${renderCouponBox(t)}
             ${renderAuraToggleBox(t)}
             <button type="submit" class="btn btn-red" style="width:100%;margin-top:14px;padding:12px;">
-              ${checkoutDraft.payMethod === 'vietqr' ? `${svgIcon('qr-code', 16)} Tạo đơn & Thanh toán VietQR` : '✓ Xác nhận đặt hàng'}
+              ${checkoutDraft.payMethod === 'vietqr' ? `${svgIcon('qr-code', 16)} <span data-i18n="vqr_create_btn">Tạo đơn & Thanh toán VietQR</span>` : '✓ Xác nhận đặt hàng'}
             </button>
           </div>
         </form>
       </section>`;
     }
 
+    function renderVietQrPayPage(orderId) {
+      const o = state.orders.find(x => x.id === orderId);
+      if (!o) {
+        return `<section class="section"><div class="card" style="text-align:center;padding:34px;">
+          <h3 data-i18n="vqr_not_found">Không tìm thấy đơn hàng thanh toán VietQR</h3>
+          <button type="button" class="btn btn-red" data-nav="home" data-i18n="vqr_go_home">Về trang chủ</button>
+        </div></section>`;
+      }
+
+      if (['paid', 'shipping', 'delivered'].includes(o.status)) {
+        setTimeout(() => navigate('receipt', { id: o.id, replaceHistory: true }), 0);
+        return renderReceipt(o.id);
+      }
+
+      const memo = o.memo || makeTransferMemo(o.id);
+      const amtNum = Math.max(0, Math.round(Number(o.finalTotal) || 0));
+      const qrMain = `https://img.vietqr.io/image/${SHOP_BANK.bankBin}-${SHOP_BANK.accountNo}-qr_only.png?amount=${amtNum}&addInfo=${encodeURIComponent(memo)}&accountName=${encodeURIComponent(SHOP_BANK.accountName)}`;
+      const qrBackup = buildVietQrBackupUrl(amtNum, memo);
+
+      return `<section class="vqr-page-wrap">
+        <div class="vqr-card">
+          <div class="vqr-head">
+            <div>
+              <div style="font-size:11px;font-weight:800;color:#FEF08A;letter-spacing:0.7px;" data-i18n="vqr_step_badge">BƯỚC 2 / 3 • THANH TOÁN VIETQR</div>
+              <h1 style="margin:3px 0 0;font-size:21px;font-family:var(--font-serif);color:#FFFFFF;">
+                <span data-i18n="vqr_page_title">Quét mã VietQR để thanh toán</span> #${esc(o.id)}
+              </h1>
+            </div>
+            <span class="tag tag-amber" style="font-size:12px;padding:6px 12px;font-weight:800;" data-i18n="vqr_status_pending">Chờ thanh toán</span>
+          </div>
+
+          <div class="vqr-body">
+            <div class="vqr-status-bar">
+              <div class="vqr-status-live">
+                <span class="pulse-dot"></span>
+                <span id="vqrStatusText" data-i18n="vqr_waiting_sync">Đang chờ xác nhận thanh toán...</span>
+              </div>
+              <div class="vqr-timer-pill" id="vqrTimerPill">
+                ${svgIcon('clock', 14)}
+                <span data-i18n="vqr_hold_time">Giữ đơn:</span>
+                <span id="vqrCountdownVal">15:00</span>
+              </div>
+            </div>
+
+            <div class="vqr-main-layout">
+              <div class="vqr-qr-frame">
+                <img src="${qrMain}" data-qr-fallback="1" data-qr-backup="${qrBackup}" alt="VietQR #${esc(o.id)}" />
+              </div>
+
+              <div class="vqr-info-table">
+                <div class="vqr-info-row">
+                  <span class="vqr-info-lbl" data-i18n="vqr_bank_lbl">Ngân hàng</span>
+                  <div class="vqr-info-val-wrap">
+                    <span class="vqr-info-val" data-no-i18n="1">${esc(SHOP_BANK.bankCode)} — ${esc(SHOP_BANK.bankName)}</span>
+                  </div>
+                </div>
+                <div class="vqr-info-row">
+                  <span class="vqr-info-lbl" data-i18n="vqr_acc_no">Số tài khoản</span>
+                  <div class="vqr-info-val-wrap">
+                    <span class="vqr-info-val" data-no-i18n="1">${esc(SHOP_BANK.accountNo)}</span>
+                    <button type="button" class="vqr-copy-btn" data-action="copy-vqr-field" data-copy-val="${esc(SHOP_BANK.accountNo)}" data-copy-lbl="vqr_acc_no">
+                      ${svgIcon('check', 13)} <span data-i18n="vqr_copy">Sao chép</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="vqr-info-row">
+                  <span class="vqr-info-lbl" data-i18n="vqr_acc_name">Chủ tài khoản</span>
+                  <div class="vqr-info-val-wrap">
+                    <span class="vqr-info-val" data-no-i18n="1">${esc(SHOP_BANK.accountName)}</span>
+                    <button type="button" class="vqr-copy-btn" data-action="copy-vqr-field" data-copy-val="${esc(SHOP_BANK.accountName)}" data-copy-lbl="vqr_acc_name">
+                      ${svgIcon('check', 13)} <span data-i18n="vqr_copy">Sao chép</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="vqr-info-row">
+                  <span class="vqr-info-lbl" data-i18n="vqr_amount">Số tiền</span>
+                  <div class="vqr-info-val-wrap">
+                    <span class="vqr-info-val is-amount" data-no-i18n="1">${fmt(amtNum)}</span>
+                    <button type="button" class="vqr-copy-btn" data-action="copy-vqr-field" data-copy-val="${amtNum}" data-copy-lbl="vqr_amount">
+                      ${svgIcon('check', 13)} <span data-i18n="vqr_copy">Sao chép</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="vqr-info-row">
+                  <span class="vqr-info-lbl" data-i18n="vqr_memo">Nội dung CK</span>
+                  <div class="vqr-info-val-wrap">
+                    <code class="vqr-info-val is-memo" data-no-i18n="1">${esc(memo)}</code>
+                    <button type="button" class="vqr-copy-btn" data-action="copy-vqr-field" data-copy-val="${esc(memo)}" data-copy-lbl="vqr_memo">
+                      ${svgIcon('check', 13)} <span data-i18n="vqr_copy">Sao chép</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="vqr-lock-note">
+                ${svgIcon('shield-check', 18)}
+                <span data-i18n="vqr_auto_lock_note">Hệ thống tự động đồng bộ giao dịch ngân hàng (SePay / VietQR) mỗi 5 giây. Vui lòng giữ nguyên số tiền và nội dung chuyển khoản; ngay khi nhận đủ tiền, hệ thống sẽ tự động chuyển sang Phiếu xác nhận đơn hàng.</span>
+              </div>
+
+              <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:100%;">
+                <button type="button" class="btn btn-outline btn-sm" data-action="check-payment-now" data-id="${esc(o.id)}">
+                  ${svgIcon('refresh-cw', 14)} <span data-i18n="vqr_sync_now">Đồng bộ trạng thái ngay</span>
+                </button>
+                <button type="button" class="btn btn-outline btn-sm" data-action="open-track-modal">
+                  ${svgIcon('package-search', 14)} <span data-i18n="vqr_track_order">Tra cứu đơn hàng</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>`;
+    }
+
     function renderReceipt(orderId) {
-      const o = state.orders.find(x => x.id === orderId) || state.orders[0];
+      const o = orderId ? state.orders.find(x => x.id === orderId) : state.orders[0];
       if (!o) {
         return `<section class="section"><div class="card" style="text-align:center;padding:34px;">
           <h3>Không tìm thấy phiếu đơn hàng</h3>
-          <button type="button" class="btn btn-red" data-nav="home">Về trang chủ</button>
+          <button type="button" class="btn btn-red" data-nav="home" data-i18n="vqr_go_home">Về trang chủ</button>
         </div></section>`;
       }
+
+      // KHÓA CHẶT: Chặn hiển thị Trang 3 nếu đơn VietQR vẫn đang ở trạng thái Chờ thanh toán
+      if (isVietQrOrderUnpaid(o)) {
+        setTimeout(() => navigate('vietqr-pay', { id: o.id, replaceHistory: true }), 0);
+        return renderVietQrPayPage(o.id);
+      }
+
       const st = orderStatusInfo(o.status);
       const isPaid = ['paid', 'shipping', 'delivered'].includes(o.status);
       const isDelivered = o.status === 'delivered';
       const isTransfer = o.payMethod === 'vietqr';
+      const payDisplayLabel = isTransfer ? 'VietQR' : o.payLabel;
       const steps = isTransfer
         ? ['Đặt hàng', 'Xác nhận thanh toán', 'Giao hàng', 'Hoàn tất nhận hàng']
         : ['Đặt hàng', 'Xác nhận', 'Giao hàng', 'Hoàn tất nhận hàng'];
@@ -28393,8 +28908,7 @@
       }
 
       let nextStepLbl = '';
-      if (isTransfer && o.status === 'pending_transfer') nextStepLbl = 'Hoàn thành: Xác nhận thanh toán';
-      else if (!isTransfer && o.status === 'pending_cod') nextStepLbl = 'Hoàn thành: Xác nhận';
+      if (!isTransfer && o.status === 'pending_cod') nextStepLbl = 'Hoàn thành: Xác nhận';
       else if (o.status === 'paid') nextStepLbl = 'Hoàn thành: Giao hàng';
       else if (o.status === 'shipping') nextStepLbl = 'Hoàn thành: Hoàn tất nhận hàng';
 
@@ -28410,7 +28924,7 @@
               <div>
                 <div style="font-size:11px;font-weight:800;color:#FEF08A;letter-spacing:0.8px;">PHIẾU XÁC NHẬN ĐƠN HÀNG • LUMORA</div>
                 <h1 style="margin:2px 0 0;font-size:22px;font-family:var(--font-serif);color:#FFFFFF;">Đơn hàng #${esc(o.id)}</h1>
-                <div style="font-size:12px;opacity:0.9;margin-top:2px;">Đặt lúc: ${esc(o.date)} • ${esc(o.payLabel)}</div>
+                <div style="font-size:12px;opacity:0.9;margin-top:2px;">Đặt lúc: ${esc(o.date)} • ${esc(payDisplayLabel)}</div>
               </div>
             </div>
             <span class="tag ${st.cls}" style="font-size:12.5px;padding:6px 14px;font-weight:800;">${esc(st.label)}</span>
@@ -28427,20 +28941,24 @@
               }).join('')}
             </div>
 
+            ${isTransfer && isPaid ? `<div class="rcp-step2-done-banner">
+              <span class="rcp-step2-done-ico">${svgIcon('check', 22)}</span>
+              <div>
+                <strong style="font-size:15.5px;display:block;" data-i18n="vqr_step2_done_title">Đã hoàn thành bước 2 — Đã thanh toán đơn hàng</strong>
+                <div style="font-size:13px;margin-top:3px;color:#166534;">
+                  <span data-i18n="vqr_step2_done_sub">Hệ thống đã tự động xác nhận giao dịch VietQR cho đơn hàng</span>
+                  <strong>#${esc(o.id)}</strong>${o.paidAt ? ` • ${esc(o.paidAt)}` : ''}.
+                </div>
+              </div>
+            </div>` : ''}
+
             ${isDelivered ? `<div class="paid-banner" style="background:#ECFDF5;border-color:#34D399;">
               <strong>${svgIcon('party-popper', 16)} Giao hàng thành công!</strong>
               <div style="font-size:12.5px;margin-top:3px;">Cảm ơn bạn đã mua sắm tại <strong>LUMORA</strong>. Hãy để lại đánh giá sao và nhận xét cho từng sản phẩm bên dưới nhé!</div>
-            </div>` : (isPaid ? `<div class="paid-banner">
+            </div>` : (!isTransfer && isPaid ? `<div class="paid-banner">
               <strong>${svgIcon('check-circle', 16)} Đã xác nhận thanh toán thành công!</strong>
               <div style="font-size:12.5px;margin-top:3px;">LUMORA đang đóng gói đơn hàng #${esc(o.id)} để bàn giao cho đơn vị vận chuyển.${o.paidAt ? ` (Xác nhận lúc: ${esc(o.paidAt)})` : ''}</div>
             </div>` : '')}
-
-            ${isTransfer && o.status === 'pending_transfer' ? `<div class="pay-detail-panel" style="margin-bottom:14px;">
-              ${renderTransferCard(SHOP_BANK, o.finalTotal, o.memo || makeTransferMemo(o.id))}
-              <div style="margin-top:10px;display:flex;justify-content:flex-end;">
-                <button type="button" class="btn btn-outline btn-sm" data-action="check-payment-now" data-id="${esc(o.id)}">${svgIcon('refresh-cw', 14)} Kiểm tra ngay</button>
-              </div>
-            </div>` : ''}
 
             <div class="rcp-info-grid">
               <div class="rcp-info-box">
@@ -28451,7 +28969,7 @@
               </div>
               <div class="rcp-info-box">
                 <h4 class="ico-inline">${svgIcon('receipt', 16)}<span>Thông tin thanh toán</span></h4>
-                <div>Phương thức: <strong>${esc(o.payLabel)}</strong></div>
+                <div>Phương thức: <strong data-no-i18n="${isTransfer ? '1' : '0'}">${esc(payDisplayLabel)}</strong></div>
                 <div>Mã đơn hàng: <strong>#${esc(o.id)}</strong></div>
                 ${o.couponCode ? `<div>Mã giảm giá: <strong style="color:var(--pine);">${esc(o.couponCode)}</strong></div>` : ''}
                 ${o.auraUsed ? `<div>Dùng Năng lượng Aura: <strong style="color:#B45309;">-${fmt(o.auraUsed)}</strong></div>` : ''}
@@ -28472,7 +28990,7 @@
                   ${(o.items || []).map(it => `<tr>
                     <td>
                       <strong data-no-i18n="1" style="color:var(--text-strong);">${esc(it.name)}</strong>
-                      ${it.variantLabel ? `<div style="font-size:11.5px;color:var(--muted);">Phân loại: ${esc(it.variantLabel)}</div>` : ''}
+                      ${it.variantLabel ? `<div style="font-size:11.5px;color:var(--muted);">Phân loại: <span data-no-i18n="1">${esc(it.variantLabel)}</span></div>` : ''}
                     </td>
                     <td style="text-align:center;font-weight:700;">${it.qty}</td>
                     <td style="text-align:right;">${fmt(it.price)}</td>
@@ -28528,8 +29046,8 @@
 
             <div class="no-print" style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;">
               <div style="display:flex;gap:10px;flex-wrap:wrap;">
-                <button type="button" class="btn btn-red" data-nav="products" data-reset-filter="1">Tiếp tục mua sắm</button>
-                <button type="button" class="btn btn-outline" data-nav="account" data-tab="orders">${svgIcon('package', 16)} Đơn hàng của tôi</button>
+                <button type="button" class="btn btn-red" data-action="open-track-modal">${svgIcon('package-search', 16)} <span data-i18n="vqr_track_order">Tra cứu đơn hàng</span></button>
+                <button type="button" class="btn btn-outline" data-nav="home">${svgIcon('home', 16)} <span data-i18n="vqr_go_home">Về trang chủ</span></button>
                 <button type="button" class="btn btn-outline" data-action="print-page">${svgIcon('printer', 16)} In phiếu đơn</button>
               </div>
               ${nextStepLbl ? `<button type="button" class="rcp-sim-btn" data-action="sim-next-step" data-id="${esc(o.id)}" title="Nút giả lập test quy trình đơn hàng">
@@ -28540,7 +29058,6 @@
         </div>
       </section>`;
     }
-
     /* ============================================================
        9. MEMBER ACCOUNT DASHBOARD, ABOUT & CONTACT PAGES
        ============================================================ */
@@ -28699,7 +29216,7 @@
             const st = orderStatusInfo(o.status);
             return `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid #EFEFEF;border-radius:10px;margin-bottom:8px;flex-wrap:wrap;">
               <div><strong>#${esc(o.id)}</strong> <span style="font-size:12px;color:var(--muted);">• ${esc(o.date)}</span><div style="font-size:12px;color:var(--muted);margin-top:2px;">${o.items.length} sản phẩm • <strong style="color:var(--fhs-red);">${fmt(o.finalTotal)}</strong></div></div>
-              <div style="display:flex;align-items:center;gap:8px;"><span class="tag ${st.cls}">${esc(st.label)}</span><button type="button" class="btn btn-outline btn-sm" data-nav="receipt" data-id="${esc(o.id)}">Chi tiết</button></div>
+              <div style="display:flex;align-items:center;gap:8px;"><span class="tag ${st.cls}">${esc(st.label)}</span>${isVietQrOrderUnpaid(o) ? `<button type="button" class="btn btn-red btn-sm" data-nav="vietqr-pay" data-id="${esc(o.id)}" data-i18n="vqr_pay_now">Quét QR thanh toán</button>` : `<button type="button" class="btn btn-outline btn-sm" data-nav="receipt" data-id="${esc(o.id)}">Chi tiết</button>`}</div>
             </div>`;
           }).join('') : '<div style="font-size:13px;color:var(--muted);padding:12px 0;">Bạn chưa có đơn hàng nào. Hãy bắt đầu mua sắm tại LUMORA nhé!</div>'}
         </div>`;
@@ -28727,8 +29244,9 @@
               <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
                 <span>Tổng tiền: <strong style="color:var(--fhs-red);font-size:15px;">${fmt(o.finalTotal)}</strong></span>
                 <div style="display:flex;gap:6px;">
-                  ${o.status === 'pending_transfer' ? `<button type="button" class="btn btn-outline btn-sm" data-action="view-order-qr" data-id="${esc(o.id)}">${svgIcon('qr-code', 14)} Xem QR</button>` : ''}
-                  <button type="button" class="btn btn-red btn-sm" data-nav="receipt" data-id="${esc(o.id)}">Xem phiếu đơn</button>
+                  ${isVietQrOrderUnpaid(o)
+                    ? `<button type="button" class="btn btn-red btn-sm" data-nav="vietqr-pay" data-id="${esc(o.id)}">${svgIcon('qr-code', 14)} <span data-i18n="vqr_pay_now">Quét QR thanh toán</span></button>`
+                    : `<button type="button" class="btn btn-red btn-sm" data-nav="receipt" data-id="${esc(o.id)}">Xem phiếu đơn</button>`}
                 </div>
               </div>
             </div>`;
@@ -29899,7 +30417,8 @@
       if (page === 'aura-wheel') return '#nang-luong-aura/vong-quay';
       if (page === 'aura-game') return '#nang-luong-aura/tro-choi';
       if (page === 'detail' && o.id) return `#chi-tiet/${encodeURIComponent(o.id)}`;
-      if (page === 'receipt' && o.id) return `#don-hang/${encodeURIComponent(o.id)}`;
+      if (page === 'vietqr-pay' && o.id) return `#thanh-toan-qr/${encodeURIComponent(o.id)}`;
+      if (page === 'receipt' && o.id) return `#xac-nhan-don/${encodeURIComponent(o.id)}`;
       if (page === 'account') {
         const tab = (o.tab || 'overview').trim();
         return tab && tab !== 'overview' ? `#tai-khoan/${encodeURIComponent(tab)}` : '#tai-khoan';
@@ -29939,7 +30458,10 @@
       if (head === 'chi-tiet' || head === 'detail') {
         return { page: 'detail', opts: { id: sub || (CATALOG[0] ? CATALOG[0].id : '') }, filter: null };
       }
-      if (head === 'don-hang' || head === 'receipt') {
+      if (head === 'thanh-toan-qr' || head === 'vietqr-pay') {
+        return { page: 'vietqr-pay', opts: { id: sub }, filter: null };
+      }
+      if (head === 'xac-nhan-don' || head === 'don-hang' || head === 'receipt') {
         return { page: 'receipt', opts: { id: sub }, filter: null };
       }
       if (head === 'tai-khoan' || head === 'account') {
@@ -29999,6 +30521,7 @@
         contact: `${translateText('Liên hệ & Hỗ trợ')} — ${base}`,
         cart: `${t('hdr_cart')} — ${base}`,
         checkout: `${translateText('Thanh toán đơn hàng')} — ${base}`,
+        'vietqr-pay': `${t('vqr_page_title')} #${opts && opts.id ? opts.id : ''} — ${base}`,
         receipt: `${currentLang === 'en' ? 'Order Receipt' : (currentLang === 'cn' ? '订单确认单' : 'Phiếu đơn')} #${opts && opts.id ? opts.id : ''} — ${base}`,
         account: `${t('hdr_account')} — ${base}`,
         'aura-hub': `${translateText('Sảnh Năng lượng Aura')} — ${base}`,
@@ -30172,13 +30695,22 @@
           }
           else if (targetPage === 'cart') app.innerHTML = getCurrentUser() ? renderCart() : renderAccountAuth('overview');
           else if (targetPage === 'checkout') app.innerHTML = getCurrentUser() ? renderCheckout() : renderAccountAuth('overview');
+          else if (targetPage === 'vietqr-pay') {
+            const hasLocalOrd = Boolean(cleanOpts.id && state.orders.some(x => x.id === cleanOpts.id));
+            if (!getCurrentUser() && !hasLocalOrd) {
+              app.innerHTML = renderAccountAuth('overview');
+            } else {
+              app.innerHTML = renderVietQrPayPage(cleanOpts.id);
+              startVietQrCountdown(cleanOpts.id);
+              startPaymentPolling(cleanOpts.id);
+            }
+          }
           else if (targetPage === 'receipt') {
             const hasLocalOrd = Boolean(cleanOpts.id && state.orders.some(x => x.id === cleanOpts.id));
             if (!getCurrentUser() && !hasLocalOrd) {
               app.innerHTML = renderAccountAuth('overview');
             } else {
               app.innerHTML = renderReceipt(cleanOpts.id);
-              startPaymentPolling(cleanOpts.id);
             }
           }
           else if (targetPage === 'account') app.innerHTML = renderAccount(cleanOpts.tab);
@@ -31278,16 +31810,19 @@
         openPolicyModal(actEl.getAttribute('data-policy'));
       } else if (act === 'check-payment-now') {
         checkAndSyncOrderPayment(actEl.getAttribute('data-id'), true);
+      } else if (act === 'copy-vqr-field') {
+        const copyVal = actEl.getAttribute('data-copy-val') || '';
+        const lblKey = actEl.getAttribute('data-copy-lbl') || '';
+        copyTextSafe(copyVal);
+        toast(`${t('vqr_copied_prefix')} ${lblKey ? t(lblKey) : copyVal}`);
       } else if (act === 'sim-next-step') {
         const oid = actEl.getAttribute('data-id');
         const o = state.orders.find(x => x.id === oid);
         if (!o) return;
         const isTransfer = o.payMethod === 'vietqr';
         if (isTransfer && o.status === 'pending_transfer') {
-          o.status = 'paid';
-          o.paidAt = nowStr();
-          stopPaymentPolling();
-          toast(`[Giả lập] Đơn #${oid} đã chuyển sang: Đã thanh toán`);
+          toast(t('vqr_guard_blocked'));
+          return;
         } else if (!isTransfer && o.status === 'pending_cod') {
           o.status = 'shipping';
           toast(`[Giả lập] Đơn #${oid} đã chuyển sang: Giao hàng`);
@@ -31512,10 +32047,7 @@
       } else if (act === 'view-order-qr') {
         const o = state.orders.find(x => x.id === actEl.getAttribute('data-id'));
         if (o) {
-          openModal(`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-            <h3 style="margin:0;">${svgIcon('qr-code', 18)} Mã QR đơn #${esc(o.id)}</h3>
-            <button type="button" class="modal-close" data-action="close-overlays" aria-label="Đóng">${svgIcon('x', 16)}</button>
-          </div>${renderTransferCard(SHOP_BANK, o.finalTotal, o.memo || makeTransferMemo(o.id))}`);
+          navigate(isVietQrOrderUnpaid(o) ? 'vietqr-pay' : 'receipt', { id: o.id });
         }
       } else if (act === 'print-page') {
         window.print();
@@ -32401,9 +32933,10 @@
           userId: state.currentUserId || null,
           date: nowStr(),
           payMethod: checkoutDraft.payMethod,
-          payLabel: isTransfer ? 'Quét mã VietQR' : 'Thanh toán khi nhận hàng (COD)',
+          payLabel: isTransfer ? 'VietQR' : 'Thanh toán khi nhận hàng (COD)',
           status: isTransfer ? 'pending_transfer' : 'pending_cod',
           memo: makeTransferMemo(orderId),
+          qrExpiresAt: isTransfer ? (Date.now() + 15 * 60 * 1000) : null,
           subtotal: t.subtotal,
           discount: t.discount,
           auraUsed: t.auraUsed || 0,
@@ -32441,8 +32974,13 @@
 
         sendOrderToGoogleSheet(orderObj);
 
-        toast(isTransfer ? `Đã tạo đơn #${orderId} — Quét mã QR để hoàn tất thanh toán!` : `Đặt hàng thành công! Mã đơn: #${orderId}`);
-        navigate('receipt', { id: orderId });
+        if (isTransfer) {
+          toast(`Đã tạo đơn #${orderId} — Vui lòng quét mã VietQR để hoàn tất thanh toán.`);
+          navigate('vietqr-pay', { id: orderId });
+        } else {
+          toast(`Đặt hàng thành công! Mã đơn: #${orderId}`);
+          navigate('receipt', { id: orderId });
+        }
       }
     });
 
@@ -32934,4 +33472,4 @@
   </script>
 
 </body></html>
-Đang hiển thị index-v58.html.
+Đang hiển thị index-v59.html.
