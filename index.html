@@ -15941,7 +15941,131 @@
       image-rendering: auto !important;
     }
 
-</style>
+
+    /* ============================================================
+       V58 UPGRADE: TỐI ƯU HIỆU NĂNG 60FPS CHO VÒNG XOAY QUẢ CẦU TUYẾT 3D TRÊN MOBILE
+       (Giữ nguyên 100% vẻ đẹp lung linh trên Laptop/Desktop > 768px)
+       ============================================================ */
+    .sg-section-block {
+      contain: layout style;
+    }
+    .carousel-stage.sg-stage {
+      touch-action: pan-y !important;
+      contain: layout paint style;
+      transform: translateZ(0);
+    }
+    .sg-ring {
+      contain: layout style;
+      transform-style: flat;
+    }
+    .sg-item {
+      touch-action: pan-y;
+      will-change: transform, opacity;
+      backface-visibility: hidden !important;
+      -webkit-backface-visibility: hidden !important;
+      contain: layout style;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* Desktop (> 768px): giữ hiệu ứng chiều sâu mờ nhẹ cho quả cầu phía sau bằng class tĩnh (không gắn style.filter mỗi frame) */
+    @media (min-width: 769px) {
+      .sg-item.is-back {
+        filter: blur(0.9px);
+      }
+    }
+
+    /* Tự động tạm dừng toàn bộ animation CSS khi cuộn ra khỏi viewport (IntersectionObserver) hoặc ẩn tab */
+    .sg-section-block.sg-paused .sg-led-dot,
+    .sg-section-block.sg-paused .gs-flake,
+    .sg-section-block.sg-paused .globe-prod-img,
+    .sg-section-block.sg-paused .globe-float-shadow {
+      animation-play-state: paused !important;
+    }
+
+    /* Tạm dừng hiệu ứng phụ trong lúc đang vuốt kéo để dành 100% GPU cho chuyển động xoay 60fps */
+    .sg-stage.is-dragging .sg-led-dot,
+    .sg-stage.is-dragging .gs-flake,
+    .sg-stage.is-dragging .globe-prod-img,
+    .sg-stage.is-dragging .globe-float-shadow {
+      animation-play-state: paused !important;
+    }
+
+    /* RIÊNG TRÊN MOBILE (<= 768px): Giảm tải GPU triệt để — không backdrop-filter, không blur/drop-shadow nặng */
+    @media (max-width: 768px) {
+      .carousel-stage.sg-stage {
+        box-shadow: 0 6px 16px rgba(42, 16, 12, 0.18) !important;
+        touch-action: pan-y !important;
+      }
+
+      /* Gỡ bỏ hoàn toàn backdrop-filter: blur() & filter trên Mobile */
+      .sg-section-block .globe-glass,
+      .sg-section-block .sg-nav-btn,
+      .sg-section-block .sg-active-card {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+      .sg-item,
+      .sg-item.is-back,
+      .sg-item .globe-prod-img,
+      .sg-item .globe-pedestal {
+        filter: none !important;
+      }
+
+      /* Quả cầu kính trên Mobile: thay bóng đa lớp bằng radial-gradient bán trong suốt siêu nhẹ */
+      .sg-item .globe-glass {
+        background:
+          radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.08) 38%, rgba(255, 255, 255, 0.02) 64%, rgba(255, 245, 224, 0.24) 100%),
+          radial-gradient(circle at 50% 86%, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.12) 32%, rgba(255, 255, 255, 0) 60%) !important;
+        border: 1.4px solid rgba(255, 255, 255, 0.56) !important;
+        box-shadow: none !important;
+      }
+      /* Chỉ giữ 1 lớp bóng nhẹ gọn cho quả cầu chính diện ở giữa */
+      .sg-item.is-front .globe-glass {
+        border-color: rgba(254, 240, 138, 0.9) !important;
+        box-shadow: 0 4px 14px rgba(254, 240, 138, 0.32) !important;
+      }
+      .sg-item .globe-snow-bed {
+        box-shadow: none !important;
+      }
+      .sg-item .globe-specular {
+        background:
+          radial-gradient(ellipse 36% 22% at 28% 20%, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0) 100%),
+          radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0) 70%, rgba(255, 255, 255, 0.32) 100%) !important;
+      }
+
+      /* Tắt hạt tuyết rơi phụ và hiệu ứng lơ lửng trên các quả cầu phía sau để tiết kiệm CPU/GPU */
+      .sg-item:not(.is-front) .globe-snow,
+      .sg-item:not(.is-front) .globe-float-shadow {
+        display: none !important;
+      }
+      .sg-item:not(.is-front) .globe-prod-img {
+        animation: none !important;
+        will-change: auto !important;
+      }
+      /* Trong quả cầu chính diện chỉ giữ tối đa 3 hạt tuyết không đổ bóng */
+      .sg-item.is-front .gs-flake {
+        box-shadow: none !important;
+      }
+      .sg-item.is-front .gs-flake:nth-child(n+4) {
+        display: none !important;
+      }
+
+      /* Giảm một nửa số đèn LED nền & gỡ box-shadow nặng trên Mobile */
+      .sg-led-dot {
+        box-shadow: none !important;
+      }
+      .sg-led-dot:nth-child(even) {
+        display: none !important;
+      }
+
+      /* Nút mũi tên gọn nhẹ, không backdrop-filter */
+      .sg-nav-btn {
+        background: rgba(20, 48, 36, 0.88) !important;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25) !important;
+      }
+    }
+
+  </style>
 </head>
 <body>
   <!-- Noel Top Promo Banner -->
@@ -26819,6 +26943,7 @@
                                alt="${esc(p.name)}"
                                width="140"
                                height="140"
+                               loading="lazy"
                                decoding="async"
                                draggable="false"
                                onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${esc(urls.fallback)}';}" />
@@ -26862,6 +26987,7 @@
         __sgCleanup();
         __sgCleanup = null;
       }
+      const sectionEl = document.getElementById('snowGlobeSection');
       const stage = document.getElementById('sgCarouselStage');
       const ring = document.getElementById('sgRing');
       const btnPrev = document.getElementById('sgBtnPrev');
@@ -26880,29 +27006,55 @@
       const N = items.length;
       if (!N) return;
 
-      const angleStep = (2 * Math.PI) / N;
+      const TWO_PI = Math.PI * 2;
+      const angleStep = TWO_PI / N;
+
+      // Trạng thái chuyển động — chỉ cập nhật trong 1 vòng lặp requestAnimationFrame duy nhất
       let currentAngle = __sgSavedAngle;
       let targetAngle = null;
-      let velocity = 0;
+      let velocity = 0; // rad / giây
+      let pendingDeltaX = 0; // Tích lũy pixel vuốt ngang từ sự kiện passive touch/mouse
+
+      // Trạng thái tương tác Touch & Mouse (không chạm DOM trong touchmove)
       let isDragging = false;
       let dragMoved = false;
-      let lastX = 0;
-      let lastTime = 0;
+      let activeInput = null; // 'touch' | 'mouse' | null
+      let touchAxis = null;   // 'x' | 'y' | null
       let startX = 0;
       let startY = 0;
+      let lastX = 0;
+      let lastMoveTime = 0;
+      let touchStartTarget = null;
+      let lastTouchEndTime = 0;
+
+      // Cache kích thước sân khấu để KHÔNG đọc clientWidth/clientHeight trong vòng lặp rAF
+      let cachedW = stage.clientWidth || 960;
+      let cachedH = stage.clientHeight || 540;
+      let isMobile = window.innerWidth <= 768;
+      let radiusX = isMobile ? cachedW * 0.415 : cachedW * 0.425;
+      let radiusY = isMobile ? cachedH * 0.145 : cachedH * 0.15;
+      let baseOffsetY = isMobile ? cachedH * 0.05 : cachedH * 0.065;
+      let dragSensitivity = (isMobile ? 0.0056 : 0.0040) * (960 / Math.max(320, cachedW));
+
+      // Cache trạng thái DOM từng quả cầu để tránh ghi thuộc tính dư thừa mỗi frame
+      const prevZIdx = new Array(N).fill(-999);
+      const prevBack = new Array(N).fill(false);
+
       let rafId = 0;
+      let prevFrameTime = 0;
+      let isInViewport = true;
       let activeIdx = -1;
       let switchTimer = null;
+      let resizeRaf = 0;
 
-      function getRadii() {
-        const w = stage.clientWidth || 960;
-        const h = stage.clientHeight || 540;
-        const isMob = window.innerWidth <= 768;
-        return {
-          radiusX: isMob ? w * 0.415 : w * 0.425,
-          radiusY: isMob ? h * 0.145 : h * 0.15,
-          baseOffsetY: isMob ? h * 0.05 : h * 0.065
-        };
+      function measureStage() {
+        cachedW = stage.clientWidth || 960;
+        cachedH = stage.clientHeight || 540;
+        isMobile = window.innerWidth <= 768;
+        radiusX = isMobile ? cachedW * 0.415 : cachedW * 0.425;
+        radiusY = isMobile ? cachedH * 0.145 : cachedH * 0.15;
+        baseOffsetY = isMobile ? cachedH * 0.05 : cachedH * 0.065;
+        dragSensitivity = (isMobile ? 0.0056 : 0.0040) * (960 / Math.max(320, cachedW));
       }
 
       function updateActiveCard(idx) {
@@ -26929,11 +27081,10 @@
           }
           if (acBtn) acBtn.setAttribute('data-id', p.id);
           cardEl.classList.remove('is-switching');
-        }, 85);
+        }, 80);
       }
 
       function renderPositions() {
-        const { radiusX, radiusY, baseOffsetY } = getRadii();
         let bestIdx = 0;
         let bestZ = -2;
 
@@ -26947,13 +27098,24 @@
           const depthCurve = Math.pow(norm, 1.35);
           const scale = 0.48 + depthCurve * (1.18 - 0.48);
           const opacity = 0.36 + norm * (1.0 - 0.36);
+          const zPx = (z * 36).toFixed(1);
           const zIdx = Math.round((z + 1) * 100);
 
           const el = items[i];
-          el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+          // Chỉ cập nhật GPU transform (translate3d + scale) và opacity — KHÔNG chạm top/left/width/height/margin/filter
+          el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${zPx}px) scale(${scale.toFixed(4)})`;
           el.style.opacity = opacity.toFixed(3);
-          el.style.zIndex = String(zIdx);
-          el.style.filter = z < -0.2 ? 'blur(1px)' : 'none';
+
+          if (prevZIdx[i] !== zIdx) {
+            prevZIdx[i] = zIdx;
+            el.style.zIndex = String(zIdx);
+          }
+
+          const isBack = !isMobile && z < -0.2;
+          if (prevBack[i] !== isBack) {
+            prevBack[i] = isBack;
+            el.classList.toggle('is-back', isBack);
+          }
 
           if (z > bestZ) {
             bestZ = z;
@@ -26961,51 +27123,96 @@
           }
         }
 
-        for (let i = 0; i < N; i++) {
-          items[i].classList.toggle('is-front', i === bestIdx);
+        if (bestIdx !== activeIdx) {
+          for (let i = 0; i < N; i++) {
+            items[i].classList.toggle('is-front', i === bestIdx);
+          }
+          updateActiveCard(bestIdx);
         }
-        updateActiveCard(bestIdx);
         __sgSavedAngle = currentAngle;
       }
 
-      function tick() {
+      function hasPendingWork() {
+        return isDragging || pendingDeltaX !== 0 || targetAngle !== null || Math.abs(velocity) > 0.025;
+      }
+
+      // Vòng lặp requestAnimationFrame duy nhất, giới hạn deltaTime (<= 50ms) để không giật khi tụt frame
+      function tick(now) {
         rafId = 0;
-        if (isDragging) {
-          renderPositions();
+        if (!isInViewport || document.hidden) {
+          prevFrameTime = 0;
           return;
         }
+
+        const dt = prevFrameTime ? Math.min(Math.max((now - prevFrameTime) / 1000, 0.001), 0.05) : 0.0167;
+        prevFrameTime = now;
+
+        let needsRender = false;
+        let keepRunning = false;
+
+        if (pendingDeltaX !== 0) {
+          currentAngle += pendingDeltaX * dragSensitivity;
+          pendingDeltaX = 0;
+          needsRender = true;
+        }
+
+        if (isDragging) {
+          if (needsRender) renderPositions();
+          // Chỉ tiếp tục rAF nếu đang có thêm thao tác vuốt (sẽ tự bật lại khi nhận delta mới)
+          return;
+        }
+
         if (targetAngle !== null) {
           const diff = targetAngle - currentAngle;
-          if (Math.abs(diff) < 0.0012) {
+          if (Math.abs(diff) < 0.0014) {
             currentAngle = targetAngle;
             targetAngle = null;
-            renderPositions();
-            return;
+            needsRender = true;
+          } else {
+            const ease = 1 - Math.exp(-9.5 * dt);
+            currentAngle += diff * ease;
+            needsRender = true;
+            keepRunning = true;
           }
-          currentAngle += diff * 0.14;
-          renderPositions();
-          rafId = requestAnimationFrame(tick);
-          return;
-        }
-        if (Math.abs(velocity) > 0.0006) {
-          currentAngle += velocity;
-          velocity *= 0.88;
-          renderPositions();
-          rafId = requestAnimationFrame(tick);
+        } else if (Math.abs(velocity) > 0.025) {
+          currentAngle += velocity * dt;
+          velocity *= Math.pow(0.88, dt * 60);
+          needsRender = true;
+          keepRunning = true;
         } else if (velocity !== 0) {
           velocity = 0;
           const nearestStep = Math.round(currentAngle / angleStep);
           targetAngle = nearestStep * angleStep;
+          keepRunning = true;
+        }
+
+        if (needsRender) renderPositions();
+
+        if (keepRunning && isInViewport && !document.hidden) {
           rafId = requestAnimationFrame(tick);
+        } else {
+          prevFrameTime = 0;
         }
       }
 
       function ensureLoop() {
-        if (!rafId) rafId = requestAnimationFrame(tick);
+        if (!rafId && isInViewport && !document.hidden) {
+          prevFrameTime = performance.now();
+          rafId = requestAnimationFrame(tick);
+        }
+      }
+
+      function pauseLoop() {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+        prevFrameTime = 0;
       }
 
       function stepBy(dir) {
         velocity = 0;
+        pendingDeltaX = 0;
         const base = targetAngle !== null ? targetAngle : currentAngle;
         const nearestStep = Math.round(base / angleStep);
         targetAngle = (nearestStep + dir) * angleStep;
@@ -27014,75 +27221,156 @@
 
       function rotateItemToFront(idx) {
         velocity = 0;
+        pendingDeltaX = 0;
         const desiredMod = -idx * angleStep;
-        let diff = (desiredMod - currentAngle) % (2 * Math.PI);
-        if (diff > Math.PI) diff -= 2 * Math.PI;
-        if (diff < -Math.PI) diff += 2 * Math.PI;
+        let diff = (desiredMod - currentAngle) % TWO_PI;
+        if (diff > Math.PI) diff -= TWO_PI;
+        if (diff < -Math.PI) diff += TWO_PI;
         targetAngle = currentAngle + diff;
         ensureLoop();
       }
 
-      function onPointerDown(e) {
-        if (e.target.closest('.sg-nav-btn')) return;
+      function handleTapOnTarget(targetNode) {
+        const hitItem = targetNode && targetNode.closest ? targetNode.closest('.sg-item') : null;
+        if (!hitItem) return;
+        const idx = Number(hitItem.getAttribute('data-sg-idx'));
+        if (idx === activeIdx) {
+          const pid = hitItem.getAttribute('data-prod-id');
+          if (pid && typeof navigate === 'function') navigate('detail', { id: pid });
+        } else {
+          rotateItemToFront(idx);
+        }
+      }
+
+      /* --- 1. SỰ KIỆN CHẠM VUỐT (TOUCH) VỚI { passive: true } — KHÔNG GÂY NGHẼN CUỘN DỌC --- */
+      function onTouchStart(e) {
+        if (!e.touches || e.touches.length !== 1) return;
+        if (e.target && e.target.closest && e.target.closest('.sg-nav-btn')) return;
+        const t = e.touches[0];
+        activeInput = 'touch';
+        touchAxis = null;
         isDragging = true;
         dragMoved = false;
         velocity = 0;
         targetAngle = null;
+        pendingDeltaX = 0;
+        startX = t.clientX;
+        startY = t.clientY;
+        lastX = t.clientX;
+        lastMoveTime = performance.now();
+        touchStartTarget = e.target;
+      }
+
+      function onTouchMove(e) {
+        if (activeInput !== 'touch' || !isDragging || !e.touches || !e.touches.length) return;
+        const t = e.touches[0];
+        const dxTotal = t.clientX - startX;
+        const dyTotal = t.clientY - startY;
+
+        if (!touchAxis) {
+          if (Math.abs(dxTotal) < 7 && Math.abs(dyTotal) < 7) return;
+          if (Math.abs(dyTotal) > Math.abs(dxTotal)) {
+            // Người dùng đang cuộn dọc trang web -> nhả kéo xoay ngay lập tức
+            touchAxis = 'y';
+            isDragging = false;
+            stage.classList.remove('is-dragging');
+            return;
+          }
+          touchAxis = 'x';
+          dragMoved = true;
+          stage.classList.add('is-dragging');
+        }
+        if (touchAxis !== 'x') return;
+
+        const deltaX = t.clientX - lastX;
+        const now = performance.now();
+        const dtSec = Math.max(0.008, (now - lastMoveTime) / 1000);
+        pendingDeltaX += deltaX;
+        const instVel = (deltaX * dragSensitivity) / dtSec;
+        velocity = Math.max(-5.2, Math.min(5.2, velocity * 0.35 + instVel * 0.65));
+        lastX = t.clientX;
+        lastMoveTime = now;
+        ensureLoop();
+      }
+
+      function onTouchEnd(e) {
+        lastTouchEndTime = performance.now();
+        if (activeInput !== 'touch') return;
+        const wasDragging = isDragging;
+        const wasMoved = dragMoved;
+        const tapTarget = touchStartTarget;
+        activeInput = null;
+        touchAxis = null;
+        isDragging = false;
+        touchStartTarget = null;
+        stage.classList.remove('is-dragging');
+
+        if (!wasDragging) return;
+        if (!wasMoved) {
+          handleTapOnTarget(tapTarget || (e && e.target));
+          return;
+        }
+
+        if (performance.now() - lastMoveTime > 90 || Math.abs(velocity) < 0.25) {
+          velocity = 0;
+          const nearestStep = Math.round((currentAngle + pendingDeltaX * dragSensitivity) / angleStep);
+          targetAngle = nearestStep * angleStep;
+        }
+        ensureLoop();
+      }
+
+      /* --- 2. SỰ KIỆN KÉO CHUỘT (MOUSE) CHO LAPTOP / DESKTOP --- */
+      function onMouseDown(e) {
+        if (e.button !== 0) return;
+        if (performance.now() - lastTouchEndTime < 450) return;
+        if (e.target && e.target.closest && e.target.closest('.sg-nav-btn')) return;
+        activeInput = 'mouse';
+        isDragging = true;
+        dragMoved = false;
+        velocity = 0;
+        targetAngle = null;
+        pendingDeltaX = 0;
         startX = e.clientX;
         startY = e.clientY;
         lastX = e.clientX;
-        lastTime = performance.now();
+        lastMoveTime = performance.now();
+        touchStartTarget = e.target;
         stage.classList.add('is-dragging');
-        try { stage.setPointerCapture(e.pointerId); } catch (_) {}
       }
 
-      function onPointerMove(e) {
-        if (!isDragging) return;
+      function onMouseMove(e) {
+        if (activeInput !== 'mouse' || !isDragging) return;
         const dxTotal = e.clientX - startX;
-        const dyTotal = e.clientY - startY;
-        if (!dragMoved && Math.abs(dyTotal) > Math.abs(dxTotal) && Math.abs(dyTotal) > 10) {
-          isDragging = false;
-          stage.classList.remove('is-dragging');
-          return;
-        }
-        const deltaX = e.clientX - lastX;
-        const now = performance.now();
-        const dt = Math.max(8, now - lastTime);
         if (Math.abs(dxTotal) > 6) dragMoved = true;
 
-        const w = stage.clientWidth || 960;
-        const sensitivity = (window.innerWidth <= 768 ? 0.0056 : 0.0040) * (960 / Math.max(320, w));
-        const dAng = deltaX * sensitivity;
-        currentAngle += dAng;
-        velocity = Math.max(-0.08, Math.min(0.08, dAng * (16 / dt)));
+        const deltaX = e.clientX - lastX;
+        const now = performance.now();
+        const dtSec = Math.max(0.008, (now - lastMoveTime) / 1000);
+        pendingDeltaX += deltaX;
+        const instVel = (deltaX * dragSensitivity) / dtSec;
+        velocity = Math.max(-5.2, Math.min(5.2, velocity * 0.35 + instVel * 0.65));
         lastX = e.clientX;
-        lastTime = now;
-        renderPositions();
+        lastMoveTime = now;
+        ensureLoop();
       }
 
-      function onPointerUp(e) {
-        if (!isDragging) return;
+      function onMouseUp(e) {
+        if (activeInput !== 'mouse' || !isDragging) return;
+        const wasMoved = dragMoved;
+        const tapTarget = touchStartTarget;
+        activeInput = null;
         isDragging = false;
+        touchStartTarget = null;
         stage.classList.remove('is-dragging');
-        try { stage.releasePointerCapture(e.pointerId); } catch (_) {}
 
-        if (!dragMoved) {
-          const hitItem = e.target.closest('.sg-item');
-          if (hitItem) {
-            const idx = Number(hitItem.getAttribute('data-sg-idx'));
-            if (idx === activeIdx) {
-              const pid = hitItem.getAttribute('data-prod-id');
-              if (pid && typeof navigate === 'function') navigate('detail', { id: pid });
-            } else {
-              rotateItemToFront(idx);
-            }
-          }
+        if (!wasMoved) {
+          handleTapOnTarget(e.target || tapTarget);
           return;
         }
 
-        if (Math.abs(velocity) < 0.004) {
+        if (performance.now() - lastMoveTime > 90 || Math.abs(velocity) < 0.25) {
           velocity = 0;
-          const nearestStep = Math.round(currentAngle / angleStep);
+          const nearestStep = Math.round((currentAngle + pendingDeltaX * dragSensitivity) / angleStep);
           targetAngle = nearestStep * angleStep;
         }
         ensureLoop();
@@ -27090,15 +27378,55 @@
 
       function onPrevClick(e) { e.stopPropagation(); stepBy(1); }
       function onNextClick(e) { e.stopPropagation(); stepBy(-1); }
-      function onResize() { renderPositions(); }
 
-      stage.addEventListener('pointerdown', onPointerDown);
-      stage.addEventListener('pointermove', onPointerMove);
-      stage.addEventListener('pointerup', onPointerUp);
-      stage.addEventListener('pointercancel', onPointerUp);
+      function onResize() {
+        if (resizeRaf) return;
+        resizeRaf = requestAnimationFrame(() => {
+          resizeRaf = 0;
+          measureStage();
+          renderPositions();
+        });
+      }
+
+      function onVisibilityChange() {
+        if (document.hidden) {
+          pauseLoop();
+          if (sectionEl) sectionEl.classList.add('sg-paused');
+        } else if (isInViewport) {
+          if (sectionEl) sectionEl.classList.remove('sg-paused');
+          if (hasPendingWork()) ensureLoop();
+        }
+      }
+
+      // Tự động tạm dừng toàn bộ rAF & CSS animation khi cuộn ra ngoài viewport
+      let observer = null;
+      if (typeof IntersectionObserver === 'function' && (sectionEl || stage)) {
+        observer = new IntersectionObserver((entriesList) => {
+          const entry = entriesList[0];
+          if (!entry) return;
+          isInViewport = entry.isIntersecting;
+          if (sectionEl) sectionEl.classList.toggle('sg-paused', !isInViewport);
+          if (!isInViewport) {
+            pauseLoop();
+          } else if (hasPendingWork() && !document.hidden) {
+            ensureLoop();
+          }
+        }, { rootMargin: '80px 0px', threshold: 0.01 });
+        observer.observe(sectionEl || stage);
+      }
+
+      // Đăng ký lắng nghe passive cho Touch & tiêu chuẩn cho Mouse
+      stage.addEventListener('touchstart', onTouchStart, { passive: true });
+      stage.addEventListener('touchmove', onTouchMove, { passive: true });
+      stage.addEventListener('touchend', onTouchEnd, { passive: true });
+      stage.addEventListener('touchcancel', onTouchEnd, { passive: true });
+      stage.addEventListener('mousedown', onMouseDown);
+      window.addEventListener('mousemove', onMouseMove, { passive: true });
+      window.addEventListener('mouseup', onMouseUp);
       if (btnPrev) btnPrev.addEventListener('click', onPrevClick);
       if (btnNext) btnNext.addEventListener('click', onNextClick);
-      window.addEventListener('resize', onResize);
+      window.addEventListener('resize', onResize, { passive: true });
+      document.addEventListener('visibilitychange', onVisibilityChange);
 
       items.forEach((el, idx) => {
         el.addEventListener('keydown', (e) => {
@@ -27114,21 +27442,27 @@
         });
       });
 
+      measureStage();
       renderPositions();
 
       __sgCleanup = () => {
-        if (rafId) cancelAnimationFrame(rafId);
+        pauseLoop();
+        if (resizeRaf) cancelAnimationFrame(resizeRaf);
         clearTimeout(switchTimer);
-        stage.removeEventListener('pointerdown', onPointerDown);
-        stage.removeEventListener('pointermove', onPointerMove);
-        stage.removeEventListener('pointerup', onPointerUp);
-        stage.removeEventListener('pointercancel', onPointerUp);
+        if (observer) observer.disconnect();
+        stage.removeEventListener('touchstart', onTouchStart);
+        stage.removeEventListener('touchmove', onTouchMove);
+        stage.removeEventListener('touchend', onTouchEnd);
+        stage.removeEventListener('touchcancel', onTouchEnd);
+        stage.removeEventListener('mousedown', onMouseDown);
+        window.removeEventListener('mousemove', onMouseMove);
+        window.removeEventListener('mouseup', onMouseUp);
         if (btnPrev) btnPrev.removeEventListener('click', onPrevClick);
         if (btnNext) btnNext.removeEventListener('click', onNextClick);
         window.removeEventListener('resize', onResize);
+        document.removeEventListener('visibilitychange', onVisibilityChange);
       };
     }
-
     function renderHome() {
       const flashProds = CATALOG.filter(p => !p.comingSoon && p.tags.includes('flash')).slice(0, 4);
       const xmasProds = CATALOG.filter(p => !p.comingSoon && (p.cat === 'Đồ trang trí và quà tặng' || p.cat === 'Combo tiết kiệm' || p.id === 'p14')).slice(0, 4);
@@ -32600,4 +32934,4 @@
   </script>
 
 </body></html>
-Đang hiển thị index.html.
+Đang hiển thị index-v58.html.
