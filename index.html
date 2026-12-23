@@ -2,15 +2,15 @@
 <html lang="vi"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- LUMORA Version: V69 (2026-12-23) -->
-  <meta name="lumora-version" content="V69">
+  <!-- LUMORA Version: V70 (2026-12-23) -->
+  <meta name="lumora-version" content="V70">
   <title>Văn phòng phẩm Lumora</title>
   <link rel="icon" type="image/webp" href="images/logonoel.webp">
   <link rel="shortcut icon" type="image/webp" href="images/logonoel.webp">
   <link rel="apple-touch-icon" href="images/logonoel.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=Nunito:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&amp;family=Quicksand:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <style>
     /* ============================================================
        LUMORA x FAHASA STYLE — NOEL 2026 EDITION
@@ -32,8 +32,8 @@
       --radius: 10px;
       --shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
       --shadow-hover: 0 6px 20px rgba(0, 0, 0, 0.1);
-      --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
-      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Quicksand', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+      --font-serif: 'Lora', 'Noto Serif SC', 'Noto Sans SC', Georgia, serif;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -3589,8 +3589,8 @@
       --radius: 20px;
       --shadow: 0 6px 24px rgba(55, 42, 30, 0.05);
       --shadow-hover: 0 12px 30px rgba(55, 42, 30, 0.09);
-      --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
-      --font-serif: 'Nunito', 'Be Vietnam Pro', system-ui, sans-serif;
+      --font-sans: 'Quicksand', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+      --font-serif: 'Lora', 'Noto Serif SC', 'Noto Sans SC', Georgia, serif;
     }
 
     body {
@@ -19019,6 +19019,173 @@
         width: 34px !important;
         height: 34px !important;
         min-width: 34px !important;
+      }
+    }
+
+
+    /* ============================================================
+       V70 UPGRADE (2026-12-23) — TYPOGRAPHY PHONG CÁCH 4: ĐỘC ĐÁO & NGHỆ THUẬT (ARTISTIC & BOUTIQUE)
+       - Tiêu đề lớn & tiêu đề mục: Lora (có chân thanh lịch, nghệ thuật, 400–700)
+       - Nội dung giao diện: Quicksand (không chân bo tròn hiện đại, dễ đọc, 400–700)
+       - Không can thiệp bất kỳ ảnh poster, banner, ảnh sản phẩm hay logo LUMORA
+       - Tương thích đa ngôn ngữ VI / EN / CN (fallback mượt chữ Hán) & giữ hiệu năng 60fps
+       ============================================================ */
+    :root {
+      --font-sans: 'Quicksand', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+      --font-serif: 'Lora', 'Noto Serif SC', 'Noto Sans SC', 'Songti SC', Georgia, serif;
+    }
+
+    html[lang="zh-CN"] {
+      --font-sans: 'Quicksand', 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      --font-serif: 'Lora', 'Noto Serif SC', 'Songti SC', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', serif;
+    }
+
+    /* Chống faux-bold làm nhòe dấu tiếng Việt khi weight > 700 */
+    html, body {
+      font-family: var(--font-sans);
+      font-weight: 500;
+      line-height: 1.58;
+      font-synthesis-weight: none;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Toàn bộ văn bản điều hướng, nút bấm, form, badge, dropdown, footer, timeline -> Quicksand */
+    button, input, select, textarea,
+    .navbar, .navbar .nav-link, .mob-drawer, .mob-link, .mob-sublink,
+    .dropdown-menu, .mega-menu, .dd-item, .mega-col-title,
+    .btn, .btn-fhs-more, .tag, .badge, .notif-badge, .filter-pill, .rev-pill-btn, .fhs-tab-btn,
+    .fhs-icon-btn, .fhs-icon-btn .ico-lbl, .header-hotline-btn,
+    .site-footer, .footer-col, .footer-links, .footer-bottom,
+    .ord-tl-list, .ord-tl-step-title, .ord-tl-step-desc, .ord-tl-step-time, .ord-tl-prod-meta, .ord-tl-code,
+    .prod-price-now, .prod-price-old, .prod-stock-line, .prod-rating-row, .prod-buy-btn,
+    .gb-outer-subbar, .chat-panel, .chat-fab, .toast {
+      font-family: var(--font-sans);
+    }
+
+    /* Tên sản phẩm ở mọi thẻ, tooltip, gợi ý tìm kiếm & tóm tắt đơn -> Quicksand gọn đẹp, dễ đọc */
+    .prod-name,
+    h3.prod-name,
+    .sr-tt-name,
+    h3.sr-tt-name,
+    .hof-tt-name,
+    h3.hof-tt-name,
+    .sg-ac-name,
+    h3.sg-ac-name,
+    .suggest-name,
+    .ord-tl-prod-name {
+      font-family: var(--font-sans) !important;
+      font-weight: 700 !important;
+      line-height: 1.4 !important;
+      letter-spacing: 0 !important;
+    }
+
+    /* Tiêu đề lớn & tiêu đề mục (h1, h2, h3, tiêu đề section, tiêu đề bài viết Blog, tiêu đề modal/popup) -> Lora */
+    h1, h2, h3,
+    .fhs-block-title,
+    .lumora-sec-title,
+    .lumora-sec-head .fhs-block-title,
+    .section-title,
+    .fhs-xmas-title,
+    .fhs-flash-logo,
+    .gold-board-title,
+    .gb-outer-title,
+    .shoppable-room-title,
+    .about-sec-title,
+    .about-vm-card h3,
+    .about-story-quote,
+    .about-cta-banner h2,
+    .contact-lux-title,
+    .combo-extra-title,
+    .blog-card-title,
+    .blog-hero h1,
+    .blog-modal-article h4,
+    .modal-box h1,
+    .modal-box h2,
+    .modal-box h3,
+    .auth-gate-title,
+    .cancel-modal-head h3,
+    .ord-tl-title,
+    .ord-tl-sec-title,
+    .acc-panel-title,
+    .wp-title {
+      font-family: var(--font-serif) !important;
+      font-weight: 700;
+      line-height: 1.32;
+      letter-spacing: 0.01em;
+    }
+
+    /* Đảm bảo ngoại lệ tên sản phẩm vẫn dùng Quicksand ngay cả khi là thẻ h3 */
+    h3.prod-name,
+    h3.sr-tt-name,
+    h3.hof-tt-name,
+    h3.sg-ac-name {
+      font-family: var(--font-sans) !important;
+    }
+
+    /* Tinh chỉnh cân đối cho thanh tiêu đề section & chữ có dấu tiếng Việt trên Lora */
+    .lumora-sec-head .fhs-block-title,
+    .lumora-sec-title {
+      font-size: clamp(16.5px, 1.95vw, 20px) !important;
+      font-weight: 700 !important;
+      line-height: 1.32 !important;
+      padding: 7px 15px !important;
+    }
+    .section-title {
+      font-size: clamp(19px, 2.2vw, 24px);
+      font-weight: 700;
+      line-height: 1.32;
+    }
+    .blog-card-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      line-height: 1.38;
+    }
+    .modal-box h3,
+    .auth-gate-title,
+    .ord-tl-title {
+      font-weight: 700 !important;
+      line-height: 1.34 !important;
+    }
+
+    /* Tinh chỉnh kích thước & khoảng cách chữ Quicksand trên thanh Menu & nút để không bị tràn pill */
+    .sticky-header-group .navbar .nav-link {
+      font-family: var(--font-sans) !important;
+      font-weight: 700 !important;
+      letter-spacing: 0 !important;
+      line-height: 1.24 !important;
+    }
+    @media (min-width: 961px) {
+      .sticky-header-group .navbar .nav-link {
+        padding: 7px 15px !important;
+        font-size: 13.5px !important;
+      }
+    }
+    @media (max-width: 1180px) and (min-width: 961px) {
+      .sticky-header-group .navbar .nav-link {
+        padding: 7px 12px !important;
+        font-size: 12.8px !important;
+      }
+    }
+
+    .footer-col h4 {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    @media (max-width: 768px) {
+      .lumora-sec-head .fhs-block-title,
+      .lumora-sec-title {
+        font-size: 14.5px !important;
+        line-height: 1.3 !important;
+        padding: 6px 11px !important;
+      }
+      .blog-card-title {
+        font-size: 15.5px;
+      }
+      .ord-tl-title {
+        font-size: 16.5px !important;
       }
     }
 
@@ -37498,4 +37665,4 @@
   </script>
 
 </body></html>
-Đang hiển thị index-v69.html.
+Đang hiển thị index-v70.html.
