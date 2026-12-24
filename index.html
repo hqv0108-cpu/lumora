@@ -2,8 +2,8 @@
 <html lang="vi"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- LUMORA Version: V75 (2026-12-24) -->
-  <meta name="lumora-version" content="V75">
+  <!-- LUMORA Version: V76 (2026-12-24) -->
+  <meta name="lumora-version" content="V76">
   <title>Văn phòng phẩm Lumora</title>
   <link rel="icon" type="image/webp" href="images/logonoel.webp">
   <link rel="shortcut icon" type="image/webp" href="images/logonoel.webp">
@@ -20171,6 +20171,88 @@
       }
     }
 
+
+    /* ============================================================
+       V76 UPGRADE (2026-12-24):
+       - Hàng ngang flex (PC) / xếp dọc (Mobile) cho nút Google & nút Đăng nhập ngay
+       - Nút Đăng nhập ngay viền xanh lá đậm #145338 đồng chiều cao, sắc nét
+       ============================================================ */
+    .acc-auth-wrap {
+      max-width: 530px;
+    }
+    .lumora-social-auth-row {
+      display: flex;
+      align-items: stretch;
+      gap: 10px;
+      width: 100%;
+    }
+    .lumora-google-col {
+      flex: 1.15 1 0;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lumora-google-col .lumora-google-btn-slot {
+      width: 100%;
+      min-height: 44px;
+    }
+    .lumora-google-col .lumora-google-btn {
+      width: 100%;
+      min-height: 44px;
+      padding: 9px 14px;
+      font-size: 13.5px;
+      white-space: nowrap;
+    }
+    .lumora-quick-login-btn {
+      flex: 0.85 1 0;
+      min-width: 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1.5px solid #145338;
+      background: #FFFDF8 !important;
+      color: #145338 !important;
+      font-size: 13.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(20, 83, 56, 0.08);
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
+    }
+    .lumora-quick-login-btn svg {
+      color: currentColor;
+      stroke: currentColor;
+      flex-shrink: 0;
+    }
+    .lumora-quick-login-btn:hover {
+      background: #145338 !important;
+      border-color: #145338 !important;
+      color: #FFFBEB !important;
+      box-shadow: 0 6px 14px rgba(20, 83, 56, 0.24);
+    }
+    .lumora-quick-login-btn:active {
+      transform: scale(0.985);
+    }
+    @media (max-width: 680px) {
+      .lumora-social-auth-row {
+        flex-direction: column;
+        gap: 10px;
+      }
+      .lumora-google-col,
+      .lumora-quick-login-btn {
+        flex: none;
+        width: 100%;
+      }
+      .lumora-quick-login-btn {
+        min-height: 42px;
+        font-size: 13.5px;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -21110,6 +21192,7 @@
     /* ============================================================
        1. CORE CONFIG (GOOGLE SHEETS + SEPAY BIDV VA 96247LUMORA)
        ============================================================ */
+    const USER_SHEET_API = "https://script.google.com/macros/s/AKfycbwqWaK_JGEC7eoQKWa7aTdiABYabpKuWsOWA7LHpur0S7W7_1XlJjz8P_iUquLgcTZS/exec";
     const GOOGLE_SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbyruPaEoupNZJFTJVsEmcJsnPte7QvFBXkfAmeO8iroH_qFWIJY3mybSJW7HBTMLqLH/exec';
     const PAYMENT_POLL_INTERVAL_MS = 5000;
 
@@ -22521,8 +22604,12 @@
       'Tối thiểu 9 ký tự, gồm ít nhất 1 chữ hoa, 1 số và 1 ký tự đặc biệt.': ['Minimum 9 characters, including at least 1 uppercase letter, 1 number, and 1 special character.', '至少 9 个字符，须包含至少 1 个大写字母、1 个数字和 1 个特殊字符。'],
       'Mật khẩu phải có ít nhất 9 ký tự.': ['Password must be at least 9 characters.', '密码至少需要9位字符。'],
       'Mật khẩu phải tối thiểu 9 ký tự, gồm ít nhất 1 chữ hoa, 1 số và 1 ký tự đặc biệt.': ['Password must be at least 9 characters, including at least 1 uppercase letter, 1 number, and 1 special character.', '密码至少需要 9 个字符，须包含至少 1 个大写字母、1 个数字和 1 个特殊字符。'],
+      'Hoặc': ['Or', '或'],
       'Hoặc đăng nhập nhanh bằng': ['Or sign in quickly with', '或使用以下方式快速登录'],
       'Đăng nhập bằng Google': ['Sign in with Google', '使用 Google 登录'],
+      'Đăng nhập ngay': ['Quick Login', '立即进入'],
+      'Sai mật khẩu!': ['Incorrect password!', '密码错误！'],
+      'Chào mừng Khách LUMORA! Bạn đang trải nghiệm mua sắm trực tiếp.': ['Welcome LUMORA Guest! You are browsing in instant trial mode.', '欢迎 LUMORA 访客！您已进入快捷体验模式。'],
       'Cấu hình Google Client ID (GIS)': ['Configure Google Client ID (GIS)', '配置 Google Client ID (GIS)'],
       'Lưu Client ID & kích hoạt': ['Save Client ID & Activate', '保存 Client ID 并启用'],
       'Nhập mật khẩu mạnh (tối thiểu 9 ký tự)...': ['Enter strong password (min 9 chars)...', '请输入强密码（至少 9 个字符）...'],
@@ -24569,8 +24656,11 @@
           });
           _lumoraGisInitializedCid = clientId;
         }
-        const wrapW = slot.parentElement ? slot.parentElement.clientWidth : 340;
-        const btnW = Math.min(400, Math.max(240, Math.floor(wrapW || 340)));
+        const wrapW = slot.parentElement ? slot.parentElement.clientWidth : 230;
+        const isMobileAuth = window.innerWidth <= 680;
+        const btnW = isMobileAuth
+          ? Math.min(360, Math.max(220, Math.floor(wrapW || 280)))
+          : Math.min(260, Math.max(190, Math.floor(wrapW || 220)));
         const gisLocale = currentLang === 'en' ? 'en' : (currentLang === 'cn' ? 'zh_CN' : 'vi');
         slot.innerHTML = '';
         slot.style.display = 'flex';
@@ -24625,6 +24715,228 @@
           </div>
         </form>
       </div>`);
+    }
+
+
+    /* ---------- GOOGLE SHEETS ACCOUNT SYNC (USER_SHEET_API — V76) ---------- */
+    const GUEST_SESSION_STORAGE_KEY = 'lumora_guest_session';
+
+    function parseSheetCodeList(rawVal) {
+      let arr = [];
+      if (Array.isArray(rawVal)) {
+        arr = rawVal;
+      } else if (typeof rawVal === 'string') {
+        const trimmed = rawVal.trim();
+        if (trimmed) {
+          if (trimmed.startsWith('[')) {
+            const parsed = safeJsonParse(trimmed, null);
+            if (Array.isArray(parsed)) arr = parsed;
+          }
+          if (!arr.length) arr = trimmed.split(/[,;|\n]+/);
+        }
+      }
+      return Array.from(new Set(arr.map(x => String(x || '').trim().toUpperCase()).filter(Boolean)));
+    }
+
+    async function callUserSheetApi(payload) {
+      if (!USER_SHEET_API) return { networkError: true, data: null };
+      let timerId = null;
+      try {
+        const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        if (ctrl) timerId = setTimeout(() => { try { ctrl.abort(); } catch (e) {} }, 10000);
+        const resp = await fetch(USER_SHEET_API, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload),
+          signal: ctrl ? ctrl.signal : undefined
+        });
+        if (timerId) clearTimeout(timerId);
+        const rawText = await resp.text();
+        const data = safeJsonParse(rawText, null);
+        if (!data || typeof data !== 'object') {
+          return { networkError: true, data: null };
+        }
+        return { networkError: false, data };
+      } catch (err) {
+        if (timerId) clearTimeout(timerId);
+        return { networkError: true, data: null, error: err };
+      }
+    }
+
+    function applySheetUserToLocal(sheetUser, parsedContact, plainPassword, fallbackName) {
+      const su = (sheetUser && typeof sheetUser === 'object') ? sheetUser : {};
+      const rawContact = String(su.phoneOrEmail || su.email || su.phone || (parsedContact ? parsedContact.norm : '') || '').trim();
+      const parsed = rawContact ? parseAuthContact(rawContact) : (parsedContact || { valid: false, type: '', norm: '' });
+      const normKey = parsed.valid ? parsed.norm : rawContact.toLowerCase();
+
+      let target = findUserByContact(normKey);
+      const sheetName = String(su.name || fallbackName || '').trim();
+      const defaultDisplayName = sheetName || (parsed.type === 'email'
+        ? (normKey.split('@')[0].replace(/[._-]+/g, ' ').trim().replace(/\b\w/g, ch => ch.toUpperCase()) || normKey)
+        : ('Thành viên ' + normKey.slice(-4)));
+
+      if (!target) {
+        target = enrichUserNormFields({
+          id: su.id || ('u_' + Date.now()),
+          name: defaultDisplayName,
+          rawName: defaultDisplayName,
+          phone: parsed.type === 'phone' ? normKey : String(su.phone || '').trim(),
+          email: parsed.type === 'email' ? normKey : String(su.email || '').trim(),
+          passwordHash: plainPassword ? hashPassword(plainPassword) : '',
+          gender: su.gender || 'Khác',
+          birthday: su.birthday || '',
+          avatar: su.avatar || '',
+          addresses: Array.isArray(su.addresses) ? su.addresses : [],
+          savedCart: [],
+          savedFavorites: [],
+          savedVouchers: [],
+          usedVouchers: [],
+          authProvider: 'sheet'
+        });
+        state.users.push(target);
+      } else {
+        if (sheetName) {
+          target.name = sheetName;
+          target.rawName = sheetName;
+        }
+        if (parsed.type === 'phone' && !target.phone) target.phone = normKey;
+        if (parsed.type === 'email' && !target.email) target.email = normKey;
+        if (plainPassword) target.passwordHash = hashPassword(plainPassword);
+        if (su.avatar && !target.avatar) target.avatar = su.avatar;
+        target.isGuest = false;
+        target.isDemo = false;
+        enrichUserNormFields(target);
+      }
+
+      const auraObj = ensureAuraData(target);
+      if (su.aura !== undefined && su.aura !== null && su.aura !== '') {
+        if (typeof su.aura === 'object' && su.aura.balance !== undefined) {
+          auraObj.balance = Math.max(0, Number(su.aura.balance) || 0);
+          if (su.aura.spins !== undefined) auraObj.spins = Math.max(0, Number(su.aura.spins) || 0);
+        } else if (!isNaN(Number(su.aura))) {
+          auraObj.balance = Math.max(0, Number(su.aura) || 0);
+        }
+      }
+      if (su.spins !== undefined && su.spins !== null && su.spins !== '' && !isNaN(Number(su.spins))) {
+        auraObj.spins = Math.max(0, Number(su.spins) || 0);
+      }
+
+      const accKey = getVoucherAccountKey(target);
+      const localUsed = getUsedVouchersList(target);
+      const remoteUsed = su.usedVouchers !== undefined ? parseSheetCodeList(su.usedVouchers) : [];
+      const mergedUsed = Array.from(new Set(localUsed.concat(remoteUsed)));
+      const usedSet = new Set(mergedUsed);
+
+      target.usedVouchers = mergedUsed.slice();
+      if (!state.usedVouchersByAccount || typeof state.usedVouchersByAccount !== 'object') state.usedVouchersByAccount = {};
+      state.usedVouchersByAccount[accKey] = mergedUsed.slice();
+      try { safeStorage.set(USED_VOUCHERS_STORAGE_KEY, JSON.stringify(state.usedVouchersByAccount)); } catch (e) {}
+
+      if (su.savedVouchers !== undefined) {
+        const remoteSaved = parseSheetCodeList(su.savedVouchers).filter(c => !usedSet.has(c));
+        target.savedVouchers = remoteSaved.slice();
+      } else {
+        target.savedVouchers = (Array.isArray(target.savedVouchers) ? target.savedVouchers : []).filter(c => !usedSet.has(String(c || '').trim().toUpperCase()));
+      }
+
+      restoreUserPersonalData(target);
+      saveCurrentUserSession(target);
+      accountAuthErr = '';
+      persist();
+      updateBadges();
+      return target;
+    }
+
+    function syncUserToSheet(targetUser) {
+      const u = targetUser || getCurrentUser();
+      if (!u || u.isGuest || u.id === 'guest_session' || u.isDemo || u.id === 'u_demo_lumora') return;
+      enrichUserNormFields(u);
+      const phoneOrEmail = u.normContact || u.email || u.phone || '';
+      if (!phoneOrEmail) return;
+      const auraObj = ensureAuraData(u);
+      const usedList = getUsedVouchersList(u);
+      const usedSet = new Set(usedList);
+      const curSaved = (u.id === state.currentUserId && Array.isArray(state.savedVouchers))
+        ? state.savedVouchers
+        : (Array.isArray(u.savedVouchers) ? u.savedVouchers : []);
+      const savedList = Array.from(new Set(curSaved.map(c => String(c || '').trim().toUpperCase()).filter(c => c && !usedSet.has(c))));
+
+      const payload = {
+        action: 'sync_update',
+        phoneOrEmail: phoneOrEmail,
+        name: u.name || u.rawName || '',
+        aura: Number(auraObj && auraObj.balance || 0),
+        spins: Number(auraObj && auraObj.spins || 0),
+        usedVouchers: usedList,
+        savedVouchers: savedList
+      };
+      try {
+        fetch(USER_SHEET_API, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        }).catch(() => {});
+      } catch (e) {}
+    }
+
+    function activateGuestQuickLogin() {
+      let guestUser = state.users.find(u => u && (u.id === 'guest_session' || u.isGuest));
+      if (!guestUser) {
+        guestUser = enrichUserNormFields({
+          id: 'guest_session',
+          isGuest: true,
+          name: 'Khách LUMORA',
+          rawName: 'Khách LUMORA',
+          phone: '',
+          email: '',
+          passwordHash: '',
+          gender: 'Khác',
+          birthday: '',
+          avatar: '',
+          addresses: [],
+          savedCart: [],
+          savedFavorites: [],
+          savedVouchers: [],
+          usedVouchers: [],
+          aura: {
+            balance: 0,
+            spins: 0,
+            gamePlays: 0,
+            lastLoginSpinDate: '',
+            checkinDates: [],
+            gameLastRewardDate: '',
+            gameBestScore: 0,
+            taskDay: getTodayKey(),
+            taskViewedToday: false,
+            taskOrdersToday: 0,
+            claimedWheelTasks: [],
+            claimedGameTasks: [],
+            history: []
+          }
+        });
+        state.users.push(guestUser);
+      } else {
+        guestUser.id = 'guest_session';
+        guestUser.isGuest = true;
+        if (!guestUser.name) guestUser.name = 'Khách LUMORA';
+        enrichUserNormFields(guestUser);
+      }
+
+      restoreUserPersonalData(guestUser);
+      saveCurrentUserSession(guestUser);
+      try {
+        safeStorage.set(GUEST_SESSION_STORAGE_KEY, JSON.stringify({
+          id: 'guest_session',
+          isGuest: true,
+          name: guestUser.name,
+          createdAt: Date.now()
+        }));
+      } catch (e) {}
+      accountAuthErr = '';
+      persist();
+      updateBadges();
+      toast(translateText('Chào mừng Khách LUMORA! Bạn đang trải nghiệm mua sắm trực tiếp.'));
+      navigateAfterLogin();
     }
 
     /* ---------- CLOUD SYNC: FIREBASE FIRESTORE (WITH LOCALSTORAGE FALLBACK) ---------- */
@@ -25053,7 +25365,7 @@
       return state.users.find(u => u.id === state.currentUserId) || null;
     }
     function isRegisteredUser(u) {
-      return Boolean(u && u.id !== 'u_demo_lumora' && !u.isDemo);
+      return Boolean(u && u.id !== 'u_demo_lumora' && !u.isDemo && u.id !== 'guest_session' && !u.isGuest);
     }
 
     /* ============================================================
@@ -26699,7 +27011,7 @@
 
       if (u) {
         const aura = ensureAuraData(u);
-        if (hdrLbl) hdrLbl.textContent = u.name.split(' ').slice(-1)[0] || u.name;
+        if (hdrLbl) hdrLbl.textContent = (u.isGuest || u.id === 'guest_session') ? u.name : (u.name.split(' ').slice(-1)[0] || u.name);
         if (navAuraBal) {
           navAuraBal.textContent = Number(aura.balance || 0).toLocaleString('vi-VN');
           navAuraBal.style.display = 'inline-block';
@@ -27180,6 +27492,7 @@
       if (a.history.length > 40) a.history = a.history.slice(0, 40);
       persist();
       updateBadges();
+      syncUserToSheet(u);
     }
 
     function addAuraSpins(u, delta, reason) {
@@ -27196,6 +27509,7 @@
       });
       if (a.history.length > 40) a.history = a.history.slice(0, 40);
       persist();
+      syncUserToSheet(u);
     }
 
     function addAuraGamePlays(u, delta, reason) {
@@ -27653,6 +27967,7 @@
       wheelSpinning = true;
       aura.spins = Math.max(0, aura.spins - 1);
       persist();
+      syncUserToSheet(u);
 
       const totalW = AURA_WHEEL_SLICES.reduce((s, x) => s + x.weight, 0);
       let rnd = Math.random() * totalW;
@@ -34800,15 +35115,21 @@
           </form>`}
 
           <div class="lumora-auth-divider" aria-hidden="true">
-            <span>Hoặc đăng nhập nhanh bằng</span>
+            <span>Hoặc</span>
           </div>
-          <div class="lumora-google-auth-wrap">
-            <div id="lumoraGoogleBtnSlot" class="lumora-google-btn-slot"></div>
-            <button type="button" id="lumoraGoogleFallbackBtn" class="lumora-google-btn" data-action="google-signin-btn">
-              <span class="lumora-google-g-ico" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
-              </span>
-              <span>Đăng nhập bằng Google</span>
+          <div class="lumora-social-auth-row">
+            <div class="lumora-google-auth-wrap lumora-google-col">
+              <div id="lumoraGoogleBtnSlot" class="lumora-google-btn-slot"></div>
+              <button type="button" id="lumoraGoogleFallbackBtn" class="lumora-google-btn" data-action="google-signin-btn">
+                <span class="lumora-google-g-ico" aria-hidden="true">
+                  <svg width="19" height="19" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+                </span>
+                <span>Đăng nhập bằng Google</span>
+              </button>
+            </div>
+            <button type="button" id="lumoraQuickLoginBtn" class="lumora-quick-login-btn" data-action="quick-guest-login">
+              ${svgIcon('zap', 16)}
+              <span>Đăng nhập ngay</span>
             </button>
           </div>
 
@@ -37703,6 +38024,7 @@
             toast(`✓ Đã lưu mã ${code}! Mã sẽ tự mở dùng khi đạt đúng thời gian & điều kiện.`);
           }
           persist();
+          syncUserToSheet();
           if (currentRoute.page === 'home' || (currentRoute.page === 'products' && prodFilter.tag === 'promo')) {
             navigate(currentRoute.page, Object.assign({}, currentRoute.opts, { scrollMode: 'preserve' }));
           }
@@ -37714,6 +38036,7 @@
         if (!state.claimedPromoMissions.includes(m.id)) state.claimedPromoMissions.push(m.id);
         if (!state.savedVouchers.includes(m.rewardCode)) state.savedVouchers.push(m.rewardCode);
         persist();
+        syncUserToSheet();
         toast(`Đã nhận mã ${m.rewardCode} vào kho mã giảm giá của bạn!`);
         if (currentRoute.page === 'products') {
           renderWithScroll(() => { document.getElementById('app').innerHTML = renderProducts(); }, 'preserve');
@@ -37806,6 +38129,8 @@
             renderWithScroll(() => { document.getElementById('app').innerHTML = renderCheckout(); }, 'preserve');
           }
         }
+      } else if (act === 'quick-guest-login') {
+        activateGuestQuickLogin();
       } else if (act === 'google-signin-btn') {
         const cid = getGoogleClientId();
         const hasGis = Boolean(window.google && window.google.accounts && window.google.accounts.id);
@@ -37890,6 +38215,7 @@
         state.savedVouchers = (state.savedVouchers || []).filter(c => String(c || '').toUpperCase() !== code);
         if ((state.couponCode || '').trim().toUpperCase() === code) state.couponCode = '';
         persist();
+        syncUserToSheet();
         toast(`Đã bỏ lưu mã ${code}.`);
         renderWithScroll(() => { document.getElementById('app').innerHTML = renderAccount('vouchers'); }, 'preserve');
       } else if (act === 'toggle-pw-vis') {
@@ -38413,29 +38739,56 @@
         const submitBtn = e.target.querySelector('button[type="submit"]');
         if (submitBtn) submitBtn.disabled = true;
 
+        const existingLocal = findUserByContact(parsed.norm);
+        let defaultName = existingLocal ? (existingLocal.name || '') : '';
+        if (!defaultName) {
+          if (parsed.type === 'email') {
+            const prefix = parsed.norm.split('@')[0].replace(/[._-]+/g, ' ').trim();
+            defaultName = prefix ? prefix.replace(/\b\w/g, ch => ch.toUpperCase()) : parsed.norm;
+          } else {
+            defaultName = 'Thành viên ' + parsed.norm.slice(-4);
+          }
+        }
+
+        // 1. Gửi POST lên Google Sheets API (USER_SHEET_API) — tránh CORS bằng text/plain;charset=utf-8
+        const sheetRes = await callUserSheetApi({
+          action: 'login_or_register',
+          phoneOrEmail: parsed.norm,
+          password: pw,
+          name: defaultName
+        });
+
+        if (!sheetRes.networkError && sheetRes.data) {
+          if (submitBtn) submitBtn.disabled = false;
+          if (sheetRes.data.ok === true) {
+            const syncedUser = applySheetUserToLocal(sheetRes.data.user, parsed, pw, defaultName);
+            cloudSaveUser(syncedUser);
+            toast(`Chào mừng ${syncedUser.name} đến với LUMORA!`);
+            navigateAfterLogin();
+            return;
+          } else {
+            accountAuthErr = sheetRes.data.message || sheetRes.data.error || 'Sai mật khẩu!';
+            renderWithScroll(() => { document.getElementById('app').innerHTML = renderAccountAuth('overview'); }, 'preserve');
+            return;
+          }
+        }
+
+        // 2. Fallback tạm về localStorage khi mất mạng / lỗi fetch để không sập trang
         let found = null;
         if (isCloudDbConfigured()) {
           const cloudDoc = await cloudFetchUserByContact(parsed.norm);
           if (cloudDoc) found = mergeCloudUserIntoLocalState(cloudDoc);
         }
         if (!found) {
-          found = findUserByContact(parsed.norm);
+          found = existingLocal || findUserByContact(parsed.norm);
         }
         if (submitBtn) submitBtn.disabled = false;
 
         if (!found) {
-          // Chế độ Đăng nhập ngay (V75): tự động khởi tạo tài khoản mới (0 Aura, 0 lượt quay, 0đ), lưu localStorage & đăng nhập thẳng
-          let autoName = '';
-          if (parsed.type === 'email') {
-            const prefix = parsed.norm.split('@')[0].replace(/[._-]+/g, ' ').trim();
-            autoName = prefix ? prefix.replace(/\b\w/g, ch => ch.toUpperCase()) : parsed.norm;
-          } else {
-            autoName = 'Thành viên ' + parsed.norm.slice(-4);
-          }
           const newUser = enrichUserNormFields({
             id: 'u_' + Date.now(),
-            name: autoName,
-            rawName: autoName,
+            name: defaultName,
+            rawName: defaultName,
             phone: parsed.type === 'phone' ? parsed.norm : '',
             email: parsed.type === 'email' ? parsed.norm : '',
             passwordHash: hashPassword(pw),
@@ -38468,15 +38821,15 @@
           saveCurrentUserSession(newUser);
           accountAuthErr = '';
           persist();
+          updateBadges();
           cloudSaveUser(newUser);
-          toast(`Chào mừng ${newUser.name}! Đã tự động tạo tài khoản & đăng nhập thành công.`);
+          toast(`Chào mừng ${newUser.name}! Đã tạo tài khoản & đăng nhập thành công.`);
           navigateAfterLogin();
           return;
         }
 
-        // Tài khoản đã tồn tại trong localStorage: giữ nguyên dữ liệu cũ & đăng nhập bình thường
         if (found.passwordHash && !verifyPassword(pw, found.passwordHash)) {
-          accountAuthErr = 'Mật khẩu không chính xác. Vui lòng kiểm tra lại!';
+          accountAuthErr = 'Sai mật khẩu!';
           renderWithScroll(() => { document.getElementById('app').innerHTML = renderAccountAuth('overview'); }, 'preserve');
           return;
         }
@@ -38489,6 +38842,7 @@
         accountAuthErr = '';
         const gotSpin = grantDailyLoginSpin(found);
         persist();
+        updateBadges();
         cloudSaveUser(found);
         toast(gotSpin ? `Chào mừng ${found.name}! Tặng +1 lượt quay Vòng quay may mắn hôm nay` : `Chào mừng ${found.name} quay trở lại LUMORA!`);
         navigateAfterLogin();
@@ -38531,6 +38885,30 @@
         const submitBtn = e.target.querySelector('button[type="submit"]');
         if (submitBtn) submitBtn.disabled = true;
 
+        // 1. Gửi POST lên Google Sheets API (USER_SHEET_API)
+        const sheetRes = await callUserSheetApi({
+          action: 'login_or_register',
+          phoneOrEmail: parsed.norm,
+          password: rawPw,
+          name: rawName
+        });
+
+        if (!sheetRes.networkError && sheetRes.data) {
+          if (submitBtn) submitBtn.disabled = false;
+          if (sheetRes.data.ok === true) {
+            const syncedUser = applySheetUserToLocal(sheetRes.data.user, parsed, rawPw, rawName);
+            await cloudSaveUser(syncedUser);
+            toast('Đăng ký thành công!');
+            navigateAfterLogin();
+            return;
+          } else {
+            accountAuthErr = sheetRes.data.message || sheetRes.data.error || 'Sai mật khẩu!';
+            renderWithScroll(() => { document.getElementById('app').innerHTML = renderAccountAuth('overview'); }, 'preserve');
+            return;
+          }
+        }
+
+        // 2. Fallback tạm về localStorage khi mất mạng / lỗi fetch
         let dupUser = null;
         if (isCloudDbConfigured()) {
           dupUser = await cloudFetchUserByContact(parsed.norm);
@@ -38559,7 +38937,9 @@
           birthday: '',
           addresses: [],
           savedCart: [],
-          savedFavorites: []
+          savedFavorites: [],
+          savedVouchers: [],
+          usedVouchers: []
         });
         state.users.push(newUser);
         restoreUserPersonalData(newUser);
@@ -38568,6 +38948,7 @@
         grantDailyLoginSpin(newUser);
         await cloudSaveUser(newUser);
         persist();
+        updateBadges();
         toast('Đăng ký thành công!');
         navigateAfterLogin();
       } else if (e.target.id === 'accProfileForm') {
@@ -38607,6 +38988,7 @@
         u.birthday = finalDobIso;
         enrichUserNormFields(u);
         persist();
+        syncUserToSheet(u);
         updateBadges();
         toast('Đã cập nhật thông tin tài khoản thành công!');
         renderWithScroll(() => { document.getElementById('app').innerHTML = renderAccount('profile'); }, 'preserve');
@@ -38765,6 +39147,7 @@
         couponPickerOpen = false;
         checkoutDraft = { orderCode: '', name: '', phone: '', email: '', province: '', ward: '', detailAddress: '', note: '', payMethod: '', err: '', selectedAddrId: '', loadedForUserId: '' };
         persist();
+        syncUserToSheet(curU);
 
         sendOrderToGoogleSheet(orderObj);
 
@@ -39437,4 +39820,4 @@
   </script>
 
 </body></html>
-Đang hiển thị index-v75.html.
+Đang hiển thị index-v76.html.
