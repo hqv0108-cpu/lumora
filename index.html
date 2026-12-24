@@ -2,8 +2,8 @@
 <html lang="vi"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- LUMORA Version: V92 (2026-12-24) -->
-  <meta name="lumora-version" content="V92">
+  <!-- LUMORA Version: V93 (2026-12-24) -->
+  <meta name="lumora-version" content="V93">
   <title>Văn phòng phẩm Lumora</title>
   <link rel="icon" type="image/webp" href="images/logonoel.webp">
   <link rel="shortcut icon" type="image/webp" href="images/logonoel.webp">
@@ -23877,6 +23877,226 @@
         transition: none !important;
       }
     }
+
+    /* ============================================================
+       V93 UPGRADE (2026-12-24):
+       Ô cửa sổ nhỏ (Quick Cart Popover) chọn phân loại & số lượng
+       khi bấm nút icon Giỏ hàng nhỏ bên cạnh nút "Mua ngay"
+       ============================================================ */
+    .qcp-popover {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: min(308px, calc(100vw - 24px));
+      max-width: calc(100vw - 24px);
+      background: #ffffff;
+      border: 1.5px solid #e5ddd0;
+      border-radius: 14px;
+      padding: 13px 14px 14px;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.22), 0 2px 8px rgba(15, 23, 42, 0.08);
+      z-index: 99990;
+      display: none;
+      color: #1f2937;
+      box-sizing: border-box;
+      animation: qcpPopIn 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .qcp-popover.open {
+      display: block;
+    }
+    @keyframes qcpPopIn {
+      from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .qcp-arrow {
+      position: absolute;
+      top: -7px;
+      left: var(--qcp-arrow-left, 24px);
+      width: 12px;
+      height: 12px;
+      background: #ffffff;
+      border-top: 1.5px solid #e5ddd0;
+      border-left: 1.5px solid #e5ddd0;
+      transform: rotate(45deg);
+      pointer-events: none;
+    }
+    .qcp-popover.is-above .qcp-arrow {
+      top: auto;
+      bottom: -7px;
+      border-top: 0;
+      border-left: 0;
+      border-right: 1.5px solid #e5ddd0;
+      border-bottom: 1.5px solid #e5ddd0;
+    }
+    .qcp-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #f1ece3;
+    }
+    .qcp-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #1f1b18;
+      line-height: 1.3;
+    }
+    .qcp-close {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 0;
+      background: #f3f4f6;
+      color: #4b5563;
+      font-size: 16px;
+      line-height: 1;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .qcp-close:hover {
+      background: #fee2e2;
+      color: #c92127;
+    }
+    .qcp-variants {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      max-height: 148px;
+      overflow-y: auto;
+      margin-bottom: 12px;
+      padding: 2px 1px;
+    }
+    .qcp-var-btn {
+      border: 1.5px solid #d1d5db;
+      background: #ffffff;
+      color: #1f2937;
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.3;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease, color 0.15s ease;
+    }
+    .qcp-var-btn:hover:not(:disabled) {
+      border-color: #c92127;
+      color: #c92127;
+    }
+    .qcp-var-btn.selected {
+      border-color: #c92127;
+      background: #fff1f2;
+      color: #c92127;
+      box-shadow: 0 0 0 2.5px rgba(201, 33, 39, 0.22), 0 2px 8px rgba(201, 33, 39, 0.16);
+    }
+    .qcp-var-btn.is-oos,
+    .qcp-var-btn:disabled {
+      opacity: 0.5;
+      background: #f3f4f6;
+      color: #9ca3af;
+      border-style: dashed;
+      cursor: not-allowed;
+    }
+    .qcp-qty-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .qcp-qty-box {
+      display: inline-flex;
+      align-items: center;
+      border: 1.5px solid #d1d5db;
+      border-radius: 9px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .qcp-qty-btn {
+      width: 32px;
+      height: 30px;
+      border: 0;
+      background: #f9fafb;
+      color: #1f2937;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .qcp-qty-btn:hover:not(:disabled) {
+      background: #fee2e2;
+      color: #c92127;
+    }
+    .qcp-qty-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .qcp-qty-val {
+      min-width: 38px;
+      height: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #111827;
+      border-left: 1px solid #e5e7eb;
+      border-right: 1px solid #e5e7eb;
+      padding: 0 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    .qcp-stock-hint {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #6b7280;
+      white-space: nowrap;
+    }
+    .qcp-confirm-btn {
+      width: 100%;
+      border: 0;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 10px 14px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(201, 33, 39, 0.28);
+      transition: transform 0.12s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+    .qcp-confirm-btn:hover:not(:disabled) {
+      background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
+      box-shadow: 0 6px 16px rgba(201, 33, 39, 0.36);
+    }
+    .qcp-confirm-btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+    .qcp-confirm-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    @media (max-width: 480px) {
+      .qcp-popover {
+        width: min(300px, calc(100vw - 20px));
+        max-width: calc(100vw - 20px);
+        padding: 12px;
+      }
+      .qcp-var-btn {
+        font-size: 11.5px;
+        padding: 6px 9px;
+      }
+    }
 </style>
 </head>
 <body>
@@ -33301,7 +33521,7 @@
             <div class="prod-card-actions">
               ${p.comingSoon
                 ? `<button type="button" class="prod-buy-btn" style="background:linear-gradient(135deg,#6D28D9,#4F46E5);" data-action="notify-soon" data-name="${esc(p.name)}">${svgIcon('bell', 14)} Báo khi mở bán</button>`
-                : `<button type="button" class="prod-cart-icon-btn" data-nav="detail" data-id="${esc(p.id)}" aria-label="Xem chi tiết sản phẩm">${li('shopping-cart')}</button>
+                : `<button type="button" class="prod-cart-icon-btn" data-action="open-quick-cart" data-id="${esc(p.id)}" aria-label="Chọn phân loại &amp; số lượng">${li('shopping-cart')}</button>
                    <button type="button" class="prod-buy-btn" data-action="quick-buy-variant" data-id="${esc(p.id)}">Mua ngay</button>`}
             </div>
           </div>
@@ -46295,13 +46515,13 @@
       const pName = prod && prod.name ? String(prod.name).trim() : '';
       let msg = '';
       if (lang === 'en') {
-        msg = pName ? `Added "${pName}" to cart` : 'Added to cart';
+        msg = pName ? `Added "${pName}" to cart!` : 'Added to cart!';
       } else if (lang === 'cn') {
-        msg = pName ? `已将“${pName}”加入购物车` : '已加入购物车';
+        msg = pName ? `已将“${pName}”加入购物车！` : '已加入购物车！';
       } else {
-        msg = pName ? `Đã thêm "${pName}" vào giỏ hàng` : 'Đã thêm vào giỏ hàng';
+        msg = pName ? `Đã thêm "${pName}" vào giỏ hàng!` : 'Đã thêm vào giỏ hàng!';
       }
-      // Dùng chung hoàn toàn hàm & kiểu toast của "Đã thêm vào Yêu thích"
+      // Dùng chung hoàn toàn hàm & kiểu toast nền đen icon tích xanh của LUMORA
       toast(msg, { raw: true });
     }
 
@@ -46354,6 +46574,250 @@
     // Khởi tạo ngôn ngữ đã lưu (mặc định lần đầu là 'vi')
     setLanguage(safeStorage.get(LANG_STORAGE_KEY) || 'vi');
   })();
-  </script>
+  
+    /* ============================================================
+       V93: Ô CỬA SỔ NHỎ CHỌN PHÂN LOẠI & SỐ LƯỢNG TRÊN THẺ SẢN PHẨM
+       ============================================================ */
+    (function initLumoraQuickCartPopoverV93() {
+      let popEl = null;
+      let anchorBtn = null;
+      let activeProd = null;
+      let selectedVarId = '';
+      let selectedQty = 1;
+
+      function ensurePopover() {
+        if (popEl && document.body.contains(popEl)) return popEl;
+        popEl = document.createElement('div');
+        popEl.id = 'lumoraQuickCartPopover';
+        popEl.className = 'qcp-popover';
+        popEl.setAttribute('role', 'dialog');
+        popEl.setAttribute('aria-modal', 'false');
+        document.body.appendChild(popEl);
+        return popEl;
+      }
+
+      function getLabels() {
+        const lang = (typeof currentLang !== 'undefined') ? currentLang : 'vi';
+        if (lang === 'en') {
+          return {
+            title: 'Select variant & quantity',
+            confirm: 'Confirm add to cart',
+            oos: 'Out of stock',
+            stock: (n) => `${n} in stock`
+          };
+        }
+        if (lang === 'cn') {
+          return {
+            title: '选择规格与数量',
+            confirm: '确认加入购物车',
+            oos: '售罄',
+            stock: (n) => `库存 ${n} 件`
+          };
+        }
+        return {
+          title: 'Chọn phân loại & số lượng',
+          confirm: 'Xác nhận thêm vào giỏ',
+          oos: 'Hết hàng',
+          stock: (n) => `Còn ${n} SP`
+        };
+      }
+
+      function closeQuickCartPopover() {
+        if (popEl) {
+          popEl.classList.remove('open', 'is-above');
+          popEl.innerHTML = '';
+        }
+        anchorBtn = null;
+        activeProd = null;
+        selectedVarId = '';
+        selectedQty = 1;
+      }
+
+      function positionPopover() {
+        if (!popEl || !popEl.classList.contains('open') || !anchorBtn) return;
+        if (!document.body.contains(anchorBtn)) {
+          closeQuickCartPopover();
+          return;
+        }
+        const r = anchorBtn.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > window.innerHeight) {
+          closeQuickCartPopover();
+          return;
+        }
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const pad = vw <= 480 ? 10 : 12;
+        const popRect = popEl.getBoundingClientRect();
+        const popW = popRect.width || Math.min(308, vw - pad * 2);
+        const popH = popRect.height || 210;
+
+        let left = r.left;
+        if (left + popW > vw - pad) left = vw - popW - pad;
+        if (left < pad) left = pad;
+
+        let top = r.bottom + 8;
+        let above = false;
+        if (top + popH > vh - pad && (r.top - popH - 8) >= pad) {
+          top = r.top - popH - 8;
+          above = true;
+        } else if (top + popH > vh - pad) {
+          top = Math.max(pad, vh - popH - pad);
+        }
+
+        popEl.classList.toggle('is-above', above);
+        popEl.style.left = Math.round(left) + 'px';
+        popEl.style.top = Math.round(top) + 'px';
+
+        const btnCenter = r.left + r.width / 2;
+        const arrowLeft = Math.max(14, Math.min(popW - 26, Math.round(btnCenter - left - 6)));
+        popEl.style.setProperty('--qcp-arrow-left', arrowLeft + 'px');
+      }
+
+      function renderPopoverContent() {
+        if (!activeProd) return;
+        const el = ensurePopover();
+        const lbl = getLabels();
+        const variants = Array.isArray(activeProd.variants) ? activeProd.variants : [];
+        const curVar = variants.find(v => v.id === selectedVarId)
+          || variants.find(v => (Number(v.stock) || 0) > 0)
+          || variants[0];
+        if (curVar) selectedVarId = curVar.id;
+        const maxStock = curVar ? Math.max(0, Number(curVar.stock) || 0) : 0;
+        selectedQty = maxStock > 0 ? Math.max(1, Math.min(maxStock, selectedQty)) : 1;
+
+        const varBtnsHtml = variants.map((v) => {
+          const st = Number(v.stock) || 0;
+          const isSel = curVar && v.id === curVar.id;
+          const oosTxt = st <= 0 ? ` • ${lbl.oos}` : '';
+          return `<button type="button" class="qcp-var-btn ${isSel ? 'selected' : ''} ${st <= 0 ? 'is-oos' : ''}" data-qcp-var="${esc(v.id)}" ${st <= 0 ? 'disabled' : ''}>${esc(v.label)} (${fmt(v.price)})${oosTxt}</button>`;
+        }).join('');
+
+        el.innerHTML = `
+          <span class="qcp-arrow" aria-hidden="true"></span>
+          <div class="qcp-head">
+            <span class="qcp-title">${esc(lbl.title)}</span>
+            <button type="button" class="qcp-close" data-qcp-close="1" aria-label="Đóng">&times;</button>
+          </div>
+          <div class="qcp-variants">${varBtnsHtml}</div>
+          <div class="qcp-qty-row">
+            <div class="qcp-qty-box">
+              <button type="button" class="qcp-qty-btn" data-qcp-qty="-1" ${selectedQty <= 1 || maxStock <= 0 ? 'disabled' : ''} aria-label="Giảm số lượng">&minus;</button>
+              <span class="qcp-qty-val">${selectedQty}</span>
+              <button type="button" class="qcp-qty-btn" data-qcp-qty="1" ${selectedQty >= maxStock || maxStock <= 0 ? 'disabled' : ''} aria-label="Tăng số lượng">+</button>
+            </div>
+            <span class="qcp-stock-hint">${maxStock > 0 ? esc(lbl.stock(maxStock)) : esc(lbl.oos)}</span>
+          </div>
+          <button type="button" class="qcp-confirm-btn" data-qcp-confirm="1" ${maxStock <= 0 ? 'disabled' : ''}>${esc(lbl.confirm)}</button>
+        `;
+
+        el.classList.add('open');
+        positionPopover();
+      }
+
+      function openQuickCartPopover(btnEl, prodId) {
+        const p = CATALOG.find(x => x.id === prodId);
+        if (!p || p.comingSoon) return;
+        if (popEl && popEl.classList.contains('open') && anchorBtn === btnEl && activeProd && activeProd.id === p.id) {
+          closeQuickCartPopover();
+          return;
+        }
+        anchorBtn = btnEl;
+        activeProd = p;
+        const variants = Array.isArray(p.variants) ? p.variants : [];
+        const firstAvail = variants.find(v => (Number(v.stock) || 0) > 0) || variants[0];
+        selectedVarId = firstAvail ? firstAvail.id : '';
+        selectedQty = 1;
+        renderPopoverContent();
+      }
+
+      // Sử dụng capture phase để xử lý trước các delegated listener chung và chặn nhảy trang chi tiết
+      document.addEventListener('click', (e) => {
+        const openBtn = e.target.closest('.prod-cart-icon-btn[data-action="open-quick-cart"]');
+        if (openBtn) {
+          e.preventDefault();
+          e.stopPropagation();
+          const pid = openBtn.getAttribute('data-id');
+          if (pid) openQuickCartPopover(openBtn, pid);
+          return;
+        }
+
+        if (popEl && popEl.classList.contains('open')) {
+          if (popEl.contains(e.target)) {
+            const closeBtn = e.target.closest('[data-qcp-close]');
+            if (closeBtn) {
+              e.preventDefault();
+              e.stopPropagation();
+              closeQuickCartPopover();
+              return;
+            }
+            // Chọn phân loại — KHÔNG phát âm thanh
+            const varBtn = e.target.closest('[data-qcp-var]');
+            if (varBtn && !varBtn.disabled) {
+              e.preventDefault();
+              e.stopPropagation();
+              selectedVarId = varBtn.getAttribute('data-qcp-var') || '';
+              renderPopoverContent();
+              return;
+            }
+            // Tăng / giảm số lượng — KHÔNG phát âm thanh
+            const qtyBtn = e.target.closest('[data-qcp-qty]');
+            if (qtyBtn && !qtyBtn.disabled) {
+              e.preventDefault();
+              e.stopPropagation();
+              const delta = parseInt(qtyBtn.getAttribute('data-qcp-qty'), 10) || 0;
+              selectedQty += delta;
+              renderPopoverContent();
+              return;
+            }
+            // Xác nhận thêm vào giỏ hàng
+            const confirmBtn = e.target.closest('[data-qcp-confirm]');
+            if (confirmBtn && !confirmBtn.disabled && activeProd) {
+              e.preventDefault();
+              e.stopPropagation();
+              if (typeof getCurrentUser === 'function' && !getCurrentUser()) {
+                closeQuickCartPopover();
+                if (typeof openLoginRequiredModal === 'function') {
+                  openLoginRequiredModal('thêm sản phẩm vào giỏ hàng');
+                }
+                return;
+              }
+              const p = activeProd;
+              const v = findVariant(p, selectedVarId) || (p.variants && p.variants[0]);
+              if (!v || (Number(v.stock) || 0) <= 0) {
+                closeQuickCartPopover();
+                return;
+              }
+              const addQty = Math.max(1, Math.min(Number(v.stock) || 1, selectedQty || 1));
+              const cartKey = `${p.id}__${v.id}`;
+              const found = state.cart.find(c => (c.cartKey || `${c.id}__${c.variantId}`) === cartKey);
+              if (found) found.qty = Math.min(Number(v.stock) || 1, found.qty + addQty);
+              else state.cart.push({ cartKey, id: p.id, variantId: v.id, qty: addQty });
+
+              closeQuickCartPopover();
+              persist();
+              updateBadges();
+              if (typeof LumoraSfx !== 'undefined' && LumoraSfx.playTick) {
+                LumoraSfx.unlock();
+                LumoraSfx.playTick();
+              }
+              showAddCartToast(p, v, addQty);
+              if (typeof triggerHeaderShake === 'function') triggerHeaderShake('cart');
+              return;
+            }
+            return;
+          }
+          // Bấm ra ngoài ô cửa sổ nhỏ -> tự đóng
+          closeQuickCartPopover();
+        }
+      }, true);
+
+      window.addEventListener('scroll', positionPopover, { passive: true });
+      window.addEventListener('resize', positionPopover, { passive: true });
+      window.addEventListener('hashchange', closeQuickCartPopover);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeQuickCartPopover();
+      });
+    })();
+</script>
 
 </body></html>
