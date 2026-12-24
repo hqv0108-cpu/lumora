@@ -2,8 +2,8 @@
 <html lang="vi"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- LUMORA Version: V82 (2026-12-24) -->
-  <meta name="lumora-version" content="V82">
+  <!-- LUMORA Version: V84 (2026-12-24) -->
+  <meta name="lumora-version" content="V84">
   <title>Văn phòng phẩm Lumora</title>
   <link rel="icon" type="image/webp" href="images/logonoel.webp">
   <link rel="shortcut icon" type="image/webp" href="images/logonoel.webp">
@@ -22904,6 +22904,568 @@
       }
     }
 
+
+    /* ============================================================
+       V83 UPGRADE (2026-12-24):
+       1. Khôi phục & làm nổi bật hiệu ứng Toast thông báo (#toastBox z-index: 100050 + slide-in mượt)
+       2. Cửa sổ nhỏ chọn mẫu mã & số lượng bên ngoài (#quickCartBackdrop / .quick-cart-window)
+       ============================================================ */
+    #toastBox {
+      z-index: 100050 !important;
+      pointer-events: none;
+    }
+    .toast {
+      pointer-events: auto;
+      animation: lumoraToastSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes lumoraToastSlideIn {
+      from { opacity: 0; transform: translate3d(26px, 0, 0) scale(0.96); }
+      to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    /* Cửa sổ nhỏ chọn mẫu mã & số lượng khi bấm giỏ hàng bên ngoài */
+    .quick-cart-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100020;
+      background: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .quick-cart-backdrop.open {
+      display: flex;
+      animation: wpFadeIn 0.18s ease;
+    }
+    .quick-cart-window {
+      width: min(400px, 94vw);
+      max-height: 86vh;
+      overflow-y: auto;
+      background: #fffdf8;
+      border: 1.5px solid #e2cfa9;
+      border-radius: 18px;
+      padding: 16px 18px 18px;
+      box-shadow: 0 22px 54px rgba(15, 23, 42, 0.32);
+      animation: qcwPopIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      text-align: left;
+    }
+    @keyframes qcwPopIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.95); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .qcw-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px dashed #e6d5b8;
+    }
+    .qcw-head-title {
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #1b4d3e;
+    }
+    .qcw-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid #e6d5b8;
+      background: #ffffff;
+      color: #44403c;
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .qcw-close:hover {
+      background: #fee2e2;
+      border-color: #fca5a5;
+      color: #b91c1c;
+    }
+    .qcw-prod {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .qcw-thumb {
+      width: 72px;
+      height: 72px;
+      border-radius: 12px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #faf3e8;
+      border: 1px solid #e8d9c0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qcw-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .qcw-prod-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .qcw-name {
+      margin: 0 0 4px;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #1f1b18;
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .qcw-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .qcw-price {
+      font-size: 17px;
+      font-weight: 900;
+      color: #c92127;
+    }
+    .qcw-old {
+      font-size: 12px;
+      color: #9ca3af;
+      text-decoration: line-through;
+    }
+    .qcw-stock {
+      font-size: 12px;
+      font-weight: 700;
+      color: #166534;
+      margin-top: 2px;
+    }
+    .qcw-stock.is-out { color: #dc2626; }
+    .qcw-sec {
+      margin-bottom: 13px;
+    }
+    .qcw-sec-lbl {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #575049;
+      margin-bottom: 7px;
+    }
+    .qcw-vars {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      max-height: 120px;
+      overflow-y: auto;
+      padding-right: 3px;
+    }
+    .qcw-var-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 9px;
+      border: 1.5px solid #dfd1ba;
+      background: #ffffff;
+      color: #2f2a25;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+    .qcw-var-btn:hover:not(:disabled) {
+      border-color: #c92127;
+      color: #c92127;
+    }
+    .qcw-var-btn.active {
+      background: #fff1f2;
+      border-color: #c92127;
+      color: #c92127;
+      box-shadow: 0 0 0 1px #c92127 inset;
+    }
+    .qcw-var-btn.is-out {
+      opacity: 0.48;
+      text-decoration: line-through;
+      cursor: not-allowed;
+    }
+    .qcw-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.22);
+      flex-shrink: 0;
+    }
+    .qcw-qty-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #faf3e8;
+      border: 1px solid #eadbc3;
+    }
+    .qcw-qty-ctrl {
+      display: inline-flex;
+      align-items: center;
+      border: 1.5px solid #dfd1ba;
+      border-radius: 9px;
+      background: #ffffff;
+      overflow: hidden;
+    }
+    .qcw-qty-btn {
+      width: 32px;
+      height: 32px;
+      border: 0;
+      background: #faf3e8;
+      color: #2f2a25;
+      font-size: 16px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .qcw-qty-btn:hover:not(:disabled) {
+      background: #f0e2cc;
+      color: #c92127;
+    }
+    .qcw-qty-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .qcw-qty-inp {
+      width: 48px;
+      height: 32px;
+      border: 0;
+      border-left: 1px solid #eadbc3;
+      border-right: 1px solid #eadbc3;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 800;
+      color: #1f1b18;
+      background: #ffffff;
+      outline: none;
+      -moz-appearance: textfield;
+    }
+    .qcw-qty-inp::-webkit-outer-spin-button,
+    .qcw-qty-inp::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    .qcw-foot {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 4px;
+    }
+    .qcw-add-btn {
+      width: 100%;
+      padding: 11px 16px !important;
+      font-size: 14.5px !important;
+      background: linear-gradient(135deg, #c92127 0%, #9e1b32 100%) !important;
+    }
+    .qcw-detail-link {
+      border: 0;
+      background: transparent;
+      color: #1b4d3e;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 4px;
+      text-align: center;
+      cursor: pointer;
+    }
+    .qcw-detail-link:hover {
+      color: #c92127;
+      text-decoration: underline;
+    }
+
+
+    /* ============================================================
+       V84 UPGRADE (2026-12-24):
+       1. Xe tuần lộc tennoel.webp nguyên vẹn không cắt (max-width 180px PC / 115px Mobile, bỏ clip-path)
+       2. Khóa cứng Logo LUMORA trên Mobile (height 38px, width auto, flex-shrink: 0, không thu nhỏ khi cuộn)
+       3. Đảm bảo Avatar img luôn hiển thị rõ trên Header PC & Mobile (không bị ẩn / đè bởi chữ cái đầu)
+       4. Chống cắt cụt tiêu đề mục trên Mobile (flex-wrap: wrap, bỏ ellipsis, giữ 1 hàng ngang trên PC)
+       ============================================================ */
+
+    /* --- 1. XE TUẦN LỘC tennoel.webp HIỂN THỊ NGUYÊN VẸN (KHÔNG CẮT CLIP-PATH) --- */
+    .welcome-popup-backdrop {
+      z-index: 100000 !important;
+    }
+    .lumora-tennoel-track {
+      z-index: 9000 !important;
+      overflow: visible !important;
+    }
+    .lumora-tennoel-btn {
+      z-index: 9000 !important;
+      top: 20% !important;
+      width: auto !important;
+      height: auto !important;
+      max-width: none !important;
+      overflow: visible !important;
+    }
+    .lumora-tennoel-img {
+      width: auto !important;
+      height: auto !important;
+      max-width: 180px !important;
+      max-height: none !important;
+      object-fit: contain !important;
+      object-position: center !important;
+      display: block !important;
+      clip-path: none !important;
+      -webkit-clip-path: none !important;
+      filter: drop-shadow(0 8px 14px rgba(45, 25, 12, 0.26)) !important;
+    }
+    @media (max-width: 768px) {
+      .lumora-tennoel-btn {
+        top: 24% !important;
+        width: auto !important;
+        height: auto !important;
+      }
+      .lumora-tennoel-img {
+        width: auto !important;
+        height: auto !important;
+        max-width: 115px !important;
+      }
+    }
+
+    /* --- 2. GIỮ KÍCH THƯỚC LOGO LUMORA TRÊN ĐIỆN THOẠI & KHÔNG THU NHỎ KHI CUỘN --- */
+    .sticky-header-group,
+    .sticky-header-group.scrolled,
+    .sticky-header-group.sticky,
+    .sticky-header-group.is-sticky,
+    .sticky-header-group .site-header,
+    .sticky-header-group .header-main,
+    .sticky-header-group .brand.brand-full-logo,
+    .sticky-header-group .brand-logo-wrap,
+    .sticky-header-group .brand-logo-img {
+      transition: none !important;
+      animation: none !important;
+    }
+    .sticky-header-group.scrolled .brand-logo-img,
+    .sticky-header-group.sticky .brand-logo-img,
+    .sticky-header-group.is-sticky .brand-logo-img,
+    body.scrolled .brand-logo-img {
+      transform: none !important;
+      transition: none !important;
+    }
+    @media (max-width: 768px) {
+      .sticky-header-group .header-main-inner {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 6px !important;
+        padding-top: 7px !important;
+        padding-bottom: 8px !important;
+      }
+      .sticky-header-group .brand.brand-full-logo,
+      .sticky-header-group .brand.brand-full-logo:hover,
+      .sticky-header-group .brand.brand-full-logo:active,
+      .sticky-header-group .brand.brand-full-logo:focus,
+      .sticky-header-group .brand.brand-full-logo:focus-visible {
+        flex: 0 0 auto !important;
+        flex-shrink: 0 !important;
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        height: 38px !important;
+        min-height: 38px !important;
+        max-height: 38px !important;
+        white-space: nowrap !important;
+        overflow: visible !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .sticky-header-group .brand-logo-wrap,
+      .sticky-header-group .brand.brand-full-logo:hover .brand-logo-wrap {
+        flex-shrink: 0 !important;
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        height: 38px !important;
+        min-height: 38px !important;
+        max-height: 38px !important;
+        overflow: visible !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .sticky-header-group .header-main .brand-logo-img,
+      .sticky-header-group .header-main .brand.brand-full-logo:hover .brand-logo-img,
+      .sticky-header-group .header-main .brand.brand-full-logo:active .brand-logo-img,
+      .sticky-header-group .header-main .brand.brand-full-logo:focus .brand-logo-img,
+      .sticky-header-group .header-main .brand-logo-img.logo-trimmed,
+      .sticky-header-group .header-main .brand.brand-full-logo:hover .brand-logo-img.logo-trimmed {
+        height: 38px !important;
+        min-height: 38px !important;
+        max-height: 38px !important;
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        object-fit: contain !important;
+        display: block !important;
+        transform: none !important;
+        transition: none !important;
+        animation: none !important;
+      }
+      .sticky-header-group .header-main .top-actions {
+        flex-shrink: 0 !important;
+        margin-left: auto !important;
+        gap: 5px !important;
+      }
+    }
+    @media (max-width: 420px) {
+      .sticky-header-group .header-main .top-actions {
+        gap: 4px !important;
+      }
+      .sticky-header-group .header-main .header-hotline-btn,
+      .sticky-header-group .header-main .fhs-icon-btn,
+      #accDropdownBtn {
+        width: 32px !important;
+        height: 32px !important;
+        min-width: 32px !important;
+        min-height: 32px !important;
+      }
+    }
+
+    /* --- 3. ĐỒNG BỘ HIỂN THỊ AVATAR IMG TRÊN HEADER PC, MOBILE & DROPDOWN --- */
+    #accHeaderAvatar.has-user-avatar {
+      width: 26px !important;
+      height: 26px !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      overflow: visible !important;
+    }
+    .hdr-avatar-circle.is-photo {
+      position: relative !important;
+      width: 26px !important;
+      height: 26px !important;
+      border-radius: 50% !important;
+      overflow: hidden !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      background: #ffffff !important;
+    }
+    .hdr-avatar-circle.is-photo img,
+    .hdr-avatar-img,
+    .dd-avatar-circle img,
+    .acc-avatar img,
+    .acc-avatar-preview img {
+      display: block !important;
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+      border-radius: 50% !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+      position: relative !important;
+      z-index: 2 !important;
+    }
+    @media (max-width: 768px) {
+      #accHeaderAvatar.has-user-avatar,
+      .hdr-avatar-circle.is-photo {
+        width: 26px !important;
+        height: 26px !important;
+        display: inline-flex !important;
+      }
+      .hdr-avatar-circle.is-photo img,
+      .hdr-avatar-img {
+        display: block !important;
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        border-radius: 50% !important;
+      }
+    }
+
+    /* --- 4. SỬA LỖI CÁC DÒNG TIÊU ĐỀ BỊ CẮT MẤT CHỮ TRÊN ĐIỆN THOẠI --- */
+    @media (min-width: 769px) {
+      .lumora-sec-head,
+      .fhs-ribbon-head.lumora-sec-head,
+      .gb-outer-block > .fhs-ribbon-head.rose.lumora-sec-head {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+      }
+      .lumora-sec-head-left {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+      }
+    }
+    @media (max-width: 768px) {
+      .lumora-sec-head,
+      .fhs-ribbon-head.lumora-sec-head,
+      .gb-outer-block > .fhs-ribbon-head.rose.lumora-sec-head,
+      .fhs-block-head,
+      .fhs-xmas-head,
+      .about-sec-head,
+      .combo-extra-head,
+      .shoppable-room-head {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 8px !important;
+        padding: 10px 12px !important;
+      }
+      .lumora-sec-head-left {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        gap: 8px !important;
+        flex: 1 1 220px !important;
+        min-width: 0 !important;
+      }
+      .lumora-sec-head .fhs-block-title,
+      .lumora-sec-title,
+      .lumora-sec-head .fhs-block-title > span,
+      .lumora-sec-title > span,
+      .fhs-block-head .fhs-block-title,
+      .fhs-xmas-title,
+      .top-month-block .fhs-block-title {
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+        word-break: break-word !important;
+        overflow-wrap: break-word !important;
+        max-width: 100% !important;
+        flex: 1 1 auto !important;
+        font-size: 13.5px !important;
+        line-height: 1.32 !important;
+        padding: 5px 10px !important;
+      }
+      .lumora-sec-head .btn-outline,
+      .lumora-sec-btn,
+      .fhs-xmas-head .btn {
+        margin-left: auto !important;
+        width: fit-content !important;
+        flex-shrink: 0 !important;
+        white-space: nowrap !important;
+        font-size: 12px !important;
+        padding: 5px 11px !important;
+      }
+      .lumora-flash-cd-wrap {
+        flex-wrap: nowrap !important;
+        gap: 4px !important;
+        margin-left: 0 !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -23799,6 +24361,9 @@
   </div>
   <div class="santa-picks-backdrop" id="santaPicksBackdrop" role="dialog" aria-modal="true" aria-label="Quà gợi ý từ Ông già Noel">
     <div class="santa-picks-modal" id="santaPicksModal"></div>
+  </div>
+  <div class="quick-cart-backdrop" id="quickCartBackdrop" role="dialog" aria-modal="true" aria-label="Chọn mẫu mã và số lượng">
+    <div class="quick-cart-window" id="quickCartWindow"></div>
   </div>
 
   <!-- Pop-up Banner Khuyến mãi Giáng sinh LUMORA 2026 (3 banner ảnh xoay vòng 3 phút) -->
@@ -29670,11 +30235,61 @@
       return `<span class="lumora-initials-av" style="background:${bg};font-size:${fz}px;" data-no-i18n="1">${esc(initials)}</span>`;
     }
 
+    function getUserAvatarStorageKey(u) {
+      if (!u) return '';
+      const rawKey = String(u.id || u.email || u.phone || 'guest').trim().toLowerCase().replace(/[^a-z0-9_@.-]/g, '_');
+      return 'lumora_user_avatar_' + rawKey;
+    }
+
+    function saveUserAvatarToStorage(u, dataUrl) {
+      const key = getUserAvatarStorageKey(u);
+      if (!key) return false;
+      try {
+        if (!dataUrl) {
+          window.localStorage.removeItem(key);
+          return true;
+        }
+        window.localStorage.setItem(key, dataUrl);
+        return true;
+      } catch (err) {
+        try { safeStorage.set(key, dataUrl || ''); return true; } catch (e2) {}
+        return false;
+      }
+    }
+
+    function loadUserAvatarFromStorage(u) {
+      const key = getUserAvatarStorageKey(u);
+      if (!key) return '';
+      try {
+        const val = window.localStorage.getItem(key) || safeStorage.get(key) || '';
+        const clean = String(val).trim();
+        if (clean.startsWith('data:image/') || clean.startsWith('http://') || clean.startsWith('https://')) {
+          return clean;
+        }
+      } catch (e) {}
+      return '';
+    }
+
     function getUserAvatarUrl(u) {
       if (!u) return '';
-      const raw = String(u.picture || u.avatar || '').trim();
-      if (raw.startsWith('data:image/') || raw.startsWith('http://') || raw.startsWith('https://')) {
-        return raw;
+      const avField = String(u.avatar || '').trim();
+      // 1. Ưu tiên cao nhất: ảnh đại diện người dùng vừa tải lên (u.avatar)
+      if (avField.startsWith('data:image/') || avField.startsWith('http://') || avField.startsWith('https://')) {
+        return avField;
+      }
+      // 2. Nếu người dùng chủ động chọn biểu tượng preset -> không để ảnh cũ/Google đè lên
+      if (avField.startsWith('preset:')) {
+        return '';
+      }
+      // 3. Kiểm tra ảnh đã nén lưu riêng theo userId/email/SĐT trong localStorage
+      const storedAv = loadUserAvatarFromStorage(u);
+      if (storedAv) {
+        return storedAv;
+      }
+      // 4. Dự phòng ảnh từ đăng nhập Google (u.picture)
+      const picField = String(u.picture || '').trim();
+      if (picField.startsWith('data:image/') || picField.startsWith('http://') || picField.startsWith('https://')) {
+        return picField;
       }
       return '';
     }
@@ -29683,15 +30298,18 @@
       const avSlot = document.getElementById('accHeaderAvatar');
       if (!avSlot) return;
       if (!u) {
+        avSlot.classList.remove('has-user-avatar');
         avSlot.innerHTML = li('user');
         refreshIcons();
         return;
       }
       const avUrl = getUserAvatarUrl(u);
       if (avUrl) {
-        avSlot.innerHTML = `<span class="hdr-avatar-circle"><img src="${esc(avUrl)}" alt="${esc(u.name)}" class="hdr-avatar-img" referrerpolicy="no-referrer" data-avatar-fallback="1" /></span>`;
+        avSlot.classList.add('has-user-avatar');
+        avSlot.innerHTML = `<span class="hdr-avatar-circle is-photo"><img src="${esc(avUrl)}" alt="${esc(u.name || 'Avatar')}" class="hdr-avatar-img" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;" referrerpolicy="no-referrer" data-avatar-fallback="1" /></span>`;
         return;
       }
+      avSlot.classList.remove('has-user-avatar');
       const avKey = u.avatar ? String(u.avatar) : '';
       const preset = AVATAR_PRESETS.find(p => p.id === avKey && p.id !== 'preset:mascot');
       if (preset) {
@@ -30411,21 +31029,44 @@
 
     const LumoraSfx = (() => {
       let ctx = null;
+      let sfxBus = null;
       let bombNoiseBuf = null;
+      const SFX_MASTER_VOL = 0.92; // V84: Âm lượng hiệu ứng SFX rõ nét (0.75 - 0.95), lớn hơn hẳn nhạc nền sảnh
 
       function isMuted() {
-        // V79: Kênh hiệu ứng trò chơi & tương tác (SFX) TÁCH BIỆT hoàn toàn khỏi nút loa nhạc nền (BGM)
+        // Kênh hiệu ứng trò chơi & tương tác (SFX) TÁCH BIỆT hoàn toàn khỏi nút loa nhạc nền (BGM)
         return window.__lumoraSfxMuted === true;
       }
 
       function ensureCtx() {
         const AC = window.AudioContext || window.webkitAudioContext;
         if (!AC) return null;
-        if (!ctx) ctx = new AC();
+        if (!ctx) {
+          ctx = new AC();
+          try {
+            const comp = ctx.createDynamicsCompressor();
+            comp.threshold.setValueAtTime(-6, ctx.currentTime);
+            comp.knee.setValueAtTime(10, ctx.currentTime);
+            comp.ratio.setValueAtTime(8, ctx.currentTime);
+            comp.attack.setValueAtTime(0.003, ctx.currentTime);
+            comp.release.setValueAtTime(0.12, ctx.currentTime);
+            const master = ctx.createGain();
+            master.gain.setValueAtTime(SFX_MASTER_VOL, ctx.currentTime);
+            master.connect(comp);
+            comp.connect(ctx.destination);
+            sfxBus = master;
+          } catch (e) {
+            sfxBus = ctx.destination;
+          }
+        }
         if (ctx.state === 'suspended') {
           try { ctx.resume().catch(() => {}); } catch (e) {}
         }
         return ctx;
+      }
+
+      function getOut(c) {
+        return sfxBus || c.destination;
       }
 
       function unlock() {
@@ -30447,12 +31088,12 @@
         if (isMuted()) return;
         const c = ensureCtx();
         if (!c) return;
+        const out = getOut(c);
         const now = c.currentTime;
         const streak = Math.min(8, Math.max(0, (Number(combo) || 1) - 1));
         const pitchBoost = 1 + streak * 0.032;
         const isHigh = Number(pts) >= 30 || streak >= 3;
 
-        // 3 nốt sáng tăng dần (vật phẩm điểm cao / combo lên 4 nốt giòn giã hơn)
         const notes = isHigh
           ? [1046.5, 1318.5, 1568.0, 2093.0]
           : (Number(pts) >= 20 ? [987.8, 1244.5, 1480.0] : [880.0, 1174.7, 1396.9]);
@@ -30471,36 +31112,36 @@
           osc.frequency.exponentialRampToValueAtTime(freq * 1.015, t0 + 0.035);
 
           gain.gain.setValueAtTime(0.0001, t0);
-          gain.gain.linearRampToValueAtTime(isHigh ? 0.13 : 0.11, t0 + 0.007);
+          gain.gain.linearRampToValueAtTime(isHigh ? 0.88 : 0.78, t0 + 0.007);
           gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
 
           osc.connect(gain);
-          gain.connect(c.destination);
+          gain.connect(out);
           osc.start(t0);
           osc.stop(t0 + dur + 0.02);
 
-          // Thêm họa âm lấp lánh nhẹ cho vật phẩm điểm cao / combo
           if (isHigh && i === notes.length - 1) {
             const hi = c.createOscillator();
             const hg = c.createGain();
             hi.type = 'sine';
             hi.frequency.setValueAtTime(freq * 1.5, t0);
             hg.gain.setValueAtTime(0.0001, t0);
-            hg.gain.linearRampToValueAtTime(0.06, t0 + 0.008);
+            hg.gain.linearRampToValueAtTime(0.42, t0 + 0.008);
             hg.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.26);
             hi.connect(hg);
-            hg.connect(c.destination);
+            hg.connect(out);
             hi.start(t0);
             hi.stop(t0 + 0.28);
           }
         }
       }
 
-      // 1B. Game Trúng bom / vật cản: tiếng nổ "boom" trầm gọn (white noise lowpass + sine 150Hz -> 30Hz)
+      // 1B. Game Trúng bom / vật cản: tiếng nổ "boom" trầm rõ nét
       function playGameBomb() {
         if (isMuted()) return;
         const c = ensureCtx();
         if (!c) return;
+        const out = getOut(c);
         const now = c.currentTime;
 
         if (!bombNoiseBuf) {
@@ -30510,7 +31151,6 @@
           for (let i = 0; i < len; i++) ch[i] = Math.random() * 2 - 1;
         }
 
-        // Lớp trầm: sóng sine tụt pitch nhanh từ 150Hz xuống 30Hz
         const sub = c.createOscillator();
         const subGain = c.createGain();
         sub.type = 'sine';
@@ -30518,15 +31158,14 @@
         sub.frequency.exponentialRampToValueAtTime(30, now + 0.34);
 
         subGain.gain.setValueAtTime(0.0001, now);
-        subGain.gain.linearRampToValueAtTime(0.32, now + 0.012);
+        subGain.gain.linearRampToValueAtTime(0.92, now + 0.012);
         subGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.38);
 
         sub.connect(subGain);
-        subGain.connect(c.destination);
+        subGain.connect(out);
         sub.start(now);
         sub.stop(now + 0.40);
 
-        // Lớp nổ gọn: AudioBuffer nhiễu trắng lọc lowpass tụt dần tần số cắt
         const noise = c.createBufferSource();
         noise.buffer = bombNoiseBuf;
 
@@ -30538,12 +31177,12 @@
 
         const nGain = c.createGain();
         nGain.gain.setValueAtTime(0.0001, now);
-        nGain.gain.linearRampToValueAtTime(0.24, now + 0.008);
+        nGain.gain.linearRampToValueAtTime(0.80, now + 0.008);
         nGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
 
         noise.connect(lp);
         lp.connect(nGain);
-        nGain.connect(c.destination);
+        nGain.connect(out);
         noise.start(now);
         noise.stop(now + 0.37);
       }
@@ -30553,6 +31192,7 @@
         if (isMuted()) return;
         const c = ensureCtx();
         if (!c) return;
+        const out = getOut(c);
         const now = c.currentTime;
         const sp = Math.max(0, Math.min(1, Number(speedNorm) || 0.4));
 
@@ -30570,21 +31210,22 @@
         lp.Q.setValueAtTime(1.4, now);
 
         gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.linearRampToValueAtTime(0.095 + sp * 0.035, now + 0.003);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.034);
+        gain.gain.linearRampToValueAtTime(0.75 + sp * 0.16, now + 0.003);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.036);
 
         osc.connect(lp);
         lp.connect(gain);
-        gain.connect(c.destination);
+        gain.connect(out);
         osc.start(now);
-        osc.stop(now + 0.042);
+        osc.stop(now + 0.044);
       }
 
-      // 4B. Vòng quay dừng — Trúng Aura / Voucher / Quà: giai điệu chúc mừng 4 nốt sáng tăng dần
+      // 4B. Vòng quay dừng — Trúng Aura / Voucher / Quà: giai điệu chúc mừng sáng rõ
       function playWheelWin(isJackpot) {
         if (isMuted()) return;
         const c = ensureCtx();
         if (!c) return;
+        const out = getOut(c);
         const now = c.currentTime;
         const notes = isJackpot
           ? [523.25, 659.25, 783.99, 1046.5, 1318.5, 1568.0]
@@ -30606,16 +31247,16 @@
           osc2.frequency.setValueAtTime(f * 2, t0);
 
           gain.gain.setValueAtTime(0.0001, t0);
-          gain.gain.linearRampToValueAtTime(isLast ? 0.14 : 0.11, t0 + 0.012);
+          gain.gain.linearRampToValueAtTime(isLast ? 0.90 : 0.80, t0 + 0.012);
           gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
 
           const g2 = c.createGain();
-          g2.gain.setValueAtTime(0.35, t0);
+          g2.gain.setValueAtTime(0.38, t0);
 
           osc.connect(gain);
           osc2.connect(g2);
           g2.connect(gain);
-          gain.connect(c.destination);
+          gain.connect(out);
 
           osc.start(t0);
           osc2.start(t0);
@@ -30624,11 +31265,12 @@
         });
       }
 
-      // 4C. Vòng quay dừng — Chúc may mắn lần sau: 2 nốt trầm nhẹ, dễ thương
+      // 4C. Vòng quay dừng — Chúc may mắn lần sau: 2 nốt trầm rõ nét
       function playWheelMiss() {
         if (isMuted()) return;
         const c = ensureCtx();
         if (!c) return;
+        const out = getOut(c);
         const now = c.currentTime;
         const notes = [
           { f: 392.0, t: 0, d: 0.19 },    // G4
@@ -30648,18 +31290,17 @@
           lp.frequency.setValueAtTime(1100, t0);
 
           gain.gain.setValueAtTime(0.0001, t0);
-          gain.gain.linearRampToValueAtTime(0.11, t0 + 0.015);
+          gain.gain.linearRampToValueAtTime(0.78, t0 + 0.015);
           gain.gain.exponentialRampToValueAtTime(0.0001, t0 + n.d);
 
           osc.connect(lp);
           lp.connect(gain);
-          gain.connect(c.destination);
+          gain.connect(out);
           osc.start(t0);
           osc.stop(t0 + n.d + 0.03);
         });
       }
 
-      // Giải phương trình cubic-bezier(0.15, 0.85, 0.22, 1) khớp chính xác tốc độ CSS transition của vòng quay
       function evalWheelBezier(x) {
         const cx1 = 0.15, cy1 = 0.85, cx2 = 0.22, cy2 = 1.0;
         let lo = 0, hi = 1, t = x;
@@ -30674,7 +31315,6 @@
         return 3 * u * u * t * cy1 + 3 * u * t * t * cy2 + t * t * t;
       }
 
-      // Phát "tạch – tạch – tạch" đồng bộ theo góc quay thực tế (nhanh đầu, chậm dần khi dừng)
       function startWheelTicks(fromAngle, toAngle, durationMs, sliceDeg) {
         stopWheelTickAudio();
         const tStart = performance.now();
@@ -30717,13 +31357,13 @@
         return noiseBufSoft;
       }
 
-      // 3A. Bắt đầu mở sổ (gom ánh sáng lấp lánh nhẹ)
       function playBookGather() {
         if (isMuted()) return;
         const c = ensureCtx();
         if (!c) return;
+        const out = getOut(c);
         const now = c.currentTime;
-        const notes = [523.25, 659.25, 783.99, 987.77, 1174.66]; // C5 E5 G5 B5 D6
+        const notes = [523.25, 659.25, 783.99, 987.77, 1174.66];
         notes.forEach((freq, i) => {
           const t0 = now + i * 0.085;
           const osc = c.createOscillator();
@@ -30731,20 +31371,20 @@
           osc.type = 'sine';
           osc.frequency.setValueAtTime(freq, t0);
           gain.gain.setValueAtTime(0.0001, t0);
-          gain.gain.linearRampToValueAtTime(0.055, t0 + 0.025);
+          gain.gain.linearRampToValueAtTime(0.75, t0 + 0.025);
           gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.38);
           osc.connect(gain);
-          gain.connect(c.destination);
+          gain.connect(out);
           osc.start(t0);
           osc.stop(t0 + 0.42);
         });
       }
 
-      // 3B. Khoảnh khắc lật mở trang sổ 3D (tiếng lật giấy êm + hợp âm chuông vàng tỏa sáng)
       function playBookOpen() {
         if (isMuted()) return;
         const c = ensureCtx();
         if (!c) return;
+        const out = getOut(c);
         const now = c.currentTime;
 
         const nSrc = c.createBufferSource();
@@ -30756,11 +31396,11 @@
         bp.Q.setValueAtTime(1.4, now);
         const nGain = c.createGain();
         nGain.gain.setValueAtTime(0.0001, now);
-        nGain.gain.linearRampToValueAtTime(0.11, now + 0.045);
+        nGain.gain.linearRampToValueAtTime(0.78, now + 0.045);
         nGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
         nSrc.connect(bp);
         bp.connect(nGain);
-        nGain.connect(c.destination);
+        nGain.connect(out);
         nSrc.start(now);
         nSrc.stop(now + 0.30);
 
@@ -30772,20 +31412,20 @@
           osc.type = idx >= 3 ? 'sine' : 'triangle';
           osc.frequency.setValueAtTime(freq, t0);
           gain.gain.setValueAtTime(0.0001, t0);
-          gain.gain.linearRampToValueAtTime(idx >= 3 ? 0.048 : 0.065, t0 + 0.018);
+          gain.gain.linearRampToValueAtTime(idx >= 3 ? 0.72 : 0.82, t0 + 0.018);
           gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.65);
           osc.connect(gain);
-          gain.connect(c.destination);
+          gain.connect(out);
           osc.start(t0);
           osc.stop(t0 + 0.70);
         });
       }
 
-      // 3C. Đóng sổ nhẹ nhàng
       function playBookClose() {
         if (isMuted()) return;
         const c = ensureCtx();
         if (!c) return;
+        const out = getOut(c);
         const now = c.currentTime;
         const nSrc = c.createBufferSource();
         nSrc.buffer = getSoftNoiseBuffer(c);
@@ -30795,11 +31435,11 @@
         lp.frequency.exponentialRampToValueAtTime(220, now + 0.16);
         const nGain = c.createGain();
         nGain.gain.setValueAtTime(0.0001, now);
-        nGain.gain.linearRampToValueAtTime(0.09, now + 0.015);
+        nGain.gain.linearRampToValueAtTime(0.75, now + 0.015);
         nGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
         nSrc.connect(lp);
         lp.connect(nGain);
-        nGain.connect(c.destination);
+        nGain.connect(out);
         nSrc.start(now);
         nSrc.stop(now + 0.20);
 
@@ -30810,10 +31450,10 @@
           osc.type = 'sine';
           osc.frequency.setValueAtTime(freq, t0);
           gain.gain.setValueAtTime(0.0001, t0);
-          gain.gain.linearRampToValueAtTime(0.045, t0 + 0.01);
+          gain.gain.linearRampToValueAtTime(0.72, t0 + 0.01);
           gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.22);
           osc.connect(gain);
-          gain.connect(c.destination);
+          gain.connect(out);
           osc.start(t0);
           osc.stop(t0 + 0.24);
         });
@@ -30824,6 +31464,7 @@
         if (isMuted()) return;
         const c = ensureCtx();
         if (!c) return;
+        const out = getOut(c);
         const now = c.currentTime;
         const nSrc = c.createBufferSource();
         nSrc.buffer = getSoftNoiseBuffer(c);
@@ -30834,11 +31475,11 @@
         bp.Q.setValueAtTime(1.6, now);
         const nGain = c.createGain();
         nGain.gain.setValueAtTime(0.0001, now);
-        nGain.gain.linearRampToValueAtTime(0.06, now + 0.03);
+        nGain.gain.linearRampToValueAtTime(0.74, now + 0.03);
         nGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
         nSrc.connect(bp);
         bp.connect(nGain);
-        nGain.connect(c.destination);
+        nGain.connect(out);
         nSrc.start(now);
         nSrc.stop(now + 0.20);
 
@@ -30849,10 +31490,10 @@
           osc.type = 'sine';
           osc.frequency.setValueAtTime(freq, t0);
           gain.gain.setValueAtTime(0.0001, t0);
-          gain.gain.linearRampToValueAtTime(0.075, t0 + 0.012);
+          gain.gain.linearRampToValueAtTime(0.80, t0 + 0.012);
           gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.32);
           osc.connect(gain);
-          gain.connect(c.destination);
+          gain.connect(out);
           osc.start(t0);
           osc.stop(t0 + 0.35);
         });
@@ -30862,6 +31503,7 @@
         if (isMuted()) return;
         const c = ensureCtx();
         if (!c) return;
+        const out = getOut(c);
         const now = c.currentTime;
         [783.99, 587.33].forEach((freq, idx) => {
           const t0 = now + idx * 0.05;
@@ -30870,10 +31512,10 @@
           osc.type = 'sine';
           osc.frequency.setValueAtTime(freq, t0);
           gain.gain.setValueAtTime(0.0001, t0);
-          gain.gain.linearRampToValueAtTime(0.06, t0 + 0.01);
+          gain.gain.linearRampToValueAtTime(0.76, t0 + 0.01);
           gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.22);
           osc.connect(gain);
-          gain.connect(c.destination);
+          gain.connect(out);
           osc.start(t0);
           osc.stop(t0 + 0.24);
         });
@@ -30888,6 +31530,7 @@
         lastSwitchSfxAt = perfNow;
         const c = ensureCtx();
         if (!c) return;
+        const out = getOut(c);
         const now = c.currentTime;
 
         const osc1 = c.createOscillator();
@@ -30896,10 +31539,10 @@
         osc1.frequency.setValueAtTime(987.77, now);
         osc1.frequency.exponentialRampToValueAtTime(1318.51, now + 0.055);
         g1.gain.setValueAtTime(0.0001, now);
-        g1.gain.linearRampToValueAtTime(0.065, now + 0.008);
+        g1.gain.linearRampToValueAtTime(0.78, now + 0.008);
         g1.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
         osc1.connect(g1);
-        g1.connect(c.destination);
+        g1.connect(out);
         osc1.start(now);
         osc1.stop(now + 0.16);
 
@@ -30908,18 +31551,104 @@
         osc2.type = 'triangle';
         osc2.frequency.setValueAtTime(1567.98, now + 0.032);
         g2.gain.setValueAtTime(0.0001, now + 0.032);
-        g2.gain.linearRampToValueAtTime(0.038, now + 0.042);
+        g2.gain.linearRampToValueAtTime(0.56, now + 0.042);
         g2.gain.exponentialRampToValueAtTime(0.0001, now + 0.17);
         osc2.connect(g2);
-        g2.connect(c.destination);
+        g2.connect(out);
         osc2.start(now + 0.032);
         osc2.stop(now + 0.19);
+      }
+
+      // 6. V84: Hiệu ứng thêm giỏ hàng / yêu thích / mở popup / lưu nhật ký rõ nét (0.75 - 0.88)
+      function playCartAdd() {
+        if (isMuted()) return;
+        const c = ensureCtx();
+        if (!c) return;
+        const out = getOut(c);
+        const now = c.currentTime;
+        [880.0, 1318.51].forEach((freq, idx) => {
+          const t0 = now + idx * 0.06;
+          const osc = c.createOscillator();
+          const gain = c.createGain();
+          osc.type = idx === 0 ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime(freq, t0);
+          gain.gain.setValueAtTime(0.0001, t0);
+          gain.gain.linearRampToValueAtTime(0.84, t0 + 0.008);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.22);
+          osc.connect(gain);
+          gain.connect(out);
+          osc.start(t0);
+          osc.stop(t0 + 0.24);
+        });
+      }
+
+      function playFavPop() {
+        if (isMuted()) return;
+        const c = ensureCtx();
+        if (!c) return;
+        const out = getOut(c);
+        const now = c.currentTime;
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(660, now);
+        osc.frequency.exponentialRampToValueAtTime(1180, now + 0.085);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.80, now + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.19);
+        osc.connect(gain);
+        gain.connect(out);
+        osc.start(now);
+        osc.stop(now + 0.21);
+      }
+
+      function playPopupOpen() {
+        if (isMuted()) return;
+        const c = ensureCtx();
+        if (!c) return;
+        const out = getOut(c);
+        const now = c.currentTime;
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(740, now);
+        osc.frequency.exponentialRampToValueAtTime(1046.5, now + 0.075);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.76, now + 0.008);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
+        osc.connect(gain);
+        gain.connect(out);
+        osc.start(now);
+        osc.stop(now + 0.18);
+      }
+
+      function playDiarySave() {
+        if (isMuted()) return;
+        const c = ensureCtx();
+        if (!c) return;
+        const out = getOut(c);
+        const now = c.currentTime;
+        [659.25, 880.0, 1174.66].forEach((freq, idx) => {
+          const t0 = now + idx * 0.065;
+          const osc = c.createOscillator();
+          const gain = c.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, t0);
+          gain.gain.setValueAtTime(0.0001, t0);
+          gain.gain.linearRampToValueAtTime(0.80, t0 + 0.01);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.28);
+          osc.connect(gain);
+          gain.connect(out);
+          osc.start(t0);
+          osc.stop(t0 + 0.30);
+        });
       }
 
       return {
         unlock,
         playGameCatch, playGameBomb, playWheelTick, playWheelWin, playWheelMiss, startWheelTicks,
-        playBookGather, playBookOpen, playBookClose, playRoomEnter, playRoomBack, playProductSwitch
+        playBookGather, playBookOpen, playBookClose, playRoomEnter, playRoomBack, playProductSwitch,
+        playCartAdd, playFavPop, playPopupOpen, playDiarySave
       };
     })();
 
@@ -38348,9 +39077,9 @@
             <div style="flex:1;min-width:190px;">
               <strong style="font-size:13.5px;display:block;">Ảnh đại diện</strong>
               <div style="font-size:11.5px;color:var(--muted);margin:2px 0 8px;">Tải ảnh từ thiết bị hoặc chọn biểu tượng Noel có sẵn.</div>
-              <input type="file" id="accAvatarInput" accept="image/*" style="display:none;" />
+              <input type="file" id="accAvatarInput" accept="image/*" style="position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;" />
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button type="button" class="btn btn-navy btn-sm" data-action="acc-avatar-trigger">${svgIcon('camera', 15)} Tải ảnh lên</button>
+                <label for="accAvatarInput" class="btn btn-navy btn-sm" style="cursor:pointer;margin:0;">${svgIcon('camera', 15)} Tải ảnh lên</label>
                 <button type="button" class="btn btn-outline btn-sm" data-action="acc-avatar-reset">↺ Mặc định</button>
               </div>
               <div class="acc-preset-row">
@@ -40710,6 +41439,7 @@
       diaryMoodPickerOpen = false;
       diaryCalYear = new Date().getFullYear();
       diaryCalMonth = new Date().getMonth() + 1;
+      if (typeof LumoraSfx !== 'undefined' && LumoraSfx.playDiarySave) { LumoraSfx.unlock(); LumoraSfx.playDiarySave(); }
       toast(dict.savedToast);
       await refreshDiaryDataAndView(true);
     }
@@ -42805,9 +43535,12 @@
         const favStartRect = (becomingFav && actEl && actEl.getBoundingClientRect) ? actEl.getBoundingClientRect() : null;
         if (idx >= 0) {
           state.favorites.splice(idx, 1);
+          toast('Đã bỏ khỏi yêu thích');
         } else {
           state.favorites.push(id);
           markAuraProductAction();
+          if (typeof LumoraSfx !== 'undefined' && LumoraSfx.playFavPop) { LumoraSfx.unlock(); LumoraSfx.playFavPop(); }
+          toast('Đã thêm vào yêu thích');
         }
         persist();
         if (becomingFav && favStartRect) {
@@ -42820,25 +43553,9 @@
         const id = actEl.getAttribute('data-id');
         const p = CATALOG.find(x => x.id === id);
         if (!p || p.comingSoon) return;
-        const vars = Array.isArray(p.variants) ? p.variants : [];
-        if (vars.length > 1) {
-          // Sản phẩm nhiều loại/mẫu -> mở bảng phụ nhỏ (mini popover) gọn ngay trên thẻ sản phẩm
-          openCardMiniPopover(actEl, p);
-          return;
-        }
-        // Sản phẩm chỉ có 1 mẫu mặc định -> thêm thẳng vào giỏ & bắn bóng bay lên Header (KHÔNG toast đen)
-        const v = vars[0];
-        if (!v || (Number(v.stock) || 0) <= 0) {
-          toast('Sản phẩm hiện đã tạm hết hàng!');
-          return;
-        }
-        const startRect = (actEl && actEl.getBoundingClientRect) ? actEl.getBoundingClientRect() : null;
-        const cartKey = `${p.id}__${v.id}`;
-        const found = state.cart.find(c => (c.cartKey || `${c.id}__${c.variantId}`) === cartKey);
-        if (found) found.qty = Math.min(v.stock, found.qty + 1);
-        else state.cart.push({ cartKey, id: p.id, variantId: v.id, qty: 1 });
-        persist();
-        animateFlyToCart(actEl, p, v, startRect, () => updateBadges());
+        // Mở cửa sổ nhỏ bên ngoài để chọn mẫu mã và số lượng trước khi thêm vào giỏ
+        openCardMiniPopover(actEl, p);
+        return;
       } else if (act === 'quick-buy-variant') {
         const id = actEl.getAttribute('data-id');
         toast('Vui lòng chọn mẫu mã / kiểu cách sản phẩm để tiến hành mua hàng!');
@@ -42923,7 +43640,9 @@
           updateBadges();
           navigate('checkout');
         } else {
+          if (typeof LumoraSfx !== 'undefined' && LumoraSfx.playCartAdd) { LumoraSfx.unlock(); LumoraSfx.playCartAdd(); }
           animateFlyToCart(actEl, p, v, cartStartRect, () => updateBadges());
+          showAddCartToast(p, v, addQty);
         }
       } else if (act === 'cart-qty') {
         const key = actEl.getAttribute('data-key');
@@ -43220,7 +43939,10 @@
         if (!requireLogin('đổi ảnh đại diện')) return;
         const u = getCurrentUser();
         u.avatar = actEl.getAttribute('data-preset') || '';
-        persist();
+        u.picture = '';
+        saveUserAvatarToStorage(u, '');
+        try { persist(); } catch (err) {}
+        syncHeaderAvatar(u);
         updateBadges();
         toast('Đã cập nhật ảnh đại diện thành công!');
         renderWithScroll(() => { document.getElementById('app').innerHTML = renderAccount('profile'); }, 'preserve');
@@ -43228,7 +43950,10 @@
         if (!requireLogin('đổi ảnh đại diện')) return;
         const u = getCurrentUser();
         u.avatar = '';
-        persist();
+        u.picture = '';
+        saveUserAvatarToStorage(u, '');
+        try { persist(); } catch (err) {}
+        syncHeaderAvatar(u);
         updateBadges();
         toast('Đã khôi phục ảnh đại diện mặc định.');
         renderWithScroll(() => { document.getElementById('app').innerHTML = renderAccount('profile'); }, 'preserve');
@@ -43283,50 +44008,110 @@
 
     document.addEventListener('change', (e) => {
       if (e.target.id === 'accAvatarInput') {
+        const inputEl = e.target;
         const u = getCurrentUser();
-        const file = e.target.files && e.target.files[0];
-        if (!u || !file) return;
-        if (!file.type || !file.type.startsWith('image/')) {
+        const file = inputEl.files && inputEl.files[0];
+        if (!u || !file) {
+          inputEl.value = '';
+          return;
+        }
+        const fname = String(file.name || '').toLowerCase();
+        const isImgMime = Boolean(file.type && file.type.startsWith('image/'));
+        const isImgExt = /\.(jpe?g|png|webp|gif|bmp|avif|heic|heif)$/i.test(fname);
+        if (!isImgMime && !isImgExt && file.type !== '') {
           toast('Vui lòng chọn tệp hình ảnh hợp lệ (JPG, PNG, WebP).');
-          e.target.value = '';
+          inputEl.value = '';
           return;
         }
-        if (file.size > 10 * 1024 * 1024) {
-          toast('Ảnh vượt quá 10MB, vui lòng chọn ảnh nhỏ hơn.');
-          e.target.value = '';
+        if (file.size > 20 * 1024 * 1024) {
+          toast('Ảnh vượt quá 20MB, vui lòng chọn ảnh nhỏ hơn.');
+          inputEl.value = '';
           return;
         }
-        const reader = new FileReader();
-        reader.onload = () => {
-          const img = new Image();
-          img.onload = () => {
-            try {
-              const size = 200;
-              const canvas = document.createElement('canvas');
-              canvas.width = size;
-              canvas.height = size;
-              const ctx = canvas.getContext('2d');
-              const side = Math.min(img.width, img.height);
-              const sx = (img.width - side) / 2;
-              const sy = (img.height - side) / 2;
-              ctx.drawImage(img, sx, sy, side, side, 0, 0, size, size);
-              u.avatar = canvas.toDataURL('image/jpeg', 0.84);
-              persist();
-              updateBadges();
-              toast('Đã thay đổi ảnh đại diện và đồng bộ lên thanh Header!');
-              if (currentRoute.page === 'account') {
-                renderWithScroll(() => { document.getElementById('app').innerHTML = renderAccount('profile'); }, 'preserve');
-              }
-            } catch (err) {
-              toast('Không thể xử lý ảnh này, vui lòng thử ảnh khác.');
+
+        const finishWithImage = (img, cleanupFn) => {
+          try {
+            const natW = img.naturalWidth || img.width || 256;
+            const natH = img.naturalHeight || img.height || 256;
+            const maxDim = 256;
+            const scale = Math.min(1, maxDim / Math.max(natW, natH));
+            const outW = Math.max(1, Math.round(natW * scale));
+            const outH = Math.max(1, Math.round(natH * scale));
+
+            const canvas = document.createElement('canvas');
+            canvas.width = outW;
+            canvas.height = outH;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, outW, outH);
+            ctx.drawImage(img, 0, 0, outW, outH);
+
+            let dataUrl = canvas.toDataURL('image/jpeg', 0.78);
+            // Dự phòng nếu dung lượng vẫn lớn, giảm nhẹ chất lượng để chắc chắn lưu được trên Mobile localStorage
+            if (dataUrl.length > 75000) {
+              dataUrl = canvas.toDataURL('image/jpeg', 0.68);
             }
-          };
-          img.onerror = () => toast('Tệp hình ảnh bị lỗi, vui lòng chọn ảnh khác.');
-          img.src = reader.result;
+
+            u.avatar = dataUrl;
+            u.picture = '';
+            const savedDedicated = saveUserAvatarToStorage(u, dataUrl);
+            try {
+              persist();
+            } catch (storageErr) {
+              // Nếu state chính bị đầy quota, ảnh vẫn đã được lưu ở key riêng theo userId/email/SĐT
+            }
+            syncHeaderAvatar(u);
+            updateBadges();
+            toast(savedDedicated
+              ? 'Đã thay đổi ảnh đại diện và đồng bộ lên thanh Header!'
+              : 'Đã cập nhật ảnh đại diện (bộ nhớ trình duyệt gần đầy).');
+            if (currentRoute.page === 'account') {
+              renderWithScroll(() => { document.getElementById('app').innerHTML = renderAccount('profile'); }, 'preserve');
+            }
+          } catch (err) {
+            toast('Không thể xử lý ảnh này, vui lòng thử ảnh khác.');
+          } finally {
+            if (typeof cleanupFn === 'function') cleanupFn();
+            inputEl.value = '';
+          }
         };
-        reader.onerror = () => toast('Không thể đọc tệp ảnh, vui lòng thử lại.');
-        reader.readAsDataURL(file);
-        e.target.value = '';
+
+        const loadViaFileReader = () => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const img = new Image();
+            img.onload = () => finishWithImage(img);
+            img.onerror = () => {
+              toast('Tệp hình ảnh không được hỗ trợ, vui lòng chọn ảnh JPG/PNG.');
+              inputEl.value = '';
+            };
+            img.src = reader.result;
+          };
+          reader.onerror = () => {
+            toast('Không thể đọc tệp ảnh, vui lòng thử lại.');
+            inputEl.value = '';
+          };
+          reader.readAsDataURL(file);
+        };
+
+        // Dùng ObjectURL trước để giải mã ảnh chụp điện thoại độ phân giải cao nhanh & nhẹ RAM hơn
+        if (window.URL && typeof window.URL.createObjectURL === 'function') {
+          let objUrl = '';
+          try {
+            objUrl = window.URL.createObjectURL(file);
+            const img = new Image();
+            img.onload = () => finishWithImage(img, () => { try { window.URL.revokeObjectURL(objUrl); } catch (er) {} });
+            img.onerror = () => {
+              try { window.URL.revokeObjectURL(objUrl); } catch (er) {}
+              loadViaFileReader();
+            };
+            img.src = objUrl;
+          } catch (er) {
+            loadViaFileReader();
+          }
+        } else {
+          loadViaFileReader();
+        }
         return;
       }
       if (e.target.id === 'detailQtyInput') {
@@ -44217,7 +45002,7 @@
         }
       ];
 
-      const PROMO_COOLDOWN_MS = 4 * 60 * 1000; // Hẹn giờ 4 phút (240.000 ms)
+      const PROMO_COOLDOWN_MS = 5 * 60 * 1000; // Hẹn giờ 5 phút (300.000 ms)
       const PROMO_LAST_CLOSED_KEY = 'lumora_promo_last_closed';
       let currentBannerIdx = Math.floor(Math.random() * POPUP_BANNERS.length);
       let reopenTimer = null;
@@ -44315,9 +45100,7 @@
         const nowStr = String(Date.now());
         try { window.localStorage.setItem(PROMO_LAST_CLOSED_KEY, nowStr); } catch (e) {}
         try { safeStorage.set(PROMO_LAST_CLOSED_KEY, nowStr); } catch (e) {}
-        // Thông báo để xe tuần lộc tennoel.webp bắt đầu lướt qua SAU KHI đã đóng popup quảng cáo
-        try { window.dispatchEvent(new CustomEvent('lumora:welcome-popup-closed')); } catch (e) {}
-        // Sau đúng 4 phút mới hiện banner kế tiếp (và chỉ khi không đang chơi game)
+        // Sau đúng 5 phút mới hiện banner kế tiếp (và chỉ khi không đang chơi game)
         const nextIdx = (currentBannerIdx + 1) % POPUP_BANNERS.length;
         scheduleNextShow(nextIdx, PROMO_COOLDOWN_MS);
       }
@@ -44361,14 +45144,16 @@
       });
     })();
 
-    // Background Music (V79: Tách riêng kênh BGM, lưu lumora_bgm_muted, giảm thêm 30% volume: 0.28 * 0.7 = 0.196)
+    // Background Music (V84: Giảm tiếp 20% âm lượng nhạc nền sảnh chờ: 0.196 * 0.8 = 0.1568)
     (function initLumoraBgMusic() {
       const audio = document.getElementById('lumoraBgMusic');
       const btn = document.getElementById('bgMusicBtn');
       if (!audio || !btn) return;
 
       const BGM_MUTE_STORAGE_KEY = 'lumora_bgm_muted';
-      const BG_MUSIC_VOLUME = Math.min(1, Math.max(0, Number((0.28 * 0.7).toFixed(3))));
+      const PREV_BGM_VOLUME = Number((0.28 * 0.7).toFixed(3)); // 0.196
+      const BG_MUSIC_VOLUME = Math.min(1, Math.max(0, Number((PREV_BGM_VOLUME * 0.8).toFixed(4)))); // 0.1568
+      window.LUMORA_BGM_VOLUME = BG_MUSIC_VOLUME;
       audio.loop = true;
       audio.volume = BG_MUSIC_VOLUME;
       let triedFallback = false;
@@ -44444,8 +45229,14 @@
       });
 
       audio.addEventListener('play', () => {
+        if (Math.abs(audio.volume - BG_MUSIC_VOLUME) > 0.001) audio.volume = BG_MUSIC_VOLUME;
         syncMusicBtn(true);
         removeUnlockListeners();
+      });
+      audio.addEventListener('volumechange', () => {
+        if (!audio.muted && audio.volume > BG_MUSIC_VOLUME + 0.001) {
+          audio.volume = BG_MUSIC_VOLUME;
+        }
       });
       audio.addEventListener('pause', () => syncMusicBtn(false));
 
@@ -44526,13 +45317,31 @@
       }, { passive: true });
     })();
 
-    // V81: Xe Ông già Noel tennoel.webp lướt ngang đầu web -> bấm mở Popup 3 sản phẩm gợi ý ngẫu nhiên
+    // V84: Xe Ông già Noel tennoel.webp đợi đủ 5 phút mới chạy ĐÚNG 1 LẦN DUY NHẤT mỗi phiên (sessionStorage)
     (function initLumoraSantaGliderV81() {
-      const SANTA_REPEAT_MS = 4.5 * 60 * 1000; // 4.5 phút xuất hiện lại nếu không bấm
+      const SANTA_DELAY_MS = 5 * 60 * 1000; // Đợi đúng 5 phút (300.000 ms) kể từ khi vào web
+      const SANTA_RAN_ONCE_KEY = 'lumora_santa_ran_once';
       const SANTA_DURATION_MS = 8600; // ~8.6 giây lướt hết màn hình
       let activeSleighEl = null;
       let sleighHideTimer = null;
       let sleighNextTimer = null;
+      let santaRanOnceMem = false;
+
+      function hasSantaRunOnce() {
+        if (santaRanOnceMem) return true;
+        try {
+          if (window.sessionStorage.getItem(SANTA_RAN_ONCE_KEY) === '1') {
+            santaRanOnceMem = true;
+            return true;
+          }
+        } catch (e) {}
+        return false;
+      }
+
+      function markSantaRanOnce() {
+        santaRanOnceMem = true;
+        try { window.sessionStorage.setItem(SANTA_RAN_ONCE_KEY, '1'); } catch (e) {}
+      }
 
       const backdrop = document.getElementById('santaPicksBackdrop');
       const modalEl = document.getElementById('santaPicksModal');
@@ -44634,11 +45443,12 @@
         backdrop.classList.add('open');
       }
 
-      function scheduleNextGlide(delayMs) {
+      function scheduleRetryUntilClear(delayMs) {
+        if (hasSantaRunOnce()) return;
         if (sleighNextTimer) { clearTimeout(sleighNextTimer); sleighNextTimer = null; }
         sleighNextTimer = setTimeout(() => {
-          launchSantaSleigh();
-        }, Math.max(1500, delayMs || SANTA_REPEAT_MS));
+          launchSantaSleighOnce();
+        }, Math.max(3000, Number(delayMs) || 5000));
       }
 
       window.pauseLumoraSantaSleigh = stopAndRemoveSleigh;
@@ -44652,12 +45462,17 @@
         return false;
       }
 
-      function launchSantaSleigh() {
+      function launchSantaSleighOnce() {
+        if (hasSantaRunOnce()) return;
         if (isBlockedByPopupOrGame()) {
           stopAndRemoveSleigh();
+          scheduleRetryUntilClear(5000);
           return;
         }
         if (activeSleighEl) return;
+
+        // Đánh dấu đã chạy đúng 1 lần duy nhất trong phiên truy cập
+        markSantaRanOnce();
 
         const wrap = document.createElement('div');
         wrap.id = 'lumoraSantaTennoel';
@@ -44668,9 +45483,6 @@
         btn.className = 'lumora-tennoel-btn';
         btn.setAttribute('aria-label', 'Xe ông già Noel LUMORA — Bấm để nhận 3 gợi ý quà tặng');
         btn.title = '🎁 Bấm vào Ông già Noel để xem 3 gợi ý quà tặng!';
-
-        const cropBox = document.createElement('span');
-        cropBox.className = 'lumora-tennoel-crop';
 
         const img = document.createElement('img');
         img.className = 'lumora-tennoel-img';
@@ -44685,8 +45497,7 @@
           }
         };
 
-        cropBox.appendChild(img);
-        btn.appendChild(cropBox);
+        btn.appendChild(img);
         wrap.appendChild(btn);
         document.body.appendChild(wrap);
         activeSleighEl = wrap;
@@ -44695,34 +45506,23 @@
           e.preventDefault();
           e.stopPropagation();
           stopAndRemoveSleigh();
+          if (typeof LumoraSfx !== 'undefined' && LumoraSfx.playPopupOpen) {
+            LumoraSfx.unlock();
+            LumoraSfx.playPopupOpen();
+          }
           openSantaPicksPopup();
-          scheduleNextGlide(SANTA_REPEAT_MS);
         });
 
         sleighHideTimer = setTimeout(() => {
           stopAndRemoveSleigh();
-          scheduleNextGlide(SANTA_REPEAT_MS);
         }, SANTA_DURATION_MS + 350);
       }
 
-      // Chỉ cho xe tuần lộc lướt qua SAU KHI người dùng đóng popup quảng cáo đầu web
-      window.addEventListener('lumora:welcome-popup-closed', () => {
-        if (sleighNextTimer) { clearTimeout(sleighNextTimer); sleighNextTimer = null; }
-        setTimeout(() => {
-          launchSantaSleigh();
-        }, 850);
-      });
-
-      // Nếu popup đầu web đang trong thời gian chờ 4 phút (không tự bật), cho xe lướt qua sau ~1.2s
-      function tryInitialSantaGlide() {
-        if (!isBlockedByPopupOrGame()) {
-          launchSantaSleigh();
-        }
-      }
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', () => setTimeout(tryInitialSantaGlide, 1200), { once: true });
-      } else {
-        setTimeout(tryInitialSantaGlide, 1200);
+      // Đợi đúng 5 phút kể từ lúc vào web mới cho xe tuần lộc chạy 1 lần duy nhất
+      if (!hasSantaRunOnce()) {
+        sleighNextTimer = setTimeout(() => {
+          launchSantaSleighOnce();
+        }, SANTA_DELAY_MS);
       }
     })();
 
@@ -44783,8 +45583,8 @@
         if (!ctx) return;
         const now = ctx.currentTime;
         const tones = [
-          { f: 1480, g: 0.08, d: 0.42, type: 'sine' },
-          { f: 2180, g: 0.045, d: 0.34, type: 'triangle' }
+          { f: 1480, g: 0.80, d: 0.42, type: 'sine' },
+          { f: 2180, g: 0.52, d: 0.34, type: 'triangle' }
         ];
         tones.forEach((cfg) => {
           const osc = ctx.createOscillator();
@@ -44828,7 +45628,7 @@
 
         const gain = ctx.createGain();
         gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.linearRampToValueAtTime(0.055, now + 0.018);
+        gain.gain.linearRampToValueAtTime(0.75, now + 0.018);
         gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
 
         src.connect(filter);
@@ -45147,8 +45947,26 @@
       }
     }
 
-    /* --- 4. BẢNG PHỤ NHỎ (MINI POPOVER) CHỌN LOẠI/MẪU KHI BẤM GIỎ HÀNG BÊN NGOÀI --- */
+    /* --- V83: THÔNG BÁO THÊM GIỎ HÀNG ĐA NGÔN NGỮ & CỬA SỔ NHỎ CHỌN MẪU MÃ + SỐ LƯỢNG --- */
+    function showAddCartToast(prod, variant, qty) {
+      const n = Math.max(1, Number(qty) || 1);
+      const lang = (typeof currentLang !== 'undefined') ? currentLang : 'vi';
+      const pName = prod ? prod.name : '';
+      const vLbl = variant && variant.label ? ` (${variant.label})` : '';
+      let msg = '';
+      if (lang === 'en') {
+        msg = `✓ Added "${pName}${vLbl}" × ${n} to your cart!`;
+      } else if (lang === 'cn') {
+        msg = `✓ 已将“${pName}${vLbl}” × ${n} 加入购物车！`;
+      } else {
+        msg = `✓ Đã thêm "${pName}${vLbl}" × ${n} vào giỏ hàng!`;
+      }
+      toast(msg);
+    }
+
     function closeAllMiniPopovers() {
+      const bd = document.getElementById('quickCartBackdrop');
+      if (bd) bd.classList.remove('open');
       document.querySelectorAll('.prod-mini-popover').forEach((pop) => {
         const card = pop.closest('.prod-card');
         if (card) card.classList.remove('has-mini-popover');
@@ -45157,114 +45975,159 @@
     }
 
     function openCardMiniPopover(triggerBtn, prod) {
-      const card = triggerBtn && triggerBtn.closest ? triggerBtn.closest('.prod-card') : null;
-      if (!card || !prod) return;
+      const bd = document.getElementById('quickCartBackdrop');
+      const win = document.getElementById('quickCartWindow');
+      if (!bd || !win || !prod) return;
 
-      const existing = card.querySelector('.prod-mini-popover');
-      if (existing) {
-        closeAllMiniPopovers();
-        return;
-      }
-      closeAllMiniPopovers();
+      const vars = Array.isArray(prod.variants) && prod.variants.length
+        ? prod.variants
+        : [{ id: 'default', label: 'Mặc định', price: prod.price, oldPrice: prod.oldPrice, stock: 99, image: prod.image }];
 
-      const vars = Array.isArray(prod.variants) ? prod.variants : [];
-      if (!vars.length) return;
       let selVar = vars.find(x => (Number(x.stock) || 0) > 0) || vars[0];
       let qty = 1;
 
       const lang = (typeof currentLang !== 'undefined') ? currentLang : 'vi';
-      const lblPick = lang === 'en' ? 'Choose option' : (lang === 'cn' ? '选择款式' : 'Chọn loại / mẫu');
-      const lblAdd = lang === 'en' ? 'Add to cart' : (lang === 'cn' ? '加入购物车' : 'Thêm vào giỏ');
-      const lblOut = lang === 'en' ? 'Out of stock' : (lang === 'cn' ? '缺货' : 'Hết hàng');
+      const lblTitle = lang === 'en' ? 'Select Option & Quantity' : (lang === 'cn' ? '选择款式与数量' : 'Chọn mẫu mã & số lượng');
+      const lblVar = lang === 'en' ? 'Option / Style:' : (lang === 'cn' ? '款式 / 规格：' : 'Mẫu mã / phân loại:');
+      const lblQty = lang === 'en' ? 'Quantity:' : (lang === 'cn' ? '数量：' : 'Số lượng:');
+      const lblStock = lang === 'en' ? 'In stock:' : (lang === 'cn' ? '库存：' : 'Còn');
+      const lblStockUnit = lang === 'en' ? 'items' : (lang === 'cn' ? '件' : 'sản phẩm');
+      const lblOut = lang === 'en' ? 'Out of stock' : (lang === 'cn' ? '暂时缺货' : 'Hết hàng');
+      const lblAdd = lang === 'en' ? 'Add to Cart' : (lang === 'cn' ? '加入购物车' : 'Thêm vào giỏ hàng');
+      const lblDetail = lang === 'en' ? 'View product details →' : (lang === 'cn' ? '查看商品详情 →' : 'Xem chi tiết sản phẩm →');
 
-      const pop = document.createElement('div');
-      pop.className = 'prod-mini-popover';
-      pop.setAttribute('data-pid', prod.id);
-      pop.setAttribute('role', 'dialog');
-      pop.setAttribute('aria-label', lblPick);
+      function renderWindow() {
+        const curStock = Math.max(0, Number(selVar && selVar.stock) || 0);
+        const isOut = curStock <= 0;
+        qty = isOut ? 1 : Math.max(1, Math.min(curStock, qty));
+        const imgUrl = (selVar && (selVar.image || selVar.img)) || prod.image || '';
+        const curPrice = Number(selVar && selVar.price != null ? selVar.price : prod.price) || 0;
+        const curOld = Number(selVar && selVar.oldPrice != null ? selVar.oldPrice : prod.oldPrice) || 0;
 
-      function renderInner() {
-        const maxStock = Math.max(1, Number(selVar && selVar.stock) || 0);
-        const isOut = !selVar || (Number(selVar.stock) || 0) <= 0;
-        qty = Math.max(1, Math.min(maxStock, qty));
-
-        pop.innerHTML = `
-          <div class="pmp-head">
-            <div class="pmp-head-info">
-              <span class="pmp-lbl" data-no-i18n="1">${esc(lblPick)}</span>
-              <strong class="pmp-price">${fmt(selVar ? selVar.price : prod.price)}</strong>
-            </div>
-            <button type="button" class="pmp-close" data-pmp-act="close" aria-label="Đóng">×</button>
+        win.innerHTML = `
+          <div class="qcw-head">
+            <span class="qcw-head-title" data-no-i18n="1">🛒 ${esc(lblTitle)}</span>
+            <button type="button" class="qcw-close" data-qcw-act="close" aria-label="Đóng">×</button>
           </div>
-          <div class="pmp-vars">
-            ${vars.map((v) => {
-              const vOut = (Number(v.stock) || 0) <= 0;
-              const isAct = selVar && selVar.id === v.id;
-              return `<button type="button" class="pmp-var-btn ${isAct ? 'active' : ''} ${vOut ? 'is-out' : ''}" data-pmp-act="pick" data-vid="${esc(v.id)}" ${vOut ? 'disabled' : ''} data-no-i18n="1">
-                ${v.color ? `<span class="pmp-dot" style="background:${esc(v.color)};"></span>` : ''}
-                <span>${esc(v.label)}</span>
-              </button>`;
-            }).join('')}
-          </div>
-          <div class="pmp-foot">
-            <div class="pmp-qty">
-              <button type="button" class="pmp-qty-btn" data-pmp-act="qty" data-delta="-1" aria-label="Giảm">−</button>
-              <span class="pmp-qty-val">${qty}</span>
-              <button type="button" class="pmp-qty-btn" data-pmp-act="qty" data-delta="1" aria-label="Tăng">+</button>
+          <div class="qcw-prod">
+            <div class="qcw-thumb">
+              ${imgUrl ? `<img src="${esc(imgUrl)}" alt="${esc(prod.name)}" />` : renderProductMedia(prod, selVar)}
             </div>
-            <button type="button" class="pmp-add-btn" data-pmp-act="add" ${isOut ? 'disabled' : ''} data-no-i18n="1">${esc(isOut ? lblOut : lblAdd)}</button>
+            <div class="qcw-prod-info">
+              <h4 class="qcw-name" data-no-i18n="1">${esc(prod.name)}</h4>
+              <div class="qcw-price-row">
+                <strong class="qcw-price">${fmt(curPrice)}</strong>
+                ${curOld > curPrice ? `<span class="qcw-old">${fmt(curOld)}</span>` : ''}
+              </div>
+              <div class="qcw-stock ${isOut ? 'is-out' : ''}" data-no-i18n="1">
+                ${isOut ? esc(lblOut) : `${esc(lblStock)} ${curStock} ${esc(lblStockUnit)}`}
+              </div>
+            </div>
+          </div>
+
+          <div class="qcw-sec">
+            <div class="qcw-sec-lbl" data-no-i18n="1">${esc(lblVar)}</div>
+            <div class="qcw-vars">
+              ${vars.map((v) => {
+                const vOut = (Number(v.stock) || 0) <= 0;
+                const isAct = selVar && selVar.id === v.id;
+                return `<button type="button" class="qcw-var-btn ${isAct ? 'active' : ''} ${vOut ? 'is-out' : ''}" data-qcw-act="pick" data-vid="${esc(v.id)}" ${vOut ? 'disabled' : ''} data-no-i18n="1">
+                  ${v.color ? `<span class="qcw-dot" style="background:${esc(v.color)};"></span>` : ''}
+                  <span>${esc(v.label)}${vOut ? ' (Hết)' : ''}</span>
+                </button>`;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="qcw-sec qcw-qty-row">
+            <span class="qcw-sec-lbl" style="margin:0;" data-no-i18n="1">${esc(lblQty)}</span>
+            <div class="qcw-qty-ctrl">
+              <button type="button" class="qcw-qty-btn" data-qcw-act="qty" data-delta="-1" ${isOut || qty <= 1 ? 'disabled' : ''} aria-label="Giảm">−</button>
+              <input type="number" class="qcw-qty-inp" id="qcwQtyInput" min="1" max="${Math.max(1, curStock)}" value="${qty}" inputmode="numeric" ${isOut ? 'disabled' : ''} aria-label="Số lượng" />
+              <button type="button" class="qcw-qty-btn" data-qcw-act="qty" data-delta="1" ${isOut || qty >= curStock ? 'disabled' : ''} aria-label="Tăng">+</button>
+            </div>
+          </div>
+
+          <div class="qcw-foot">
+            <button type="button" class="btn btn-red qcw-add-btn" data-qcw-act="add" ${isOut ? 'disabled' : ''} data-no-i18n="1">
+              ${svgIcon('shopping-cart', 16)} ${esc(isOut ? lblOut : lblAdd)}
+            </button>
+            <button type="button" class="qcw-detail-link" data-qcw-act="detail" data-no-i18n="1">${esc(lblDetail)}</button>
           </div>
         `;
+
+        const qInp = win.querySelector('#qcwQtyInput');
+        if (qInp) {
+          qInp.addEventListener('change', () => {
+            const parsed = parseInt(qInp.value, 10);
+            const maxS = Math.max(1, Number(selVar && selVar.stock) || 1);
+            qty = isNaN(parsed) ? 1 : Math.max(1, Math.min(maxS, parsed));
+            qInp.value = String(qty);
+            renderWindow();
+          });
+        }
       }
 
-      pop.addEventListener('click', (ev) => {
+      win.onclick = (ev) => {
         ev.stopPropagation();
-        const btn = ev.target.closest('[data-pmp-act]');
+        const btn = ev.target.closest('[data-qcw-act]');
         if (!btn) return;
         ev.preventDefault();
-        const act = btn.getAttribute('data-pmp-act');
+        const act = btn.getAttribute('data-qcw-act');
         if (act === 'close') {
           closeAllMiniPopovers();
+        } else if (act === 'detail') {
+          closeAllMiniPopovers();
+          if (typeof navigate === 'function') navigate('detail', { id: prod.id });
         } else if (act === 'pick') {
           const vid = btn.getAttribute('data-vid');
           const found = vars.find(x => x.id === vid);
           if (found && (Number(found.stock) || 0) > 0) {
             selVar = found;
             qty = Math.min(qty, found.stock);
-            renderInner();
+            renderWindow();
           }
         } else if (act === 'qty') {
           const delta = parseInt(btn.getAttribute('data-delta'), 10) || 0;
           const maxStock = Math.max(1, Number(selVar && selVar.stock) || 1);
           qty = Math.max(1, Math.min(maxStock, qty + delta));
-          renderInner();
+          renderWindow();
         } else if (act === 'add') {
-          if (!selVar || (Number(selVar.stock) || 0) <= 0) return;
-          // Bắt tọa độ nút Thêm vào giỏ NGAY TRƯỚC khi đóng popover
+          if (!selVar || (Number(selVar.stock) || 0) <= 0) {
+            toast('Mẫu mã này hiện đã tạm hết hàng!');
+            return;
+          }
+          const qInp = win.querySelector('#qcwQtyInput');
+          if (qInp && qInp.value !== '') {
+            const parsed = parseInt(qInp.value, 10);
+            if (!isNaN(parsed)) qty = Math.max(1, Math.min(selVar.stock || 1, parsed));
+          }
+          const addQty = Math.max(1, Math.min(selVar.stock || 1, qty || 1));
           const startRect = btn.getBoundingClientRect();
           const cartKey = `${prod.id}__${selVar.id}`;
           const existingCart = state.cart.find(c => (c.cartKey || `${c.id}__${c.variantId}`) === cartKey);
-          if (existingCart) existingCart.qty = Math.min(selVar.stock, existingCart.qty + qty);
-          else state.cart.push({ cartKey, id: prod.id, variantId: selVar.id, qty });
+          if (existingCart) existingCart.qty = Math.min(selVar.stock, existingCart.qty + addQty);
+          else state.cart.push({ cartKey, id: prod.id, variantId: selVar.id, qty: addQty });
           persist();
           closeAllMiniPopovers();
+          if (typeof LumoraSfx !== 'undefined' && LumoraSfx.playCartAdd) { LumoraSfx.unlock(); LumoraSfx.playCartAdd(); }
           animateFlyToCart(btn, prod, selVar, startRect, () => updateBadges());
+          showAddCartToast(prod, selVar, addQty);
         }
-      });
+      };
 
-      renderInner();
-      card.classList.add('has-mini-popover');
-      card.appendChild(pop);
+      if (typeof LumoraSfx !== 'undefined' && LumoraSfx.playPopupOpen) { LumoraSfx.unlock(); LumoraSfx.playPopupOpen(); }
+      renderWindow();
+      bd.classList.add('open');
     }
 
-    (function initMiniPopoverOutsideCloseV82() {
-      document.addEventListener('click', (e) => {
-        if (!document.querySelector('.prod-mini-popover')) return;
-        if (e.target && e.target.closest && (e.target.closest('.prod-mini-popover') || e.target.closest('[data-action="quick-pick-variant"]'))) {
-          return;
-        }
-        closeAllMiniPopovers();
-      });
+    (function initQuickCartBackdropCloseV83() {
+      const bd = document.getElementById('quickCartBackdrop');
+      if (bd) {
+        bd.addEventListener('click', (e) => {
+          if (e.target === bd) closeAllMiniPopovers();
+        });
+      }
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') closeAllMiniPopovers();
       });
