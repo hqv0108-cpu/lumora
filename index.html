@@ -2,8 +2,8 @@
 <html lang="vi"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- LUMORA Version: V79 (2026-12-24) -->
-  <meta name="lumora-version" content="V79">
+  <!-- LUMORA Version: V80 (2026-12-24) -->
+  <meta name="lumora-version" content="V80">
   <title>Văn phòng phẩm Lumora</title>
   <link rel="icon" type="image/webp" href="images/logonoel.webp">
   <link rel="shortcut icon" type="image/webp" href="images/logonoel.webp">
@@ -21074,6 +21074,977 @@
       }
     }
 
+
+    /* ============================================================
+       V80 UPGRADE (2026-12-24): SỔ NHẬT KÝ RIÊNG TƯ LUMORA (#muc-nhat-ky)
+       - Giấy kem ấm (#fffdf8), đường kẻ ngang nhạt kiểu sổ tay
+       - 2 cột PC (60% / 40%), 1 cột Mobile (<= 768px)
+       - Màn hình khóa mật khẩu, bộ chọn mood/tag, đính kèm media & lightbox
+       ============================================================ */
+    .diary-section-block {
+      border: 1.5px solid #e6d7be !important;
+      background: #fffdf8 !important;
+      overflow: hidden;
+    }
+    .diary-body-wrap {
+      padding: 18px 20px 24px;
+      background:
+        radial-gradient(rgba(180, 146, 102, 0.08) 1px, transparent 1px),
+        linear-gradient(180deg, #fffdf8 0%, #faf3e8 100%);
+      background-size: 22px 22px, 100% 100%;
+    }
+    .diary-sec-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .diary-privacy-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #1b4d3e;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .diary-sec-tools-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .diary-tool-btn {
+      border: 1px solid #dfd2be;
+      background: #fffdf8;
+      color: #44403c;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      transition: all 0.16s ease;
+    }
+    .diary-tool-btn:hover {
+      border-color: #1b4d3e;
+      color: #1b4d3e;
+      background: #f0fdf4;
+    }
+    .diary-tool-btn.is-lock:hover {
+      border-color: #c92127;
+      color: #c92127;
+      background: #fff1f2;
+    }
+
+    /* Màn hình Khóa / Tạo mật khẩu */
+    .diary-lock-wrap {
+      display: flex;
+      justify-content: center;
+      padding: 22px 10px 30px;
+    }
+    .diary-lock-card {
+      width: 100%;
+      max-width: 430px;
+      background: #fffdf8;
+      border: 1.5px solid #e6d7be;
+      border-radius: 22px;
+      padding: 28px 24px 26px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(82, 58, 34, 0.09);
+    }
+    .diary-lock-ico {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 12px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #fff1f2 0%, #fef3c7 100%);
+      border: 1.5px solid #f2d7a0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      box-shadow: 0 6px 16px rgba(201, 33, 39, 0.12);
+    }
+    .diary-lock-title {
+      margin: 0 0 6px;
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 800;
+      color: #1f1b18;
+    }
+    .diary-lock-sub {
+      margin: 0 0 18px;
+      font-size: 13.5px;
+      color: #6b635b;
+      line-height: 1.55;
+    }
+    .diary-lock-form {
+      text-align: left;
+    }
+    .diary-lock-submit {
+      width: 100%;
+      padding: 11px 18px;
+      margin-top: 6px;
+      font-size: 14.5px;
+    }
+    .diary-err {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      text-align: left;
+    }
+
+    /* Bố cục 2 cột PC (Trái 60% – Phải 40%), 1 cột Mobile */
+    .diary-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: 20px;
+      align-items: start;
+    }
+    .diary-paper-card {
+      background: #fffdf8;
+      border: 1.5px solid #e8dcc7;
+      border-radius: 20px;
+      padding: 20px 22px;
+      box-shadow: 0 8px 24px rgba(82, 58, 34, 0.06);
+      position: relative;
+    }
+    .diary-editor-card {
+      border-left: 5px solid #c92127;
+    }
+    .diary-editor-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px dashed #e5d5bc;
+    }
+    .diary-col-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 800;
+      color: #1b4d3e;
+    }
+    .diary-today-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #faf3e8;
+      border: 1px solid #e6d5b8;
+      color: #7c4a1d;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .diary-field-block {
+      margin-bottom: 15px;
+    }
+    .diary-field-lbl {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #575049;
+      margin-bottom: 7px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    /* Tâm trạng (Mood) */
+    .diary-mood-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .diary-mood-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid #e6d8c3;
+      background: #ffffff;
+      color: #373330;
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: all 0.16s ease;
+    }
+    .diary-mood-btn:hover {
+      border-color: #c92127;
+      background: #fff5f5;
+    }
+    .diary-mood-btn.active {
+      background: linear-gradient(135deg, #c92127 0%, #b52437 100%);
+      border-color: #b52437;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(201, 33, 39, 0.24);
+    }
+    .diary-mood-more-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1.5px dashed #d4a359;
+      background: #fffbeb;
+      color: #92400e;
+      font-size: 12.5px;
+      font-weight: 800;
+      transition: all 0.16s ease;
+    }
+    .diary-mood-more-btn:hover,
+    .diary-mood-more-btn.active {
+      background: #fef3c7;
+      border-style: solid;
+      border-color: #d97706;
+    }
+    .diary-mood-popover {
+      margin-top: 10px;
+      padding: 12px 13px;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 1.5px solid #ebd7b7;
+      box-shadow: 0 8px 22px rgba(82, 58, 34, 0.1);
+    }
+    .diary-mp-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #7c4a1d;
+      margin-bottom: 8px;
+    }
+    .diary-mp-emojis {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .diary-mp-emo {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1.5px solid #efe4d2;
+      background: #fffdf8;
+      font-size: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+    .diary-mp-emo:hover { transform: scale(1.1); border-color: #c92127; }
+    .diary-mp-emo.active {
+      background: #fff1f2;
+      border-color: #c92127;
+      box-shadow: 0 0 0 2px rgba(201, 33, 39, 0.18);
+    }
+    .diary-mp-custom-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .diary-mp-preview {
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .diary-mp-custom-row input {
+      flex: 1;
+      min-width: 0;
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1.5px solid #e2d5bf;
+      background: #fffdf8;
+      font-size: 13px;
+      outline: none;
+    }
+    .diary-mp-custom-row input:focus { border-color: #c92127; }
+
+    /* Tags */
+    .diary-tags-wrap {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .diary-tag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid #e4d6c0;
+      background: #ffffff;
+      color: #4b443e;
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+    .diary-tag-chip:hover {
+      border-color: #1b4d3e;
+      color: #1b4d3e;
+    }
+    .diary-tag-chip.active {
+      background: #1b4d3e;
+      border-color: #1b4d3e;
+      color: #ffffff;
+    }
+    .diary-tag-chip .dt-x {
+      font-weight: 900;
+      opacity: 0.85;
+    }
+    .dt-rm-btn {
+      border: 0;
+      background: transparent;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 900;
+      line-height: 1;
+      padding: 0 2px;
+      cursor: pointer;
+    }
+    .diary-tag-add-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #ffffff;
+      border: 1px dashed #cbb89a;
+      border-radius: 999px;
+      padding: 2px 3px 2px 10px;
+    }
+    .diary-tag-add-box input {
+      width: 125px;
+      border: 0;
+      background: transparent;
+      font-size: 12.5px;
+      color: #373330;
+      outline: none;
+      padding: 4px 2px;
+    }
+    .diary-tag-add-btn {
+      border: 0;
+      background: #faf3e8;
+      color: #1b4d3e;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+    .diary-tag-add-btn:hover {
+      background: #1b4d3e;
+      color: #ffffff;
+    }
+
+    /* Textarea kiểu giấy sổ tay có dòng kẻ ngang mờ */
+    .diary-textarea {
+      width: 100%;
+      min-height: 185px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1.5px solid #e5d6be;
+      background-color: #fffdf8 !important;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 29px,
+        rgba(180, 146, 102, 0.24) 29px,
+        rgba(180, 146, 102, 0.24) 30px
+      );
+      background-position: 0 9px;
+      line-height: 30px;
+      font-size: 14.5px;
+      color: #2f2a25;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .diary-textarea:focus {
+      border-color: #c92127;
+      box-shadow: 0 0 0 3px rgba(201, 33, 39, 0.1);
+    }
+
+    /* Đính kèm Media & Tài liệu */
+    .diary-attach-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .diary-attach-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1.5px solid #e4d6c0;
+      background: #ffffff;
+      color: #373330;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .diary-attach-btn:hover {
+      border-color: #c92127;
+      color: #c92127;
+      background: #fff5f5;
+    }
+    .diary-preview-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .diary-prev-item {
+      position: relative;
+      border: 1px solid #e6d8c3;
+      border-radius: 12px;
+      background: #ffffff;
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(82, 58, 34, 0.06);
+    }
+    .diary-prev-item.is-image {
+      width: 92px;
+      height: 92px;
+    }
+    .diary-prev-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .diary-prev-item.is-video {
+      width: 180px;
+      background: #0f172a;
+    }
+    .diary-prev-vid {
+      width: 100%;
+      height: 108px;
+      object-fit: cover;
+      display: block;
+    }
+    .diary-prev-item.is-audio {
+      width: min(260px, 100%);
+      padding: 8px 30px 8px 10px;
+    }
+    .diary-prev-audio-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .diary-prev-fname {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #373330;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .diary-prev-aud {
+      width: 100%;
+      height: 30px;
+    }
+    .diary-prev-item.is-doc {
+      padding: 8px 32px 8px 10px;
+      max-width: 240px;
+    }
+    .diary-prev-doc {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .diary-prev-doc-ico { font-size: 18px; flex-shrink: 0; }
+    .diary-prev-doc-meta {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .diary-prev-doc-meta strong {
+      font-size: 12px;
+      color: #1f1b18;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .diary-prev-doc-meta span {
+      font-size: 11px;
+      color: #766f68;
+    }
+    .diary-prev-rm {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 0;
+      background: rgba(15, 23, 42, 0.72);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 3;
+    }
+    .diary-prev-rm:hover { background: #dc2626; }
+
+    .diary-editor-foot {
+      display: flex;
+      justify-content: flex-end;
+      padding-top: 12px;
+      border-top: 1px dashed #e5d5bc;
+    }
+    .diary-save-btn {
+      background: linear-gradient(135deg, #c92127 0%, #991b1b 100%) !important;
+      padding: 11px 24px !important;
+      font-size: 14.5px !important;
+      box-shadow: 0 6px 16px rgba(153, 27, 27, 0.25);
+    }
+
+    /* Cột Phải: Lịch mini, Nhật ký gần đây & Thống kê */
+    .diary-cal-box {
+      background: #faf3e8;
+      border: 1px solid #eadbc3;
+      border-radius: 16px;
+      padding: 12px 13px;
+      margin-bottom: 16px;
+    }
+    .diary-cal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 13.5px;
+      color: #1b4d3e;
+    }
+    .diary-cal-nav {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: 1px solid #dfd0b8;
+      background: #fffdf8;
+      color: #1b4d3e;
+      font-size: 16px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .diary-cal-nav:hover { background: #1b4d3e; color: #ffffff; border-color: #1b4d3e; }
+    .diary-cal-weekdays,
+    .diary-cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 4px;
+      text-align: center;
+    }
+    .diary-cal-weekdays span {
+      font-size: 11px;
+      font-weight: 800;
+      color: #7c6f63;
+      padding-bottom: 4px;
+    }
+    .diary-cal-cell {
+      position: relative;
+      height: 32px;
+      border-radius: 9px;
+      border: 0;
+      background: transparent;
+      color: #44403c;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      cursor: default;
+    }
+    .diary-cal-cell.is-today {
+      background: #fff1f2;
+      color: #c92127;
+      box-shadow: inset 0 0 0 1.5px #f4b4bc;
+    }
+    .diary-cal-cell.has-entry {
+      background: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(82, 58, 34, 0.08);
+    }
+    .diary-cal-cell.has-entry:hover {
+      background: #fef3c7;
+    }
+    .diary-cal-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      margin-top: 2px;
+      display: block;
+    }
+
+    .diary-recent-head h4 {
+      margin: 0 0 10px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #1f1b18;
+      text-transform: uppercase;
+      letter-spacing: 0.25px;
+    }
+    .diary-recent-empty {
+      padding: 18px 14px;
+      border-radius: 14px;
+      background: #faf3e8;
+      border: 1px dashed #dfcdae;
+      text-align: center;
+      font-size: 13px;
+      color: #766f68;
+      line-height: 1.55;
+    }
+    .diary-recent-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .diary-recent-card {
+      background: #ffffff;
+      border: 1px solid #eadcc6;
+      border-radius: 14px;
+      padding: 11px 13px;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .diary-recent-card:hover {
+      border-color: #d4a359;
+      box-shadow: 0 6px 16px rgba(82, 58, 34, 0.07);
+    }
+    .diary-rc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+    .diary-rc-date {
+      font-size: 12px;
+      font-weight: 800;
+      color: #7c4a1d;
+    }
+    .diary-rc-mood {
+      font-size: 12px;
+      font-weight: 700;
+      color: #1b4d3e;
+      background: #f0fdf4;
+      border: 1px solid #dcfce7;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .diary-rc-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 6px;
+    }
+    .diary-mini-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #1b4d3e;
+      background: #ecfdf5;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .diary-att-mini {
+      font-size: 11px;
+      font-weight: 700;
+      color: #92400e;
+      background: #fef3c7;
+      padding: 2px 6px;
+      border-radius: 999px;
+    }
+    .diary-rc-excerpt {
+      margin: 0 0 8px;
+      font-size: 13px;
+      color: #44403c;
+      line-height: 1.48;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .diary-rc-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+    .diary-rc-btn {
+      padding: 4px 11px !important;
+      font-size: 11.5px !important;
+    }
+    .diary-rc-btn.is-del:hover {
+      border-color: #dc2626 !important;
+      color: #dc2626 !important;
+      background: #fef2f2 !important;
+    }
+
+    .diary-stats-foot {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed #e5d5bc;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .diary-stat-pill {
+      background: #faf3e8;
+      border: 1px solid #e8d9c0;
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 12px;
+      color: #575049;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      text-align: center;
+    }
+    .diary-stat-pill strong {
+      font-size: 14.5px;
+      color: #c92127;
+      font-weight: 800;
+    }
+
+    /* Reader Modal, All Entries Timeline Modal & Lightbox */
+    .diary-modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed #e5d5bc;
+    }
+    .diary-reader-date {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #7c4a1d;
+    }
+    .diary-reader-mood {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 800;
+      color: #1b4d3e;
+      margin-top: 2px;
+    }
+    .diary-reader-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .diary-reader-content {
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: #fffdf8;
+      border: 1px solid #eadbc3;
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: #2f2a25;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .diary-reader-media-sec {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .diary-reader-imgs {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      gap: 8px;
+    }
+    .diary-reader-img-btn {
+      border: 1px solid #e6d7be;
+      border-radius: 12px;
+      overflow: hidden;
+      padding: 0;
+      background: #faf3e8;
+      aspect-ratio: 1 / 1;
+      cursor: zoom-in;
+    }
+    .diary-reader-img-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .diary-reader-vid-wrap video {
+      width: 100%;
+      max-height: 280px;
+      border-radius: 12px;
+      background: #0f172a;
+    }
+    .diary-reader-aud-wrap {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #faf3e8;
+      border: 1px solid #eadbc3;
+    }
+    .diary-reader-aud-wrap audio {
+      width: 100%;
+      margin-top: 6px;
+    }
+    .diary-media-cap {
+      font-size: 12px;
+      font-weight: 700;
+      color: #575049;
+      margin-top: 4px;
+    }
+    .diary-reader-doc-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: #faf3e8;
+      border: 1px solid #eadbc3;
+    }
+    .diary-modal-foot {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px dashed #e5d5bc;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .diary-filter-bar {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .diary-filter-inp,
+    .diary-filter-sel {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1.5px solid #e2d5bf;
+      background: #fffdf8;
+      font-size: 12.5px;
+      color: #2f2a25;
+      outline: none;
+    }
+    .diary-filter-inp:focus,
+    .diary-filter-sel:focus { border-color: #c92127; }
+    .diary-date-filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .diary-all-scroll {
+      max-height: 58vh;
+      overflow-y: auto;
+      margin-top: 12px;
+      padding-right: 4px;
+    }
+    .diary-timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-left: 14px;
+      border-left: 2px solid #eadbc3;
+    }
+    .diary-tl-item {
+      position: relative;
+    }
+    .diary-tl-dot {
+      position: absolute;
+      left: -21px;
+      top: 14px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 2px solid #fffdf8;
+      box-shadow: 0 0 0 1.5px #d4a359;
+    }
+    .diary-tl-card {
+      background: #fffdf8;
+      border: 1px solid #eadcc6;
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    /* Fullscreen Lightbox for Diary Images */
+    .diary-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: rgba(15, 23, 42, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .diary-lightbox.open { display: flex; }
+    .diary-lightbox img {
+      max-width: 92vw;
+      max-height: 88vh;
+      border-radius: 14px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      object-fit: contain;
+    }
+    .diary-lb-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid #f7e1ac;
+      background: #ffffff;
+      color: #1f1b18;
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      .diary-body-wrap {
+        padding: 12px 10px 18px;
+      }
+      .diary-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .diary-paper-card {
+        padding: 14px 13px;
+        border-radius: 16px;
+      }
+      .diary-filter-bar {
+        grid-template-columns: 1fr;
+      }
+      .diary-tag-add-box input {
+        width: 110px;
+      }
+      .diary-save-btn {
+        width: 100%;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -21749,6 +22720,7 @@
         </div>
         <button type="button" class="nav-link" data-nav="products" data-tag="promo" data-nav-key="promo"><span data-i18n="nav_promo">Khuyến mãi</span> <span class="hot-tag">HOT</span></button>
         <button type="button" class="nav-link" data-nav="blog" data-nav-key="blog"><i data-lucide="book-open" class="lu-ico" aria-hidden="true"></i> <span data-i18n="nav_blog">Góc học tập</span></button>
+        <button type="button" class="nav-link" data-nav="diary" data-nav-key="diary"><span aria-hidden="true">📖</span> <span data-i18n="nav_diary">Nhật ký</span></button>
 
         <!-- Bộ chọn 3 ngôn ngữ dạng Dropdown có lá cờ SVG (VI / EN / CN) -->
         <div class="dropdown-wrap lang-dropdown-wrap" id="langDropdown">
@@ -21798,6 +22770,7 @@
       </div>
       <button type="button" class="mob-link" data-nav="products" data-tag="promo"><i data-lucide="flame" class="lu-ico" aria-hidden="true"></i> <span data-i18n="nav_promo">Khuyến mãi</span> <span class="hot-tag">HOT</span></button>
       <button type="button" class="mob-link" data-nav="blog"><i data-lucide="book-open" class="lu-ico" aria-hidden="true"></i> <span data-i18n="nav_blog">Góc học tập</span></button>
+      <button type="button" class="mob-link" data-nav="diary"><span aria-hidden="true">📖</span> <span data-i18n="nav_diary">Nhật ký</span></button>
       <button type="button" class="mob-auth-cta is-login" id="mobAuthBtn" data-action="nav-auth-toggle" aria-label="Đăng nhập">
         <span class="nav-auth-ico" aria-hidden="true"><i data-lucide="log-in" class="lu-ico" aria-hidden="true"></i></span>
         <span class="nav-auth-lbl">Đăng nhập</span>
@@ -21960,6 +22933,10 @@
   <!-- Modal & Toast -->
   <div class="modal-backdrop" id="modalBackdrop" data-action="backdrop-close">
     <div class="modal-box" id="modalBox"></div>
+  </div>
+  <div class="diary-lightbox" id="diaryLightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
+    <button type="button" class="diary-lb-close" id="diaryLightboxClose" aria-label="Đóng">✕</button>
+    <img id="diaryLightboxImg" src="" alt="" />
   </div>
 
   <!-- Pop-up Banner Khuyến mãi Giáng sinh LUMORA 2026 (3 banner ảnh xoay vòng 3 phút) -->
@@ -22135,6 +23112,10 @@
         nav_track: 'Tra cứu đơn',
         nav_track_full: 'Tra cứu đơn hàng',
         nav_blog: 'Góc học tập',
+        nav_diary: 'Nhật ký',
+        diary_my: 'Nhật ký của tôi',
+        diary_sec_title: 'NHẬT KÝ: HÔM NAY CỦA BẠN THẾ NÀO?',
+        diary_view_all: 'Xem tất cả nhật ký →',
         blog_pill: 'GÓC HỌC TẬP • BLOG LUMORA',
         blog_hero_title: 'Cảm hứng học tập, văn phòng phẩm & mùa Giáng sinh 2026',
         blog_hero_sub: 'Tổng hợp mẹo ôn thi hiệu quả, cách chọn bút – sổ chuẩn, gợi ý decor bàn học và hướng dẫn gói quà Noel xinh xắn từ đội ngũ LUMORA.',
@@ -22334,6 +23315,10 @@
         nav_track: 'Track Order',
         nav_track_full: 'Track Your Order',
         nav_blog: 'Study Corner',
+        nav_diary: 'Journal',
+        diary_my: 'My Journal',
+        diary_sec_title: 'JOURNAL: HOW WAS YOUR DAY TODAY?',
+        diary_view_all: 'View all entries →',
         blog_pill: 'STUDY CORNER • LUMORA BLOG',
         blog_hero_title: 'Study Inspiration, Stationery & Christmas 2026',
         blog_hero_sub: 'Curated exam study tips, pen & notebook buying guides, cozy desk setup ideas, and DIY Christmas gift wrapping by the LUMORA team.',
@@ -22533,6 +23518,10 @@
         nav_track: '订单查询',
         nav_track_full: '查询订单状态',
         nav_blog: '学习角',
+        nav_diary: '日记',
+        diary_my: '我的日记',
+        diary_sec_title: '日记：你今天过得怎么样？',
+        diary_view_all: '查看全部日记 →',
         blog_pill: '学习角 • LUMORA 博客',
         blog_hero_title: '学习灵感、精选文具与 2026 圣诞季',
         blog_hero_sub: '由 LUMORA 团队精选的高效备考技巧、顺滑笔本挑选指南、温馨书桌布置灵感与圣诞礼物包装教程。',
@@ -23813,6 +24802,7 @@
         }
         else if (page === 'about') { app.innerHTML = renderAbout(); }
         else if (page === 'blog') { app.innerHTML = renderBlog(); }
+        else if (page === 'diary') { app.innerHTML = renderDiaryPage(); initDiaryPageDom(); }
         else if (page === 'contact') { app.innerHTML = renderContact(); }
       }, 'preserve');
       if (typeof updateDocumentTitle === 'function') updateDocumentTitle(page, opts);
@@ -26171,6 +27161,9 @@
         const isLogoutOrGuest = !(userObj && userObj.id && !userObj.isGuest && userObj.id !== 'guest_session');
         loadChatHistoryForUser(userObj || null, isLogoutOrGuest);
       }
+      if (typeof onDiaryAccountChanged === 'function') {
+        onDiaryAccountChanged();
+      }
     }
 
     function hydrateAuthFromLocalStorage() {
@@ -27943,6 +28936,7 @@
             <button type="button" class="dd-item" data-nav="account" data-tab="vouchers">${li('ticket')} Mã giảm giá</button>
             <button type="button" class="dd-item" data-nav="account" data-tab="aura">${li('sparkles')} Năng lượng Aura</button>
             <button type="button" class="dd-item" data-nav="account" data-tab="favorites">${li('heart')} Sản phẩm yêu thích</button>
+            <button type="button" class="dd-item" data-nav="diary"><span aria-hidden="true">📖</span> <span data-i18n="diary_my">${esc(t('diary_my', 'Nhật ký của tôi'))}</span></button>
             <button type="button" class="dd-item" data-action="open-track-modal">${li('package-search')} Tra cứu đơn hàng</button>
             <button type="button" class="dd-item" style="color:var(--fhs-red);" data-action="acc-logout">${li('log-out')} Đăng xuất</button>`;
         }
@@ -27951,7 +28945,8 @@
         if (navAuraBal) navAuraBal.style.display = 'none';
         if (ddMenu) {
           ddMenu.innerHTML = `<button type="button" class="dd-item" data-action="goto-auth" data-mode="login">${li('log-in')} <span data-i18n="auth_login">${esc(t('auth_login', 'Đăng nhập'))}</span></button>
-            <button type="button" class="dd-item" data-action="goto-auth" data-mode="register">${li('user-plus')} <span data-i18n="auth_register">${esc(t('auth_register', 'Đăng ký tài khoản'))}</span></button>`;
+            <button type="button" class="dd-item" data-action="goto-auth" data-mode="register">${li('user-plus')} <span data-i18n="auth_register">${esc(t('auth_register', 'Đăng ký tài khoản'))}</span></button>
+            <button type="button" class="dd-item" data-nav="diary"><span aria-hidden="true">📖</span> <span data-i18n="diary_my">${esc(t('diary_my', 'Nhật ký của tôi'))}</span></button>`;
         }
       }
       if (document.getElementById('mobAuthBtn')) {
@@ -37560,6 +38555,1414 @@
       </section>`;
     }
 
+
+    /* ============================================================
+       V80: SỔ NHẬT KÝ RIÊNG TƯ LUMORA ("HÔM NAY CỦA BẠN THẾ NÀO?")
+       - Bảo vệ bằng mật khẩu riêng theo tài khoản (lumora_diary_pin_${userId})
+       - Lưu trữ IndexedDB cho cả metadata + Blob ảnh/video/audio/tài liệu
+       - Hoàn toàn KHÔNG tích hợp điểm Aura
+       - Đa ngôn ngữ VI / EN / CN
+       ============================================================ */
+    const DIARY_I18N = {
+      vi: {
+        secTitle: 'NHẬT KÝ: HÔM NAY CỦA BẠN THẾ NÀO?',
+        viewAll: 'Xem tất cả nhật ký →',
+        privacyBadge: 'Sổ tay riêng tư • Mã hóa theo tài khoản',
+        lockBtn: '🔒 Khóa sổ',
+        changePinBtn: 'Đổi mật khẩu',
+        createPinTitle: 'Tạo mật khẩu nhật ký',
+        createPinSub: 'Bảo vệ những trang viết riêng tư của bạn bằng mật khẩu gồm 4–6 số hoặc chữ.',
+        enterPinTitle: 'Nhật ký đang được khóa',
+        enterPinSub: 'Nhập mật khẩu riêng của bạn để mở cuốn sổ tay LUMORA.',
+        pinLabel: 'Mật khẩu nhật ký (4–6 số hoặc chữ)',
+        pinPlaceholder: 'Nhập 4–6 ký tự...',
+        pinConfirmLabel: 'Nhập lại mật khẩu xác nhận',
+        pinConfirmPlaceholder: 'Nhập lại mật khẩu...',
+        pinCreateBtn: 'Tạo mật khẩu',
+        pinUnlockBtn: 'Mở khóa sổ',
+        pinOldLabel: 'Mật khẩu cũ',
+        pinNewLabel: 'Mật khẩu mới (4–6 số hoặc chữ)',
+        pinNewConfirmLabel: 'Xác nhận mật khẩu mới',
+        pinSaveNewBtn: 'Lưu mật khẩu mới',
+        pinErrLen: 'Mật khẩu phải gồm 4 đến 6 chữ hoặc số (không chứa khoảng trắng).',
+        pinErrMatch: 'Mật khẩu xác nhận không khớp!',
+        pinErrWrong: 'Mật khẩu không đúng, vui lòng thử lại!',
+        pinErrOldWrong: 'Mật khẩu cũ chưa chính xác!',
+        pinCreatedToast: 'Đã tạo mật khẩu nhật ký thành công!',
+        pinChangedToast: 'Đã đổi mật khẩu nhật ký thành công!',
+        pinLockedToast: 'Đã khóa sổ nhật ký an toàn.',
+        writeTitle: 'Viết nhật ký hôm nay',
+        todayPrefix: 'Hôm nay, ngày',
+        moodLabel: 'Tâm trạng hôm nay',
+        moodMoreTitle: 'Chọn icon & tâm trạng khác',
+        moodCustomPh: 'Tên tâm trạng (tùy chọn)...',
+        moodApply: 'Chọn',
+        tagsLabel: 'Gắn thẻ ngày hôm nay',
+        tagAddPh: '+ Tự thêm thẻ...',
+        tagAddBtn: 'Thêm',
+        contentLabel: 'Trang viết hôm nay',
+        contentPh: 'Hôm nay có điều gì làm bạn vui, một mục tiêu vừa hoàn thành, hay một chuyện muốn ghi lại? Viết vào đây nhé...',
+        attachLabel: 'Đính kèm',
+        attImg: '📷 Ảnh',
+        attVid: '🎬 Video',
+        attAud: '🎙️ Audio',
+        attDoc: '📎 Tài liệu',
+        saveBtn: 'Lưu trang nhật ký 📝',
+        savedToast: 'Đã lưu trang nhật ký của bạn!',
+        emptyWarn: 'Hãy viết vài dòng hoặc đính kèm ít nhất 1 tệp trước khi lưu nhé!',
+        bookTitle: 'Cuốn sổ của bạn',
+        recentTitle: 'Nhật ký gần đây',
+        noRecent: 'Chưa có trang nhật ký nào. Hãy viết dòng đầu tiên của bạn hôm nay nhé!',
+        btnView: 'Xem',
+        btnDelete: 'Xóa',
+        confirmDelete: 'Bạn chắc chắn muốn xóa trang nhật ký này?',
+        deletedToast: 'Đã xóa trang nhật ký.',
+        statDays: 'Số ngày đã viết:',
+        statDaysUnit: 'ngày',
+        statTotal: 'Tổng bài viết:',
+        statTotalUnit: 'bài',
+        allModalTitle: 'Tất cả trang nhật ký của bạn',
+        searchPh: 'Tìm từ khóa, thẻ, ngày...',
+        filterAllMood: 'Tất cả tâm trạng',
+        filterAllTag: 'Tất cả thẻ',
+        filterDateClear: 'Bỏ lọc ngày',
+        noMatches: 'Không tìm thấy bài viết nào phù hợp.',
+        downloadDoc: 'Tải xuống',
+        closeBtn: 'Đóng',
+        weekdays: ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'],
+        monthLabel: (m, y) => `Tháng ${m}/${y}`,
+        moods: [
+          { id: 'happy', emoji: '😄', label: 'Rất vui', color: '#16a34a' },
+          { id: 'good', emoji: '🙂', label: 'Ổn', color: '#0284c7' },
+          { id: 'normal', emoji: '😐', label: 'Bình thường', color: '#d97706' },
+          { id: 'tired', emoji: '😔', label: 'Hơi mệt', color: '#7c3aed' },
+          { id: 'stressed', emoji: '😤', label: 'Áp lực', color: '#dc2626' }
+        ],
+        presetTags: ['Học tập', 'Công việc', 'Giáng sinh 🎄', 'Bạn bè', 'Mua sắm', 'Sức khỏe']
+      },
+      en: {
+        secTitle: 'JOURNAL: HOW WAS YOUR DAY TODAY?',
+        viewAll: 'View all entries →',
+        privacyBadge: 'Private Notebook • Account Protected',
+        lockBtn: '🔒 Lock',
+        changePinBtn: 'Change password',
+        createPinTitle: 'Create password',
+        createPinSub: 'Protect your private journal entries with a 4–6 character password (letters or numbers).',
+        enterPinTitle: 'Enter password',
+        enterPinSub: 'Enter your journal password to unlock your LUMORA notebook.',
+        pinLabel: 'Journal password (4–6 letters or digits)',
+        pinPlaceholder: 'Enter 4–6 characters...',
+        pinConfirmLabel: 'Confirm password',
+        pinConfirmPlaceholder: 'Re-enter password...',
+        pinCreateBtn: 'Create password',
+        pinUnlockBtn: 'Unlock Journal',
+        pinOldLabel: 'Current password',
+        pinNewLabel: 'New password (4–6 letters or digits)',
+        pinNewConfirmLabel: 'Confirm new password',
+        pinSaveNewBtn: 'Save new password',
+        pinErrLen: 'Password must be 4–6 letters or digits (no spaces).',
+        pinErrMatch: 'Confirmation password does not match!',
+        pinErrWrong: 'Incorrect password. Please try again!',
+        pinErrOldWrong: 'Current password is incorrect!',
+        pinCreatedToast: 'Journal password created!',
+        pinChangedToast: 'Journal password updated!',
+        pinLockedToast: 'Journal locked safely.',
+        writeTitle: "Write Today's Entry",
+        todayPrefix: 'Today,',
+        moodLabel: 'How are you feeling?',
+        moodMoreTitle: 'Pick another emoji & mood',
+        moodCustomPh: 'Mood label (optional)...',
+        moodApply: 'Apply',
+        tagsLabel: "Today's Tags",
+        tagAddPh: '+ Add custom tag...',
+        tagAddBtn: 'Add',
+        contentLabel: 'Your Journal Page',
+        contentPh: 'What made you smile today, a goal you achieved, or a memory worth keeping? Write it down here...',
+        attachLabel: 'Attachments',
+        attImg: '📷 Photo',
+        attVid: '🎬 Video',
+        attAud: '🎙️ Audio',
+        attDoc: '📎 Document',
+        saveBtn: 'Save Entry 📝',
+        savedToast: 'Your journal entry has been saved!',
+        emptyWarn: 'Please write a few lines or attach at least 1 file before saving!',
+        bookTitle: 'Your Notebook',
+        recentTitle: 'Recent Entries',
+        noRecent: 'No entries yet. Start writing your first page today!',
+        btnView: 'View',
+        btnDelete: 'Delete',
+        confirmDelete: 'Are you sure you want to delete this journal entry?',
+        deletedToast: 'Journal entry deleted.',
+        statDays: 'Days written:',
+        statDaysUnit: 'days',
+        statTotal: 'Total entries:',
+        statTotalUnit: 'entries',
+        allModalTitle: 'All Journal Entries',
+        searchPh: 'Search keyword, tag, date...',
+        filterAllMood: 'All moods',
+        filterAllTag: 'All tags',
+        filterDateClear: 'Clear date filter',
+        noMatches: 'No matching entries found.',
+        downloadDoc: 'Download',
+        closeBtn: 'Close',
+        weekdays: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'],
+        monthLabel: (m, y) => `${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m - 1]} ${y}`,
+        moods: [
+          { id: 'happy', emoji: '😄', label: 'Very Happy', color: '#16a34a' },
+          { id: 'good', emoji: '🙂', label: 'Good', color: '#0284c7' },
+          { id: 'normal', emoji: '😐', label: 'Okay', color: '#d97706' },
+          { id: 'tired', emoji: '😔', label: 'Tired', color: '#7c3aed' },
+          { id: 'stressed', emoji: '😤', label: 'Stressed', color: '#dc2626' }
+        ],
+        presetTags: ['Study', 'Work', 'Christmas 🎄', 'Friends', 'Shopping', 'Health']
+      },
+      cn: {
+        secTitle: '日记：你今天过得怎么样？',
+        viewAll: '查看全部日记 →',
+        privacyBadge: '私密手账 • 账号独立保护',
+        lockBtn: '🔒 锁定日记',
+        changePinBtn: '修改密码',
+        createPinTitle: '创建密码',
+        createPinSub: '请设置 4–6 位数字或字母密码，保护您的私密日记内容。',
+        enterPinTitle: '输入密码',
+        enterPinSub: '请输入日记密码以解锁您的 LUMORA 手账本。',
+        pinLabel: '日记密码（4–6 位数字或字母）',
+        pinPlaceholder: '输入 4–6 位字符...',
+        pinConfirmLabel: '再次输入确认密码',
+        pinConfirmPlaceholder: '再次输入密码...',
+        pinCreateBtn: '创建密码',
+        pinUnlockBtn: '解锁日记',
+        pinOldLabel: '原密码',
+        pinNewLabel: '新密码（4–6 位数字或字母）',
+        pinNewConfirmLabel: '确认新密码',
+        pinSaveNewBtn: '保存新密码',
+        pinErrLen: '密码需为 4–6 位字母或数字（不能含空格）。',
+        pinErrMatch: '两次输入的密码不一致！',
+        pinErrWrong: '密码错误，请重试！',
+        pinErrOldWrong: '原密码不正确！',
+        pinCreatedToast: '日记密码创建成功！',
+        pinChangedToast: '日记密码修改成功！',
+        pinLockedToast: '已安全锁定日记本。',
+        writeTitle: '写下今天的日记',
+        todayPrefix: '今天，',
+        moodLabel: '今日心情',
+        moodMoreTitle: '选择更多心情图标',
+        moodCustomPh: '自定义心情名称（可选）...',
+        moodApply: '确认',
+        tagsLabel: '今日标签',
+        tagAddPh: '+ 自定义标签...',
+        tagAddBtn: '添加',
+        contentLabel: '今日随笔',
+        contentPh: '今天有什么让你开心的事、刚完成的小目标，或者想珍藏的瞬间？写在这里吧...',
+        attachLabel: '附件',
+        attImg: '📷 图片',
+        attVid: '🎬 视频',
+        attAud: '🎙️ 音频',
+        attDoc: '📎 文档',
+        saveBtn: '保存日记 📝',
+        savedToast: '日记已保存成功！',
+        emptyWarn: '请先写下几句话或添加至少 1 个附件再保存哦！',
+        bookTitle: '你的手账本',
+        recentTitle: '最近日记',
+        noRecent: '还没有任何日记。今天就开始写下第一页吧！',
+        btnView: '查看',
+        btnDelete: '删除',
+        confirmDelete: '确定要删除这篇日记吗？',
+        deletedToast: '已删除该篇日记。',
+        statDays: '已写天数：',
+        statDaysUnit: '天',
+        statTotal: '总篇数：',
+        statTotalUnit: '篇',
+        allModalTitle: '全部日记记录',
+        searchPh: '搜索关键词、标签、日期...',
+        filterAllMood: '全部心情',
+        filterAllTag: '全部标签',
+        filterDateClear: '清除日期筛选',
+        noMatches: '未找到匹配的日记。',
+        downloadDoc: '下载',
+        closeBtn: '关闭',
+        weekdays: ['一', '二', '三', '四', '五', '六', '日'],
+        monthLabel: (m, y) => `${y}年${m}月`,
+        moods: [
+          { id: 'happy', emoji: '😄', label: '超开心', color: '#16a34a' },
+          { id: 'good', emoji: '🙂', label: '不错', color: '#0284c7' },
+          { id: 'normal', emoji: '😐', label: '平淡', color: '#d97706' },
+          { id: 'tired', emoji: '😔', label: '有点累', color: '#7c3aed' },
+          { id: 'stressed', emoji: '😤', label: '有压力', color: '#dc2626' }
+        ],
+        presetTags: ['学习', '工作', '圣诞节 🎄', '朋友', '购物', '健康']
+      }
+    };
+
+    const DIARY_EXTRA_EMOJIS = ['🥰','🥳','🤩','🤔','😴','😢','😭','😡','🥺','🫶','☕','🌧️','🌈','🔥','🍀','🎄','🎵','✨'];
+
+    function dDict() {
+      const code = (typeof currentLang !== 'undefined' && DIARY_I18N[currentLang]) ? currentLang : 'vi';
+      return DIARY_I18N[code];
+    }
+
+    function getDiaryUserKey() {
+      const u = (typeof getCurrentUser === 'function') ? getCurrentUser() : null;
+      if (!u || !u.id || u.isGuest || u.id === 'guest_session') return 'guest';
+      const raw = String(u.id || u.normEmail || u.email || u.normPhone || u.phone || 'guest').trim().toLowerCase();
+      return raw.replace(/[^a-z0-9._@-]/g, '_') || 'guest';
+    }
+
+    function getDiaryPinKey(userKey) {
+      return 'lumora_diary_pin_' + (userKey || getDiaryUserKey());
+    }
+
+    function getDiaryFallbackMetaKey(userKey) {
+      return 'lumora_diary_entries_' + (userKey || getDiaryUserKey());
+    }
+
+    // IndexedDB Wrapper for entries + binary media blobs
+    const DiaryDB = (() => {
+      const DB_NAME = 'LumoraDiaryDB';
+      const DB_VER = 1;
+      let dbPromise = null;
+      const memEntries = new Map();
+      const memBlobs = new Map();
+
+      function open() {
+        if (dbPromise) return dbPromise;
+        dbPromise = new Promise((resolve) => {
+          if (typeof indexedDB === 'undefined') { resolve(null); return; }
+          try {
+            const req = indexedDB.open(DB_NAME, DB_VER);
+            req.onupgradeneeded = (ev) => {
+              const db = ev.target.result;
+              if (!db.objectStoreNames.contains('entries')) {
+                const st = db.createObjectStore('entries', { keyPath: 'id' });
+                st.createIndex('byUser', 'userKey', { unique: false });
+              }
+              if (!db.objectStoreNames.contains('blobs')) {
+                const bst = db.createObjectStore('blobs', { keyPath: 'id' });
+                bst.createIndex('byEntry', 'entryId', { unique: false });
+              }
+              if (!db.objectStoreNames.contains('meta')) {
+                db.createObjectStore('meta', { keyPath: 'key' });
+              }
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => resolve(null);
+          } catch (e) {
+            resolve(null);
+          }
+        });
+        return dbPromise;
+      }
+
+      async function saveEntry(entry, blobRecords) {
+        const db = await open();
+        memEntries.set(entry.id, entry);
+        (blobRecords || []).forEach(b => memBlobs.set(b.id, b));
+        if (!db) {
+          syncMetaBackup(entry.userKey, entry, false);
+          return true;
+        }
+        return new Promise((resolve) => {
+          try {
+            const tx = db.transaction(['entries', 'blobs'], 'readwrite');
+            tx.objectStore('entries').put(entry);
+            const bs = tx.objectStore('blobs');
+            (blobRecords || []).forEach(b => bs.put(b));
+            tx.oncomplete = () => { syncMetaBackup(entry.userKey, entry, false); resolve(true); };
+            tx.onerror = () => { syncMetaBackup(entry.userKey, entry, false); resolve(true); };
+          } catch (e) {
+            syncMetaBackup(entry.userKey, entry, false);
+            resolve(true);
+          }
+        });
+      }
+
+      function syncMetaBackup(userKey, entry, isDelete) {
+        try {
+          const k = getDiaryFallbackMetaKey(userKey);
+          let arr = safeJsonParse(safeStorage.get(k), []) || [];
+          arr = arr.filter(x => x && x.id !== entry.id);
+          if (!isDelete) arr.unshift(entry);
+          safeStorage.set(k, JSON.stringify(arr.slice(0, 120)));
+        } catch (e) {}
+      }
+
+      async function getEntriesByUser(userKey) {
+        const db = await open();
+        if (!db) {
+          const fallback = safeJsonParse(safeStorage.get(getDiaryFallbackMetaKey(userKey)), []) || [];
+          const memList = Array.from(memEntries.values()).filter(e => e.userKey === userKey);
+          const mergedMap = new Map();
+          fallback.forEach(e => { if (e && e.id) mergedMap.set(e.id, e); });
+          memList.forEach(e => { if (e && e.id) mergedMap.set(e.id, e); });
+          return Array.from(mergedMap.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        }
+        return new Promise((resolve) => {
+          try {
+            const tx = db.transaction(['entries'], 'readonly');
+            const idx = tx.objectStore('entries').index('byUser');
+            const req = idx.getAll(userKey);
+            req.onsuccess = () => {
+              const list = Array.isArray(req.result) ? req.result : [];
+              list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+              resolve(list);
+            };
+            req.onerror = () => {
+              const fb = safeJsonParse(safeStorage.get(getDiaryFallbackMetaKey(userKey)), []) || [];
+              resolve(fb);
+            };
+          } catch (e) {
+            const fb = safeJsonParse(safeStorage.get(getDiaryFallbackMetaKey(userKey)), []) || [];
+            resolve(fb);
+          }
+        });
+      }
+
+      async function getBlobsByEntry(entryId) {
+        const db = await open();
+        if (!db) {
+          return Array.from(memBlobs.values()).filter(b => b.entryId === entryId);
+        }
+        return new Promise((resolve) => {
+          try {
+            const tx = db.transaction(['blobs'], 'readonly');
+            const idx = tx.objectStore('blobs').index('byEntry');
+            const req = idx.getAll(entryId);
+            req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : []);
+            req.onerror = () => resolve(Array.from(memBlobs.values()).filter(b => b.entryId === entryId));
+          } catch (e) {
+            resolve(Array.from(memBlobs.values()).filter(b => b.entryId === entryId));
+          }
+        });
+      }
+
+      async function deleteEntry(entryId, userKey) {
+        memEntries.delete(entryId);
+        for (const [k, v] of memBlobs.entries()) {
+          if (v && v.entryId === entryId) memBlobs.delete(k);
+        }
+        syncMetaBackup(userKey, { id: entryId }, true);
+        const db = await open();
+        if (!db) return true;
+        return new Promise((resolve) => {
+          try {
+            const tx = db.transaction(['entries', 'blobs'], 'readwrite');
+            tx.objectStore('entries').delete(entryId);
+            const bs = tx.objectStore('blobs');
+            const idx = bs.index('byEntry');
+            const curReq = idx.openCursor(entryId);
+            curReq.onsuccess = (ev) => {
+              const cursor = ev.target.result;
+              if (cursor) { cursor.delete(); cursor.continue(); }
+            };
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = () => resolve(true);
+          } catch (e) {
+            resolve(true);
+          }
+        });
+      }
+
+      async function saveMeta(key, value) {
+        const db = await open();
+        if (!db) return;
+        try {
+          const tx = db.transaction(['meta'], 'readwrite');
+          tx.objectStore('meta').put({ key, value });
+        } catch (e) {}
+      }
+
+      return { saveEntry, getEntriesByUser, getBlobsByEntry, deleteEntry, saveMeta };
+    })();
+
+    // Diary State (In-memory lock state resets on reload/logout/account switch)
+    let diaryUnlockedForUser = '';
+    let diaryEntriesCache = [];
+    let diaryEntriesLoadedFor = '';
+    let diaryLockErr = '';
+    let diaryCalYear = new Date().getFullYear();
+    let diaryCalMonth = new Date().getMonth() + 1; // 1..12
+    let diaryMoodPickerOpen = false;
+    let diaryPendingFiles = []; // { id, kind, name, type, size, file, previewUrl }
+    let diaryDraft = {
+      mood: { id: 'happy', emoji: '😄', label: '', color: '#16a34a', isCustom: false },
+      tags: [],
+      content: '',
+      customMoodEmoji: '🥰',
+      customMoodText: ''
+    };
+    let diaryModalFilter = { q: '', mood: '', tag: '', dateKey: '' };
+    let diaryModalObjectUrls = [];
+
+    function revokeDiaryModalUrls() {
+      diaryModalObjectUrls.forEach(u => { try { URL.revokeObjectURL(u); } catch (e) {} });
+      diaryModalObjectUrls = [];
+    }
+
+    function clearDiaryPendingFiles() {
+      diaryPendingFiles.forEach(f => {
+        if (f && f.previewUrl) { try { URL.revokeObjectURL(f.previewUrl); } catch (e) {} }
+      });
+      diaryPendingFiles = [];
+    }
+
+    function onDiaryAccountChanged() {
+      diaryUnlockedForUser = '';
+      diaryEntriesCache = [];
+      diaryEntriesLoadedFor = '';
+      diaryLockErr = '';
+      diaryMoodPickerOpen = false;
+      clearDiaryPendingFiles();
+      diaryDraft = {
+        mood: { id: 'happy', emoji: '😄', label: '', color: '#16a34a', isCustom: false },
+        tags: [],
+        content: '',
+        customMoodEmoji: '🥰',
+        customMoodText: ''
+      };
+      if (typeof currentRoute !== 'undefined' && currentRoute && currentRoute.page === 'diary') {
+        const app = document.getElementById('app');
+        if (app) {
+          app.innerHTML = renderDiaryPage();
+          initDiaryPageDom();
+        }
+      }
+    }
+
+    function getSavedDiaryPin(userKey) {
+      const val = safeStorage.get(getDiaryPinKey(userKey));
+      return val ? String(val).trim() : '';
+    }
+
+    function setSavedDiaryPin(userKey, pin) {
+      const k = getDiaryPinKey(userKey);
+      safeStorage.set(k, String(pin));
+      DiaryDB.saveMeta(k, String(pin));
+    }
+
+    function isValidDiaryPin(pin) {
+      const s = String(pin || '');
+      return s.length >= 4 && s.length <= 6 && !/\s/.test(s);
+    }
+
+    function formatDiaryBytes(bytes) {
+      const b = Number(bytes) || 0;
+      if (b < 1024) return b + ' B';
+      if (b < 1024 * 1024) return (b / 1024).toFixed(1) + ' KB';
+      return (b / (1024 * 1024)).toFixed(2) + ' MB';
+    }
+
+    function getTodayDateParts() {
+      const d = new Date();
+      const dd = String(d.getDate()).padStart(2, '0');
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const yyyy = d.getFullYear();
+      return {
+        dateKey: `${yyyy}-${mm}-${dd}`,
+        dateDisplay: `${dd}/${mm}/${yyyy}`
+      };
+    }
+
+    function getResolvedDraftMood() {
+      const dict = dDict();
+      if (diaryDraft.mood && diaryDraft.mood.isCustom) {
+        return {
+          id: 'custom',
+          emoji: diaryDraft.mood.emoji || '✨',
+          label: diaryDraft.mood.label || diaryDraft.mood.emoji || '✨',
+          color: diaryDraft.mood.color || '#c0262d',
+          isCustom: true
+        };
+      }
+      const found = dict.moods.find(m => m.id === (diaryDraft.mood && diaryDraft.mood.id)) || dict.moods[0];
+      return Object.assign({}, found, { isCustom: false });
+    }
+
+    function renderDiaryPinEyeBtn(inputId) {
+      return `<button type="button" class="pw-toggle-btn diary-pin-eye" data-diary-eye="${esc(inputId)}" aria-label="Ẩn/hiện mật khẩu" title="Ẩn/hiện mật khẩu">👁️</button>`;
+    }
+
+    function renderDiaryLockScreen(hasPin) {
+      const dict = dDict();
+      const errHtml = diaryLockErr ? `<div class="diary-err">${esc(diaryLockErr)}</div>` : '';
+      if (!hasPin) {
+        return `<div class="diary-lock-wrap">
+          <div class="diary-lock-card">
+            <div class="diary-lock-ico" aria-hidden="true">📖</div>
+            <h3 class="diary-lock-title">${esc(dict.createPinTitle)}</h3>
+            <p class="diary-lock-sub">${esc(dict.createPinSub)}</p>
+            ${errHtml}
+            <form id="diaryCreatePinForm" class="diary-lock-form" autocomplete="off">
+              <div class="field">
+                <label for="diaryPinNew1">${esc(dict.pinLabel)}</label>
+                <div class="pw-field-wrap">
+                  <input type="password" id="diaryPinNew1" name="pin1" maxlength="6" minlength="4" placeholder="${esc(dict.pinPlaceholder)}" required />
+                  ${renderDiaryPinEyeBtn('diaryPinNew1')}
+                </div>
+              </div>
+              <div class="field">
+                <label for="diaryPinNew2">${esc(dict.pinConfirmLabel)}</label>
+                <div class="pw-field-wrap">
+                  <input type="password" id="diaryPinNew2" name="pin2" maxlength="6" minlength="4" placeholder="${esc(dict.pinConfirmPlaceholder)}" required />
+                  ${renderDiaryPinEyeBtn('diaryPinNew2')}
+                </div>
+              </div>
+              <button type="submit" class="btn btn-red diary-lock-submit">${esc(dict.pinCreateBtn)}</button>
+            </form>
+          </div>
+        </div>`;
+      }
+      return `<div class="diary-lock-wrap">
+        <div class="diary-lock-card">
+          <div class="diary-lock-ico" aria-hidden="true">🔒</div>
+          <h3 class="diary-lock-title">${esc(dict.enterPinTitle)}</h3>
+          <p class="diary-lock-sub">${esc(dict.enterPinSub)}</p>
+          ${errHtml}
+          <form id="diaryUnlockForm" class="diary-lock-form" autocomplete="off">
+            <div class="field">
+              <label for="diaryPinEnter">${esc(dict.pinLabel)}</label>
+              <div class="pw-field-wrap">
+                <input type="password" id="diaryPinEnter" name="pin" maxlength="6" placeholder="${esc(dict.pinPlaceholder)}" required />
+                ${renderDiaryPinEyeBtn('diaryPinEnter')}
+              </div>
+            </div>
+            <button type="submit" class="btn btn-red diary-lock-submit">${esc(dict.pinUnlockBtn)}</button>
+          </form>
+        </div>
+      </div>`;
+    }
+
+    function renderDiaryAttachmentPreviewHtml() {
+      if (!diaryPendingFiles.length) return '';
+      return `<div class="diary-preview-grid" id="diaryPreviewGrid">
+        ${diaryPendingFiles.map((f) => {
+          let mediaHtml = '';
+          if (f.kind === 'image') {
+            mediaHtml = `<img class="diary-prev-img" src="${esc(f.previewUrl)}" alt="${esc(f.name)}" />`;
+          } else if (f.kind === 'video') {
+            mediaHtml = `<video class="diary-prev-vid" src="${esc(f.previewUrl)}" controls playsinline preload="metadata"></video>`;
+          } else if (f.kind === 'audio') {
+            mediaHtml = `<div class="diary-prev-audio-wrap"><span class="diary-prev-fname" data-no-i18n="1">🎙️ ${esc(f.name)}</span><audio class="diary-prev-aud" src="${esc(f.previewUrl)}" controls></audio></div>`;
+          } else {
+            mediaHtml = `<div class="diary-prev-doc"><span class="diary-prev-doc-ico">📎</span><div class="diary-prev-doc-meta"><strong data-no-i18n="1">${esc(f.name)}</strong><span>${esc(formatDiaryBytes(f.size))}</span></div></div>`;
+          }
+          return `<div class="diary-prev-item is-${esc(f.kind)}">
+            ${mediaHtml}
+            <button type="button" class="diary-prev-rm" data-diary-act="remove-pending" data-fid="${esc(f.id)}" aria-label="Gỡ tệp">×</button>
+          </div>`;
+        }).join('')}
+      </div>`;
+    }
+
+    function renderDiaryMiniCalendarHtml() {
+      const dict = dDict();
+      const y = diaryCalYear;
+      const m = diaryCalMonth;
+      const firstDay = new Date(y, m - 1, 1);
+      const daysInMonth = new Date(y, m, 0).getDate();
+      // Monday = 0 ... Sunday = 6
+      const startDow = (firstDay.getDay() + 6) % 7;
+      const todayKey = getTodayDateParts().dateKey;
+
+      // Map dateKey -> mood color of latest entry on that day
+      const dayMoodMap = {};
+      diaryEntriesCache.forEach(en => {
+        if (en && en.dateKey && !dayMoodMap[en.dateKey]) {
+          dayMoodMap[en.dateKey] = (en.mood && en.mood.color) || '#c0262d';
+        }
+      });
+
+      const cells = [];
+      for (let i = 0; i < startDow; i++) {
+        cells.push('<span class="diary-cal-cell is-empty"></span>');
+      }
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dk = `${y}-${String(m).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const dotColor = dayMoodMap[dk];
+        const isToday = dk === todayKey;
+        cells.push(`<button type="button" class="diary-cal-cell ${isToday ? 'is-today' : ''} ${dotColor ? 'has-entry' : ''}" data-diary-act="cal-day" data-date="${dk}" ${dotColor ? '' : 'disabled'}>
+          <span>${day}</span>
+          ${dotColor ? `<i class="diary-cal-dot" style="background:${esc(dotColor)};"></i>` : ''}
+        </button>`);
+      }
+
+      return `<div class="diary-cal-box">
+        <div class="diary-cal-head">
+          <button type="button" class="diary-cal-nav" data-diary-act="cal-prev" aria-label="Tháng trước">‹</button>
+          <strong>${esc(dict.monthLabel(m, y))}</strong>
+          <button type="button" class="diary-cal-nav" data-diary-act="cal-next" aria-label="Tháng sau">›</button>
+        </div>
+        <div class="diary-cal-weekdays">
+          ${dict.weekdays.map(w => `<span>${esc(w)}</span>`).join('')}
+        </div>
+        <div class="diary-cal-grid">${cells.join('')}</div>
+      </div>`;
+    }
+
+    function renderDiaryAttachmentBadges(attachments) {
+      if (!Array.isArray(attachments) || !attachments.length) return '';
+      const counts = { image: 0, video: 0, audio: 0, doc: 0 };
+      attachments.forEach(a => { if (a && counts[a.kind] !== undefined) counts[a.kind]++; });
+      const parts = [];
+      if (counts.image) parts.push(`<span class="diary-att-mini">📷${counts.image > 1 ? counts.image : ''}</span>`);
+      if (counts.video) parts.push(`<span class="diary-att-mini">🎬${counts.video > 1 ? counts.video : ''}</span>`);
+      if (counts.audio) parts.push(`<span class="diary-att-mini">🎙️${counts.audio > 1 ? counts.audio : ''}</span>`);
+      if (counts.doc) parts.push(`<span class="diary-att-mini">📎${counts.doc > 1 ? counts.doc : ''}</span>`);
+      return parts.join('');
+    }
+
+    function renderDiaryRecentListHtml() {
+      const dict = dDict();
+      const recent = diaryEntriesCache.slice(0, 4);
+      if (!recent.length) {
+        return `<div class="diary-recent-empty">${esc(dict.noRecent)}</div>`;
+      }
+      return `<div class="diary-recent-list">
+        ${recent.map(en => {
+          const moodEmoji = (en.mood && en.mood.emoji) || '📝';
+          const moodLabel = (en.mood && en.mood.label) || '';
+          const tags = Array.isArray(en.tags) ? en.tags : [];
+          const attBadges = renderDiaryAttachmentBadges(en.attachments);
+          return `<article class="diary-recent-card">
+            <div class="diary-rc-top">
+              <span class="diary-rc-date">${esc(en.dateDisplay || en.dateKey)}</span>
+              <span class="diary-rc-mood" data-no-i18n="1">${esc(moodEmoji)} ${esc(moodLabel)}</span>
+            </div>
+            ${(tags.length || attBadges) ? `<div class="diary-rc-meta">
+              ${tags.slice(0, 3).map(tg => `<span class="diary-mini-tag" data-no-i18n="1">#${esc(tg)}</span>`).join('')}
+              ${attBadges}
+            </div>` : ''}
+            <p class="diary-rc-excerpt" data-no-i18n="1">${esc(en.content || '...')}</p>
+            <div class="diary-rc-actions">
+              <button type="button" class="btn btn-outline btn-sm diary-rc-btn" data-diary-act="view-entry" data-eid="${esc(en.id)}">${esc(dict.btnView)}</button>
+              <button type="button" class="btn btn-outline btn-sm diary-rc-btn is-del" data-diary-act="del-entry" data-eid="${esc(en.id)}">${esc(dict.btnDelete)}</button>
+            </div>
+          </article>`;
+        }).join('')}
+      </div>`;
+    }
+
+    function renderDiaryPage() {
+      const dict = dDict();
+      const userKey = getDiaryUserKey();
+      const savedPin = getSavedDiaryPin(userKey);
+      const isUnlocked = Boolean(savedPin && diaryUnlockedForUser === userKey);
+      const today = getTodayDateParts();
+      const activeMood = getResolvedDraftMood();
+
+      // Compute stats (NO Aura points!)
+      const uniqueDays = new Set(diaryEntriesCache.map(e => e && e.dateKey).filter(Boolean)).size;
+      const totalPosts = diaryEntriesCache.length;
+
+      // Combine preset tags + custom added tags
+      const presetTags = dict.presetTags;
+      const customTags = (diaryDraft.tags || []).filter(tg => !presetTags.includes(tg));
+
+      return `<section class="fhs-block fhs-block-flush diary-section-block" id="muc-nhat-ky" aria-label="${esc(dict.secTitle)}">
+        <div class="fhs-ribbon-head rose lumora-sec-head diary-sec-head">
+          <div class="lumora-sec-head-left">
+            <span class="fhs-ribbon-ico lumora-sec-ico" aria-hidden="true">📖</span>
+            <h2 class="fhs-block-title lumora-sec-title" data-no-i18n="1">${esc(dict.secTitle)}</h2>
+          </div>
+          ${isUnlocked ? `<button type="button" class="btn btn-outline btn-sm lumora-sec-btn" data-diary-act="open-all-modal" data-no-i18n="1">${esc(dict.viewAll)}</button>` : ''}
+        </div>
+
+        <div class="diary-body-wrap">
+          ${!isUnlocked ? renderDiaryLockScreen(Boolean(savedPin)) : `
+            <div class="diary-sec-toolbar">
+              <span class="diary-privacy-pill" data-no-i18n="1">✨ ${esc(dict.privacyBadge)}</span>
+              <div class="diary-sec-tools-right">
+                <button type="button" class="diary-tool-btn" data-diary-act="open-change-pin" data-no-i18n="1">🔑 ${esc(dict.changePinBtn)}</button>
+                <button type="button" class="diary-tool-btn is-lock" data-diary-act="lock-now" data-no-i18n="1">${esc(dict.lockBtn)}</button>
+              </div>
+            </div>
+
+            <div class="diary-grid">
+              <!-- CỘT TRÁI (60%): VIẾT NHẬT KÝ HÔM NAY -->
+              <div class="diary-paper-card diary-editor-card">
+                <div class="diary-editor-head">
+                  <h3 class="diary-col-title" data-no-i18n="1">✍️ ${esc(dict.writeTitle)}</h3>
+                  <span class="diary-today-badge" data-no-i18n="1">📅 ${esc(dict.todayPrefix)} ${esc(today.dateDisplay)}</span>
+                </div>
+
+                <!-- 1. Chọn tâm trạng (Mood) -->
+                <div class="diary-field-block">
+                  <div class="diary-field-lbl" data-no-i18n="1">${esc(dict.moodLabel)}</div>
+                  <div class="diary-mood-row">
+                    ${dict.moods.map(m => {
+                      const isSel = !activeMood.isCustom && activeMood.id === m.id;
+                      return `<button type="button" class="diary-mood-btn ${isSel ? 'active' : ''}" data-diary-act="pick-mood" data-mid="${esc(m.id)}" data-no-i18n="1">
+                        <span class="dm-emo">${m.emoji}</span><span>${esc(m.label)}</span>
+                      </button>`;
+                    }).join('')}
+                    ${activeMood.isCustom ? `<span class="diary-mood-btn active is-custom-active" data-no-i18n="1"><span class="dm-emo">${esc(activeMood.emoji)}</span><span>${esc(activeMood.label)}</span></span>` : ''}
+                    <button type="button" class="diary-mood-more-btn ${diaryMoodPickerOpen ? 'active' : ''}" data-diary-act="toggle-mood-picker" title="${esc(dict.moodMoreTitle)}" aria-label="${esc(dict.moodMoreTitle)}">😊+</button>
+                  </div>
+                  ${diaryMoodPickerOpen ? `<div class="diary-mood-popover">
+                    <div class="diary-mp-title" data-no-i18n="1">${esc(dict.moodMoreTitle)}</div>
+                    <div class="diary-mp-emojis">
+                      ${DIARY_EXTRA_EMOJIS.map(em => `<button type="button" class="diary-mp-emo ${diaryDraft.customMoodEmoji === em ? 'active' : ''}" data-diary-act="pick-extra-emo" data-emo="${em}">${em}</button>`).join('')}
+                    </div>
+                    <div class="diary-mp-custom-row">
+                      <span class="diary-mp-preview">${esc(diaryDraft.customMoodEmoji || '🥰')}</span>
+                      <input type="text" id="diaryCustomMoodInp" value="${esc(diaryDraft.customMoodText || '')}" maxlength="24" placeholder="${esc(dict.moodCustomPh)}" />
+                      <button type="button" class="btn btn-red btn-sm" data-diary-act="apply-custom-mood" data-no-i18n="1">${esc(dict.moodApply)}</button>
+                    </div>
+                  </div>` : ''}
+                </div>
+
+                <!-- 2. Gắn thẻ ngày hôm nay (Tags) -->
+                <div class="diary-field-block">
+                  <div class="diary-field-lbl" data-no-i18n="1">${esc(dict.tagsLabel)}</div>
+                  <div class="diary-tags-wrap">
+                    ${presetTags.map(tg => {
+                      const on = (diaryDraft.tags || []).includes(tg);
+                      return `<button type="button" class="diary-tag-chip ${on ? 'active' : ''}" data-diary-act="toggle-tag" data-tag="${esc(tg)}" data-no-i18n="1">${esc(tg)}${on ? ' <span class="dt-x" aria-hidden="true">×</span>' : ''}</button>`;
+                    }).join('')}
+                    ${customTags.map(tg => `<span class="diary-tag-chip active is-custom" data-no-i18n="1">${esc(tg)} <button type="button" class="dt-rm-btn" data-diary-act="remove-tag" data-tag="${esc(tg)}" aria-label="Xóa thẻ">×</button></span>`).join('')}
+                    <div class="diary-tag-add-box">
+                      <input type="text" id="diaryNewTagInp" maxlength="26" placeholder="${esc(dict.tagAddPh)}" />
+                      <button type="button" class="diary-tag-add-btn" data-diary-act="add-custom-tag" data-no-i18n="1">${esc(dict.tagAddBtn)}</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 3. Ô viết nhật ký có dòng kẻ sổ tay -->
+                <div class="diary-field-block">
+                  <label class="diary-field-lbl" for="diaryContentArea" data-no-i18n="1">${esc(dict.contentLabel)}</label>
+                  <textarea id="diaryContentArea" class="diary-textarea" rows="7" placeholder="${esc(dict.contentPh)}" data-no-i18n="1">${esc(diaryDraft.content || '')}</textarea>
+                </div>
+
+                <!-- 4. Khu vực Đính kèm đa phương tiện -->
+                <div class="diary-field-block">
+                  <div class="diary-field-lbl" data-no-i18n="1">${esc(dict.attachLabel)}</div>
+                  <div class="diary-attach-bar">
+                    <label class="diary-attach-btn" data-no-i18n="1">${esc(dict.attImg)}<input type="file" id="diaryFileImg" accept="image/*" multiple hidden /></label>
+                    <label class="diary-attach-btn" data-no-i18n="1">${esc(dict.attVid)}<input type="file" id="diaryFileVid" accept="video/*" multiple hidden /></label>
+                    <label class="diary-attach-btn" data-no-i18n="1">${esc(dict.attAud)}<input type="file" id="diaryFileAud" accept="audio/*" multiple hidden /></label>
+                    <label class="diary-attach-btn" data-no-i18n="1">${esc(dict.attDoc)}<input type="file" id="diaryFileDoc" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.zip" multiple hidden /></label>
+                  </div>
+                  <div id="diaryPreviewSlot">${renderDiaryAttachmentPreviewHtml()}</div>
+                </div>
+
+                <!-- 5. Nút Lưu trang nhật ký (KHÔNG CÓ ĐIỂM AURA) -->
+                <div class="diary-editor-foot">
+                  <button type="button" class="btn btn-red diary-save-btn" id="diarySaveBtn" data-diary-act="save-entry" data-no-i18n="1">${esc(dict.saveBtn)}</button>
+                </div>
+              </div>
+
+              <!-- CỘT PHẢI (40%): CUỐN SỔ CỦA BẠN -->
+              <aside class="diary-paper-card diary-side-card">
+                <h3 class="diary-col-title" style="margin-bottom:12px;" data-no-i18n="1">📒 ${esc(dict.bookTitle)}</h3>
+                <div id="diaryMiniCalSlot">${renderDiaryMiniCalendarHtml()}</div>
+
+                <div class="diary-recent-head">
+                  <h4 data-no-i18n="1">${esc(dict.recentTitle)}</h4>
+                </div>
+                <div id="diaryRecentSlot">${renderDiaryRecentListHtml()}</div>
+
+                <div class="diary-stats-foot" data-no-i18n="1">
+                  <div class="diary-stat-pill"><span>${esc(dict.statDays)}</span> <strong>${uniqueDays} ${esc(dict.statDaysUnit)}</strong></div>
+                  <div class="diary-stat-pill"><span>${esc(dict.statTotal)}</span> <strong>${totalPosts} ${esc(dict.statTotalUnit)}</strong></div>
+                </div>
+              </aside>
+            </div>
+          `}
+        </div>
+      </section>`;
+    }
+
+    async function refreshDiaryDataAndView(preserveScroll) {
+      const userKey = getDiaryUserKey();
+      diaryEntriesCache = await DiaryDB.getEntriesByUser(userKey);
+      diaryEntriesLoadedFor = userKey;
+      const app = document.getElementById('app');
+      if (app && currentRoute && currentRoute.page === 'diary') {
+        const y = window.scrollY || 0;
+        app.innerHTML = renderDiaryPage();
+        initDiaryPageDom();
+        if (preserveScroll) window.scrollTo(0, y);
+      }
+    }
+
+    function initDiaryPageDom() {
+      const userKey = getDiaryUserKey();
+      if (diaryEntriesLoadedFor !== userKey && diaryUnlockedForUser === userKey) {
+        refreshDiaryDataAndView(true);
+        return;
+      }
+
+      // Bind textarea live draft sync
+      const ta = document.getElementById('diaryContentArea');
+      if (ta) {
+        ta.addEventListener('input', () => { diaryDraft.content = ta.value; });
+      }
+      const moodInp = document.getElementById('diaryCustomMoodInp');
+      if (moodInp) {
+        moodInp.addEventListener('input', () => { diaryDraft.customMoodText = moodInp.value; });
+        moodInp.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            applyCustomDiaryMood();
+          }
+        });
+      }
+      const tagInp = document.getElementById('diaryNewTagInp');
+      if (tagInp) {
+        tagInp.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            addCustomDiaryTag();
+          }
+        });
+      }
+
+      // Bind file inputs
+      const fileBindings = [
+        ['diaryFileImg', 'image'],
+        ['diaryFileVid', 'video'],
+        ['diaryFileAud', 'audio'],
+        ['diaryFileDoc', 'doc']
+      ];
+      fileBindings.forEach(([id, kind]) => {
+        const inp = document.getElementById(id);
+        if (!inp) return;
+        inp.addEventListener('change', () => {
+          const files = Array.from(inp.files || []);
+          if (!files.length) return;
+          files.forEach(file => {
+            const fid = 'df_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+            const previewUrl = (kind === 'image' || kind === 'video' || kind === 'audio') ? URL.createObjectURL(file) : '';
+            diaryPendingFiles.push({
+              id: fid,
+              kind,
+              name: file.name || ('file_' + fid),
+              type: file.type || 'application/octet-stream',
+              size: file.size || 0,
+              file,
+              previewUrl
+            });
+          });
+          inp.value = '';
+          const slot = document.getElementById('diaryPreviewSlot');
+          if (slot) slot.innerHTML = renderDiaryAttachmentPreviewHtml();
+        });
+      });
+
+      // Bind Create PIN form
+      const createForm = document.getElementById('diaryCreatePinForm');
+      if (createForm) {
+        createForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const dict = dDict();
+          const p1 = (createForm.pin1.value || '').trim();
+          const p2 = (createForm.pin2.value || '').trim();
+          if (!isValidDiaryPin(p1)) {
+            diaryLockErr = dict.pinErrLen;
+            refreshDiaryViewImmediate();
+            return;
+          }
+          if (p1 !== p2) {
+            diaryLockErr = dict.pinErrMatch;
+            refreshDiaryViewImmediate();
+            return;
+          }
+          const uk = getDiaryUserKey();
+          setSavedDiaryPin(uk, p1);
+          diaryUnlockedForUser = uk;
+          diaryLockErr = '';
+          toast(dict.pinCreatedToast);
+          refreshDiaryDataAndView(false);
+        });
+      }
+
+      // Bind Unlock form
+      const unlockForm = document.getElementById('diaryUnlockForm');
+      if (unlockForm) {
+        unlockForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const dict = dDict();
+          const uk = getDiaryUserKey();
+          const saved = getSavedDiaryPin(uk);
+          const entered = (unlockForm.pin.value || '').trim();
+          if (entered !== saved) {
+            diaryLockErr = dict.pinErrWrong;
+            refreshDiaryViewImmediate();
+            return;
+          }
+          diaryUnlockedForUser = uk;
+          diaryLockErr = '';
+          refreshDiaryDataAndView(false);
+        });
+      }
+    }
+
+    function refreshDiaryViewImmediate() {
+      const app = document.getElementById('app');
+      if (app && currentRoute && currentRoute.page === 'diary') {
+        const y = window.scrollY || 0;
+        app.innerHTML = renderDiaryPage();
+        initDiaryPageDom();
+        window.scrollTo(0, y);
+      }
+    }
+
+    function applyCustomDiaryMood() {
+      const inp = document.getElementById('diaryCustomMoodInp');
+      const txt = inp ? inp.value.trim() : (diaryDraft.customMoodText || '').trim();
+      const emo = diaryDraft.customMoodEmoji || '🥰';
+      diaryDraft.customMoodText = txt;
+      diaryDraft.mood = {
+        id: 'custom',
+        emoji: emo,
+        label: txt || emo,
+        color: '#c0262d',
+        isCustom: true
+      };
+      diaryMoodPickerOpen = false;
+      refreshDiaryViewImmediate();
+    }
+
+    function addCustomDiaryTag() {
+      const inp = document.getElementById('diaryNewTagInp');
+      if (!inp) return;
+      const val = inp.value.trim().replace(/^#+/, '');
+      if (!val) return;
+      if (!Array.isArray(diaryDraft.tags)) diaryDraft.tags = [];
+      if (!diaryDraft.tags.includes(val)) diaryDraft.tags.push(val);
+      inp.value = '';
+      refreshDiaryViewImmediate();
+    }
+
+    async function saveDiaryEntryNow() {
+      const dict = dDict();
+      const ta = document.getElementById('diaryContentArea');
+      const text = (ta ? ta.value : (diaryDraft.content || '')).trim();
+      if (!text && !diaryPendingFiles.length) {
+        toast(dict.emptyWarn);
+        if (ta) ta.focus();
+        return;
+      }
+
+      const userKey = getDiaryUserKey();
+      const today = getTodayDateParts();
+      const entryId = 'diary_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+      const mood = getResolvedDraftMood();
+      const attachmentsMeta = diaryPendingFiles.map(f => ({
+        id: f.id,
+        kind: f.kind,
+        name: f.name,
+        type: f.type,
+        size: f.size
+      }));
+      const blobRecords = diaryPendingFiles.map(f => ({
+        id: f.id,
+        entryId,
+        userKey,
+        kind: f.kind,
+        name: f.name,
+        type: f.type,
+        size: f.size,
+        blob: f.file
+      }));
+
+      const entry = {
+        id: entryId,
+        userKey,
+        dateKey: today.dateKey,
+        dateDisplay: today.dateDisplay,
+        createdAt: Date.now(),
+        mood: { emoji: mood.emoji, label: mood.label, color: mood.color, id: mood.id },
+        tags: Array.isArray(diaryDraft.tags) ? diaryDraft.tags.slice() : [],
+        content: text,
+        attachments: attachmentsMeta
+      };
+
+      await DiaryDB.saveEntry(entry, blobRecords);
+      clearDiaryPendingFiles();
+      diaryDraft.content = '';
+      diaryDraft.tags = [];
+      diaryMoodPickerOpen = false;
+      diaryCalYear = new Date().getFullYear();
+      diaryCalMonth = new Date().getMonth() + 1;
+      toast(dict.savedToast);
+      await refreshDiaryDataAndView(true);
+    }
+
+    async function openDiaryEntryReaderModal(entryId) {
+      const dict = dDict();
+      const entry = diaryEntriesCache.find(x => x.id === entryId);
+      if (!entry) return;
+      revokeDiaryModalUrls();
+      const blobs = await DiaryDB.getBlobsByEntry(entryId);
+      const blobMap = new Map(blobs.map(b => [b.id, b]));
+
+      const images = [];
+      const videos = [];
+      const audios = [];
+      const docs = [];
+
+      (entry.attachments || []).forEach(meta => {
+        const rec = blobMap.get(meta.id);
+        const url = (rec && rec.blob) ? URL.createObjectURL(rec.blob) : '';
+        if (url) diaryModalObjectUrls.push(url);
+        const item = Object.assign({}, meta, { url });
+        if (meta.kind === 'image') images.push(item);
+        else if (meta.kind === 'video') videos.push(item);
+        else if (meta.kind === 'audio') audios.push(item);
+        else docs.push(item);
+      });
+
+      const html = `<div class="diary-modal-reader">
+        <div class="diary-modal-head">
+          <div>
+            <div class="diary-reader-date" data-no-i18n="1">📅 ${esc(entry.dateDisplay || entry.dateKey)}</div>
+            <div class="diary-reader-mood" data-no-i18n="1">${esc((entry.mood && entry.mood.emoji) || '📝')} ${esc((entry.mood && entry.mood.label) || '')}</div>
+          </div>
+          <button type="button" class="modal-close" data-action="close-overlays" aria-label="${esc(dict.closeBtn)}">✕</button>
+        </div>
+
+        ${(entry.tags && entry.tags.length) ? `<div class="diary-reader-tags">
+          ${entry.tags.map(tg => `<span class="diary-mini-tag" data-no-i18n="1">#${esc(tg)}</span>`).join('')}
+        </div>` : ''}
+
+        ${entry.content ? `<div class="diary-reader-content" data-no-i18n="1">${esc(entry.content)}</div>` : ''}
+
+        ${images.length ? `<div class="diary-reader-media-sec">
+          <div class="diary-reader-imgs">
+            ${images.map(im => im.url ? `<button type="button" class="diary-reader-img-btn" data-diary-zoom="${esc(im.url)}" title="Bấm phóng to ảnh"><img src="${esc(im.url)}" alt="${esc(im.name)}" /></button>` : '').join('')}
+          </div>
+        </div>` : ''}
+
+        ${videos.length ? `<div class="diary-reader-media-sec">
+          ${videos.map(v => v.url ? `<div class="diary-reader-vid-wrap"><video controls playsinline src="${esc(v.url)}"></video><div class="diary-media-cap" data-no-i18n="1">🎬 ${esc(v.name)}</div></div>` : '').join('')}
+        </div>` : ''}
+
+        ${audios.length ? `<div class="diary-reader-media-sec">
+          ${audios.map(a => a.url ? `<div class="diary-reader-aud-wrap"><div class="diary-media-cap" data-no-i18n="1">🎙️ ${esc(a.name)}</div><audio controls src="${esc(a.url)}"></audio></div>` : '').join('')}
+        </div>` : ''}
+
+        ${docs.length ? `<div class="diary-reader-media-sec">
+          ${docs.map(d => `<div class="diary-reader-doc-row">
+            <div class="diary-prev-doc-meta"><strong data-no-i18n="1">📎 ${esc(d.name)}</strong><span>${esc(formatDiaryBytes(d.size))}</span></div>
+            ${d.url ? `<a class="btn btn-outline btn-sm" href="${esc(d.url)}" download="${esc(d.name)}" data-no-i18n="1">⬇ ${esc(dict.downloadDoc)}</a>` : ''}
+          </div>`).join('')}
+        </div>` : ''}
+
+        <div class="diary-modal-foot">
+          <button type="button" class="btn btn-outline btn-sm diary-rc-btn is-del" data-diary-act="del-entry-modal" data-eid="${esc(entry.id)}" data-no-i18n="1">🗑 ${esc(dict.btnDelete)}</button>
+          <button type="button" class="btn btn-red btn-sm" data-action="close-overlays" data-no-i18n="1">${esc(dict.closeBtn)}</button>
+        </div>
+      </div>`;
+
+      openModal(html);
+    }
+
+    function renderAllDiaryTimelineListHtml() {
+      const dict = dDict();
+      const q = (diaryModalFilter.q || '').trim().toLowerCase();
+      const fm = diaryModalFilter.mood || '';
+      const ft = diaryModalFilter.tag || '';
+      const fd = diaryModalFilter.dateKey || '';
+
+      const filtered = diaryEntriesCache.filter(en => {
+        if (fd && en.dateKey !== fd) return false;
+        if (fm && (!en.mood || en.mood.emoji !== fm)) return false;
+        if (ft && (!Array.isArray(en.tags) || !en.tags.includes(ft))) return false;
+        if (q) {
+          const hay = [
+            en.content || '',
+            en.dateDisplay || '',
+            en.dateKey || '',
+            (en.mood && en.mood.label) || '',
+            ...(en.tags || [])
+          ].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (!filtered.length) {
+        return `<div class="diary-recent-empty" style="margin-top:12px;" data-no-i18n="1">${esc(dict.noMatches)}</div>`;
+      }
+
+      return `<div class="diary-timeline-list">
+        ${filtered.map(en => {
+          const attBadges = renderDiaryAttachmentBadges(en.attachments);
+          return `<div class="diary-tl-item">
+            <div class="diary-tl-dot" style="background:${esc((en.mood && en.mood.color) || '#c0262d')};"></div>
+            <div class="diary-tl-card">
+              <div class="diary-rc-top">
+                <span class="diary-rc-date">${esc(en.dateDisplay || en.dateKey)}</span>
+                <span class="diary-rc-mood" data-no-i18n="1">${esc((en.mood && en.mood.emoji) || '📝')} ${esc((en.mood && en.mood.label) || '')}</span>
+              </div>
+              ${((en.tags && en.tags.length) || attBadges) ? `<div class="diary-rc-meta">
+                ${(en.tags || []).map(tg => `<span class="diary-mini-tag" data-no-i18n="1">#${esc(tg)}</span>`).join('')}
+                ${attBadges}
+              </div>` : ''}
+              <p class="diary-rc-excerpt" data-no-i18n="1">${esc(en.content || '...')}</p>
+              <div class="diary-rc-actions">
+                <button type="button" class="btn btn-outline btn-sm diary-rc-btn" data-diary-act="view-entry" data-eid="${esc(en.id)}" data-no-i18n="1">${esc(dict.btnView)}</button>
+                <button type="button" class="btn btn-outline btn-sm diary-rc-btn is-del" data-diary-act="del-entry-all" data-eid="${esc(en.id)}" data-no-i18n="1">${esc(dict.btnDelete)}</button>
+              </div>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>`;
+    }
+
+    function openAllDiariesModal(presetDateKey) {
+      const dict = dDict();
+      if (presetDateKey !== undefined) {
+        diaryModalFilter.dateKey = presetDateKey || '';
+      }
+      const moodSet = new Map();
+      const tagSet = new Set();
+      diaryEntriesCache.forEach(en => {
+        if (en.mood && en.mood.emoji) moodSet.set(en.mood.emoji, en.mood.label || en.mood.emoji);
+        (en.tags || []).forEach(tg => tagSet.add(tg));
+      });
+
+      const html = `<div class="diary-all-modal">
+        <div class="diary-modal-head">
+          <h3 style="margin:0;font-family:var(--font-serif);color:#1b4d3e;" data-no-i18n="1">📖 ${esc(dict.allModalTitle)} (${diaryEntriesCache.length})</h3>
+          <button type="button" class="modal-close" data-action="close-overlays" aria-label="${esc(dict.closeBtn)}">✕</button>
+        </div>
+
+        <div class="diary-filter-bar">
+          <input type="text" id="diarySearchInp" class="diary-filter-inp" value="${esc(diaryModalFilter.q)}" placeholder="${esc(dict.searchPh)}" />
+          <select id="diaryFilterMoodSel" class="diary-filter-sel">
+            <option value="">${esc(dict.filterAllMood)}</option>
+            ${Array.from(moodSet.entries()).map(([em, lb]) => `<option value="${esc(em)}" ${diaryModalFilter.mood === em ? 'selected' : ''}>${esc(em)} ${esc(lb)}</option>`).join('')}
+          </select>
+          <select id="diaryFilterTagSel" class="diary-filter-sel">
+            <option value="">${esc(dict.filterAllTag)}</option>
+            ${Array.from(tagSet).map(tg => `<option value="${esc(tg)}" ${diaryModalFilter.tag === tg ? 'selected' : ''}>#${esc(tg)}</option>`).join('')}
+          </select>
+        </div>
+
+        ${diaryModalFilter.dateKey ? `<div class="diary-date-filter-bar">
+          <span class="tag tag-amber" data-no-i18n="1">📅 ${esc(diaryModalFilter.dateKey.split('-').reverse().join('/'))}</span>
+          <button type="button" class="btn btn-outline btn-sm" data-diary-act="clear-date-filter" data-no-i18n="1">${esc(dict.filterDateClear)}</button>
+        </div>` : ''}
+
+        <div class="diary-all-scroll" id="diaryAllListSlot">
+          ${renderAllDiaryTimelineListHtml()}
+        </div>
+      </div>`;
+
+      openModal(html);
+
+      const sInp = document.getElementById('diarySearchInp');
+      const mSel = document.getElementById('diaryFilterMoodSel');
+      const tSel = document.getElementById('diaryFilterTagSel');
+      const updateList = () => {
+        const slot = document.getElementById('diaryAllListSlot');
+        if (slot) slot.innerHTML = renderAllDiaryTimelineListHtml();
+      };
+      if (sInp) sInp.addEventListener('input', () => { diaryModalFilter.q = sInp.value; updateList(); });
+      if (mSel) mSel.addEventListener('change', () => { diaryModalFilter.mood = mSel.value; updateList(); });
+      if (tSel) tSel.addEventListener('change', () => { diaryModalFilter.tag = tSel.value; updateList(); });
+    }
+
+    function openChangeDiaryPinModal(errMsg) {
+      const dict = dDict();
+      const html = `<div class="diary-change-pin-modal">
+        <div class="diary-modal-head">
+          <h3 style="margin:0;font-family:var(--font-serif);color:#1b4d3e;" data-no-i18n="1">🔑 ${esc(dict.changePinBtn)}</h3>
+          <button type="button" class="modal-close" data-action="close-overlays" aria-label="${esc(dict.closeBtn)}">✕</button>
+        </div>
+        ${errMsg ? `<div class="diary-err" style="margin-top:10px;">${esc(errMsg)}</div>` : ''}
+        <form id="diaryChangePinForm" style="margin-top:12px;" autocomplete="off">
+          <div class="field">
+            <label for="diaryOldPin" data-no-i18n="1">${esc(dict.pinOldLabel)}</label>
+            <div class="pw-field-wrap">
+              <input type="password" id="diaryOldPin" name="oldPin" maxlength="6" required />
+              ${renderDiaryPinEyeBtn('diaryOldPin')}
+            </div>
+          </div>
+          <div class="field">
+            <label for="diaryChgPin1" data-no-i18n="1">${esc(dict.pinNewLabel)}</label>
+            <div class="pw-field-wrap">
+              <input type="password" id="diaryChgPin1" name="newPin1" maxlength="6" minlength="4" required />
+              ${renderDiaryPinEyeBtn('diaryChgPin1')}
+            </div>
+          </div>
+          <div class="field">
+            <label for="diaryChgPin2" data-no-i18n="1">${esc(dict.pinNewConfirmLabel)}</label>
+            <div class="pw-field-wrap">
+              <input type="password" id="diaryChgPin2" name="newPin2" maxlength="6" minlength="4" required />
+              ${renderDiaryPinEyeBtn('diaryChgPin2')}
+            </div>
+          </div>
+          <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
+            <button type="button" class="btn btn-outline btn-sm" data-action="close-overlays" data-no-i18n="1">${esc(dict.closeBtn)}</button>
+            <button type="submit" class="btn btn-red btn-sm" data-no-i18n="1">${esc(dict.pinSaveNewBtn)}</button>
+          </div>
+        </form>
+      </div>`;
+      openModal(html);
+
+      const form = document.getElementById('diaryChangePinForm');
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const uk = getDiaryUserKey();
+          const saved = getSavedDiaryPin(uk);
+          const oldP = (form.oldPin.value || '').trim();
+          const p1 = (form.newPin1.value || '').trim();
+          const p2 = (form.newPin2.value || '').trim();
+          if (oldP !== saved) { openChangeDiaryPinModal(dict.pinErrOldWrong); return; }
+          if (!isValidDiaryPin(p1)) { openChangeDiaryPinModal(dict.pinErrLen); return; }
+          if (p1 !== p2) { openChangeDiaryPinModal(dict.pinErrMatch); return; }
+          setSavedDiaryPin(uk, p1);
+          closeOverlays();
+          toast(dict.pinChangedToast);
+        });
+      }
+    }
+
+    // Delegated click listener for all Diary actions, Eye toggle & Image Lightbox
+    (function initDiaryEventsV80() {
+      const lb = document.getElementById('diaryLightbox');
+      const lbImg = document.getElementById('diaryLightboxImg');
+      const lbClose = document.getElementById('diaryLightboxClose');
+      function closeLb() {
+        if (lb) lb.classList.remove('open');
+        if (lbImg) lbImg.src = '';
+      }
+      if (lbClose) lbClose.addEventListener('click', closeLb);
+      if (lb) lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && lb && lb.classList.contains('open')) closeLb();
+      });
+
+      document.addEventListener('click', async (e) => {
+        // Eye toggle for Diary PIN inputs
+        const eyeBtn = e.target.closest('[data-diary-eye]');
+        if (eyeBtn) {
+          e.preventDefault();
+          e.stopPropagation();
+          const tid = eyeBtn.getAttribute('data-diary-eye');
+          const inp = tid ? document.getElementById(tid) : null;
+          if (inp) {
+            const isPw = inp.type === 'password';
+            inp.type = isPw ? 'text' : 'password';
+            eyeBtn.style.opacity = isPw ? '1' : '0.65';
+          }
+          return;
+        }
+
+        // Image zoom lightbox inside entry reader
+        const zoomBtn = e.target.closest('[data-diary-zoom]');
+        if (zoomBtn && lb && lbImg) {
+          e.preventDefault();
+          e.stopPropagation();
+          lbImg.src = zoomBtn.getAttribute('data-diary-zoom') || '';
+          lb.classList.add('open');
+          return;
+        }
+
+        const actEl = e.target.closest('[data-diary-act]');
+        if (!actEl) return;
+        e.preventDefault();
+        e.stopPropagation();
+        const act = actEl.getAttribute('data-diary-act');
+        const dict = dDict();
+
+        if (act === 'lock-now') {
+          diaryUnlockedForUser = '';
+          diaryLockErr = '';
+          toast(dict.pinLockedToast);
+          refreshDiaryViewImmediate();
+        } else if (act === 'open-change-pin') {
+          openChangeDiaryPinModal('');
+        } else if (act === 'pick-mood') {
+          const mid = actEl.getAttribute('data-mid');
+          const found = dict.moods.find(m => m.id === mid);
+          if (found) {
+            diaryDraft.mood = Object.assign({}, found, { isCustom: false });
+            diaryMoodPickerOpen = false;
+            refreshDiaryViewImmediate();
+          }
+        } else if (act === 'toggle-mood-picker') {
+          diaryMoodPickerOpen = !diaryMoodPickerOpen;
+          refreshDiaryViewImmediate();
+        } else if (act === 'pick-extra-emo') {
+          diaryDraft.customMoodEmoji = actEl.getAttribute('data-emo') || '🥰';
+          refreshDiaryViewImmediate();
+        } else if (act === 'apply-custom-mood') {
+          applyCustomDiaryMood();
+        } else if (act === 'toggle-tag') {
+          const tg = actEl.getAttribute('data-tag') || '';
+          if (!Array.isArray(diaryDraft.tags)) diaryDraft.tags = [];
+          const i = diaryDraft.tags.indexOf(tg);
+          if (i >= 0) diaryDraft.tags.splice(i, 1);
+          else diaryDraft.tags.push(tg);
+          refreshDiaryViewImmediate();
+        } else if (act === 'remove-tag') {
+          const tg = actEl.getAttribute('data-tag') || '';
+          diaryDraft.tags = (diaryDraft.tags || []).filter(x => x !== tg);
+          refreshDiaryViewImmediate();
+        } else if (act === 'add-custom-tag') {
+          addCustomDiaryTag();
+        } else if (act === 'remove-pending') {
+          const fid = actEl.getAttribute('data-fid');
+          const idx = diaryPendingFiles.findIndex(x => x.id === fid);
+          if (idx >= 0) {
+            if (diaryPendingFiles[idx].previewUrl) {
+              try { URL.revokeObjectURL(diaryPendingFiles[idx].previewUrl); } catch (err) {}
+            }
+            diaryPendingFiles.splice(idx, 1);
+            const slot = document.getElementById('diaryPreviewSlot');
+            if (slot) slot.innerHTML = renderDiaryAttachmentPreviewHtml();
+          }
+        } else if (act === 'save-entry') {
+          await saveDiaryEntryNow();
+        } else if (act === 'cal-prev') {
+          diaryCalMonth--;
+          if (diaryCalMonth < 1) { diaryCalMonth = 12; diaryCalYear--; }
+          const slot = document.getElementById('diaryMiniCalSlot');
+          if (slot) slot.innerHTML = renderDiaryMiniCalendarHtml();
+        } else if (act === 'cal-next') {
+          diaryCalMonth++;
+          if (diaryCalMonth > 12) { diaryCalMonth = 1; diaryCalYear++; }
+          const slot = document.getElementById('diaryMiniCalSlot');
+          if (slot) slot.innerHTML = renderDiaryMiniCalendarHtml();
+        } else if (act === 'cal-day') {
+          const dk = actEl.getAttribute('data-date') || '';
+          const dayEntries = diaryEntriesCache.filter(en => en.dateKey === dk);
+          if (dayEntries.length === 1) {
+            await openDiaryEntryReaderModal(dayEntries[0].id);
+          } else if (dayEntries.length > 1) {
+            diaryModalFilter = { q: '', mood: '', tag: '', dateKey: dk };
+            openAllDiariesModal(dk);
+          }
+        } else if (act === 'view-entry') {
+          const eid = actEl.getAttribute('data-eid');
+          if (eid) await openDiaryEntryReaderModal(eid);
+        } else if (act === 'del-entry' || act === 'del-entry-modal' || act === 'del-entry-all') {
+          const eid = actEl.getAttribute('data-eid');
+          if (!eid) return;
+          if (!window.confirm(dict.confirmDelete)) return;
+          await DiaryDB.deleteEntry(eid, getDiaryUserKey());
+          diaryEntriesCache = diaryEntriesCache.filter(x => x.id !== eid);
+          toast(dict.deletedToast);
+          if (act === 'del-entry-modal') {
+            closeOverlays();
+          } else if (act === 'del-entry-all') {
+            openAllDiariesModal(diaryModalFilter.dateKey);
+          }
+          refreshDiaryViewImmediate();
+        } else if (act === 'open-all-modal') {
+          diaryModalFilter = { q: '', mood: '', tag: '', dateKey: '' };
+          openAllDiariesModal('');
+        } else if (act === 'clear-date-filter') {
+          diaryModalFilter.dateKey = '';
+          openAllDiariesModal('');
+        }
+      });
+    })();
+
     /* ============================================================
        10. ROUTER, HASH HISTORY, SMART SCROLL & ACTIVE NAV
        ============================================================ */
@@ -37575,6 +39978,7 @@
       const f = filterObj || prodFilter;
       if (page === 'about') return '#gioi-thieu';
       if (page === 'blog') return '#blog';
+      if (page === 'diary') return '#nhat-ky';
       if (page === 'contact') return '#lien-he';
       if (page === 'cart') return '#gio-hang';
       if (page === 'checkout') return '#thanh-toan';
@@ -37618,6 +40022,7 @@
 
       if (head === 'gioi-thieu' || head === 'about') return { page: 'about', opts: {}, filter: null };
       if (head === 'blog' || head === 'goc-hoc-tap') return { page: 'blog', opts: sub ? { postId: sub } : {}, filter: null };
+      if (head === 'nhat-ky' || head === 'muc-nhat-ky' || head === 'diary' || head === 'journal') return { page: 'diary', opts: {}, filter: null };
       if (head === 'lien-he' || head === 'contact') return { page: 'contact', opts: {}, filter: null };
       if (head === 'gio-hang' || head === 'cart') return { page: 'cart', opts: {}, filter: null };
       if (head === 'thanh-toan' || head === 'checkout') return { page: 'checkout', opts: {}, filter: null };
@@ -37684,6 +40089,7 @@
         home: base,
         about: `${t('ft_about')} — ${base}`,
         blog: `${t('nav_blog')} — ${base}`,
+        diary: `${t('nav_diary', 'Nhật ký')} — ${base}`,
         contact: `${translateText('Liên hệ & Hỗ trợ')} — ${base}`,
         cart: `${t('hdr_cart')} — ${base}`,
         checkout: `${translateText('Thanh toán đơn hàng')} — ${base}`,
@@ -37919,6 +40325,7 @@
           }
           else if (targetPage === 'about') app.innerHTML = renderAbout();
           else if (targetPage === 'blog') { app.innerHTML = renderBlog(); if (opts && opts.postId) setTimeout(() => openBlogPostModal(opts.postId), 0); }
+          else if (targetPage === 'diary') { app.innerHTML = renderDiaryPage(); initDiaryPageDom(); }
           else if (targetPage === 'contact') app.innerHTML = renderContact();
           else app.innerHTML = renderHome();
         }
@@ -41350,3 +43757,4 @@
   </script>
 
 </body></html>
+Đang hiển thị index.html.
