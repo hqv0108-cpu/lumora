@@ -2,8 +2,8 @@
 <html lang="vi"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- LUMORA Version: V91 (2026-12-24) -->
-  <meta name="lumora-version" content="V91">
+  <!-- LUMORA Version: V92 (2026-12-24) -->
+  <meta name="lumora-version" content="V92">
   <title>Văn phòng phẩm Lumora</title>
   <link rel="icon" type="image/webp" href="images/logonoel.webp">
   <link rel="shortcut icon" type="image/webp" href="images/logonoel.webp">
@@ -23770,7 +23770,114 @@
         font-size: 11px !important;
       }
     }
-  </style>
+  
+    /* ============================================================
+       V92 UPGRADE (2026-12-24):
+       1. Khóa cứng kích thước Logo khi chạm/ấn trên Mobile (<= 768px) — giữ nguyên Desktop
+       2. Dịch bảng gợi ý tìm kiếm sang mép phải trên Mobile, đè lên thanh Menu xanh, không che nút Menu
+       ============================================================ */
+    @media (max-width: 768px) {
+      /* 1. Khóa mọi trạng thái hover/active/focus/focus-visible của Logo trên điện thoại */
+      .sticky-header-group .brand,
+      .sticky-header-group .brand:hover,
+      .sticky-header-group .brand:active,
+      .sticky-header-group .brand:focus,
+      .sticky-header-group .brand:focus-visible,
+      .sticky-header-group .brand.brand-full-logo,
+      .sticky-header-group .brand.brand-full-logo:hover,
+      .sticky-header-group .brand.brand-full-logo:active,
+      .sticky-header-group .brand.brand-full-logo:focus,
+      .sticky-header-group .brand.brand-full-logo:focus-visible,
+      .sticky-header-group .brand-logo-wrap,
+      .sticky-header-group .brand:hover .brand-logo-wrap,
+      .sticky-header-group .brand:active .brand-logo-wrap,
+      .sticky-header-group .brand:focus .brand-logo-wrap,
+      .sticky-header-group .brand:focus-visible .brand-logo-wrap,
+      .sticky-header-group .brand.brand-full-logo:hover .brand-logo-wrap,
+      .sticky-header-group .brand.brand-full-logo:active .brand-logo-wrap,
+      .sticky-header-group .brand.brand-full-logo:focus .brand-logo-wrap,
+      .sticky-header-group .brand.brand-full-logo:focus-visible .brand-logo-wrap,
+      .sticky-header-group .header-main .brand-logo-img,
+      .sticky-header-group .header-main .brand-logo-img:hover,
+      .sticky-header-group .header-main .brand-logo-img:active,
+      .sticky-header-group .header-main .brand-logo-img:focus,
+      .sticky-header-group .header-main .brand-logo-img:focus-visible,
+      .sticky-header-group .header-main .brand-logo-img.logo-trimmed,
+      .sticky-header-group .header-main .brand-logo-img.logo-trimmed:hover,
+      .sticky-header-group .header-main .brand-logo-img.logo-trimmed:active,
+      .sticky-header-group .header-main .brand-logo-img.logo-trimmed:focus,
+      .sticky-header-group .header-main .brand-logo-img.logo-trimmed:focus-visible,
+      .sticky-header-group .header-main .brand.brand-full-logo:hover .brand-logo-img,
+      .sticky-header-group .header-main .brand.brand-full-logo:active .brand-logo-img,
+      .sticky-header-group .header-main .brand.brand-full-logo:focus .brand-logo-img,
+      .sticky-header-group .header-main .brand.brand-full-logo:focus-visible .brand-logo-img,
+      .sticky-header-group .header-main .brand.brand-full-logo:hover .brand-logo-img.logo-trimmed,
+      .sticky-header-group .header-main .brand.brand-full-logo:active .brand-logo-img.logo-trimmed,
+      .sticky-header-group .header-main .brand.brand-full-logo:focus .brand-logo-img.logo-trimmed,
+      .sticky-header-group .header-main .brand.brand-full-logo:focus-visible .brand-logo-img.logo-trimmed,
+      .logo, .logo:hover, .logo:active, .logo:focus, .logo:focus-visible,
+      .brand-logo, .brand-logo:hover, .brand-logo:active, .brand-logo:focus, .brand-logo:focus-visible,
+      .header-logo, .header-logo:hover, .header-logo:active, .header-logo:focus, .header-logo:focus-visible,
+      a.logo, a.logo:hover, a.logo:active, a.logo:focus, a.logo:focus-visible,
+      .logo img, .logo img:hover, .logo img:active, .logo img:focus, .logo img:focus-visible {
+        transform: none !important;
+        scale: 1 !important;
+        transition: none !important;
+        animation: none !important;
+        flex-shrink: 0 !important;
+        max-width: 140px !important;
+        -webkit-tap-highlight-color: transparent !important;
+        touch-action: manipulation;
+      }
+
+      /* 2. Dịch khung gợi ý tìm kiếm sang sát mép phải, đè lên thanh Menu xanh, không che nút Menu bên trái */
+      .sticky-header-group .header-main .search-suggest,
+      #searchSuggest,
+      .search-suggestions,
+      .search-dropdown,
+      #search-results {
+        position: fixed !important;
+        left: auto !important;
+        right: 10px !important;
+        width: calc(100vw - 115px) !important;
+        max-width: 280px !important;
+        max-height: 55vh !important;
+        overflow-y: auto !important;
+        z-index: 99999 !important;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22) !important;
+        border-radius: 12px !important;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .sticky-header-group .brand.brand-full-logo,
+      .sticky-header-group .brand.brand-full-logo:hover,
+      .sticky-header-group .brand.brand-full-logo:active,
+      .sticky-header-group .brand.brand-full-logo:focus,
+      .sticky-header-group .brand.brand-full-logo:focus-visible,
+      .sticky-header-group .brand-logo-wrap,
+      .sticky-header-group .brand.brand-full-logo:active .brand-logo-wrap,
+      .sticky-header-group .brand.brand-full-logo:focus .brand-logo-wrap,
+      .sticky-header-group .header-main .brand-logo-img,
+      .sticky-header-group .header-main .brand-logo-img.logo-trimmed,
+      .sticky-header-group .header-main .brand.brand-full-logo:hover .brand-logo-img,
+      .sticky-header-group .header-main .brand.brand-full-logo:active .brand-logo-img,
+      .sticky-header-group .header-main .brand.brand-full-logo:focus .brand-logo-img,
+      .sticky-header-group .header-main .brand.brand-full-logo:focus-visible .brand-logo-img,
+      .sticky-header-group .header-main .brand.brand-full-logo:hover .brand-logo-img.logo-trimmed,
+      .sticky-header-group .header-main .brand.brand-full-logo:active .brand-logo-img.logo-trimmed,
+      .sticky-header-group .header-main .brand.brand-full-logo:focus .brand-logo-img.logo-trimmed,
+      .sticky-header-group .header-main .brand.brand-full-logo:focus-visible .brand-logo-img.logo-trimmed {
+        height: 56px !important;
+        min-height: 56px !important;
+        max-height: 58px !important;
+        max-width: 116px !important;
+        transform: none !important;
+        scale: 1 !important;
+        transition: none !important;
+      }
+    }
+</style>
 </head>
 <body>
   <!-- Noel Top Promo Banner — Winter Night Sky Snowfall (V64) -->
@@ -31390,8 +31497,20 @@
         return noiseBuf;
       }
 
+      let unlockedOnce = false;
       function unlock() {
-        ensureCtx();
+        const c = ensureCtx();
+        if (!c) return;
+        if (!unlockedOnce) {
+          unlockedOnce = true;
+          try {
+            const silent = c.createBuffer(1, 1, c.sampleRate);
+            const src = c.createBufferSource();
+            src.buffer = silent;
+            src.connect(c.destination);
+            src.start(0);
+          } catch (e) {}
+        }
       }
 
       // Tự động mở khóa Web Audio API trên lần tương tác đầu tiên (PC & Mobile), bất kể loa BGM đang bật hay tắt
@@ -31524,54 +31643,52 @@
         });
       }
 
-      // C. HIỆU ỨNG CUỐN SÁCH MỞ "LUMORA 2026" — Lật trang giấy nhẹ + Hợp âm mở màn ấm áp, sang trọng (~0.82s)
-      function playBookOpenChord() {
+      // C1. HIỆU ỨNG MỞ CUỐN SÁCH "LUMORA 2026" — Lật trang giấy nhẹ (bandpass thấp -> cao ~0.35s) + Hợp âm chuông ấm áp (~0.6s)
+      function playBookOpenSFX() {
         if (isMuted()) return;
         const c = ensureCtx();
         if (!c) return;
         const out = getOut(c);
         const now = c.currentTime;
 
-        // Lớp 1: Tiếng lật trang giấy nhẹ (filtered noise sweep ~0.24s)
+        // Lớp 1: White noise qua BiquadFilter bandpass trượt tần số từ thấp lên cao (~0.35s)
         try {
           const nSrc = c.createBufferSource();
           nSrc.buffer = getNoiseBuffer(c);
           const bp = c.createBiquadFilter();
           bp.type = 'bandpass';
-          bp.Q.setValueAtTime(1.4, now);
-          bp.frequency.setValueAtTime(950, now);
-          bp.frequency.exponentialRampToValueAtTime(2400, now + 0.10);
-          bp.frequency.exponentialRampToValueAtTime(1150, now + 0.24);
+          bp.Q.setValueAtTime(1.5, now);
+          bp.frequency.setValueAtTime(480, now);
+          bp.frequency.exponentialRampToValueAtTime(2550, now + 0.35);
 
           const ng = c.createGain();
           ng.gain.setValueAtTime(0.0001, now);
-          ng.gain.linearRampToValueAtTime(0.24, now + 0.04);
-          ng.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
+          ng.gain.linearRampToValueAtTime(0.24, now + 0.06);
+          ng.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
 
           nSrc.connect(bp);
           bp.connect(ng);
           ng.connect(out);
           nSrc.start(now);
-          nSrc.stop(now + 0.26);
+          nSrc.stop(now + 0.37);
         } catch (e) {}
 
-        // Lớp 2: Hợp âm mở màn Dmaj9 ấm áp, sang trọng với fade-in/out mượt (~0.82s)
-        const chord = [
-          { f: 293.66, t: 0.03, g: 0.18, type: 'triangle' }, // D4
-          { f: 369.99, t: 0.07, g: 0.16, type: 'sine' },     // F#4
-          { f: 440.00, t: 0.11, g: 0.18, type: 'sine' },     // A4
-          { f: 659.25, t: 0.16, g: 0.15, type: 'sine' },     // E5
-          { f: 880.00, t: 0.21, g: 0.12, type: 'triangle' }  // A5
+        // Lớp 2: Hợp âm chuông ấm áp với fade-in / fade-out mượt (~0.6s)
+        const chimeNotes = [
+          { f: 587.33, t: 0.04, g: 0.16, type: 'sine' },     // D5
+          { f: 739.99, t: 0.08, g: 0.14, type: 'sine' },     // F#5
+          { f: 880.00, t: 0.12, g: 0.15, type: 'triangle' }, // A5
+          { f: 1174.66, t: 0.17, g: 0.10, type: 'sine' }     // D6 shimmer
         ];
-        chord.forEach((n) => {
+        chimeNotes.forEach((n) => {
           const t0 = now + n.t;
-          const dur = 0.64;
+          const dur = Math.max(0.32, 0.60 - n.t);
           const osc = c.createOscillator();
           const gain = c.createGain();
           osc.type = n.type;
           osc.frequency.setValueAtTime(n.f, t0);
           gain.gain.setValueAtTime(0.0001, t0);
-          gain.gain.linearRampToValueAtTime(n.g, t0 + 0.09);
+          gain.gain.linearRampToValueAtTime(n.g, t0 + 0.07);
           gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
           osc.connect(gain);
           gain.connect(out);
@@ -31580,30 +31697,53 @@
         });
       }
 
-      // Tiếng lật đóng sách giấy cực nhẹ (~0.20s)
-      function playBookClose() {
+      // C2. HIỆU ỨNG ĐÓNG CUỐN SÁCH "LUMORA 2026" — Gập bìa sách êm (lowpass cao -> thấp) + tiếng thụp trầm cực nhẹ (~0.28s)
+      function playBookCloseSFX() {
         if (isMuted()) return;
         const c = ensureCtx();
         if (!c) return;
         const out = getOut(c);
         const now = c.currentTime;
+
+        // Lớp 1: White noise qua BiquadFilter lowpass trượt từ cao xuống thấp (~0.24s)
         try {
           const nSrc = c.createBufferSource();
           nSrc.buffer = getNoiseBuffer(c);
-          const bp = c.createBiquadFilter();
-          bp.type = 'bandpass';
-          bp.Q.setValueAtTime(1.6, now);
-          bp.frequency.setValueAtTime(1600, now);
-          bp.frequency.exponentialRampToValueAtTime(680, now + 0.18);
+          const lp = c.createBiquadFilter();
+          lp.type = 'lowpass';
+          lp.Q.setValueAtTime(0.9, now);
+          lp.frequency.setValueAtTime(2400, now);
+          lp.frequency.exponentialRampToValueAtTime(240, now + 0.24);
+
           const ng = c.createGain();
           ng.gain.setValueAtTime(0.0001, now);
-          ng.gain.linearRampToValueAtTime(0.18, now + 0.025);
-          ng.gain.exponentialRampToValueAtTime(0.0001, now + 0.19);
-          nSrc.connect(bp);
-          bp.connect(ng);
+          ng.gain.linearRampToValueAtTime(0.22, now + 0.025);
+          ng.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
+
+          nSrc.connect(lp);
+          lp.connect(ng);
           ng.connect(out);
           nSrc.start(now);
-          nSrc.stop(now + 0.20);
+          nSrc.stop(now + 0.26);
+        } catch (e) {}
+
+        // Lớp 2: 1 tiếng thụp trầm cực nhẹ ở cuối khi bìa khép lại (~0.14s -> 0.28s)
+        try {
+          const thud = c.createOscillator();
+          const tg = c.createGain();
+          const t0 = now + 0.14;
+          thud.type = 'sine';
+          thud.frequency.setValueAtTime(125, t0);
+          thud.frequency.exponentialRampToValueAtTime(46, t0 + 0.13);
+
+          tg.gain.setValueAtTime(0.0001, t0);
+          tg.gain.linearRampToValueAtTime(0.26, t0 + 0.012);
+          tg.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.14);
+
+          thud.connect(tg);
+          tg.connect(out);
+          thud.start(t0);
+          thud.stop(t0 + 0.16);
         } catch (e) {}
       }
 
@@ -31881,8 +32021,10 @@
         playFavPop: playTick,
         playSnowGlobeSwitch,
         playRoomChime,
-        playBookOpenChord,
-        playBookClose,
+        playBookOpenSFX,
+        playBookCloseSFX,
+        playBookOpenChord: playBookOpenSFX,
+        playBookClose: playBookCloseSFX,
         playGameStart,
         playGameCatch,
         playGameBomb,
@@ -31893,7 +32035,7 @@
         startWheelTicks,
         stopWheelTicks,
         playBookGather: noop,
-        playBookOpen: playBookOpenChord,
+        playBookOpen: playBookOpenSFX,
         playRoomEnter: playRoomChime,
         playRoomBack: noop,
         playProductSwitch: noop,
@@ -31901,6 +32043,10 @@
         playDiarySave: noop
       };
     })();
+    function playBookOpenSFX() { LumoraSfx.unlock(); LumoraSfx.playBookOpenSFX(); }
+    function playBookCloseSFX() { LumoraSfx.unlock(); LumoraSfx.playBookCloseSFX(); }
+    window.playBookOpenSFX = playBookOpenSFX;
+    window.playBookCloseSFX = playBookCloseSFX;
 
     function stopWheelTickAudio() {
       if (typeof LumoraSfx !== 'undefined' && LumoraSfx.stopWheelTicks) {
@@ -33346,10 +33492,10 @@
       // Bước 2A: Gom hạt sáng vàng rực về giữa gáy sổ & rung nhẹ trong 0.72s
       setGoldenBookState('gathering');
 
-      // Bước 2B: Lật mở bìa 3D sang hai bên + phát âm thanh lật trang giấy & hợp âm mở màn sang trọng
+      // Bước 2B: Lật mở bìa 3D sang hai bên + phát SFX mở sách (lật trang giấy + hợp âm chuông ấm)
       _gbBookTimers.push(setTimeout(() => {
         setGoldenBookState('opening');
-        LumoraSfx.playBookOpenChord();
+        playBookOpenSFX();
       }, 720));
 
       // Bước 3A: 3 dải hạt sáng & 3 chòm sao bay vút từ trang sổ lên bầu trời
@@ -33370,8 +33516,7 @@
       clearGoldenBookTimers();
       setGoldenBookState('closed');
       if (cur !== 'closed') {
-        LumoraSfx.unlock();
-        LumoraSfx.playBookClose();
+        playBookCloseSFX();
       }
     }
 
@@ -44475,12 +44620,26 @@
         const sb = document.getElementById('searchForm') || document.querySelector('.header-main .search-box');
         if (sb && sb.getBoundingClientRect) {
           const r = sb.getBoundingClientRect();
-          box.style.top = Math.max(56, Math.round(r.bottom + 6)) + 'px';
+          box.style.top = Math.max(52, Math.round(r.bottom + 4)) + 'px';
+          box.style.right = '10px';
+          box.style.left = 'auto';
+          box.style.zIndex = '99999';
         }
       } else {
         box.style.top = '';
+        box.style.right = '';
+        box.style.left = '';
+        box.style.zIndex = '';
       }
     }
+    window.addEventListener('resize', () => {
+      const sug = document.getElementById('searchSuggest');
+      if (sug && sug.classList.contains('open')) positionMobileSearchSuggest(sug);
+    }, { passive: true });
+    window.addEventListener('scroll', () => {
+      const sug = document.getElementById('searchSuggest');
+      if (sug && sug.classList.contains('open') && window.innerWidth <= 768) positionMobileSearchSuggest(sug);
+    }, { passive: true });
 
     function renderHeaderSearchSuggest(rawVal) {
       const box = document.getElementById('searchSuggest');
@@ -45507,6 +45666,7 @@
             userMuted = true;
             audio.muted = true;
             window.__lumoraBgmMuted = true;
+            window.__lumoraSfxMuted = false; // Nút loa chỉ tắt nhạc nền BGM, giữ nguyên toàn bộ SFX
             btn.dataset.userMuted = '1';
             try { safeStorage.set(BGM_MUTE_STORAGE_KEY, '1'); } catch (e) {}
             removeUnlockListeners();
@@ -46197,4 +46357,3 @@
   </script>
 
 </body></html>
-Đang hiển thị index.html.
