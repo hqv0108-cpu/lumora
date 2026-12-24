@@ -2,8 +2,8 @@
 <html lang="vi"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- LUMORA Version: V76 (2026-12-24) -->
-  <meta name="lumora-version" content="V76">
+  <!-- LUMORA Version: V77 (2026-12-24) -->
+  <meta name="lumora-version" content="V77">
   <title>Văn phòng phẩm Lumora</title>
   <link rel="icon" type="image/webp" href="images/logonoel.webp">
   <link rel="shortcut icon" type="image/webp" href="images/logonoel.webp">
@@ -20253,6 +20253,537 @@
       }
     }
 
+
+    /* ============================================================
+       V77 UPGRADE (2026-12-24):
+       2. Avatar động (Google Photo / Initials Avatar gradient) + kích thước nút Header đồng bộ
+       3. Ẩn hoàn toàn mặt bìa trước/logo phụ bị xuyên thấu trên quyển sổ mở (Mobile)
+       4. Đường kẻ dọc Trạng thái đơn hàng chỉ tô xanh khi bước kế tiếp đã hoàn thành
+       6. Đồng bộ 100% thanh tiêu đề section nằm trên 1 hàng ngang duy nhất (PC & Mobile)
+       7. Thu nhỏ popup sản phẩm "Khám phá Góc Giáng Sinh" lên góc trên phải (chỉ Mobile)
+       8. Khóa chiều cao cố định hộp thông tin Quả cầu tuyết & Top 3 (chỉ Mobile)
+       9. Nút tròn nổi Bật/Tắt hiệu ứng Giáng sinh ngay phía trên nút loa + dịu tuyết rơi
+       ============================================================ */
+
+    /* --- 2. AVATAR TÀI KHOẢN ĐỘNG (ẢNH GOOGLE HOẶC INITIALS AVATAR) --- */
+    .hdr-avatar-circle {
+      width: 24px !important;
+      height: 24px !important;
+      border-radius: 50% !important;
+      overflow: hidden !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      border: 1.5px solid #e5d5b7 !important;
+      box-shadow: 0 2px 6px rgba(20, 42, 32, 0.16) !important;
+      background: transparent !important;
+      flex-shrink: 0 !important;
+    }
+    .hdr-avatar-img {
+      width: 100% !important;
+      height: 100% !important;
+      border-radius: 50% !important;
+      object-fit: cover !important;
+      display: block !important;
+    }
+    .dd-avatar-circle {
+      width: 38px !important;
+      height: 38px !important;
+      border-radius: 50% !important;
+      overflow: hidden !important;
+      border: 1.5px solid #e5d5b7 !important;
+      box-shadow: 0 2px 8px rgba(20, 42, 32, 0.14) !important;
+      flex-shrink: 0 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      background: transparent !important;
+    }
+    .lumora-initials-av {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fffdf8 !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.3px;
+      line-height: 1;
+      text-transform: uppercase;
+      user-select: none;
+    }
+    /* Đồng bộ kích thước nút tài khoản trên Header bằng đúng các nút kế bên (PC & Mobile) */
+    .header-main .fhs-icon-btn {
+      min-height: 46px;
+      box-sizing: border-box;
+    }
+    .header-main .fhs-icon-btn .ico-wrap {
+      width: 24px !important;
+      height: 24px !important;
+    }
+    @media (max-width: 768px) {
+      .header-main .header-hotline-btn,
+      .header-main .fhs-icon-btn,
+      #accDropdownBtn {
+        width: 36px !important;
+        height: 36px !important;
+        min-width: 36px !important;
+        min-height: 36px !important;
+        padding: 0 !important;
+        border-radius: 50% !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+      }
+      .header-main .fhs-icon-btn .ico-wrap {
+        width: 24px !important;
+        height: 24px !important;
+      }
+      .hdr-avatar-circle {
+        width: 26px !important;
+        height: 26px !important;
+      }
+    }
+
+    /* --- 3. XÓA LOGO / NHÃN LUMORA BỊ XUYÊN THẤU THỪA TRÊN QUYỂN SỔ MỞ (CHỈ MOBILE) --- */
+    @media (max-width: 768px) {
+      .gb-book-stage[data-state="opening"] .gb-cover-front,
+      .gb-book-stage[data-state="rising"] .gb-cover-front,
+      .gb-book-stage[data-state="revealed"] .gb-cover-front,
+      .gb-book-stage[data-state="opening"] .gb-cover-logo-badge,
+      .gb-book-stage[data-state="rising"] .gb-cover-logo-badge,
+      .gb-book-stage[data-state="revealed"] .gb-cover-logo-badge {
+        display: none !important;
+        opacity: 0 !important;
+        visibility: hidden !important;
+      }
+      .gb-cover-back {
+        transform: rotateY(180deg) translateZ(2px) !important;
+        z-index: 6 !important;
+      }
+      .gb-page-left .gb-page-seal-logo,
+      .gb-page-left .gb-cover-title {
+        display: none !important;
+      }
+      .gb-page-left .gb-page-frame {
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 8px !important;
+      }
+      .gb-page-left .gb-page-logo-img {
+        height: 32px !important;
+        max-width: 96px !important;
+        margin: 0 auto !important;
+      }
+    }
+
+    /* --- 4. ĐƯỜNG NỐI DỌC TRẠNG THÁI ĐƠN HÀNG (CHỈ TÔ XANH KHI BƯỚC KẾ TIẾP ĐÃ HOÀN THÀNH) --- */
+    .ord-tl-line.is-line-done {
+      background: #16a34a !important;
+      border-left: 0 !important;
+      width: 2px !important;
+    }
+    .ord-tl-line.is-line-pending {
+      background: transparent !important;
+      border-left: 2px dashed #d1d5db !important;
+      width: 0 !important;
+    }
+    .ord-tl-item.is-pending .ord-tl-node {
+      background: #f3f4f6 !important;
+      border: 2px solid #cbd5e1 !important;
+      box-shadow: none !important;
+    }
+
+    /* --- 6. ĐỒNG BỘ TẤT CẢ THANH TIÊU ĐỀ SECTION NẰM TRÊN 1 HÀNG (PC & MOBILE) --- */
+    .lumora-sec-head,
+    .fhs-ribbon-head.lumora-sec-head,
+    .gb-outer-block > .fhs-ribbon-head.rose.lumora-sec-head {
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      flex-wrap: nowrap !important;
+      gap: 10px !important;
+    }
+    .lumora-sec-head-left {
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      flex-wrap: nowrap !important;
+      gap: 10px !important;
+      flex: 1 1 auto !important;
+      min-width: 0 !important;
+      overflow: hidden !important;
+    }
+    .lumora-sec-head .fhs-ribbon-ico,
+    .lumora-sec-ico {
+      flex-shrink: 0 !important;
+    }
+    .lumora-sec-head .fhs-block-title,
+    .lumora-sec-title {
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+      flex-shrink: 1 !important;
+    }
+    .lumora-sec-head .fhs-block-title > span,
+    .lumora-sec-title > span {
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      white-space: nowrap !important;
+      min-width: 0 !important;
+    }
+    .lumora-sec-head .btn-outline,
+    .lumora-sec-btn {
+      flex-shrink: 0 !important;
+      white-space: nowrap !important;
+    }
+    @media (max-width: 768px) {
+      .lumora-sec-head,
+      .fhs-ribbon-head.lumora-sec-head,
+      .gb-outer-block > .fhs-ribbon-head.rose.lumora-sec-head {
+        flex-wrap: nowrap !important;
+        gap: 6px !important;
+        padding: 9px 10px !important;
+      }
+      .lumora-sec-head-left {
+        gap: 6px !important;
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        flex-wrap: nowrap !important;
+      }
+      .lumora-sec-head .fhs-ribbon-ico,
+      .lumora-sec-ico {
+        width: 30px !important;
+        height: 30px !important;
+        border-radius: 8px !important;
+      }
+      .lumora-sec-head .fhs-ribbon-ico svg,
+      .lumora-sec-ico svg {
+        width: 15px !important;
+        height: 15px !important;
+      }
+      .lumora-sec-head .fhs-block-title,
+      .lumora-sec-title {
+        font-size: 12.5px !important;
+        padding: 4px 8px !important;
+        border-radius: 8px !important;
+        border-left-width: 3px !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+      }
+      .lumora-sec-head .btn-outline,
+      .lumora-sec-btn {
+        font-size: 11px !important;
+        padding: 4px 8px !important;
+        flex-shrink: 0 !important;
+        white-space: nowrap !important;
+      }
+      .lumora-flash-cd-wrap {
+        flex-wrap: nowrap !important;
+        gap: 4px !important;
+        margin-left: 2px !important;
+        flex-shrink: 0 !important;
+      }
+      .lumora-flash-cd-wrap > span {
+        display: none !important;
+      }
+      .lumora-flash-cd-wrap .cd-box {
+        min-width: 24px !important;
+        padding: 2px 4px !important;
+        font-size: 10.5px !important;
+      }
+      .lumora-flash-cd-wrap .cd-box.is-wide {
+        min-width: 30px !important;
+        padding: 2px 5px !important;
+      }
+    }
+    @media (max-width: 480px) {
+      .lumora-sec-head,
+      .fhs-ribbon-head.lumora-sec-head,
+      .gb-outer-block > .fhs-ribbon-head.rose.lumora-sec-head {
+        gap: 5px !important;
+        padding: 8px 8px !important;
+      }
+      .lumora-sec-head .fhs-ribbon-ico,
+      .lumora-sec-ico {
+        width: 28px !important;
+        height: 28px !important;
+      }
+      .lumora-sec-head .fhs-block-title,
+      .lumora-sec-title {
+        font-size: 11.5px !important;
+        padding: 4px 7px !important;
+      }
+      .lumora-sec-head .btn-outline,
+      .lumora-sec-btn {
+        font-size: 10.5px !important;
+        padding: 4px 7px !important;
+      }
+    }
+
+    /* --- 7. THU NHỎ POPUP SẢN PHẨM "KHÁM PHÁ GÓC GIÁNG SINH LUMORA" LÊN GÓC TRÊN PHẢI (CHỈ MOBILE) --- */
+    @media (max-width: 768px) {
+      .shoppable-room-stage .sr-back-btn {
+        top: 8px !important;
+        left: 8px !important;
+        z-index: 30 !important;
+        padding: 5px 10px !important;
+        font-size: 11px !important;
+      }
+      .shoppable-room-stage .sr-tooltip {
+        position: absolute !important;
+        top: 8px !important;
+        right: 8px !important;
+        bottom: auto !important;
+        left: auto !important;
+        width: auto !important;
+        max-width: 58% !important;
+        z-index: 20 !important;
+        padding: 6px 8px !important;
+        border-radius: 10px !important;
+        gap: 7px !important;
+        align-items: center !important;
+        box-shadow: 0 8px 20px rgba(15, 23, 42, 0.28) !important;
+        transform: translate3d(0, -6px, 0) scale(0.96) !important;
+      }
+      .shoppable-room-stage .sr-tooltip.is-open {
+        transform: translate3d(0, 0, 0) scale(1) !important;
+      }
+      .shoppable-room-stage .sr-tt-thumb {
+        width: 36px !important;
+        height: 36px !important;
+        border-radius: 7px !important;
+        flex-shrink: 0 !important;
+      }
+      .shoppable-room-stage .sr-tt-body {
+        padding-right: 14px !important;
+        gap: 2px !important;
+        min-width: 0 !important;
+      }
+      .shoppable-room-stage .sr-tt-name {
+        font-size: 11px !important;
+        line-height: 1.22 !important;
+        display: -webkit-box !important;
+        -webkit-line-clamp: 2 !important;
+        -webkit-box-orient: vertical !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+      }
+      .shoppable-room-stage .sr-tt-price {
+        font-size: 11px !important;
+        font-weight: 800 !important;
+        color: #DC2626 !important;
+        line-height: 1.2 !important;
+      }
+      .shoppable-room-stage .sr-tt-desc {
+        display: none !important;
+      }
+      .shoppable-room-stage .sr-tt-cta-wrap {
+        margin-top: 3px !important;
+      }
+      .shoppable-room-stage .sr-tt-cta {
+        font-size: 10px !important;
+        padding: 3px 8px !important;
+        line-height: 1.2 !important;
+        border-radius: 999px !important;
+        white-space: nowrap !important;
+      }
+      .shoppable-room-stage .sr-tt-close {
+        display: inline-flex !important;
+        top: 3px !important;
+        right: 3px !important;
+        width: 18px !important;
+        height: 18px !important;
+        font-size: 11px !important;
+      }
+    }
+
+    /* --- 8. KHÓA CHIỀU CAO Ô SẢN PHẨM CHỐNG GIẬT LAYOUT (CHỈ MOBILE) --- */
+    @media (max-width: 768px) {
+      /* (a) Hộp thông tin sản phẩm dưới băng chuyền Quả cầu tuyết */
+      .sg-active-card-wrap {
+        margin-top: 10px !important;
+        min-height: 92px !important;
+        height: 92px !important;
+      }
+      .sg-active-card {
+        min-height: 92px !important;
+        height: 92px !important;
+        max-height: 92px !important;
+        box-sizing: border-box !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 8px !important;
+        padding: 10px 12px !important;
+        overflow: hidden !important;
+      }
+      .sg-ac-info {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        gap: 4px !important;
+      }
+      .sg-ac-name {
+        display: -webkit-box !important;
+        -webkit-line-clamp: 2 !important;
+        -webkit-box-orient: vertical !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        font-size: 13px !important;
+        line-height: 1.3 !important;
+        max-height: 2.6em !important;
+      }
+      .sg-ac-price-row {
+        flex-wrap: nowrap !important;
+        flex-shrink: 0 !important;
+        white-space: nowrap !important;
+        gap: 6px !important;
+      }
+      .sg-ac-price,
+      .sg-ac-old,
+      .sg-ac-cta {
+        flex-shrink: 0 !important;
+        white-space: nowrap !important;
+      }
+
+      /* (b) Ô / thẻ thông tin mục Top 3 sản phẩm (Bảng Vinh Danh Top 3 & thẻ Top 3) */
+      .hof-tooltip {
+        min-height: 94px !important;
+        height: 94px !important;
+        max-height: 94px !important;
+        box-sizing: border-box !important;
+        overflow: hidden !important;
+        align-items: center !important;
+      }
+      .hof-tt-body {
+        min-width: 0 !important;
+        flex: 1 1 auto !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        gap: 2px !important;
+      }
+      .hof-tt-name {
+        display: -webkit-box !important;
+        -webkit-line-clamp: 2 !important;
+        -webkit-box-orient: vertical !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        line-height: 1.25 !important;
+        max-height: 2.5em !important;
+      }
+      .hof-tt-meta,
+      .hof-tt-price,
+      .hof-tt-cta {
+        flex-shrink: 0 !important;
+        white-space: nowrap !important;
+      }
+      .top-month-grid .prod-card {
+        min-height: 318px !important;
+        height: 318px !important;
+        max-height: 318px !important;
+        box-sizing: border-box !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+      }
+      .top-month-grid .prod-card .prod-name {
+        display: -webkit-box !important;
+        -webkit-line-clamp: 2 !important;
+        -webkit-box-orient: vertical !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        min-height: 2.7em !important;
+        max-height: 2.7em !important;
+      }
+    }
+
+    /* --- 9. NÚT TẮT/BẬT HIỆU ỨNG GIÁNG SINH PHÍA TRÊN NÚT LOA & DỊU TUYẾT RƠI --- */
+    .snow-overlay,
+    .snow-overlay * {
+      pointer-events: none !important;
+    }
+    .xmas-fx-btn {
+      position: fixed;
+      bottom: 76px;
+      left: 20px;
+      z-index: 999;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid #f7e1ac;
+      background: linear-gradient(135deg, #c0262d 0%, #991b1b 100%);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      box-shadow: 0 0 0 0 rgba(192, 38, 45, 0.44), 0 8px 20px rgba(192, 38, 45, 0.34);
+      transition: transform 0.2s ease, background 0.22s ease, color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, opacity 0.22s ease;
+    }
+    .xmas-fx-btn.is-active {
+      animation: lumoraMusicGlow 2.4s ease-in-out infinite;
+    }
+    .xmas-fx-btn .xmas-fx-ico.is-spin {
+      animation: xmasFxSlowSpin 12s linear infinite;
+    }
+    @keyframes xmasFxSlowSpin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    .xmas-fx-btn.is-off {
+      background: #fffbf4 !important;
+      border-color: #1b4d3e !important;
+      color: #1b4d3e !important;
+      opacity: 0.78;
+      box-shadow: 0 4px 14px rgba(27, 77, 62, 0.18) !important;
+      animation: none !important;
+    }
+    .xmas-fx-btn:hover {
+      transform: translateY(-2px) scale(1.06);
+      opacity: 1;
+    }
+    .xmas-fx-btn:active {
+      transform: scale(0.95);
+    }
+    body.noel-off .ws-flake,
+    body.noel-off .side-flake,
+    body.noel-off .lumora-snow-burst,
+    body.noel-off .lumora-santa-intro {
+      display: none !important;
+    }
+    @media (max-width: 768px) {
+      .xmas-fx-btn {
+        width: 38px;
+        height: 38px;
+        bottom: 65px;
+        left: 16px;
+      }
+      .xmas-fx-btn svg {
+        width: 17px;
+        height: 17px;
+      }
+    }
+    @media print {
+      .xmas-fx-btn {
+        display: none !important;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .xmas-fx-btn,
+      .xmas-fx-btn .xmas-fx-ico.is-spin {
+        animation: none !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -20877,7 +21408,7 @@
           </button>
 
           <div class="dropdown-wrap" id="accDropdown">
-            <button type="button" class="fhs-icon-btn" data-action="toggle-dd" data-target="accDropdown" data-i18n-aria="hdr_account" aria-label="Tài khoản">
+            <button type="button" id="accDropdownBtn" class="fhs-icon-btn" data-action="toggle-dd" data-target="accDropdown" data-i18n-aria="hdr_account" aria-label="Tài khoản" aria-expanded="false">
               <span class="ico-wrap" id="accHeaderAvatar"><i data-lucide="user" class="lu-ico" aria-hidden="true"></i></span>
               <span class="ico-lbl" id="accHeaderLbl" data-i18n="hdr_account">Tài khoản</span>
             </button>
@@ -21152,6 +21683,16 @@
   </div>
   <div id="toastBox" aria-live="polite"></div>
 
+  <!-- Toggle Christmas Effects Button (positioned directly above Music Button) -->
+  <button type="button" class="xmas-fx-btn is-active" id="xmasFxToggleBtn" data-i18n-title="aria_xmas_fx" data-i18n-aria="aria_xmas_fx" title="Tắt/bật hiệu ứng Giáng sinh" aria-label="Tắt/bật hiệu ứng Giáng sinh" aria-pressed="true">
+    <svg class="xmas-fx-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/>
+      <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"/>
+      <polyline points="9 4 12 7 15 4"/><polyline points="9 20 12 17 15 20"/>
+      <polyline points="4 9 7 12 4 15"/><polyline points="20 9 17 12 20 15"/>
+    </svg>
+  </button>
+
   <!-- Background Music Player -->
   <audio id="lumoraBgMusic" src="images/lumora-bg.mp3" data-fallback-src="https://raw.githubusercontent.com/hqv0108-cpu/lumora/main/images/lumora-bg.mp3" loop autoplay preload="auto"></audio>
   <button type="button" class="bg-music-btn" id="bgMusicBtn" data-i18n-title="aria_music" data-i18n-aria="aria_music" title="Bật/tắt nhạc nền LUMORA" aria-label="Bật/tắt nhạc nền LUMORA" aria-pressed="false">
@@ -21218,7 +21759,7 @@
           (hoặc dán trực tiếp trên giao diện khi bấm nút Đăng nhập bằng Google).
        ============================================================ */
     const GOOGLE_CLIENT_ID_STORAGE_KEY = 'lumora_google_client_id';
-    const DEFAULT_GOOGLE_CLIENT_ID = 'PASTE_YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com';
+    const DEFAULT_GOOGLE_CLIENT_ID = "420595107133-ndd3cjim03l95ruf9279i6lesom3e4el.apps.googleusercontent.com";
 
     const COMPANY_INFO = {
       name: 'CÔNG TY CỔ PHẦN VĂN PHÒNG PHẨM LUMORA',
@@ -21356,6 +21897,7 @@
 
         gb_you: 'Bạn',
         aria_back_top: 'Lên đầu trang',
+        aria_xmas_fx: 'Tắt/bật hiệu ứng Giáng sinh',
         sg_prev: 'Quay sang trái',
         sg_next: 'Quay sang phải',
         sec_flash: 'FLASH SALE GIÁNG SINH',
@@ -21370,7 +21912,7 @@
         ord_tl_unit_item_sg: 'sản phẩm',
         ord_tl_more_items: 'sản phẩm khác',
         ord_tl_back: 'Quay lại',
-        ord_tl_est_prefix: 'Dự kiến',
+        ord_tl_est_prefix: 'Dự kiến:',
         ord_tl_s_placed: 'Đặt hàng thành công',
         ord_tl_d_placed_qr: 'Đơn hàng đã được tạo thành công trên hệ thống LUMORA.',
         ord_tl_d_placed_cod: 'Đơn hàng COD đã được tạo thành công trên hệ thống LUMORA.',
@@ -21554,6 +22096,7 @@
 
         gb_you: 'You',
         aria_back_top: 'Back to top',
+        aria_xmas_fx: 'Toggle Christmas effects',
         sg_prev: 'Rotate left',
         sg_next: 'Rotate right',
         sec_flash: 'CHRISTMAS FLASH SALE',
@@ -21568,7 +22111,7 @@
         ord_tl_unit_item_sg: 'item',
         ord_tl_more_items: 'more items',
         ord_tl_back: 'Back',
-        ord_tl_est_prefix: 'Est.',
+        ord_tl_est_prefix: 'Expected:',
         ord_tl_s_placed: 'Order Placed',
         ord_tl_d_placed_qr: 'Your order has been successfully created on LUMORA.',
         ord_tl_d_placed_cod: 'Your COD order has been successfully created on LUMORA.',
@@ -21752,6 +22295,7 @@
 
         gb_you: '您',
         aria_back_top: '返回顶部',
+        aria_xmas_fx: '开启/关闭圣诞特效',
         sg_prev: '向左旋转',
         sg_next: '向右旋转',
         sec_flash: '圣诞限时闪购',
@@ -21766,7 +22310,7 @@
         ord_tl_unit_item_sg: '件商品',
         ord_tl_more_items: '件其他商品',
         ord_tl_back: '返回',
-        ord_tl_est_prefix: '预计',
+        ord_tl_est_prefix: '预计：',
         ord_tl_s_placed: '下单成功',
         ord_tl_d_placed_qr: '订单已在 LUMORA 系统成功创建。',
         ord_tl_d_placed_cod: '货到付款订单已在 LUMORA 系统成功创建。',
@@ -24499,18 +25043,43 @@
     let _lumoraGisRetryTimer = null;
 
     function getGoogleClientId() {
-      const candidates = [
-        (typeof window !== 'undefined' && typeof window.LUMORA_GOOGLE_CLIENT_ID === 'string') ? window.LUMORA_GOOGLE_CLIENT_ID : '',
-        safeStorage.get(GOOGLE_CLIENT_ID_STORAGE_KEY) || '',
-        DEFAULT_GOOGLE_CLIENT_ID
-      ];
-      for (let i = 0; i < candidates.length; i++) {
-        const c = String(candidates[i] || '').trim();
-        if (c && !c.includes('PASTE_YOUR_') && !c.includes('YOUR_GOOGLE_CLIENT_ID') && c.endsWith('.apps.googleusercontent.com')) {
-          return c;
-        }
+      const fixedId = String(DEFAULT_GOOGLE_CLIENT_ID || '').trim();
+      if (fixedId && fixedId.endsWith('.apps.googleusercontent.com')) {
+        return fixedId;
+      }
+      if (typeof window !== 'undefined' && typeof window.LUMORA_GOOGLE_CLIENT_ID === 'string') {
+        const wId = window.LUMORA_GOOGLE_CLIENT_ID.trim();
+        if (wId && wId.endsWith('.apps.googleusercontent.com')) return wId;
       }
       return '';
+    }
+
+    function initLumoraGoogleIdentityAuto(retryCount) {
+      const clientId = getGoogleClientId();
+      if (!clientId) return false;
+      try {
+        if (window.google && window.google.accounts && window.google.accounts.id) {
+          if (_lumoraGisInitializedCid !== clientId) {
+            window.google.accounts.id.initialize({
+              client_id: clientId,
+              callback: handleGoogleCredentialResponse,
+              auto_select: false,
+              cancel_on_tap_outside: true,
+              itp_support: true
+            });
+            _lumoraGisInitializedCid = clientId;
+          }
+          if (document.getElementById('lumoraGoogleBtnSlot')) {
+            mountLumoraGoogleSignIn(0);
+          }
+          return true;
+        }
+      } catch (err) {}
+      const n = Number(retryCount || 0);
+      if (n < 16) {
+        setTimeout(() => initLumoraGoogleIdentityAuto(n + 1), 350);
+      }
+      return false;
     }
 
     function parseGoogleJwtPayload(token) {
@@ -24557,7 +25126,10 @@
 
       if (found) {
         // Giữ nguyên 100% dữ liệu cũ (Aura, lượt quay, đơn hàng, mã giảm giá...)
-        if (!found.avatar && pictureUrl) found.avatar = pictureUrl;
+        if (pictureUrl) {
+          found.picture = pictureUrl;
+          if (!found.avatar) found.avatar = pictureUrl;
+        }
         if (!found.googleSub && googleSub) found.googleSub = googleSub;
         if (!found.authProvider) found.authProvider = 'google';
         enrichUserNormFields(found);
@@ -24587,6 +25159,7 @@
         gender: 'Khác',
         birthday: '',
         avatar: pictureUrl,
+        picture: pictureUrl,
         addresses: [],
         savedCart: [],
         savedFavorites: [],
@@ -26923,24 +27496,70 @@
       refreshIcons();
     }
 
+    function getAccountAvatarInitials(u) {
+      if (!u) return 'L';
+      const rawName = String(u.name || u.rawName || u.email || u.phone || 'L').trim();
+      if (u.isGuest || u.id === 'guest_session' || /^khách(\s+lumora)?$/i.test(rawName)) return 'K';
+      const clean = rawName.replace(/@.*/, '').replace(/[^\p{L}\p{N}\s]/gu, ' ').trim();
+      const parts = clean.split(/\s+/).filter(Boolean);
+      if (parts.length >= 2) {
+        const a = parts[parts.length - 2].charAt(0);
+        const b = parts[parts.length - 1].charAt(0);
+        return (a + b).toUpperCase();
+      }
+      if (parts.length === 1) return parts[0].charAt(0).toUpperCase();
+      return 'L';
+    }
+
+    function getAccountAvatarGradient(u) {
+      if (u && (u.isGuest || u.id === 'guest_session')) {
+        return 'linear-gradient(135deg, #9e1b32, #c42b3b)';
+      }
+      const key = String((u && (u.email || u.phone || u.name || u.id)) || 'lumora');
+      let sum = 0;
+      for (let i = 0; i < key.length; i++) sum += key.charCodeAt(i);
+      return (sum % 2 === 0)
+        ? 'linear-gradient(135deg, #145338, #1e6b4a)'
+        : 'linear-gradient(135deg, #9e1b32, #c42b3b)';
+    }
+
+    function renderAccountInitialsHtml(u, size, isHeader) {
+      const initials = getAccountAvatarInitials(u);
+      const bg = getAccountAvatarGradient(u);
+      const sz = Number(size) || (isHeader ? 26 : 36);
+      const fz = Math.max(10, Math.round(sz * (initials.length > 1 ? 0.42 : 0.48)));
+      return `<span class="lumora-initials-av" style="background:${bg};font-size:${fz}px;" data-no-i18n="1">${esc(initials)}</span>`;
+    }
+
+    function getUserAvatarUrl(u) {
+      if (!u) return '';
+      const raw = String(u.picture || u.avatar || '').trim();
+      if (raw.startsWith('data:image/') || raw.startsWith('http://') || raw.startsWith('https://')) {
+        return raw;
+      }
+      return '';
+    }
+
     function syncHeaderAvatar(u) {
       const avSlot = document.getElementById('accHeaderAvatar');
       if (!avSlot) return;
       if (!u) {
-        avSlot.innerHTML = li('user'); refreshIcons();
+        avSlot.innerHTML = li('user');
+        refreshIcons();
         return;
       }
-      const av = u.avatar ? String(u.avatar) : '';
-      if (av.startsWith('data:image/') || av.startsWith('http')) {
-        avSlot.innerHTML = `<span class="hdr-avatar-circle"><img src="${esc(av)}" alt="${esc(u.name)}" class="hdr-avatar-img" data-avatar-fallback="1" /></span>`;
+      const avUrl = getUserAvatarUrl(u);
+      if (avUrl) {
+        avSlot.innerHTML = `<span class="hdr-avatar-circle"><img src="${esc(avUrl)}" alt="${esc(u.name)}" class="hdr-avatar-img" referrerpolicy="no-referrer" data-avatar-fallback="1" /></span>`;
         return;
       }
-      const preset = AVATAR_PRESETS.find(p => p.id === av);
+      const avKey = u.avatar ? String(u.avatar) : '';
+      const preset = AVATAR_PRESETS.find(p => p.id === avKey && p.id !== 'preset:mascot');
       if (preset) {
-        avSlot.innerHTML = `<span class="hdr-avatar-circle" style="background:${preset.bg};font-size:13px;">${preset.ico}</span>`;
+        avSlot.innerHTML = `<span class="hdr-avatar-circle" style="background:${preset.bg};color:${preset.fg || '#145338'};">${svgIcon(preset.icoName || 'user', 14)}</span>`;
         return;
       }
-      avSlot.innerHTML = `<span class="hdr-avatar-circle">${renderLumoraMascot(22)}</span>`;
+      avSlot.innerHTML = `<span class="hdr-avatar-circle">${renderAccountInitialsHtml(u, 26, true)}</span>`;
     }
 
     function openLoginRequiredModal(featureText) {
@@ -27018,7 +27637,7 @@
         }
         if (ddMenu) {
           ddMenu.innerHTML = `<div style="padding:8px 12px;border-bottom:1px solid #F1F5F9;margin-bottom:4px;display:flex;align-items:center;gap:9px;">
-              <div style="width:34px;height:34px;border-radius:50%;overflow:hidden;border:1.5px solid #E6B85C;flex-shrink:0;background:#FFF1F2;">${renderUserAvatar(u, 34)}</div>
+              <div class="dd-avatar-circle">${renderUserAvatar(u, 38)}</div>
               <div style="min-width:0;">
                 <div data-no-i18n="1" style="font-size:12.5px;font-weight:800;color:var(--text-strong);">${esc(u.name)}</div>
                 <div style="font-size:11px;color:var(--fhs-red);font-weight:700;">${isRegisteredUser(u) ? 'Thành viên LUMORA' : 'Chế độ trải nghiệm • LUMORA'}</div>
@@ -31879,10 +32498,9 @@
             <div class="sr-tt-body">
               <h3 class="sr-tt-name">${esc(item.displayName)}</h3>
               <div class="sr-tt-price">${esc(item.priceText)}</div>
-              <p class="sr-tt-desc">${esc(typeof translateText === 'function' ? translateText(item.shortDesc) : item.shortDesc)}</p>
-            </div>
-            <div class="sr-tt-cta-wrap">
-              <button type="button" class="sr-tt-cta" data-nav="detail" data-id="${esc(item.id)}">${esc(ctaLabel)}</button>
+              <div class="sr-tt-cta-wrap">
+                <button type="button" class="sr-tt-cta" data-nav="detail" data-id="${esc(item.id)}">${esc(ctaLabel)}</button>
+              </div>
             </div>
           `
           : `
@@ -34703,34 +35321,57 @@
 
       const checkSvg = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`;
 
-      // Xác định trạng thái từng bước: 'done' | 'current' | 'pending'
-      function stateAt(stepIdx) {
+      const nowMs = Date.now();
+      const stepDates = computeOrderStepTimes(o, isQr);
+      const lastIdx = isQr ? 4 : 3;
+
+      // Xác định từng bước ĐÃ HOÀN THÀNH thực tế hay CHƯA HOÀN THÀNH (so sánh trạng thái thực tế & mốc thời gian với hiện tại)
+      function isStepActuallyDone(stepIdx) {
+        if (stepIdx === 0) return true; // Bước 1: Đặt hàng thành công luôn đã hoàn thành
+        if (status === 'cancelled') return false;
+        const dt = stepDates[stepIdx];
         if (isQr) {
-          // QR / Online (5 bước): 0 Đặt hàng, 1 Thanh toán, 2 Đang xử lý, 3 Lấy hàng, 4 Giao hàng
-          if (status === 'pending_transfer') return stepIdx === 0 ? 'done' : (stepIdx === 1 ? 'current' : 'pending');
-          if (status === 'paid' || status === 'processing') return stepIdx <= 1 ? 'done' : (stepIdx === 2 ? 'current' : 'pending');
-          if (status === 'pickup') return stepIdx <= 2 ? 'done' : (stepIdx === 3 ? 'current' : 'pending');
-          if (status === 'shipping') return stepIdx <= 3 ? 'done' : 'current';
-          if (status === 'delivered') return 'done';
-          return stepIdx === 0 ? 'done' : 'pending';
+          // 0: Đặt hàng, 1: Thanh toán, 2: Đang xử lý, 3: Lấy hàng, 4: Giao hàng
+          if (stepIdx === 1) return isPaid && (!dt || Boolean(o.paidAt) || dt.getTime() <= nowMs);
+          if (stepIdx === 2) return ['pickup', 'shipping', 'delivered'].includes(status) && (Boolean(o.processingAt) || !dt || dt.getTime() <= nowMs);
+          if (stepIdx === 3) return ['shipping', 'delivered'].includes(status) && (Boolean(o.pickupAt) || !dt || dt.getTime() <= nowMs);
+          if (stepIdx === 4) return status === 'delivered';
+          return false;
         }
-        // COD (4 bước): 0 Đặt hàng, 1 Đang xử lý, 2 Lấy hàng, 3 Giao hàng
-        if (status === 'pending_cod' || status === 'processing') return stepIdx === 0 ? 'done' : (stepIdx === 1 ? 'current' : 'pending');
-        if (status === 'pickup') return stepIdx <= 1 ? 'done' : (stepIdx === 2 ? 'current' : 'pending');
-        if (status === 'shipping') return stepIdx <= 2 ? 'done' : 'current';
-        if (status === 'delivered') return 'done';
-        return stepIdx === 0 ? 'done' : 'pending';
+        // COD (4 bước): 0: Đặt hàng, 1: Đang xử lý, 2: Lấy hàng, 3: Giao hàng
+        if (stepIdx === 1) return ['pickup', 'shipping', 'delivered'].includes(status) && (Boolean(o.processingAt) || !dt || dt.getTime() <= nowMs);
+        if (stepIdx === 2) return ['shipping', 'delivered'].includes(status) && (Boolean(o.pickupAt) || !dt || dt.getTime() <= nowMs);
+        if (stepIdx === 3) return status === 'delivered';
+        return false;
       }
 
-      const estPrefix = t('ord_tl_est_prefix', currentLang === 'en' ? 'Est.' : (currentLang === 'cn' ? '预计' : 'Dự kiến'));
-      const stepDates = computeOrderStepTimes(o, isQr);
+      function stateAt(stepIdx) {
+        return isStepActuallyDone(stepIdx) ? 'done' : 'pending';
+      }
+
+      const estPrefix = t('ord_tl_est_prefix', currentLang === 'en' ? 'Expected:' : (currentLang === 'cn' ? '预计：' : 'Dự kiến:'));
       const fmtStepTime = (idx) => {
-        const stCls = stateAt(idx);
+        const done = isStepActuallyDone(idx);
         const dt = stepDates[idx];
-        if (!dt) return '';
-        if (stCls === 'done' || stCls === 'current') return fmtOrderDateObj(dt);
         const p = n => String(n).padStart(2, '0');
-        return `${estPrefix} ${p(dt.getDate())}/${p(dt.getMonth() + 1)}/${dt.getFullYear()}`;
+        // Bước 1: luôn hiển thị ngày/giờ đặt hàng thực tế
+        if (idx === 0) return dt ? fmtOrderDateObj(dt) : (o.date || '');
+        // Bước cuối (Giao hàng): khi chưa giao thành công chỉ hiển thị nhãn ngày dự kiến (KHÔNG hiện giờ cụ thể)
+        if (idx === lastIdx) {
+          if (done) {
+            const actualDeliv = parseOrderStepDateObj(o.deliveredAt) || dt;
+            return actualDeliv ? fmtOrderDateObj(actualDeliv) : '';
+          }
+          if (!dt) return '';
+          const dateOnly = `${p(dt.getDate())}/${p(dt.getMonth() + 1)}/${dt.getFullYear()}`;
+          return currentLang === 'cn' ? `${estPrefix}${dateOnly}` : `${estPrefix} ${dateOnly}`;
+        }
+        // Các bước trung gian (Thanh toán / Đang xử lý / Lấy hàng): chưa hoàn thành -> để trống thời gian
+        if (!done) return '';
+        if (isQr && idx === 1 && o.paidAt) return String(o.paidAt);
+        if ((isQr ? idx === 2 : idx === 1) && o.processingAt) return String(o.processingAt);
+        if ((isQr ? idx === 3 : idx === 2) && o.pickupAt) return String(o.pickupAt);
+        return dt ? fmtOrderDateObj(dt) : '';
       };
       const steps = isQr ? [
         { title: t('ord_tl_s_placed'),     time: fmtStepTime(0), desc: t('ord_tl_d_placed_qr') },
@@ -34783,13 +35424,13 @@
           </div>` : `<ol class="ord-tl-list">
             ${steps.map((s, idx) => {
               const stCls = stateAt(idx);
-              const iconHtml = stCls === 'done'
-                ? checkSvg
-                : (stCls === 'current' ? '<span class="ord-tl-spinner" aria-hidden="true"></span>' : '');
+              const nextDone = idx < steps.length - 1 ? (stateAt(idx + 1) === 'done') : false;
+              const lineCls = (stCls === 'done' && nextDone) ? 'is-line-done' : 'is-line-pending';
+              const iconHtml = stCls === 'done' ? checkSvg : '';
               return `<li class="ord-tl-item is-${stCls}">
                 <div class="ord-tl-rail">
                   <span class="ord-tl-node">${iconHtml}</span>
-                  ${idx < steps.length - 1 ? '<span class="ord-tl-line" aria-hidden="true"></span>' : ''}
+                  ${idx < steps.length - 1 ? `<span class="ord-tl-line ${lineCls}" aria-hidden="true"></span>` : ''}
                 </div>
                 <div class="ord-tl-body">
                   <div class="ord-tl-step-head">
@@ -35031,15 +35672,17 @@
     }
 
     function renderUserAvatar(u, size) {
-      const av = u && u.avatar ? String(u.avatar) : '';
-      if (av.startsWith('data:image/') || av.startsWith('http')) {
-        return `<img src="${esc(av)}" alt="Ảnh đại diện" data-avatar-fallback="1" />`;
+      const sz = Number(size) || 40;
+      const avUrl = getUserAvatarUrl(u);
+      if (avUrl) {
+        return `<img src="${esc(avUrl)}" alt="${esc((u && u.name) || 'Ảnh đại diện')}" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;" data-avatar-fallback="1" />`;
       }
-      const preset = AVATAR_PRESETS.find(p => p.id === av);
+      const avKey = u && u.avatar ? String(u.avatar) : '';
+      const preset = AVATAR_PRESETS.find(p => p.id === avKey && p.id !== 'preset:mascot');
       if (preset) {
-        return `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:${preset.bg};color:${preset.fg || '#1b4d3e'};">${svgIcon(preset.icoName || 'user', Math.round((size || 56) * 0.52))}</div>`;
+        return `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:${preset.bg};color:${preset.fg || '#145338'};">${svgIcon(preset.icoName || 'user', Math.round(sz * 0.52))}</div>`;
       }
-      return renderLumoraMascot(size || 56);
+      return renderAccountInitialsHtml(u, sz, sz <= 28);
     }
 
     function getMemberStats(u) {
@@ -36829,14 +37472,15 @@
       if (bucket === lastSnowBucket && snowOverlay.childElementCount > 0) return;
       lastSnowBucket = bucket;
 
-      const totalCount = isMob ? 28 : 48;
+      // V77: Mật độ dịu nhẹ hơn (Mobile 14, Desktop 26), nhỏ gọn, opacity 0.45–0.75, rơi chậm tự nhiên
+      const totalCount = isMob ? 14 : 26;
       const frag = document.createDocumentFragment();
       for (let i = 0; i < totalCount; i++) {
         const isIcon = (i % 3 === 0);
         const fallWrap = document.createElement('span');
         fallWrap.className = 'snow-fall';
         const leftPct = (Math.random() * 100).toFixed(2);
-        const fallDur = (isIcon ? (13 + Math.random() * 9) : (10 + Math.random() * 10)).toFixed(2);
+        const fallDur = (isIcon ? (18 + Math.random() * 10) : (15 + Math.random() * 11)).toFixed(2);
         const fallDelay = (-Math.random() * Number(fallDur)).toFixed(2);
         fallWrap.style.left = leftPct + '%';
         fallWrap.style.animationDuration = fallDur + 's';
@@ -36844,8 +37488,8 @@
 
         const swayWrap = document.createElement('span');
         swayWrap.className = 'snow-sway';
-        const swayAmp = (10 + Math.random() * 24).toFixed(1);
-        const swayDur = (3.4 + Math.random() * 3.6).toFixed(2);
+        const swayAmp = (8 + Math.random() * 14).toFixed(1);
+        const swayDur = (4.8 + Math.random() * 3.6).toFixed(2);
         const swayDelay = (-Math.random() * Number(swayDur)).toFixed(2);
         swayWrap.style.setProperty('--sway', swayAmp + 'px');
         swayWrap.style.animationDuration = swayDur + 's';
@@ -36855,17 +37499,17 @@
         if (isIcon) {
           flake.className = 'snow-icon';
           flake.textContent = SNOW_ICONS[i % SNOW_ICONS.length];
-          const sz = Math.round(10 + Math.random() * 8);
+          const sz = Math.round(8 + Math.random() * 5);
           flake.style.fontSize = sz + 'px';
-          flake.style.opacity = (0.58 + Math.random() * 0.34).toFixed(2);
-          flake.style.animationDuration = (7 + Math.random() * 8).toFixed(2) + 's';
+          flake.style.opacity = (0.45 + Math.random() * 0.28).toFixed(2);
+          flake.style.animationDuration = (11 + Math.random() * 9).toFixed(2) + 's';
           if (i % 2 === 0) flake.style.animationDirection = 'reverse';
         } else {
           flake.className = 'snow-dot';
-          const sz = (2 + Math.random() * 4).toFixed(1);
+          const sz = (2 + Math.random() * 2.4).toFixed(1);
           flake.style.width = sz + 'px';
           flake.style.height = sz + 'px';
-          flake.style.opacity = (0.48 + Math.random() * 0.42).toFixed(2);
+          flake.style.opacity = (0.45 + Math.random() * 0.30).toFixed(2);
         }
 
         swayWrap.appendChild(flake);
@@ -36876,11 +37520,94 @@
       snowOverlay.appendChild(frag);
     }
 
-    function applyNoelState() {
-      document.body.classList.remove('noel-off');
-      buildFullScreenSnow();
+    const XMAS_FX_STORAGE_KEY = 'lumora_xmas_fx';
+    const XMAS_FX_ICON_ON = `<svg class="xmas-fx-ico is-spin" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"/><polyline points="9 4 12 7 15 4"/><polyline points="9 20 12 17 15 20"/><polyline points="4 9 7 12 4 15"/><polyline points="20 9 17 12 20 15"/></svg>`;
+    const XMAS_FX_ICON_OFF = `<svg class="xmas-fx-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="22" opacity="0.55"/><line x1="2" y1="12" x2="22" y2="12" opacity="0.55"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07" opacity="0.55"/><line x1="19.07" y1="4.93" x2="4.93" y2="19.07" opacity="0.55"/><line x1="3" y1="21" x2="21" y2="3" stroke-width="2.6"/></svg>`;
+
+    function isXmasFxEnabled() {
+      try {
+        const val = safeStorage.get(XMAS_FX_STORAGE_KEY);
+        return val !== 'off';
+      } catch (e) {
+        return true;
+      }
     }
-    window.addEventListener('resize', () => { buildFullScreenSnow(); });
+
+    function syncXmasFxButton(enabled) {
+      const btn = document.getElementById('xmasFxToggleBtn');
+      if (!btn) return;
+      btn.classList.toggle('is-active', enabled);
+      btn.classList.toggle('is-off', !enabled);
+      btn.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+      btn.innerHTML = enabled ? XMAS_FX_ICON_ON : XMAS_FX_ICON_OFF;
+    }
+
+    function applyNoelState() {
+      const enabled = isXmasFxEnabled();
+      document.body.classList.toggle('noel-off', !enabled);
+      syncXmasFxButton(enabled);
+      if (enabled) {
+        buildFullScreenSnow();
+      } else if (snowOverlay) {
+        snowOverlay.innerHTML = '';
+        lastSnowBucket = '';
+        document.querySelectorAll('.lumora-snow-burst, .lumora-santa-intro').forEach(el => {
+          if (el && el.parentNode) el.parentNode.removeChild(el);
+        });
+      }
+    }
+
+    (function initXmasFxToggleBtn() {
+      const btn = document.getElementById('xmasFxToggleBtn');
+      if (!btn) return;
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const nextOn = !isXmasFxEnabled();
+        try { safeStorage.set(XMAS_FX_STORAGE_KEY, nextOn ? 'on' : 'off'); } catch (err) {}
+        applyNoelState();
+      });
+    })();
+    /* V77: Bắt trực tiếp sự kiện click vào nút Tài khoản (#accDropdownBtn) với stopPropagation() */
+    (function initAccountDropdownToggleV77() {
+      const btn = document.getElementById('accDropdownBtn');
+      const wrap = document.getElementById('accDropdown');
+      if (!btn || !wrap) return;
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const sug = document.getElementById('searchSuggest');
+        if (sug) sug.classList.remove('open');
+        const isOpen = wrap.classList.contains('open');
+        document.querySelectorAll('.dropdown-wrap.open').forEach(x => {
+          if (x !== wrap) {
+            x.classList.remove('open');
+            const m = x.querySelector('.dropdown-menu');
+            if (m) m.style.top = '';
+            const tr = x.querySelector('[aria-expanded]');
+            if (tr) tr.setAttribute('aria-expanded', 'false');
+          }
+        });
+        if (isOpen) {
+          wrap.classList.remove('open');
+          btn.setAttribute('aria-expanded', 'false');
+          const m = wrap.querySelector('.dropdown-menu');
+          if (m) m.style.top = '';
+        } else {
+          wrap.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+          if (window.innerWidth <= 768) {
+            const m = wrap.querySelector('.dropdown-menu');
+            if (m) {
+              const rect = btn.getBoundingClientRect();
+              const host = btn.closest('.sticky-header-group');
+              const hostTop = host ? host.getBoundingClientRect().top : 0;
+              m.style.top = Math.max(46, Math.round(rect.bottom - hostTop + 8)) + 'px';
+            }
+          }
+        }
+      });
+    })();
+
+    window.addEventListener('resize', () => { if (isXmasFxEnabled()) buildFullScreenSnow(); });
 
     /* ============================================================
        12. LIVE CHAT — TRỢ LÝ LUMORA 24/7 (AN TOÀN & THÔNG MINH)
@@ -37457,7 +38184,10 @@
       if (img && img.tagName === 'IMG' && img.getAttribute('data-avatar-fallback') === '1') {
         img.removeAttribute('data-avatar-fallback');
         const wrap = img.parentElement;
-        if (wrap) wrap.innerHTML = renderLumoraMascot(wrap.classList.contains('hdr-avatar-circle') ? 22 : 52);
+        if (wrap) {
+          const isHdr = wrap.classList.contains('hdr-avatar-circle');
+          wrap.innerHTML = renderAccountInitialsHtml(getCurrentUser(), isHdr ? 26 : 38, isHdr);
+        }
         return;
       }
       if (img && img.tagName === 'IMG' && img.getAttribute('data-prod-img') === '1') {
@@ -37543,6 +38273,13 @@
         const targetPage = navEl.getAttribute('data-nav');
         const targetTab = navEl.getAttribute('data-tab') || '';
 
+        document.querySelectorAll('.dropdown-wrap.open').forEach(x => {
+          x.classList.remove('open');
+          const m = x.querySelector('.dropdown-menu');
+          if (m) m.style.top = '';
+          const trig = x.querySelector('[aria-expanded]');
+          if (trig) trig.setAttribute('aria-expanded', 'false');
+        });
         if (!getCurrentUser()) {
           if (targetPage === 'cart') { pendingAuthRedirect = { page: 'cart', opts: {} }; openLoginRequiredModal('xem và quản lý giỏ hàng'); return; }
           if (targetPage === 'checkout') { pendingAuthRedirect = { page: 'checkout', opts: {} }; openLoginRequiredModal('tiến hành thanh toán'); return; }
@@ -37595,35 +38332,30 @@
       }
 
       const actEl = e.target.closest('[data-action]');
-      if (e.target.closest('.search-wrap')) {
-        document.querySelectorAll('.dropdown-wrap.open').forEach(x => {
-          x.classList.remove('open');
-          const m = x.querySelector('.dropdown-menu');
-          if (m) m.style.top = '';
-        });
-      }
+      const act = actEl ? actEl.getAttribute('data-action') : '';
+      const isToggleDd = act === 'toggle-dd';
+      const toggleTargetId = isToggleDd ? (actEl.getAttribute('data-target') || '') : '';
+
       if (!e.target.closest('.search-wrap')) {
-        document.querySelectorAll('.dropdown-wrap.open').forEach(x => {
-          x.classList.remove('open');
-          const m = x.querySelector('.dropdown-menu');
-          if (m) m.style.top = '';
-        });
         const sug = document.getElementById('searchSuggest');
         if (sug && sug.classList.contains('open')) sug.classList.remove('open');
       }
-      if (!e.target.closest('#langDropdown')) {
-        const lw = document.getElementById('langDropdown');
-        const lt = document.getElementById('langTriggerBtn');
-        if (lw && lw.classList.contains('open')) lw.classList.remove('open');
-        if (lt) lt.setAttribute('aria-expanded', 'false');
+
+      // Nếu không phải click vào nút toggle-dd, tự động đóng các dropdown khi bấm ra ngoài hoặc bấm vào mục bên trong menu
+      if (!isToggleDd) {
+        const clickedDdItem = Boolean(e.target.closest('.dropdown-menu .dd-item, .lang-option-btn, .notif-item'));
+        document.querySelectorAll('.dropdown-wrap.open').forEach(x => {
+          if (clickedDdItem || !x.contains(e.target)) {
+            x.classList.remove('open');
+            const m = x.querySelector('.dropdown-menu');
+            if (m) m.style.top = '';
+            const trig = x.querySelector('[aria-expanded]');
+            if (trig) trig.setAttribute('aria-expanded', 'false');
+          }
+        });
       }
-      if (!actEl) {
-        if (!e.target.closest('.dropdown-wrap')) {
-          document.querySelectorAll('.dropdown-wrap.open').forEach(x => x.classList.remove('open'));
-        }
-        return;
-      }
-      const act = actEl.getAttribute('data-action');
+
+      if (!actEl) return;
 
       if (act === 'goto-auth') {
         const retPage = actEl.getAttribute('data-return') || '';
@@ -37710,19 +38442,23 @@
       }
 
       if (act === 'toggle-dd') {
+        e.stopPropagation();
         const id = actEl.getAttribute('data-target');
         if (id === 'notifDropdown') renderNotifications();
         const sug = document.getElementById('searchSuggest');
         if (sug) sug.classList.remove('open');
         const wrap = document.getElementById(id);
-        const wasOpen = wrap && wrap.classList.contains('open');
+        const wasOpen = Boolean(wrap && wrap.classList.contains('open'));
         document.querySelectorAll('.dropdown-wrap.open').forEach(x => {
           x.classList.remove('open');
           const m = x.querySelector('.dropdown-menu');
           if (m) m.style.top = '';
+          const trig = x.querySelector('[aria-expanded]');
+          if (trig) trig.setAttribute('aria-expanded', 'false');
         });
         if (wrap && !wasOpen) {
           wrap.classList.add('open');
+          actEl.setAttribute('aria-expanded', 'true');
           if (window.innerWidth <= 768 && (id === 'notifDropdown' || id === 'accDropdown')) {
             const m = wrap.querySelector('.dropdown-menu');
             if (m) {
@@ -37732,6 +38468,8 @@
               m.style.top = Math.max(46, Math.round(rect.bottom - hostTop + 8)) + 'px';
             }
           }
+        } else {
+          actEl.setAttribute('aria-expanded', 'false');
         }
         const langTrig = document.getElementById('langTriggerBtn');
         const langWrap = document.getElementById('langDropdown');
@@ -37855,25 +38593,22 @@
           toast(t('vqr_guard_blocked'));
           return;
         } else if (!isTransfer && (o.status === 'pending_cod' || o.status === 'processing')) {
-          o.processingAt = fmtOrderDateObj(stTimes[1]);
+          o.processingAt = nowStr();
           o.status = 'pickup';
-          o.pickupAt = fmtOrderDateObj(stTimes[2]);
           toast(`[Giả lập] Đơn #${oid} đã chuyển sang: ${t('ord_tl_s_pickup')}`);
         } else if (o.status === 'paid' || o.status === 'processing') {
-          o.paidAt = fmtOrderDateObj(stTimes[1]);
-          o.processingAt = fmtOrderDateObj(stTimes[2]);
+          if (!o.paidAt) o.paidAt = nowStr();
+          o.processingAt = nowStr();
           o.status = 'pickup';
-          o.pickupAt = fmtOrderDateObj(stTimes[3]);
           toast(`[Giả lập] Đơn #${oid} đã chuyển sang: ${t('ord_tl_s_pickup')}`);
         } else if (o.status === 'pickup') {
+          o.pickupAt = nowStr();
           o.status = 'shipping';
-          o.shippingAt = fmtOrderDateObj(stTimes[isTransfer ? 4 : 3]);
+          o.shippingAt = nowStr();
           toast(`[Giả lập] Đơn #${oid} đã chuyển sang: ${t('ord_tl_s_shipping')}`);
         } else if (o.status === 'shipping') {
-          const prevShip = parseOrderStepDateObj(o.shippingAt) || stTimes[isTransfer ? 4 : 3];
-          const delivDt = new Date(prevShip.getTime() + 60 * 60000);
           o.status = 'delivered';
-          o.deliveredAt = fmtOrderDateObj(delivDt);
+          o.deliveredAt = nowStr();
           toast(`[Giả lập] Đơn #${oid} đã Hoàn tất nhận hàng! Bạn có thể đánh giá sản phẩm.`);
         }
         persist();
@@ -38135,13 +38870,13 @@
         const cid = getGoogleClientId();
         const hasGis = Boolean(window.google && window.google.accounts && window.google.accounts.id);
         if (cid && hasGis) {
+          initLumoraGoogleIdentityAuto(0);
           mountLumoraGoogleSignIn(0);
           try { window.google.accounts.id.prompt(); } catch (e) {}
-        } else if (cid && !hasGis) {
-          toast('Đang tải thư viện Google Identity Services... Vui lòng kiểm tra kết nối mạng và thử lại.');
-          mountLumoraGoogleSignIn(0);
         } else {
-          openGoogleConfigModal();
+          toast('Đang kết nối Google Sign-In... Vui lòng thử lại sau giây lát.');
+          initLumoraGoogleIdentityAuto(0);
+          mountLumoraGoogleSignIn(0);
         }
       } else if (act === 'acc-logout') {
         stopAuraGame();
@@ -39170,7 +39905,7 @@
     setLanguage(currentLang, { skipRerender: true });
     updateBadges();
     refreshIcons();
-    window.addEventListener('load', refreshIcons);
+    window.addEventListener('load', () => { refreshIcons(); initLumoraGoogleIdentityAuto(0); });
     (function bootFromHash() {
       const parsed = parseRouteFromHash(window.location.hash);
       const bootOpts = Object.assign({}, parsed.opts, {
@@ -39820,4 +40555,4 @@
   </script>
 
 </body></html>
-Đang hiển thị index-v76.html.
+Đang hiển thị index.html.
