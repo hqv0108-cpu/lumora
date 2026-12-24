@@ -46571,10 +46571,6 @@
       }, { passive: true });
     })();
 
-    // Khởi tạo ngôn ngữ đã lưu (mặc định lần đầu là 'vi')
-    setLanguage(safeStorage.get(LANG_STORAGE_KEY) || 'vi');
-  })();
-  
     /* ============================================================
        V93: Ô CỬA SỔ NHỎ CHỌN PHÂN LOẠI & SỐ LƯỢNG TRÊN THẺ SẢN PHẨM
        ============================================================ */
@@ -46818,6 +46814,10 @@
         if (e.key === 'Escape') closeQuickCartPopover();
       });
     })();
+
+    // Khởi tạo ngôn ngữ đã lưu (mặc định lần đầu là 'vi')
+    setLanguage(safeStorage.get(LANG_STORAGE_KEY) || 'vi');
+  })();
 </script>
 
 </body></html>
