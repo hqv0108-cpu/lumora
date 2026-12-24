@@ -2,8 +2,8 @@
 <html lang="vi"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- LUMORA Version: V85 (2026-12-24) -->
-  <meta name="lumora-version" content="V85">
+  <!-- LUMORA Version: V86 (2026-12-24) -->
+  <meta name="lumora-version" content="V86">
   <title>Văn phòng phẩm Lumora</title>
   <link rel="icon" type="image/webp" href="images/logonoel.webp">
   <link rel="shortcut icon" type="image/webp" href="images/logonoel.webp">
@@ -23468,10 +23468,10 @@
 
 
     /* ============================================================
-       V85 UPGRADE (2026-12-24):
-       1. Toast góc dưới bên phải (right: 20px; bottom: 80px; z-index: 99999) nền tối + icon dấu tích xanh lá
-       2. Bảng phụ nhỏ (Mini Popover) sát dưới nút Giỏ hàng của thẻ sản phẩm (position: absolute; z-index: 60)
-       4. Hiệu ứng rung icon Giỏ hàng & Yêu thích trên Header (@keyframes lumoraHeaderShake) đồng bộ PC & Mobile
+       V86 UPGRADE (2026-12-24):
+       1. Toast góc dưới bên phải (right: 20px; bottom: 80px; z-index: 99999) + ẩn mượt
+       2. Bảng phụ #quick-add-backdrop & #quick-add-popover gắn trực tiếp cuối document.body (position: fixed)
+       3. Hiệu ứng rung icon Giỏ hàng & Yêu thích trên Header (độ ưu tiên CSS cao, đồng bộ PC & Mobile)
        ============================================================ */
 
     /* --- 1. TOAST GÓC DƯỚI BÊN PHẢI (PHÍA TRÊN NÚT CHAT LUMORA) --- */
@@ -23508,6 +23508,7 @@
       transition: opacity 0.24s ease, transform 0.24s ease !important;
     }
     .toast.is-hiding {
+      animation: none !important;
       opacity: 0 !important;
       transform: translate3d(24px, 0, 0) scale(0.96) !important;
     }
@@ -23540,91 +23541,69 @@
       }
     }
 
-    /* --- 2. BẢNG PHỤ NHỎ (MINI POPOVER) SÁT CẠNH / PHÍA DƯỚI NÚT GIỎ HÀNG THẺ SẢN PHẨM --- */
-    .lumora-pop-ancestor {
-      overflow: visible !important;
-      z-index: 55 !important;
+    /* --- 2. BẢNG PHỤ GẮN TRỰC TIẾP VÀO document.body (position: fixed, KHÔNG BỊ CẮT/CHE) --- */
+    #quick-add-backdrop {
+      position: fixed !important;
+      inset: 0 !important;
+      background: rgba(0, 0, 0, 0.35) !important;
+      z-index: 9999998 !important;
+      display: none;
     }
-    .prod-card.has-mini-popover {
-      overflow: visible !important;
-      z-index: 65 !important;
-      transform: none !important;
-    }
-    .prod-mini-popover.v85-card-popover {
-      position: absolute !important;
-      top: calc(100% + 8px) !important;
-      bottom: auto !important;
-      left: 0 !important;
-      right: auto !important;
-      width: max(100%, 248px) !important;
-      max-width: min(296px, calc(100vw - 24px)) !important;
-      z-index: 60 !important;
+    #quick-add-popover {
+      position: fixed !important;
+      z-index: 9999999 !important;
+      display: none;
       background: #fffdf8 !important;
-      border: 1px solid #e6d7be !important;
-      border-radius: 12px !important;
-      padding: 12px 13px 13px !important;
-      box-shadow: 0 14px 34px rgba(31, 27, 24, 0.2), 0 4px 12px rgba(158, 27, 50, 0.08) !important;
-      animation: pmpV85Drop 0.18s cubic-bezier(0.22, 1, 0.36, 1) !important;
-      text-align: left !important;
+      border: 1px solid #e5d8c8 !important;
+      border-radius: 14px !important;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.25) !important;
+      padding: 16px !important;
       box-sizing: border-box !important;
+      color: #1f1b18;
+      text-align: left;
+      max-width: calc(100vw - 24px);
+      max-height: 82vh;
+      overflow-y: auto;
     }
-    .prod-mini-popover.v85-card-popover::before {
-      content: '';
-      position: absolute;
-      top: -6px;
-      left: 24px;
-      width: 11px;
-      height: 11px;
-      background: #fffdf8;
-      border-top: 1px solid #e6d7be;
-      border-left: 1px solid #e6d7be;
-      transform: rotate(45deg);
-    }
-    .prod-mini-popover.v85-card-popover.align-right {
-      left: auto !important;
-      right: 0 !important;
-    }
-    .prod-mini-popover.v85-card-popover.align-right::before {
-      left: auto;
-      right: 24px;
-    }
-    .prod-mini-popover.v85-card-popover.open-up {
-      top: auto !important;
-      bottom: calc(100% + 8px) !important;
-    }
-    .prod-mini-popover.v85-card-popover.open-up::before {
-      top: auto;
-      bottom: -6px;
-      border-top: 0;
-      border-left: 0;
-      border-right: 1px solid #e6d7be;
-      border-bottom: 1px solid #e6d7be;
-    }
-    @keyframes pmpV85Drop {
-      from { opacity: 0; transform: translateY(-6px) scale(0.97); }
-      to   { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .pmp-v85-head {
+    .qap-head {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 9px;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 11px;
+      border-bottom: 1px dashed #e6d7be;
     }
-    .pmp-v85-title {
-      font-size: 13px;
+    .qap-head-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .qap-title {
+      font-size: 14px;
       font-weight: 800;
       color: #1f1b18;
       line-height: 1.25;
     }
-    .pmp-v85-close {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      border: 0;
-      background: transparent;
+    .qap-prod-name {
+      font-size: 12px;
+      font-weight: 600;
       color: #78716c;
-      font-size: 17px;
+      line-height: 1.3;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .qap-close {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid #e5d8c8;
+      background: #ffffff;
+      color: #57534e;
+      font-size: 18px;
       font-weight: 700;
       line-height: 1;
       display: inline-flex;
@@ -23633,81 +23612,90 @@
       padding: 0;
       cursor: pointer;
       flex-shrink: 0;
-      transition: background 0.15s ease, color 0.15s ease;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
-    .pmp-v85-close:hover {
+    .qap-close:hover {
       background: #fee2e2;
-      color: #b91c1c;
+      border-color: #fca5a5;
+      color: #9e1b32;
     }
-    .pmp-v85-vars {
+    .qap-vars {
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      max-height: 138px;
+      gap: 7px;
+      max-height: 180px;
       overflow-y: auto;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       padding-right: 2px;
       scrollbar-width: thin;
       scrollbar-color: #d6c3a5 transparent;
     }
-    .pmp-v85-opt {
+    .qap-opt {
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: flex-start;
-      padding: 7px 10px;
-      border-radius: 8px;
+      padding: 8px 11px;
+      border-radius: 9px;
       border: 1.5px solid #e2d6c3;
       background: #ffffff;
       color: #292524;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 700;
       line-height: 1.3;
       text-align: left;
       cursor: pointer;
       transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
     }
-    .pmp-v85-opt-label {
+    .qap-opt-label {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       min-width: 0;
       word-break: break-word;
     }
-    .pmp-v85-opt:hover:not(:disabled) {
-      border-color: #c92127;
+    .qap-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.22);
+      flex-shrink: 0;
+    }
+    .qap-opt:hover:not(:disabled) {
+      border-color: #9e1b32;
       color: #9e1b32;
     }
-    .pmp-v85-opt.active {
+    .qap-opt.active {
       background: #fff5f6;
       border-color: #9e1b32;
       color: #9e1b32;
-      box-shadow: 0 0 0 1px rgba(158, 27, 50, 0.2);
+      box-shadow: 0 0 0 1px rgba(158, 27, 50, 0.22);
     }
-    .pmp-v85-opt.is-out {
+    .qap-opt.is-out {
       opacity: 0.45;
       text-decoration: line-through;
       cursor: not-allowed;
     }
-    .pmp-v85-qty-wrap {
+    .qap-qty-row {
       display: flex;
       align-items: center;
-      justify-content: flex-start;
-      margin-bottom: 11px;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 13px;
     }
-    .pmp-v85-qty {
+    .qap-qty-ctrl {
       display: inline-flex;
       align-items: center;
-      gap: 2px;
+      gap: 4px;
     }
-    .pmp-v85-qty-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 7px;
+    .qap-qty-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
       border: 1px solid #dfd1ba;
       background: #faf3e8;
       color: #292524;
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
@@ -23716,58 +23704,55 @@
       cursor: pointer;
       transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
     }
-    .pmp-v85-qty-btn:hover:not(:disabled) {
+    .qap-qty-btn:hover:not(:disabled) {
       background: #f0e2cc;
-      border-color: #c92127;
+      border-color: #9e1b32;
       color: #9e1b32;
     }
-    .pmp-v85-qty-btn:disabled {
+    .qap-qty-btn:disabled {
       opacity: 0.4;
       cursor: not-allowed;
     }
-    .pmp-v85-qty-val {
-      min-width: 30px;
+    .qap-qty-val {
+      min-width: 34px;
       text-align: center;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 800;
       color: #1f1b18;
       font-variant-numeric: tabular-nums;
     }
-    .pmp-v85-confirm {
+    .qap-subtotal {
+      font-size: 14.5px;
+      font-weight: 900;
+      color: #9e1b32;
+      font-variant-numeric: tabular-nums;
+    }
+    .qap-confirm {
       width: 100%;
-      height: 36px;
+      height: 40px;
       border: 0;
-      border-radius: 9px;
-      background: linear-gradient(135deg, #c92127 0%, #9e1b32 100%);
-      color: #ffffff;
-      font-size: 13px;
+      border-radius: 10px;
+      background: #9e1b32 !important;
+      color: #ffffff !important;
+      font-size: 13.5px;
       font-weight: 800;
-      padding: 0 12px;
+      padding: 0 14px;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(158, 27, 50, 0.26);
+      box-shadow: 0 6px 16px rgba(158, 27, 50, 0.28);
       transition: filter 0.15s ease, transform 0.12s ease;
     }
-    .pmp-v85-confirm:hover:not(:disabled) {
-      filter: brightness(1.06);
+    .qap-confirm:hover:not(:disabled) {
+      filter: brightness(1.08);
     }
-    .pmp-v85-confirm:active:not(:disabled) {
+    .qap-confirm:active:not(:disabled) {
       transform: scale(0.98);
     }
-    .pmp-v85-confirm:disabled {
+    .qap-confirm:disabled {
       opacity: 0.5;
       cursor: not-allowed;
     }
-    @media (max-width: 680px) {
-      .prod-mini-popover.v85-card-popover {
-        width: min(244px, calc(100vw - 24px)) !important;
-        padding: 10px 11px 11px !important;
-      }
-      .pmp-v85-title { font-size: 12px; }
-      .pmp-v85-opt { font-size: 11.5px; padding: 6px 8px; }
-      .pmp-v85-confirm { height: 34px; font-size: 12px; }
-    }
 
-    /* --- 4. HIỆU ỨNG RUNG ICON GIỎ HÀNG & YÊU THÍCH TRÊN HEADER (PC & MOBILE) --- */
+    /* --- 3. HIỆU ỨNG RUNG ICON GIỎ HÀNG & YÊU THÍCH TRÊN HEADER (PC & MOBILE) --- */
     @keyframes lumoraHeaderShake {
       0%   { transform: scale(1) rotate(0deg); }
       16%  { transform: scale(1.18) rotate(-10deg); }
@@ -23777,12 +23762,15 @@
       86%  { transform: scale(1.04) rotate(-4deg); }
       100% { transform: scale(1) rotate(0deg); }
     }
+    .sticky-header-group .header-main .fhs-icon-btn.lumora-hdr-shake,
+    .sticky-header-group .header-main .fhs-icon-btn .ico-wrap.lumora-hdr-shake,
+    .header-main .fhs-icon-btn.lumora-hdr-shake,
+    .header-main .fhs-icon-btn .ico-wrap.lumora-hdr-shake,
     .lumora-hdr-shake {
       animation: lumoraHeaderShake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both !important;
       transform-origin: center center !important;
       will-change: transform;
     }
-
   </style>
 </head>
 <body>
@@ -24679,9 +24667,7 @@
   <div class="santa-picks-backdrop" id="santaPicksBackdrop" role="dialog" aria-modal="true" aria-label="Quà gợi ý từ Ông già Noel">
     <div class="santa-picks-modal" id="santaPicksModal"></div>
   </div>
-  <div class="quick-cart-backdrop" id="quickCartBackdrop" role="dialog" aria-modal="true" aria-label="Chọn mẫu mã và số lượng">
-    <div class="quick-cart-window" id="quickCartWindow"></div>
-  </div>
+
 
   <!-- Pop-up Banner Khuyến mãi Giáng sinh LUMORA 2026 (3 banner ảnh xoay vòng 3 phút) -->
   <div class="welcome-popup-backdrop" id="welcomePopup" role="dialog" aria-modal="true" aria-label="Khuyến mãi Giáng sinh Văn phòng phẩm LUMORA">
@@ -24733,6 +24719,10 @@
       <button type="submit" data-i18n="chat_send">Gửi</button>
     </form>
   </div>
+
+  <!-- V86: Bảng phụ chọn phân loại & số lượng gắn trực tiếp cuối document.body (position: fixed) -->
+  <div id="quick-add-backdrop" aria-hidden="true"></div>
+  <div id="quick-add-popover" role="dialog" aria-modal="true" aria-label="Chọn phân loại &amp; số lượng"></div>
 
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
@@ -29966,6 +29956,7 @@
       if (md) md.classList.remove('open');
       if (mdb) mdb.classList.remove('open');
       document.body.style.overflow = '';
+      if (typeof closeQuickAddPopover === 'function') closeQuickAddPopover();
     }
 
     function renderTrackSavedOrdersList() {
@@ -30668,7 +30659,9 @@
 
     function updateBadges() {
       const u = getCurrentUser();
-      const totalQty = u ? state.cart.reduce((s, c) => s + (Number(c.qty) || 0), 0) : 0;
+      const totalQty = (u || state._guestQuickCart) && Array.isArray(state.cart)
+        ? state.cart.reduce((s, c) => s + (Number(c.qty) || 0), 0)
+        : 0;
       const favCount = Array.isArray(state.favorites) ? state.favorites.length : 0;
       const cartEl = document.getElementById('cartBadge');
       const favEl = document.getElementById('favBadge');
@@ -33221,7 +33214,7 @@
             <div class="prod-card-actions">
               ${p.comingSoon
                 ? `<button type="button" class="prod-buy-btn" style="background:linear-gradient(135deg,#6D28D9,#4F46E5);" data-action="notify-soon" data-name="${esc(p.name)}">${svgIcon('bell', 14)} Báo khi mở bán</button>`
-                : `<button type="button" class="prod-cart-icon-btn" data-action="quick-pick-variant" data-id="${esc(p.id)}" aria-label="Chọn loại thêm giỏ">${li('shopping-cart')}</button>
+                : `<button type="button" class="prod-cart-icon-btn" data-id="${esc(p.id)}" onclick="openQuickAddPopover(event, '${esc(p.id)}')" aria-label="Chọn loại thêm giỏ">${li('shopping-cart')}</button>
                    <button type="button" class="prod-buy-btn" data-action="quick-buy-variant" data-id="${esc(p.id)}">Mua ngay</button>`}
             </div>
           </div>
@@ -43465,6 +43458,11 @@
         }
         persist();
         updateBadges();
+        if (nowFav && typeof LumoraSfx !== 'undefined' && LumoraSfx.playFavPop) {
+          LumoraSfx.unlock();
+          LumoraSfx.playFavPop();
+        }
+        if (typeof triggerHeaderShake === 'function') triggerHeaderShake('fav');
         // Đồng bộ trạng thái tim đỏ <-> tim rỗng trên tất cả thẻ sản phẩm & trang chi tiết
         document.querySelectorAll('.fav-btn[data-id="' + id + '"]').forEach((btn) => {
           btn.classList.toggle('active', nowFav);
@@ -43604,6 +43602,7 @@
         if (getCurrentUser()) {
           stopAuraGame();
           saveCurrentUserSession(null);
+          state._guestQuickCart = false;
           state.useAura = false;
           checkoutDraft.loadedForUserId = '';
           checkoutDraft.selectedAddrId = '';
@@ -43624,7 +43623,6 @@
       }
 
       const GUEST_BLOCKED_ACTIONS = {
-        'quick-pick-variant': 'thêm sản phẩm vào giỏ hàng',
         'quick-buy-variant': 'mua ngay sản phẩm',
         'add-cart-detail': 'thêm sản phẩm vào giỏ hàng',
         'buy-now-detail': 'mua ngay sản phẩm',
@@ -43871,10 +43869,7 @@
         navigate(currentRoute.page, Object.assign({}, currentRoute.opts, { scrollMode: 'preserve' }));
       } else if (act === 'quick-pick-variant') {
         const id = actEl.getAttribute('data-id');
-        const p = CATALOG.find(x => x.id === id);
-        if (!p || p.comingSoon) return;
-        // Mở cửa sổ nhỏ bên ngoài để chọn mẫu mã và số lượng trước khi thêm vào giỏ
-        openCardMiniPopover(actEl, p);
+        openQuickAddPopover(e, id);
         return;
       } else if (act === 'quick-buy-variant') {
         const id = actEl.getAttribute('data-id');
@@ -46266,7 +46261,7 @@
       }
     }
 
-    /* --- V85: HIỆU ỨNG RUNG ICON HEADER (GIỎ HÀNG & YÊU THÍCH) + TOAST + MINI POPOVER SÁT THẺ SẢN PHẨM --- */
+    /* --- V86: HIỆU ỨNG RUNG ICON HEADER + TOAST + BẢNG PHỤ FIXED GẮN CUỐI document.body --- */
     function triggerHeaderShake(kind) {
       const isFav = (kind === 'fav');
       const btnSel = isFav
@@ -46277,18 +46272,14 @@
       const btns = document.querySelectorAll('.header-main ' + btnSel + ', ' + btnSel);
       btns.forEach((btn) => {
         if (!btn) return;
-        const targets = [btn];
-        const wrap = btn.querySelector('.ico-wrap');
-        if (wrap) targets.push(wrap);
-        targets.forEach((el) => {
-          el.classList.remove('lumora-hdr-shake', 'hdr-ico-bounce');
-          void el.offsetWidth; // Ép reflow để bấm liên tiếp vẫn rung đều từng lần
-          el.classList.add('lumora-hdr-shake');
-          if (el._lumoraShakeTimer) clearTimeout(el._lumoraShakeTimer);
-          el._lumoraShakeTimer = setTimeout(() => {
-            el.classList.remove('lumora-hdr-shake');
-          }, 560);
-        });
+        const el = btn.querySelector('.ico-wrap') || btn;
+        el.classList.remove('lumora-hdr-shake', 'hdr-ico-bounce');
+        void el.offsetWidth; // Ép reflow để bấm liên tiếp vẫn rung đều từng lần
+        el.classList.add('lumora-hdr-shake');
+        if (el._lumoraShakeTimer) clearTimeout(el._lumoraShakeTimer);
+        el._lumoraShakeTimer = setTimeout(() => {
+          el.classList.remove('lumora-hdr-shake');
+        }, 560);
       });
 
       const badge = document.getElementById(badgeId);
@@ -46307,7 +46298,7 @@
       const n = Math.max(1, Number(qty) || 1);
       const lang = (typeof currentLang !== 'undefined') ? currentLang : 'vi';
       const pName = prod ? prod.name : '';
-      const vLbl = variant && variant.label ? ` (${variant.label})` : '';
+      const vLbl = variant && variant.label && variant.label !== pName ? ` (${variant.label})` : '';
       const qtySuffix = n > 1 ? ` × ${n}` : '';
       let msg = '';
       if (lang === 'en') {
@@ -46320,161 +46311,262 @@
       toast(msg, { raw: true, variant: 'cart', duration: 2800 });
     }
 
-    function closeAllMiniPopovers() {
-      const bd = document.getElementById('quickCartBackdrop');
-      if (bd) bd.classList.remove('open');
-      document.querySelectorAll('.prod-mini-popover').forEach((pop) => {
-        const card = pop.closest('.prod-card');
-        if (card) card.classList.remove('has-mini-popover');
-        if (pop.parentNode) pop.parentNode.removeChild(pop);
-      });
-      document.querySelectorAll('.lumora-pop-ancestor').forEach((anc) => {
-        anc.classList.remove('lumora-pop-ancestor');
-      });
+    function addToCart(prodOrId, variantObj, qty) {
+      try {
+        const prod = (typeof prodOrId === 'object' && prodOrId)
+          ? prodOrId
+          : CATALOG.find(x => String(x.id) === String(prodOrId));
+        if (!prod || prod.comingSoon) return false;
+
+        const v = variantObj
+          || (Array.isArray(prod.variants) && prod.variants[0])
+          || { id: 'default', label: prod.name || 'Mặc định', price: Number(prod.price) || 0, stock: 99 };
+
+        const maxStock = Math.max(1, Number(v.stock != null ? v.stock : 99) || 99);
+        const addQty = Math.max(1, Math.min(maxStock, Number(qty) || 1));
+        const vid = v.id || 'default';
+        const cartKey = `${prod.id}__${vid}`;
+
+        if (!Array.isArray(state.cart)) state.cart = [];
+        const existing = state.cart.find(c => (c.cartKey || `${c.id}__${c.variantId}`) === cartKey);
+        if (existing) {
+          existing.qty = Math.min(maxStock, (Number(existing.qty) || 0) + addQty);
+        } else {
+          state.cart.push({ cartKey, id: prod.id, variantId: vid, qty: addQty });
+        }
+        if (!getCurrentUser()) state._guestQuickCart = true;
+
+        persist();
+        updateBadges();
+        if (typeof LumoraSfx !== 'undefined' && LumoraSfx.playCartAdd) {
+          LumoraSfx.unlock();
+          LumoraSfx.playCartAdd();
+        }
+        showAddCartToast(prod, v, addQty);
+        triggerHeaderShake('cart');
+        return true;
+      } catch (e) {
+        console.error(e);
+        return false;
+      }
     }
 
-    function openCardMiniPopover(triggerBtn, prod) {
-      const card = triggerBtn && triggerBtn.closest ? triggerBtn.closest('.prod-card') : null;
-      if (!card || !prod) return;
-
-      // Nếu bấm lại chính nút giỏ hàng của thẻ đang mở -> đóng lại
-      const existing = card.querySelector('.prod-mini-popover');
-      if (existing) {
-        closeAllMiniPopovers();
-        return;
+    function ensureQuickAddElements() {
+      let backdrop = document.getElementById('quick-add-backdrop');
+      if (!backdrop) {
+        backdrop = document.createElement('div');
+        backdrop.id = 'quick-add-backdrop';
+        backdrop.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(backdrop);
       }
+      let popover = document.getElementById('quick-add-popover');
+      if (!popover) {
+        popover = document.createElement('div');
+        popover.id = 'quick-add-popover';
+        popover.setAttribute('role', 'dialog');
+        popover.setAttribute('aria-modal', 'true');
+        popover.setAttribute('aria-label', 'Chọn phân loại & số lượng');
+        document.body.appendChild(popover);
+      }
+      if (!backdrop._lumoraBound) {
+        backdrop.addEventListener('click', (ev) => {
+          ev.preventDefault();
+          ev.stopPropagation();
+          closeQuickAddPopover();
+        });
+        backdrop._lumoraBound = true;
+      }
+      return { backdrop, popover };
+    }
 
-      // Tại 1 thời điểm chỉ mở duy nhất 1 bảng phụ trên toàn trang
-      closeAllMiniPopovers();
+    function positionQuickAddPopover(popover) {
+      if (!popover) return;
+      if (window.innerWidth <= 768) {
+        popover.style.left = '12px';
+        popover.style.right = '12px';
+        popover.style.bottom = '20px';
+        popover.style.top = 'auto';
+        popover.style.width = 'auto';
+        popover.style.transform = 'none';
+      } else {
+        popover.style.top = '50%';
+        popover.style.left = '50%';
+        popover.style.right = 'auto';
+        popover.style.bottom = 'auto';
+        popover.style.width = '320px';
+        popover.style.transform = 'translate(-50%, -50%)';
+      }
+    }
 
-      const vars = Array.isArray(prod.variants) && prod.variants.length
+    function closeQuickAddPopover(event) {
+      if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      try {
+        const backdrop = document.getElementById('quick-add-backdrop');
+        const popover = document.getElementById('quick-add-popover');
+        if (backdrop) backdrop.style.display = 'none';
+        if (popover) popover.style.display = 'none';
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function getSafeProductVariants(prod) {
+      const rawList = Array.isArray(prod.variants) && prod.variants.length
         ? prod.variants
-        : [{ id: 'default', label: 'Mặc định', price: prod.price, oldPrice: prod.oldPrice, stock: 99, image: prod.image }];
+        : (Array.isArray(prod.options) && prod.options.length
+            ? prod.options
+            : (Array.isArray(prod.types) && prod.types.length ? prod.types : null));
 
-      let selVar = vars.find(x => (Number(x.stock) || 0) > 0) || vars[0];
-      let qty = 1;
-
-      const lang = (typeof currentLang !== 'undefined') ? currentLang : 'vi';
-      const lblTitle = lang === 'en' ? 'Select option & quantity' : (lang === 'cn' ? '选择规格与数量' : 'Chọn phân loại & số lượng');
-      const lblConfirm = lang === 'en' ? 'Confirm add to cart' : (lang === 'cn' ? '确认加入购物车' : 'Xác nhận thêm vào giỏ');
-      const lblOut = lang === 'en' ? 'Out of stock' : (lang === 'cn' ? '暂时缺货' : 'Hết hàng');
-
-      const pop = document.createElement('div');
-      pop.className = 'prod-mini-popover v85-card-popover';
-      pop.setAttribute('data-pid', prod.id);
-      pop.setAttribute('role', 'dialog');
-      pop.setAttribute('aria-label', lblTitle);
-
-      function renderInner() {
-        const curStock = Math.max(0, Number(selVar && selVar.stock) || 0);
-        const isOut = curStock <= 0;
-        qty = isOut ? 1 : Math.max(1, Math.min(curStock, qty));
-
-        pop.innerHTML = `
-          <div class="pmp-v85-head">
-            <span class="pmp-v85-title" data-no-i18n="1">${esc(lblTitle)}</span>
-            <button type="button" class="pmp-v85-close" data-pmp-act="close" aria-label="Đóng">×</button>
-          </div>
-          <div class="pmp-v85-vars">
-            ${vars.map((v) => {
-              const vOut = (Number(v.stock) || 0) <= 0;
-              const isAct = selVar && selVar.id === v.id;
-              const vPrice = Number(v.price != null ? v.price : prod.price) || 0;
-              return `<button type="button" class="pmp-v85-opt ${isAct ? 'active' : ''} ${vOut ? 'is-out' : ''}" data-pmp-act="pick" data-vid="${esc(v.id)}" ${vOut ? 'disabled' : ''} data-no-i18n="1">
-                <span class="pmp-v85-opt-label">${v.color ? `<span class="pmp-dot" style="background:${esc(v.color)};"></span>` : ''}<span>${esc(v.label)} (${fmt(vPrice)})</span></span>
-              </button>`;
-            }).join('')}
-          </div>
-          <div class="pmp-v85-qty-wrap">
-            <div class="pmp-v85-qty">
-              <button type="button" class="pmp-v85-qty-btn" data-pmp-act="qty" data-delta="-1" ${isOut || qty <= 1 ? 'disabled' : ''} aria-label="Giảm">−</button>
-              <span class="pmp-v85-qty-val">${qty}</span>
-              <button type="button" class="pmp-v85-qty-btn" data-pmp-act="qty" data-delta="1" ${isOut || qty >= curStock ? 'disabled' : ''} aria-label="Tăng">+</button>
-            </div>
-          </div>
-          <button type="button" class="pmp-v85-confirm" data-pmp-act="add" ${isOut ? 'disabled' : ''} data-no-i18n="1">${esc(isOut ? lblOut : lblConfirm)}</button>
-        `;
+      if (rawList) {
+        return rawList.map((item, idx) => {
+          if (item && typeof item === 'object') {
+            const stockVal = item.stock != null ? Number(item.stock) : 99;
+            return {
+              id: item.id != null ? String(item.id) : ('opt_' + idx),
+              label: String(item.label || item.name || item.title || prod.name || ('Mẫu ' + (idx + 1))),
+              price: Number(item.price != null ? item.price : prod.price) || 0,
+              stock: isNaN(stockVal) ? 99 : stockVal,
+              color: item.color || '',
+              image: item.image || item.img || prod.image || ''
+            };
+          }
+          return {
+            id: 'opt_' + idx,
+            label: String(item || prod.name || 'Mặc định'),
+            price: Number(prod.price) || 0,
+            stock: 99,
+            color: '',
+            image: prod.image || ''
+          };
+        });
       }
-
-      pop.addEventListener('click', (ev) => {
-        ev.stopPropagation();
-        const btn = ev.target.closest('[data-pmp-act]');
-        if (!btn) return;
-        ev.preventDefault();
-        const act = btn.getAttribute('data-pmp-act');
-        if (act === 'close') {
-          closeAllMiniPopovers();
-        } else if (act === 'pick') {
-          const vid = btn.getAttribute('data-vid');
-          const found = vars.find(x => x.id === vid);
-          if (found && (Number(found.stock) || 0) > 0) {
-            selVar = found;
-            qty = Math.min(qty, found.stock);
-            renderInner();
-          }
-        } else if (act === 'qty') {
-          const delta = parseInt(btn.getAttribute('data-delta'), 10) || 0;
-          const maxStock = Math.max(1, Number(selVar && selVar.stock) || 1);
-          qty = Math.max(1, Math.min(maxStock, qty + delta));
-          renderInner();
-        } else if (act === 'add') {
-          if (!selVar || (Number(selVar.stock) || 0) <= 0) {
-            toast('Mẫu mã này hiện đã tạm hết hàng!');
-            return;
-          }
-          const addQty = Math.max(1, Math.min(selVar.stock || 1, qty || 1));
-          const cartKey = `${prod.id}__${selVar.id}`;
-          const existingCart = state.cart.find(c => (c.cartKey || `${c.id}__${c.variantId}`) === cartKey);
-          if (existingCart) existingCart.qty = Math.min(selVar.stock, existingCart.qty + addQty);
-          else state.cart.push({ cartKey, id: prod.id, variantId: selVar.id, qty: addQty });
-          persist();
-          closeAllMiniPopovers();
-          updateBadges();
-          if (typeof LumoraSfx !== 'undefined' && LumoraSfx.playCartAdd) { LumoraSfx.unlock(); LumoraSfx.playCartAdd(); }
-          showAddCartToast(prod, selVar, addQty);
-          triggerHeaderShake('cart');
-        }
-      });
-
-      if (typeof LumoraSfx !== 'undefined' && LumoraSfx.playPopupOpen) { LumoraSfx.unlock(); LumoraSfx.playPopupOpen(); }
-      renderInner();
-
-      // Mở overflow: visible cho chính thẻ & section cha để bảng phụ không bao giờ bị cắt mất viền
-      card.classList.add('has-mini-popover');
-      let anc = card.parentElement;
-      while (anc && anc !== document.body) {
-        if (anc.matches && anc.matches('.prod-grid, .fhs-block, .fhs-block-flush, .fhs-flash-block, .fhs-xmas-zone, .fhs-luxury-zone, .home-trend-block, .top-month-block, .card')) {
-          anc.classList.add('lumora-pop-ancestor');
-        }
-        anc = anc.parentElement;
-      }
-      card.appendChild(pop);
-
-      // Tự động căn mép phải nếu thẻ nằm sát lề phải màn hình (nhất là lưới 2 cột Mobile)
-      requestAnimationFrame(() => {
-        try {
-          const pRect = pop.getBoundingClientRect();
-          if (pRect.right > window.innerWidth - 10) {
-            pop.classList.add('align-right');
-          }
-          const docRemain = document.documentElement.scrollHeight - (card.getBoundingClientRect().bottom + window.scrollY);
-          if (docRemain < pRect.height + 24) {
-            pop.classList.add('open-up');
-          }
-        } catch (e) {}
-      });
+      return [{
+        id: 'default',
+        label: String(prod.name || 'Mặc định'),
+        price: Number(prod.price) || 0,
+        stock: 99,
+        color: '',
+        image: prod.image || ''
+      }];
     }
 
-    (function initMiniPopoverOutsideCloseV85() {
-      document.addEventListener('click', (e) => {
-        if (!document.querySelector('.prod-mini-popover')) return;
-        if (e.target && e.target.closest && (e.target.closest('.prod-mini-popover') || e.target.closest('[data-action="quick-pick-variant"]'))) {
-          return;
+    function openQuickAddPopover(event, productId) {
+      if (event) { event.preventDefault(); event.stopPropagation(); }
+      try {
+        const prod = CATALOG.find(x => String(x.id) === String(productId));
+        if (!prod || prod.comingSoon) return;
+
+        const { backdrop, popover } = ensureQuickAddElements();
+        const vars = getSafeProductVariants(prod);
+        let selVar = vars.find(x => (Number(x.stock) || 0) > 0) || vars[0];
+        let qty = 1;
+
+        const lang = (typeof currentLang !== 'undefined') ? currentLang : 'vi';
+        const lblTitle = lang === 'en' ? 'Select option & quantity' : (lang === 'cn' ? '选择规格与数量' : 'Chọn phân loại & số lượng');
+        const lblConfirm = lang === 'en' ? 'Confirm add to cart' : (lang === 'cn' ? '确认加入购物车' : 'Xác nhận thêm vào giỏ');
+        const lblOut = lang === 'en' ? 'Out of stock' : (lang === 'cn' ? '暂时缺货' : 'Hết hàng');
+
+        function renderPopover() {
+          const curStock = Math.max(0, Number(selVar && selVar.stock) || 0);
+          const isOut = curStock <= 0;
+          qty = isOut ? 1 : Math.max(1, Math.min(curStock, qty));
+
+          popover.innerHTML = `
+            <div class="qap-head">
+              <div class="qap-head-text">
+                <span class="qap-title" data-no-i18n="1">${esc(lblTitle)}</span>
+                <span class="qap-prod-name" data-no-i18n="1">${esc(prod.name || '')}</span>
+              </div>
+              <button type="button" class="qap-close" data-qap-act="close" aria-label="Đóng">×</button>
+            </div>
+            <div class="qap-vars">
+              ${vars.map((v) => {
+                const vOut = (Number(v.stock) || 0) <= 0;
+                const isAct = selVar && selVar.id === v.id;
+                return `<button type="button" class="qap-opt ${isAct ? 'active' : ''} ${vOut ? 'is-out' : ''}" data-qap-act="pick" data-vid="${esc(v.id)}" ${vOut ? 'disabled' : ''} data-no-i18n="1">
+                  <span class="qap-opt-label">${v.color ? `<span class="qap-dot" style="background:${esc(v.color)};"></span>` : ''}<span>${esc(v.label)} (${fmt(v.price)})${vOut ? ' - Hết' : ''}</span></span>
+                </button>`;
+              }).join('')}
+            </div>
+            <div class="qap-qty-row">
+              <div class="qap-qty-ctrl">
+                <button type="button" class="qap-qty-btn" data-qap-act="qty" data-delta="-1" ${isOut || qty <= 1 ? 'disabled' : ''} aria-label="Giảm">−</button>
+                <span class="qap-qty-val">${qty}</span>
+                <button type="button" class="qap-qty-btn" data-qap-act="qty" data-delta="1" ${isOut || qty >= curStock ? 'disabled' : ''} aria-label="Tăng">+</button>
+              </div>
+              <span class="qap-subtotal">${fmt((Number(selVar && selVar.price) || 0) * qty)}</span>
+            </div>
+            <button type="button" class="qap-confirm" data-qap-act="confirm" ${isOut ? 'disabled' : ''} data-no-i18n="1">${esc(isOut ? lblOut : lblConfirm)}</button>
+          `;
         }
-        closeAllMiniPopovers();
-      });
+
+        popover.onclick = (ev) => {
+          ev.stopPropagation();
+          const btn = ev.target && ev.target.closest ? ev.target.closest('[data-qap-act]') : null;
+          if (!btn) return;
+          ev.preventDefault();
+          const act = btn.getAttribute('data-qap-act');
+          if (act === 'close') {
+            closeQuickAddPopover();
+          } else if (act === 'pick') {
+            const vid = btn.getAttribute('data-vid');
+            const found = vars.find(x => x.id === vid);
+            if (found && (Number(found.stock) || 0) > 0) {
+              selVar = found;
+              qty = Math.min(qty, found.stock);
+              renderPopover();
+            }
+          } else if (act === 'qty') {
+            const delta = parseInt(btn.getAttribute('data-delta'), 10) || 0;
+            const maxStock = Math.max(1, Number(selVar && selVar.stock) || 1);
+            qty = Math.max(1, Math.min(maxStock, qty + delta));
+            renderPopover();
+          } else if (act === 'confirm') {
+            if (!selVar || (Number(selVar.stock) || 0) <= 0) {
+              toast('Mẫu mã này hiện đã tạm hết hàng!');
+              return;
+            }
+            const finalQty = Math.max(1, Math.min(selVar.stock || 1, qty || 1));
+            closeQuickAddPopover();
+            addToCart(prod, selVar, finalQty);
+          }
+        };
+
+        if (typeof LumoraSfx !== 'undefined' && LumoraSfx.playPopupOpen) {
+          LumoraSfx.unlock();
+          LumoraSfx.playPopupOpen();
+        }
+        renderPopover();
+        positionQuickAddPopover(popover);
+        backdrop.style.display = 'block';
+        popover.style.display = 'block';
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    // Alias giữ tương thích và xuất ra window để gọi trực tiếp từ onclick HTML
+    function closeAllMiniPopovers() { closeQuickAddPopover(); }
+    function openCardMiniPopover(triggerBtn, prod) {
+      openQuickAddPopover(null, prod && prod.id ? prod.id : '');
+    }
+    window.openQuickAddPopover = openQuickAddPopover;
+    window.closeQuickAddPopover = closeQuickAddPopover;
+    window.addToCart = addToCart;
+
+    (function initQuickAddFixedListenersV86() {
+      ensureQuickAddElements();
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeAllMiniPopovers();
+        if (e.key === 'Escape') closeQuickAddPopover();
+      });
+      window.addEventListener('resize', () => {
+        const pop = document.getElementById('quick-add-popover');
+        if (pop && pop.style.display === 'block') {
+          positionQuickAddPopover(pop);
+        }
       });
     })();
 
