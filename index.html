@@ -2,8 +2,8 @@
 <html lang="vi"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- LUMORA Version: V89 (2026-12-24) -->
-  <meta name="lumora-version" content="V89">
+  <!-- LUMORA Version: V90 (2026-12-24) -->
+  <meta name="lumora-version" content="V90">
   <title>Văn phòng phẩm Lumora</title>
   <link rel="icon" type="image/webp" href="images/logonoel.webp">
   <link rel="shortcut icon" type="image/webp" href="images/logonoel.webp">
@@ -19279,7 +19279,7 @@
       font-style: normal !important;
     }
 
-    label,
+    label:not(.btn):not(.acc-upload-avatar-btn),
     .field label {
       font-weight: 600 !important;
       color: #1f2937 !important;
@@ -23330,6 +23330,158 @@
         padding-left: 0 !important;
       }
     }
+
+    /* ============================================================
+       V90 UPGRADE (2026-12-24):
+       1. Sửa triệt để lỗi mất chữ nút "Tải ảnh lên" (cả PC & Mobile)
+       2. Căn chính giữa tâm tuyệt đối cho TẤT CẢ các nút mũi tên trên Mobile (<= 768px)
+       ============================================================ */
+
+    /* --- A. NÚT "TẢI ẢNH LÊN" (ẢNH ĐẠI DIỆN — PC & MOBILE) --- */
+    label[for="accAvatarInput"],
+    .acc-upload-avatar-btn,
+    .acc-avatar-box label.btn-navy {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 6px !important;
+      padding: 8px 16px !important;
+      min-height: 36px !important;
+      height: auto !important;
+      width: auto !important;
+      white-space: nowrap !important;
+      overflow: visible !important;
+      background: #1e293b !important;
+      color: #ffffff !important;
+      font-size: 13px !important;
+      font-weight: 600 !important;
+      line-height: 1.2 !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+      text-indent: 0 !important;
+      border: 0 !important;
+      border-radius: 999px !important;
+      cursor: pointer !important;
+    }
+    label[for="accAvatarInput"]:hover,
+    .acc-upload-avatar-btn:hover,
+    .acc-avatar-box label.btn-navy:hover {
+      background: #1a2742 !important;
+      color: #ffffff !important;
+    }
+    label[for="accAvatarInput"] span,
+    label[for="accAvatarInput"] i,
+    .acc-upload-avatar-btn span,
+    .acc-upload-avatar-btn i {
+      color: #ffffff !important;
+      font-size: 13px !important;
+      font-weight: 600 !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+      text-indent: 0 !important;
+      line-height: 1.2 !important;
+      display: inline-block !important;
+    }
+    label[for="accAvatarInput"] svg,
+    .acc-upload-avatar-btn svg {
+      color: #ffffff !important;
+      stroke: #ffffff !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+      flex-shrink: 0 !important;
+      display: block !important;
+    }
+
+    /* --- B. CĂN ĐÚNG CHÍNH GIỮA TÂM CHO MỌI NÚT MŨI TÊN TRÊN ĐIỆN THOẠI (MOBILE <= 768px) --- */
+    @media (max-width: 768px) {
+      /* Tất cả nút tròn/bo gọn chỉ chứa mũi tên (→ cạnh tiêu đề, ‹/› chuyển slide, ↑ lên đầu trang) */
+      .lumora-sec-head .btn-outline,
+      .lumora-sec-btn,
+      .fhs-xmas-head .btn,
+      .hero-banner-carousel .hero-nav-btn,
+      .hero-nav-btn,
+      .sg-nav-btn,
+      .detail-gallery-nav,
+      .detail-promo-nav,
+      .diary-cal-nav,
+      .back-to-top-btn {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 0 !important;
+        padding: 0 !important;
+        line-height: 1 !important;
+        text-align: center !important;
+        box-sizing: border-box !important;
+        text-indent: 0 !important;
+      }
+
+      /* Đảm bảo thẻ span / i / svg bên trong không có margin/padding gây lệch tâm */
+      .lumora-sec-head .btn-outline span,
+      .lumora-sec-head .btn-outline i,
+      .lumora-sec-head .btn-outline svg,
+      .lumora-sec-btn span,
+      .lumora-sec-btn i,
+      .lumora-sec-btn svg,
+      .fhs-xmas-head .btn span,
+      .fhs-xmas-head .btn i,
+      .fhs-xmas-head .btn svg,
+      .hero-banner-carousel .hero-nav-btn span,
+      .hero-banner-carousel .hero-nav-btn i,
+      .hero-banner-carousel .hero-nav-btn svg,
+      .hero-nav-btn span,
+      .hero-nav-btn i,
+      .hero-nav-btn svg,
+      .sg-nav-btn span,
+      .sg-nav-btn i,
+      .sg-nav-btn svg,
+      .detail-gallery-nav span,
+      .detail-gallery-nav i,
+      .detail-gallery-nav svg,
+      .detail-promo-nav span,
+      .detail-promo-nav i,
+      .detail-promo-nav svg,
+      .diary-cal-nav span,
+      .diary-cal-nav i,
+      .diary-cal-nav svg,
+      .back-to-top-btn span,
+      .back-to-top-btn i,
+      .back-to-top-btn svg {
+        margin: 0 !important;
+        padding: 0 !important;
+        line-height: 1 !important;
+        display: block !important;
+      }
+
+      /* Nút → cạnh tiêu đề mục (Kho Mã Giảm Giá, Sản phẩm nổi bật, Flash Sale, Bảng vinh danh Top 3...):
+         ghim ::after bằng position: absolute; inset: 0 để bất kỳ text node ẩn nào cũng không thể đẩy lệch tâm */
+      .lumora-sec-head .btn-outline,
+      .lumora-sec-btn,
+      .fhs-xmas-head .btn {
+        position: relative !important;
+        font-size: 0 !important;
+        line-height: 1 !important;
+        color: transparent !important;
+        gap: 0 !important;
+        padding: 0 !important;
+      }
+      .lumora-sec-head .btn-outline::after,
+      .lumora-sec-btn::after,
+      .fhs-xmas-head .btn::after {
+        position: absolute !important;
+        inset: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        line-height: 1 !important;
+        text-align: center !important;
+        text-indent: 0 !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -23959,7 +24111,8 @@
               <span class="ico-lbl" id="accHeaderLbl" data-i18n="hdr_account">Tài khoản</span>
             </button>
             <div class="dropdown-menu" id="accDropdownMenu">
-              <button type="button" class="dd-item" data-nav="account" data-tab="overview"><i data-lucide="log-in" class="lu-ico" aria-hidden="true"></i> Đăng nhập / Đăng ký</button>
+              <button type="button" class="dd-item" data-action="goto-auth" data-mode="login"><i data-lucide="log-in" class="lu-ico" aria-hidden="true"></i> <span data-i18n="auth_login">Đăng nhập</span></button>
+              <button type="button" class="dd-item" data-action="goto-auth" data-mode="register"><i data-lucide="user-plus" class="lu-ico" aria-hidden="true"></i> <span data-i18n="auth_register">Đăng ký tài khoản</span></button>
             </div>
           </div>
         </div>
@@ -30273,8 +30426,6 @@
             <button type="button" class="dd-item" data-nav="account" data-tab="orders">${li('package')} Lịch sử mua hàng</button>
             <button type="button" class="dd-item" data-nav="account" data-tab="vouchers">${li('ticket')} Mã giảm giá</button>
             <button type="button" class="dd-item" data-nav="account" data-tab="aura">${li('sparkles')} Năng lượng Aura</button>
-            <button type="button" class="dd-item" data-nav="account" data-tab="favorites">${li('heart')} Sản phẩm yêu thích</button>
-            <button type="button" class="dd-item" data-nav="diary">${li('pen-line')} <span data-i18n="diary_my">${esc(t('diary_my', 'Nhật ký của tôi'))}</span></button>
             <button type="button" class="dd-item" data-action="open-track-modal">${li('package-search')} Tra cứu đơn hàng</button>
             <button type="button" class="dd-item" style="color:var(--fhs-red);" data-action="acc-logout">${li('log-out')} Đăng xuất</button>`;
         }
@@ -30283,8 +30434,7 @@
         if (navAuraBal) navAuraBal.style.display = 'none';
         if (ddMenu) {
           ddMenu.innerHTML = `<button type="button" class="dd-item" data-action="goto-auth" data-mode="login">${li('log-in')} <span data-i18n="auth_login">${esc(t('auth_login', 'Đăng nhập'))}</span></button>
-            <button type="button" class="dd-item" data-action="goto-auth" data-mode="register">${li('user-plus')} <span data-i18n="auth_register">${esc(t('auth_register', 'Đăng ký tài khoản'))}</span></button>
-            <button type="button" class="dd-item" data-nav="diary">${li('pen-line')} <span data-i18n="diary_my">${esc(t('diary_my', 'Nhật ký của tôi'))}</span></button>`;
+            <button type="button" class="dd-item" data-action="goto-auth" data-mode="register">${li('user-plus')} <span data-i18n="auth_register">${esc(t('auth_register', 'Đăng ký tài khoản'))}</span></button>`;
         }
       }
       if (document.getElementById('mobAuthBtn')) {
@@ -38231,12 +38381,12 @@
 
       const sideItems = [
         { key: 'overview', ico: svgIcon('layout-dashboard', 18), label: 'Tổng quan tài khoản' },
+        { key: 'profile', ico: svgIcon('user', 18), label: 'Thông tin tài khoản' },
+        { key: 'addresses', ico: svgIcon('map-pin', 18), label: 'Sổ địa chỉ giao hàng' },
         { key: 'orders', ico: svgIcon('package', 18), label: 'Đơn hàng của tôi', badge: stats.myOrders.length ? String(stats.myOrders.length) : '' },
         { key: 'vouchers', ico: svgIcon('ticket', 18), label: 'Mã giảm giá', badge: String(ownedVouchers.length) },
         { key: 'aura', ico: svgIcon('sparkles', 18), label: 'Năng lượng Aura', badge: Number(aura.balance || 0).toLocaleString('vi-VN') },
         { key: 'favorites', ico: svgIcon('heart', 18), label: 'Sản phẩm yêu thích', badge: favProds.length ? String(favProds.length) : '' },
-        { key: 'profile', ico: svgIcon('user', 18), label: 'Thông tin tài khoản' },
-        { key: 'addresses', ico: svgIcon('map-pin', 18), label: 'Sổ địa chỉ giao hàng' },
         { key: 'referral', ico: svgIcon('users', 18), label: 'Giới thiệu bạn bè', isNew: true },
         { key: 'warranty', ico: svgIcon('shield-check', 18), label: 'Tra cứu đổi trả 7 ngày' }
       ];
@@ -38396,7 +38546,7 @@
               <div style="font-size:11.5px;color:var(--muted);margin:2px 0 8px;">Tải ảnh từ thiết bị hoặc chọn biểu tượng Noel có sẵn.</div>
               <input type="file" id="accAvatarInput" accept="image/*" style="position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;" />
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <label for="accAvatarInput" class="btn btn-navy btn-sm" style="cursor:pointer;margin:0;">${svgIcon('camera', 15)} Tải ảnh lên</label>
+                <label for="accAvatarInput" class="btn btn-navy btn-sm acc-upload-avatar-btn" style="cursor:pointer;margin:0;">${svgIcon('camera', 15)}<span>Tải ảnh lên</span></label>
                 <button type="button" class="btn btn-outline btn-sm" data-action="acc-avatar-reset">↺ Mặc định</button>
               </div>
               <div class="acc-preset-row">
