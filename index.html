@@ -2,8 +2,8 @@
 <html lang="vi"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- LUMORA Version: V78 (2026-12-24) -->
-  <meta name="lumora-version" content="V78">
+  <!-- LUMORA Version: V79 (2026-12-24) -->
+  <meta name="lumora-version" content="V79">
   <title>Văn phòng phẩm Lumora</title>
   <link rel="icon" type="image/webp" href="images/logonoel.webp">
   <link rel="shortcut icon" type="image/webp" href="images/logonoel.webp">
@@ -20873,6 +20873,207 @@
       }
     }
 
+
+    /* ============================================================
+       V79 UPGRADE (2026-12-24):
+       1. Nút tắt/bật tuyết rơi (body.snow-off CHỈ ẩn tuyết động, giữ nguyên 100% trang trí Giáng sinh)
+       4. Thu nhỏ nút Chat LUMORA thành nút tròn 46px chỉ icon trên Mobile (giữ nguyên PC)
+       8. Hiệu ứng Bóng bay vào Giỏ hàng & Tim bay vào Yêu thích + hiệu ứng nảy Header
+       9. Dấu xoay tròn (CSS spinner) cho duy nhất 1 bước đang thực hiện trong Trạng thái đơn hàng
+       11. Nút Giả lập pill mảnh căn phải dưới Trạng thái đơn hàng + Căn trái tiêu đề Góc Giáng Sinh (PC & Mobile)
+       ============================================================ */
+
+    /* --- 1. CHỈ ẨN TUYẾT RƠI ĐỘNG KHI body.snow-off (GIỮ NGUYÊN CÂY THÔNG, ĐÈN LED, NỀN NOEL, DÂY TREO...) --- */
+    body.snow-off #snowOverlay,
+    body.snow-off #snowCanvas,
+    body.snow-off .snow-overlay,
+    body.snow-off .ws-flake,
+    body.snow-off .side-flake,
+    body.snow-off .sr-win-flake,
+    body.snow-off .blog-snow-dot,
+    body.snow-off .pn-flake,
+    body.snow-off .lumora-snow-burst,
+    body.snow-off .lumora-intro-flake {
+      display: none !important;
+      animation: none !important;
+    }
+    .xmas-fx-btn {
+      bottom: 75px !important;
+      left: 20px !important;
+      width: 44px !important;
+      height: 44px !important;
+    }
+    @media (max-width: 768px) {
+      .xmas-fx-btn {
+        width: 38px !important;
+        height: 38px !important;
+        bottom: 65px !important;
+        left: 16px !important;
+      }
+    }
+
+    /* --- 4. THU NHỎ NÚT CHAT LUMORA THÀNH NÚT TRÒN 46px CHỈ ICON TRÊN ĐIỆN THOẠI (GIỮ NGUYÊN LAPTOP) --- */
+    @media (max-width: 768px) {
+      .chat-fab {
+        width: 46px !important;
+        height: 46px !important;
+        min-width: 46px !important;
+        min-height: 46px !important;
+        padding: 0 !important;
+        gap: 0 !important;
+        border-radius: 50% !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        right: 16px !important;
+        bottom: 16px !important;
+      }
+      .chat-fab > span[data-i18n="chat_fab"] {
+        display: none !important;
+      }
+      .chat-fab svg {
+        width: 20px !important;
+        height: 20px !important;
+        margin: 0 !important;
+      }
+      .back-to-top-btn {
+        right: 19px !important;
+        bottom: 74px !important;
+      }
+    }
+
+    /* --- 8. HIỆU ỨNG BÓNG BAY VÀO GIỎ HÀNG & TIM BAY VÀO YÊU THÍCH --- */
+    .lumora-fly-ball {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid #f7e1ac;
+      background: linear-gradient(135deg, #c0262d 0%, #f59e0b 100%);
+      box-shadow: 0 6px 18px rgba(192, 38, 45, 0.36);
+      z-index: 99999;
+      pointer-events: none !important;
+      will-change: transform, opacity;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lumora-fly-ball img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .lumora-fly-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #fef08a;
+    }
+    .lumora-fly-heart {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 28px;
+      height: 28px;
+      z-index: 99999;
+      pointer-events: none !important;
+      will-change: transform, opacity;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 4px 10px rgba(220, 38, 38, 0.45));
+    }
+    .hdr-ico-bounce {
+      animation: lumoraHdrBounce 0.42s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    @keyframes lumoraHdrBounce {
+      0%   { transform: scale(1); }
+      35%  { transform: scale(1.24); }
+      65%  { transform: scale(0.92); }
+      100% { transform: scale(1); }
+    }
+
+    /* --- 9. DẤU XOAY TRÒN (SPINNER) CHO BƯỚC ĐANG THỰC HIỆN TRONG TRẠNG THÁI ĐƠN HÀNG --- */
+    @keyframes lumora-spin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    .ord-tl-item.is-current .ord-tl-node {
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+    }
+    .ord-tl-spinner-ring {
+      display: block;
+      width: 22px;
+      height: 22px;
+      box-sizing: border-box;
+      border: 2.5px solid #e5e7eb;
+      border-top-color: #16a34a;
+      border-radius: 50%;
+      will-change: transform;
+      animation: lumora-spin 0.9s linear infinite;
+    }
+    .ord-tl-item.is-current .ord-tl-step-title {
+      color: #111827 !important;
+      font-weight: 800 !important;
+    }
+
+    /* --- 11A. NÚT GIẢ LẬP PILL MẢNH CĂN GÓC PHẢI BÊN NGOÀI & DƯỚI Ô TRẠNG THÁI ĐƠN HÀNG --- */
+    .rcp-sim-row {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      width: 100%;
+      margin: -6px 0 12px;
+      padding: 0 2px;
+    }
+    .rcp-sim-btn.rcp-sim-pill-v79 {
+      font-size: 11px !important;
+      line-height: 1.25 !important;
+      padding: 3px 9px !important;
+      border: 1px dashed #cbd5e1 !important;
+      border-radius: 999px !important;
+      background: rgba(255, 251, 244, 0.85) !important;
+      color: #64748b !important;
+      opacity: 0.85 !important;
+      gap: 4px !important;
+      font-weight: 700 !important;
+      transition: opacity 0.16s ease, border-color 0.16s ease, color 0.16s ease, background 0.16s ease !important;
+    }
+    .rcp-sim-btn.rcp-sim-pill-v79:hover {
+      opacity: 1 !important;
+      border-color: #16a34a !important;
+      color: #166534 !important;
+      background: #f0fdf4 !important;
+    }
+
+    /* --- 11B. CĂN TRÁI THANH TIÊU ĐỀ "KHÁM PHÁ GÓC GIÁNG SINH LUMORA" TRÊN CẢ PC & MOBILE --- */
+    .shoppable-room-block .sr-sec-head {
+      justify-content: flex-start !important;
+      text-align: left !important;
+    }
+    .shoppable-room-block .sr-sec-head-left {
+      justify-content: flex-start !important;
+      text-align: left !important;
+      flex: 1 1 auto !important;
+    }
+    @media (max-width: 768px) {
+      .shoppable-room-block .sr-sec-head {
+        justify-content: flex-start !important;
+        text-align: left !important;
+      }
+      .shoppable-room-block .sr-sec-head-left {
+        justify-content: flex-start !important;
+        text-align: left !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -21772,8 +21973,8 @@
   </div>
   <div id="toastBox" aria-live="polite"></div>
 
-  <!-- Toggle Christmas Effects Button (positioned directly above Music Button) -->
-  <button type="button" class="xmas-fx-btn is-active" id="xmasFxToggleBtn" data-i18n-title="aria_xmas_fx" data-i18n-aria="aria_xmas_fx" title="Tắt/bật hiệu ứng Giáng sinh" aria-label="Tắt/bật hiệu ứng Giáng sinh" aria-pressed="true">
+  <!-- Toggle Snowfall Effect Button (positioned directly above Music Button) -->
+  <button type="button" class="xmas-fx-btn is-active" id="xmasFxToggleBtn" data-i18n-title="aria_xmas_fx" data-i18n-aria="aria_xmas_fx" title="Tắt/bật hiệu ứng tuyết rơi" aria-label="Tắt/bật hiệu ứng tuyết rơi" aria-pressed="true">
     <svg class="xmas-fx-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/>
       <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"/>
@@ -21986,7 +22187,7 @@
 
         gb_you: 'Bạn',
         aria_back_top: 'Lên đầu trang',
-        aria_xmas_fx: 'Tắt/bật hiệu ứng Giáng sinh',
+        aria_xmas_fx: 'Tắt/bật hiệu ứng tuyết rơi',
         sg_prev: 'Quay sang trái',
         sg_next: 'Quay sang phải',
         sec_flash: 'FLASH SALE GIÁNG SINH',
@@ -22185,7 +22386,7 @@
 
         gb_you: 'You',
         aria_back_top: 'Back to top',
-        aria_xmas_fx: 'Toggle Christmas effects',
+        aria_xmas_fx: 'Toggle snowfall effect',
         sg_prev: 'Rotate left',
         sg_next: 'Rotate right',
         sec_flash: 'CHRISTMAS FLASH SALE',
@@ -22384,7 +22585,7 @@
 
         gb_you: '您',
         aria_back_top: '返回顶部',
-        aria_xmas_fx: '开启/关闭圣诞特效',
+        aria_xmas_fx: '开启/关闭下雪特效',
         sg_prev: '向左旋转',
         sg_next: '向右旋转',
         sec_flash: '圣诞限时闪购',
@@ -25273,6 +25474,7 @@
       state.users.push(newUser);
       restoreUserPersonalData(newUser);
       saveCurrentUserSession(newUser);
+      if (typeof loadChatHistoryForUser === 'function') loadChatHistoryForUser(newUser, true);
       accountAuthErr = '';
       await cloudSaveUser(newUser);
       persist();
@@ -25964,6 +26166,10 @@
         state.currentUserId = null;
         try { delete ramStorage[CURRENT_USER_STORAGE_KEY]; } catch (e) {}
         try { window.localStorage.removeItem(CURRENT_USER_STORAGE_KEY); } catch (e) {}
+      }
+      if (typeof loadChatHistoryForUser === 'function') {
+        const isLogoutOrGuest = !(userObj && userObj.id && !userObj.isGuest && userObj.id !== 'guest_session');
+        loadChatHistoryForUser(userObj || null, isLogoutOrGuest);
       }
     }
 
@@ -28362,12 +28568,8 @@
       let bombNoiseBuf = null;
 
       function isMuted() {
-        if (window.__lumoraAudioMuted === true) return true;
-        const btn = document.getElementById('bgMusicBtn');
-        if (btn && btn.dataset && btn.dataset.userMuted === '1') return true;
-        const bgAudio = document.getElementById('lumoraBgMusic');
-        if (bgAudio && bgAudio.muted) return true;
-        return false;
+        // V79: Kênh hiệu ứng trò chơi & tương tác (SFX) TÁCH BIỆT hoàn toàn khỏi nút loa nhạc nền (BGM)
+        return window.__lumoraSfxMuted === true;
       }
 
       function ensureCtx() {
@@ -35672,8 +35874,21 @@
         return false;
       }
 
+      // Xác định bước ĐANG THỰC HIỆN (duy nhất 1 bước đầu tiên ngay sau bước vừa hoàn thành; hết xoay khi tất cả đã xong)
+      let currentStepIdx = -1;
+      if (status !== 'cancelled') {
+        for (let i = 0; i <= lastIdx; i++) {
+          if (!isStepActuallyDone(i)) {
+            currentStepIdx = i;
+            break;
+          }
+        }
+      }
+
       function stateAt(stepIdx) {
-        return isStepActuallyDone(stepIdx) ? 'done' : 'pending';
+        if (isStepActuallyDone(stepIdx)) return 'done';
+        if (stepIdx === currentStepIdx) return 'current';
+        return 'pending';
       }
 
       const estPrefix = t('ord_tl_est_prefix', currentLang === 'en' ? 'Expected:' : (currentLang === 'cn' ? '预计：' : 'Dự kiến:'));
@@ -35753,7 +35968,9 @@
               const stCls = stateAt(idx);
               const nextDone = idx < steps.length - 1 ? (stateAt(idx + 1) === 'done') : false;
               const lineCls = (stCls === 'done' && nextDone) ? 'is-line-done' : 'is-line-pending';
-              const iconHtml = stCls === 'done' ? checkSvg : '';
+              const iconHtml = stCls === 'done'
+                ? checkSvg
+                : (stCls === 'current' ? '<span class="ord-tl-spinner-ring" aria-hidden="true"></span>' : '');
               return `<li class="ord-tl-item is-${stCls}">
                 <div class="ord-tl-rail">
                   <span class="ord-tl-node">${iconHtml}</span>
@@ -35821,6 +36038,11 @@
 
       return `<section class="rcp-wrap">
         ${renderOrderTimelineView(o, { inModal: false, backAction: 'ord-tl-back-home' })}
+        ${(!isCancelled && nextStepLbl) ? `<div class="rcp-sim-row no-print">
+          <button type="button" class="rcp-sim-btn rcp-sim-pill-v79" data-action="sim-next-step" data-id="${esc(o.id)}" title="Nút giả lập test quy trình đơn hàng">
+            <span>✓</span> <span>Giả lập: ${nextStepLbl}</span>
+          </button>
+        </div>` : ''}
         <div class="rcp-card rcp-card-details">
           <div class="rcp-header">
             <div class="rcp-winter-fx" aria-hidden="true">
@@ -35970,9 +36192,7 @@
               </div>
               ${isCancelled
                 ? `<span class="tag tag-cancelled" data-i18n="ord_status_cancelled">${esc(t('ord_status_cancelled'))}</span>`
-                : (nextStepLbl ? `<button type="button" class="rcp-sim-btn" data-action="sim-next-step" data-id="${esc(o.id)}" title="Nút giả lập test quy trình đơn hàng">
-                    <span>✓</span> <span>Giả lập: ${nextStepLbl}</span>
-                  </button>` : `<span class="tag tag-green" data-no-i18n="1">✓ ${esc(t(isTransfer ? 'ord_tl_all_done_qr' : 'ord_tl_all_done_cod'))}</span>`)}
+                : (!nextStepLbl ? `<span class="tag tag-green" data-no-i18n="1">✓ ${esc(t(isTransfer ? 'ord_tl_all_done_qr' : 'ord_tl_all_done_cod'))}</span>` : '')}
             </div>
           </div>
         </div>
@@ -37799,15 +38019,15 @@
       if (bucket === lastSnowBucket && snowOverlay.childElementCount > 0) return;
       lastSnowBucket = bucket;
 
-      // V77: Mật độ dịu nhẹ hơn (Mobile 14, Desktop 26), nhỏ gọn, opacity 0.45–0.75, rơi chậm tự nhiên
-      const totalCount = isMob ? 14 : 26;
+      // V79: Mật độ tuyết rơi dịu mắt hơn nữa (Mobile 11, Desktop 22), nhỏ gọn, opacity 0.45–0.75, rơi chậm tự nhiên
+      const totalCount = isMob ? 11 : 22;
       const frag = document.createDocumentFragment();
       for (let i = 0; i < totalCount; i++) {
         const isIcon = (i % 3 === 0);
         const fallWrap = document.createElement('span');
         fallWrap.className = 'snow-fall';
         const leftPct = (Math.random() * 100).toFixed(2);
-        const fallDur = (isIcon ? (18 + Math.random() * 10) : (15 + Math.random() * 11)).toFixed(2);
+        const fallDur = (isIcon ? (20 + Math.random() * 10) : (17 + Math.random() * 11)).toFixed(2);
         const fallDelay = (-Math.random() * Number(fallDur)).toFixed(2);
         fallWrap.style.left = leftPct + '%';
         fallWrap.style.animationDuration = fallDur + 's';
@@ -37815,8 +38035,8 @@
 
         const swayWrap = document.createElement('span');
         swayWrap.className = 'snow-sway';
-        const swayAmp = (8 + Math.random() * 14).toFixed(1);
-        const swayDur = (4.8 + Math.random() * 3.6).toFixed(2);
+        const swayAmp = (7 + Math.random() * 12).toFixed(1);
+        const swayDur = (5.2 + Math.random() * 3.8).toFixed(2);
         const swayDelay = (-Math.random() * Number(swayDur)).toFixed(2);
         swayWrap.style.setProperty('--sway', swayAmp + 'px');
         swayWrap.style.animationDuration = swayDur + 's';
@@ -37826,17 +38046,17 @@
         if (isIcon) {
           flake.className = 'snow-icon';
           flake.textContent = SNOW_ICONS[i % SNOW_ICONS.length];
-          const sz = Math.round(8 + Math.random() * 5);
+          const sz = Math.round(7 + Math.random() * 4);
           flake.style.fontSize = sz + 'px';
-          flake.style.opacity = (0.45 + Math.random() * 0.28).toFixed(2);
-          flake.style.animationDuration = (11 + Math.random() * 9).toFixed(2) + 's';
+          flake.style.opacity = (0.45 + Math.random() * 0.25).toFixed(2);
+          flake.style.animationDuration = (12 + Math.random() * 9).toFixed(2) + 's';
           if (i % 2 === 0) flake.style.animationDirection = 'reverse';
         } else {
           flake.className = 'snow-dot';
-          const sz = (2 + Math.random() * 2.4).toFixed(1);
+          const sz = (1.8 + Math.random() * 2.0).toFixed(1);
           flake.style.width = sz + 'px';
           flake.style.height = sz + 'px';
-          flake.style.opacity = (0.45 + Math.random() * 0.30).toFixed(2);
+          flake.style.opacity = (0.45 + Math.random() * 0.28).toFixed(2);
         }
 
         swayWrap.appendChild(flake);
@@ -37847,13 +38067,13 @@
       snowOverlay.appendChild(frag);
     }
 
-    const XMAS_FX_STORAGE_KEY = 'lumora_xmas_fx';
-    const XMAS_FX_ICON_ON = `<svg class="xmas-fx-ico is-spin" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"/><polyline points="9 4 12 7 15 4"/><polyline points="9 20 12 17 15 20"/><polyline points="4 9 7 12 4 15"/><polyline points="20 9 17 12 20 15"/></svg>`;
-    const XMAS_FX_ICON_OFF = `<svg class="xmas-fx-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="22" opacity="0.55"/><line x1="2" y1="12" x2="22" y2="12" opacity="0.55"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07" opacity="0.55"/><line x1="19.07" y1="4.93" x2="4.93" y2="19.07" opacity="0.55"/><line x1="3" y1="21" x2="21" y2="3" stroke-width="2.6"/></svg>`;
+    const SNOW_FX_STORAGE_KEY = 'lumora_snow_fx';
+    const SNOW_FX_ICON_ON = `<svg class="xmas-fx-ico is-spin" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"/><polyline points="9 4 12 7 15 4"/><polyline points="9 20 12 17 15 20"/><polyline points="4 9 7 12 4 15"/><polyline points="20 9 17 12 20 15"/></svg>`;
+    const SNOW_FX_ICON_OFF = `<svg class="xmas-fx-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="22" opacity="0.52"/><line x1="2" y1="12" x2="22" y2="12" opacity="0.52"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07" opacity="0.52"/><line x1="19.07" y1="4.93" x2="4.93" y2="19.07" opacity="0.52"/><line x1="3" y1="21" x2="21" y2="3" stroke-width="2.6"/></svg>`;
 
     function isXmasFxEnabled() {
       try {
-        const val = safeStorage.get(XMAS_FX_STORAGE_KEY);
+        const val = safeStorage.get(SNOW_FX_STORAGE_KEY);
         return val !== 'off';
       } catch (e) {
         return true;
@@ -37866,19 +38086,21 @@
       btn.classList.toggle('is-active', enabled);
       btn.classList.toggle('is-off', !enabled);
       btn.setAttribute('aria-pressed', enabled ? 'true' : 'false');
-      btn.innerHTML = enabled ? XMAS_FX_ICON_ON : XMAS_FX_ICON_OFF;
+      btn.innerHTML = enabled ? SNOW_FX_ICON_ON : SNOW_FX_ICON_OFF;
     }
 
     function applyNoelState() {
       const enabled = isXmasFxEnabled();
-      document.body.classList.toggle('noel-off', !enabled);
+      // V79: TUYỆT ĐỐI KHÔNG gắn class noel-off để giữ nguyên 100% trang trí Giáng sinh (cây thông, đèn LED, dây treo, nền Noel, logo...)
+      document.body.classList.remove('noel-off');
+      document.body.classList.toggle('snow-off', !enabled);
       syncXmasFxButton(enabled);
       if (enabled) {
         buildFullScreenSnow();
       } else if (snowOverlay) {
         snowOverlay.innerHTML = '';
         lastSnowBucket = '';
-        document.querySelectorAll('.lumora-snow-burst, .lumora-santa-intro').forEach(el => {
+        document.querySelectorAll('.lumora-snow-burst').forEach(el => {
           if (el && el.parentNode) el.parentNode.removeChild(el);
         });
       }
@@ -37890,7 +38112,7 @@
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         const nextOn = !isXmasFxEnabled();
-        try { safeStorage.set(XMAS_FX_STORAGE_KEY, nextOn ? 'on' : 'off'); } catch (err) {}
+        try { safeStorage.set(SNOW_FX_STORAGE_KEY, nextOn ? 'on' : 'off'); } catch (err) {}
         applyNoelState();
       });
     })();
@@ -37937,21 +38159,55 @@
     window.addEventListener('resize', () => { if (isXmasFxEnabled()) buildFullScreenSnow(); });
 
     /* ============================================================
-       12. LIVE CHAT — TRỢ LÝ LUMORA 24/7 (AN TOÀN & THÔNG MINH)
+       12. LIVE CHAT — TRỢ LÝ LUMORA 24/7 (AN TOÀN, TÁCH LỊCH SỬ THEO TÀI KHOẢN)
        ============================================================ */
-    const chatMessages = (function () {
-      try {
-        return safeJsonParse(safeStorage.get(CHAT_KEY), null) || [
-          { who: 'bot', text: 'Xin chào! Mình là Trợ lý LUMORA 24/7. Bạn cần tìm sản phẩm, lọc theo giá (VD: dưới 50k), xem Combo, mã giảm giá hay hướng dẫn thanh toán?' }
-        ];
-      } catch (e) {
-        console.error(e);
-        return [{ who: 'bot', text: 'Xin chào! Mình là Trợ lý LUMORA 24/7.' }];
+    function getDefaultChatGreeting() {
+      if (typeof currentLang !== 'undefined' && currentLang === 'en') {
+        return 'Hello! I am LUMORA 24/7 Assistant. Need help finding products, filtering by price, viewing Combos, vouchers, or payment guides?';
       }
-    })();
+      if (typeof currentLang !== 'undefined' && currentLang === 'cn') {
+        return '您好！我是 LUMORA 24/7 客服助手。需要查找商品、按价格筛选、查看超值套餐、优惠券或支付指南吗？';
+      }
+      return 'Xin chào! Mình là Trợ lý LUMORA 24/7. Bạn cần tìm sản phẩm, lọc theo giá (VD: dưới 50k), xem Combo, mã giảm giá hay hướng dẫn thanh toán?';
+    }
 
+    function getLumoraChatStorageKey(userOverride) {
+      const u = (userOverride !== undefined) ? userOverride : (typeof getCurrentUser === 'function' ? getCurrentUser() : null);
+      if (!u || !u.id || u.isGuest || u.id === 'guest_session') {
+        return 'lumora_chat_history_guest';
+      }
+      const rawIdent = String(u.id || u.normEmail || u.email || u.normPhone || u.phone || 'user').trim().toLowerCase();
+      const safeIdent = rawIdent.replace(/[^a-z0-9._@-]/g, '_');
+      return 'lumora_chat_history_' + (safeIdent || 'user');
+    }
+
+    let chatMessages = [];
     let lumoraChatTyping = false;
     let lumoraChatTimer = null;
+
+    function loadChatHistoryForUser(userOverride, forceReset) {
+      if (lumoraChatTimer) {
+        clearTimeout(lumoraChatTimer);
+        lumoraChatTimer = null;
+      }
+      lumoraChatTyping = false;
+      const key = getLumoraChatStorageKey(userOverride);
+      if (forceReset) {
+        try { delete ramStorage[key]; } catch (e) {}
+        try { window.localStorage.removeItem(key); } catch (e) {}
+        chatMessages = [{ who: 'bot', text: getDefaultChatGreeting() }];
+      } else {
+        const saved = safeJsonParse(safeStorage.get(key), null);
+        if (Array.isArray(saved) && saved.length > 0) {
+          chatMessages = saved;
+        } else {
+          chatMessages = [{ who: 'bot', text: getDefaultChatGreeting() }];
+        }
+      }
+      if (typeof renderChat === 'function') renderChat();
+    }
+
+    loadChatHistoryForUser(undefined, false);
 
     // 1. Chuẩn hóa văn bản tiếng Việt (chữ thường, bỏ dấu, xóa khoảng trắng thừa)
     function lumoraChatNormalize(str) {
@@ -38405,8 +38661,14 @@
         }
       }
 
-      // G. Fallback chỉ khi thật sự không khớp từ khóa hay sản phẩm nào
-      return 'Câu hỏi này cần nhân viên tư vấn kỹ hơn ạ. Bạn vui lòng liên hệ trực tiếp Hotline ' + info.hotline + ' hoặc email ' + info.email + ' để đội ngũ LUMORA hỗ trợ nhanh nhất nhé!';
+      // G. Fallback đa ngôn ngữ VI / EN / CN kèm Hotline 1900 4321, Zalo 0327994321 & Email
+      if (typeof currentLang !== 'undefined' && currentLang === 'en') {
+        return 'This question requires more detailed support. Please contact our Hotline ' + info.hotline + ', Zalo 0327994321, or email ' + info.email + ' for the fastest assistance from the LUMORA team!';
+      }
+      if (typeof currentLang !== 'undefined' && currentLang === 'cn') {
+        return '此问题需要客服专员为您详细解答。请直接联系热线 ' + info.hotline + '、Zalo 0327994321 或发送邮件至 ' + info.email + '，LUMORA 团队将尽快为您提供帮助！';
+      }
+      return 'Câu hỏi này cần nhân viên tư vấn kỹ hơn ạ. Bạn vui lòng liên hệ trực tiếp Hotline ' + info.hotline + ', Zalo 0327994321 hoặc email ' + info.email + ' để đội ngũ LUMORA hỗ trợ nhanh nhất nhé!';
     }
 
     // 5. Cập nhật 6 nút chip gợi ý nhanh dưới khung chat (giữ nguyên HTML/CSS cũ)
@@ -38437,7 +38699,13 @@
         const box = document.getElementById('chatMsgs');
         if (!box) return;
         const rows = chatMessages.map(function (m) {
-          const textHtml = esc(m.text).replace(/\n/g, '<br/>');
+          let textHtml = esc(m.text).replace(/\n/g, '<br/>');
+          if (m.who !== 'user') {
+            textHtml = textHtml.replace(
+              /Zalo\s+0327994321/g,
+              '<a href="https://zalo.me/0327994321" target="_blank" rel="noopener noreferrer" style="color:#0068FF;font-weight:800;text-decoration:underline;">Zalo 0327994321</a>'
+            );
+          }
           return '<div class="chat-msg ' + (m.who === 'user' ? 'user' : 'bot') + '">' + textHtml + '</div>';
         });
         if (lumoraChatTyping) {
@@ -38455,7 +38723,7 @@
         const q = String(text || '').trim();
         if (!q) return;
         chatMessages.push({ who: 'user', text: q });
-        safeStorage.set(CHAT_KEY, JSON.stringify(chatMessages.slice(-30)));
+        safeStorage.set(getLumoraChatStorageKey(), JSON.stringify(chatMessages.slice(-30)));
 
         if (lumoraChatTimer) {
           clearTimeout(lumoraChatTimer);
@@ -38471,13 +38739,19 @@
             lumoraChatTyping = false;
             const reply = lumoraChatGetReply(q);
             chatMessages.push({ who: 'bot', text: reply });
-            safeStorage.set(CHAT_KEY, JSON.stringify(chatMessages.slice(-30)));
+            safeStorage.set(getLumoraChatStorageKey(), JSON.stringify(chatMessages.slice(-30)));
             renderChat();
           } catch (err) {
             console.error(err);
             lumoraChatTyping = false;
             const info = lumoraChatGetInfo();
-            chatMessages.push({ who: 'bot', text: 'Xin lỗi, hệ thống vừa bận. Bạn vui lòng liên hệ Hotline ' + info.hotline + ' hoặc email ' + info.email + ' để được hỗ trợ nhé!' });
+            const errMsg = (typeof currentLang !== 'undefined' && currentLang === 'en')
+              ? ('This question requires more detailed support. Please contact our Hotline ' + info.hotline + ', Zalo 0327994321, or email ' + info.email + ' for the fastest assistance from the LUMORA team!')
+              : ((typeof currentLang !== 'undefined' && currentLang === 'cn')
+                ? ('此问题需要客服专员为您详细解答。请直接联系热线 ' + info.hotline + '、Zalo 0327994321 或发送邮件至 ' + info.email + '，LUMORA 团队将尽快为您提供帮助！')
+                : ('Câu hỏi này cần nhân viên tư vấn kỹ hơn ạ. Bạn vui lòng liên hệ trực tiếp Hotline ' + info.hotline + ', Zalo 0327994321 hoặc email ' + info.email + ' để đội ngũ LUMORA hỗ trợ nhanh nhất nhé!'));
+            chatMessages.push({ who: 'bot', text: errMsg });
+            safeStorage.set(getLumoraChatStorageKey(), JSON.stringify(chatMessages.slice(-30)));
             renderChat();
           }
         }, delay);
@@ -38953,8 +39227,15 @@
       } else if (act === 'toggle-fav') {
         const id = actEl.getAttribute('data-id');
         const idx = state.favorites.indexOf(id);
-        if (idx >= 0) { state.favorites.splice(idx, 1); toast('Đã bỏ khỏi yêu thích'); }
-        else { state.favorites.push(id); markAuraProductAction(); toast('Đã thêm vào yêu thích'); }
+        if (idx >= 0) {
+          state.favorites.splice(idx, 1);
+          toast('Đã bỏ khỏi yêu thích');
+        } else {
+          state.favorites.push(id);
+          markAuraProductAction();
+          animateFlyToFav(actEl);
+          toast('Đã thêm vào yêu thích');
+        }
         persist();
         updateBadges();
         navigate(currentRoute.page, Object.assign({}, currentRoute.opts, { scrollMode: 'preserve' }));
@@ -39042,8 +39323,12 @@
         else state.cart.push({ cartKey, id: p.id, variantId: v.id, qty: addQty });
         persist();
         updateBadges();
-        if (act === 'buy-now-detail') navigate('checkout');
-        else toast(`Đã thêm "${p.name} (${v.label})" vào giỏ hàng!`);
+        if (act === 'buy-now-detail') {
+          navigate('checkout');
+        } else {
+          animateFlyToCart(actEl, p, v);
+          toast(`Đã thêm "${p.name} (${v.label})" vào giỏ hàng!`);
+        }
       } else if (act === 'cart-qty') {
         const key = actEl.getAttribute('data-key');
         const delta = parseInt(actEl.getAttribute('data-delta'), 10) || 0;
@@ -39885,6 +40170,7 @@
           state.users.push(newUser);
           restoreUserPersonalData(newUser);
           saveCurrentUserSession(newUser);
+          if (typeof loadChatHistoryForUser === 'function') loadChatHistoryForUser(newUser, true);
           accountAuthErr = '';
           persist();
           updateBadges();
@@ -40010,6 +40296,7 @@
         state.users.push(newUser);
         restoreUserPersonalData(newUser);
         saveCurrentUserSession(newUser);
+        if (typeof loadChatHistoryForUser === 'function') loadChatHistoryForUser(newUser, true);
         accountAuthErr = '';
         grantDailyLoginSpin(newUser);
         await cloudSaveUser(newUser);
@@ -40334,10 +40621,38 @@
         }
       ];
 
-      const ROTATE_INTERVAL_MS = 3 * 60 * 1000; // Đúng 3 phút (180.000 ms)
+      const PROMO_COOLDOWN_MS = 4 * 60 * 1000; // Hẹn giờ 4 phút (240.000 ms)
+      const PROMO_LAST_CLOSED_KEY = 'lumora_promo_last_closed';
       let currentBannerIdx = Math.floor(Math.random() * POPUP_BANNERS.length);
       let reopenTimer = null;
       let rotateWhileOpenTimer = null;
+
+      function isPlayingGame() {
+        try {
+          if (typeof auraGameActive !== 'undefined' && auraGameActive) return true;
+          if (typeof wheelSpinning !== 'undefined' && wheelSpinning) return true;
+          if (document.body.classList.contains('aura-game-playing')) return true;
+          const pg = (typeof currentRoute !== 'undefined' && currentRoute && currentRoute.page) ? String(currentRoute.page) : '';
+          if (pg === 'aura-game' || pg === 'aura-wheel') return true;
+          const hash = String(window.location.hash || '').toLowerCase();
+          if (hash.includes('tro-choi') || hash.includes('vong-quay')) return true;
+          if (document.querySelector('.aura-wheel-ring.spinning')) return true;
+        } catch (e) {}
+        return false;
+      }
+      window.isPlayingGame = isPlayingGame;
+
+      function getRemainingCooldownMs() {
+        try {
+          const raw = safeStorage.get(PROMO_LAST_CLOSED_KEY);
+          const lastClosed = Number(raw || 0);
+          if (!lastClosed || isNaN(lastClosed)) return 0;
+          const elapsed = Date.now() - lastClosed;
+          return elapsed < PROMO_COOLDOWN_MS ? (PROMO_COOLDOWN_MS - elapsed) : 0;
+        } catch (e) {
+          return 0;
+        }
+      }
 
       function clearPopupTimers() {
         if (reopenTimer) { clearTimeout(reopenTimer); reopenTimer = null; }
@@ -40354,32 +40669,55 @@
         bannerEl.setAttribute('title', b.title);
       }
 
+      function scheduleNextShow(idx, delayMs) {
+        clearPopupTimers();
+        const wait = Math.max(1000, Number(delayMs) || PROMO_COOLDOWN_MS);
+        reopenTimer = setTimeout(() => {
+          showWelcomePopup(idx);
+        }, wait);
+      }
+
       function showWelcomePopup(idx) {
         clearPopupTimers();
+        // Chặn tuyệt đối nếu người dùng đang chơi game / quay vòng quay may mắn -> hoãn kiểm tra lại sau 10 giây
+        if (isPlayingGame()) {
+          scheduleNextShow(idx, 10000);
+          return;
+        }
+        // Chưa đủ 4 phút kể từ lần đóng gần nhất -> chưa hiển thị, hẹn đúng phần thời gian còn lại
+        const remain = getRemainingCooldownMs();
+        if (remain > 0) {
+          scheduleNextShow(idx, remain);
+          return;
+        }
         applyBanner(idx);
         wp.classList.add('open');
-        // Nếu người dùng vẫn để pop-up mở, sau đúng 3 phút tự động chuyển sang banner kế tiếp và duy trì vòng lặp
+        // Nếu pop-up vẫn đang mở, sau 4 phút đổi sang banner kế tiếp
         rotateWhileOpenTimer = setTimeout(() => {
-          if (wp.classList.contains('open')) {
+          if (wp.classList.contains('open') && !isPlayingGame()) {
             showWelcomePopup((currentBannerIdx + 1) % POPUP_BANNERS.length);
           }
-        }, ROTATE_INTERVAL_MS);
+        }, PROMO_COOLDOWN_MS);
       }
 
       function closeWelcomePopupAndScheduleNext() {
         if (!wp.classList.contains('open')) return;
         wp.classList.remove('open');
         clearPopupTimers();
-        // Lần kế tiếp sau đúng 3 phút sẽ hiện banner khác và lặp tuần hoàn từng banner
+        try { safeStorage.set(PROMO_LAST_CLOSED_KEY, String(Date.now())); } catch (e) {}
+        // Sau đúng 4 phút mới hiện banner kế tiếp (và chỉ khi không đang chơi game)
         const nextIdx = (currentBannerIdx + 1) % POPUP_BANNERS.length;
-        reopenTimer = setTimeout(() => {
-          showWelcomePopup(nextIdx);
-        }, ROTATE_INTERVAL_MS);
+        scheduleNextShow(nextIdx, PROMO_COOLDOWN_MS);
       }
 
-      // Tải trước ảnh hiện tại & tự động hiển thị ngẫu nhiên 1 trong 3 banner khi vào trang
+      // Tải trước ảnh hiện tại & kiểm tra cooldown 4 phút + trạng thái chơi game trước khi hiển thị
       applyBanner(currentBannerIdx);
-      setTimeout(() => { showWelcomePopup(currentBannerIdx); }, 350);
+      const initRemain = getRemainingCooldownMs();
+      if (initRemain > 0) {
+        scheduleNextShow(currentBannerIdx, initRemain);
+      } else {
+        setTimeout(() => { showWelcomePopup(currentBannerIdx); }, 350);
+      }
 
       if (closeBtn) {
         closeBtn.addEventListener('click', (e) => {
@@ -40406,18 +40744,21 @@
       });
     })();
 
-    // Background Music (Mặc định tự động bật khi vào web, loop, volume 0.28 — giảm 20% so với 0.35)
+    // Background Music (V79: Tách riêng kênh BGM, lưu lumora_bgm_muted, giảm thêm 30% volume: 0.28 * 0.7 = 0.196)
     (function initLumoraBgMusic() {
       const audio = document.getElementById('lumoraBgMusic');
       const btn = document.getElementById('bgMusicBtn');
       if (!audio || !btn) return;
 
-      const BG_MUSIC_VOLUME = 0.28;
+      const BGM_MUTE_STORAGE_KEY = 'lumora_bgm_muted';
+      const BG_MUSIC_VOLUME = Math.min(1, Math.max(0, Number((0.28 * 0.7).toFixed(3))));
       audio.loop = true;
       audio.volume = BG_MUSIC_VOLUME;
       let triedFallback = false;
-      let userMuted = false;
-      window.__lumoraAudioMuted = false;
+      let userMuted = (safeStorage.get(BGM_MUTE_STORAGE_KEY) === '1');
+      window.__lumoraBgmMuted = userMuted;
+      audio.muted = userMuted;
+      btn.dataset.userMuted = userMuted ? '1' : '0';
 
       function syncMusicBtn(playing) {
         btn.classList.toggle('is-playing', playing);
@@ -40493,15 +40834,19 @@
 
       btn.addEventListener('click', () => {
         try {
-          if (audio.paused) {
+          if (audio.paused || userMuted) {
             userMuted = false;
-            window.__lumoraAudioMuted = false;
+            audio.muted = false;
+            window.__lumoraBgmMuted = false;
             btn.dataset.userMuted = '0';
+            try { safeStorage.set(BGM_MUTE_STORAGE_KEY, '0'); } catch (e) {}
             tryAutoPlay();
           } else {
             userMuted = true;
-            window.__lumoraAudioMuted = true;
+            audio.muted = true;
+            window.__lumoraBgmMuted = true;
             btn.dataset.userMuted = '1';
+            try { safeStorage.set(BGM_MUTE_STORAGE_KEY, '1'); } catch (e) {}
             removeUnlockListeners();
             audio.pause();
             syncMusicBtn(false);
@@ -40511,8 +40856,13 @@
         }
       });
 
-      // Tự động kích hoạt phát nhạc ngay khi vào website
-      tryAutoPlay();
+      // Chỉ tự động phát nhạc nền khi người dùng không tắt trước đó trong localStorage
+      if (userMuted) {
+        removeUnlockListeners();
+        syncMusicBtn(false);
+      } else {
+        tryAutoPlay();
+      }
       window.addEventListener('load', () => {
         if (!userMuted && audio.paused) tryAutoPlay();
       }, { once: true });
@@ -40525,7 +40875,7 @@
       let lastBurstAt = 0;
 
       function spawnSingleSnow(x, y) {
-        if (document.body.classList.contains('noel-off')) return;
+        if (document.body.classList.contains('snow-off')) return;
         const now = Date.now();
         if (now - lastBurstAt < 80) return;
         lastBurstAt = now;
@@ -40861,6 +41211,119 @@
 
 
 
+
+    /* V79: Hiệu ứng Bóng bay vào Giỏ hàng & Tim bay vào Yêu thích (đường cong mượt 60fps, tự dọn DOM) */
+    function triggerHeaderIconBounce(targetEl) {
+      if (!targetEl) return;
+      targetEl.classList.remove('hdr-ico-bounce');
+      void targetEl.offsetWidth;
+      targetEl.classList.add('hdr-ico-bounce');
+      setTimeout(() => targetEl.classList.remove('hdr-ico-bounce'), 460);
+    }
+
+    function launchCurvedFlyer(el, startX, startY, endX, endY, durationMs, onArrive) {
+      document.body.appendChild(el);
+      const ctrlX = (startX + endX) * 0.5 + (startX > endX ? -40 : 40);
+      const ctrlY = Math.min(startY, endY) - Math.max(70, Math.abs(endX - startX) * 0.28);
+      const t0 = performance.now();
+
+      function frame(now) {
+        const p = Math.min(1, (now - t0) / durationMs);
+        const t = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+        const inv = 1 - t;
+        const x = inv * inv * startX + 2 * inv * t * ctrlX + t * t * endX;
+        const y = inv * inv * startY + 2 * inv * t * ctrlY + t * t * endY;
+        const scale = 1 - t * 0.72;
+        const opacity = p > 0.82 ? Math.max(0.15, 1 - (p - 0.82) / 0.18) : 1;
+        el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%) scale(${scale.toFixed(3)})`;
+        el.style.opacity = opacity.toFixed(3);
+        if (p < 1) {
+          requestAnimationFrame(frame);
+        } else {
+          if (el.parentNode) el.parentNode.removeChild(el);
+          if (typeof onArrive === 'function') onArrive();
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+
+    function animateFlyToCart(sourceEl, prodObj, variantObj) {
+      try {
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const targetBtn = document.querySelector('button[data-nav="cart"]') || document.getElementById('cartBadge');
+        if (!targetBtn) return;
+        const tRect = targetBtn.getBoundingClientRect();
+        const sRect = (sourceEl && sourceEl.getBoundingClientRect) ? sourceEl.getBoundingClientRect() : null;
+        const startX = sRect ? (sRect.left + sRect.width / 2) : (window.innerWidth / 2);
+        const startY = sRect ? (sRect.top + sRect.height / 2) : (window.innerHeight / 2);
+        const endX = tRect.left + tRect.width / 2;
+        const endY = tRect.top + tRect.height / 2;
+
+        const flyer = document.createElement('div');
+        flyer.className = 'lumora-fly-ball';
+        let imgSrc = '';
+        if (variantObj && variantObj.img) imgSrc = variantObj.img;
+        else if (prodObj && prodObj.img) imgSrc = prodObj.img;
+        else if (prodObj && Array.isArray(prodObj.variants) && prodObj.variants[0] && prodObj.variants[0].img) imgSrc = prodObj.variants[0].img;
+        else {
+          const domImg = document.querySelector('.detail-gallery-main img.prod-photo');
+          if (domImg && domImg.src) imgSrc = domImg.src;
+        }
+        if (imgSrc) {
+          flyer.innerHTML = `<img src="${esc(imgSrc)}" alt="" />`;
+        } else {
+          flyer.innerHTML = `<span class="lumora-fly-dot"></span>`;
+        }
+        launchCurvedFlyer(flyer, startX, startY, endX, endY, 640, () => {
+          triggerHeaderIconBounce(targetBtn);
+        });
+      } catch (err) {}
+    }
+
+    function animateFlyToFav(sourceEl) {
+      try {
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const targetBtn = document.querySelector('button[data-nav="account"][data-tab="favorites"]') || document.getElementById('favBadge');
+        if (!targetBtn) return;
+        const tRect = targetBtn.getBoundingClientRect();
+        const sRect = (sourceEl && sourceEl.getBoundingClientRect) ? sourceEl.getBoundingClientRect() : null;
+        const startX = sRect ? (sRect.left + sRect.width / 2) : (window.innerWidth / 2);
+        const startY = sRect ? (sRect.top + sRect.height / 2) : (window.innerHeight / 2);
+        const endX = tRect.left + tRect.width / 2;
+        const endY = tRect.top + tRect.height / 2;
+
+        const heart = document.createElement('div');
+        heart.className = 'lumora-fly-heart';
+        heart.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>`;
+        launchCurvedFlyer(heart, startX, startY, endX, endY, 620, () => {
+          triggerHeaderIconBounce(targetBtn);
+        });
+      } catch (err) {}
+    }
+
+
+    /* V79: Tự động quét và xóa triệt để mọi text node thừa "Đang hiển thị index-..." nếu có */
+    (function initStrayIndexTextCleanupV79() {
+      function purgeStrayIndexNodes() {
+        const re = /Đang\s+hiển\s+thị\s+index[-\w.]*\.html\.?/i;
+        const targets = [document, document.documentElement, document.body];
+        targets.forEach((root) => {
+          if (!root || !root.childNodes) return;
+          const nodes = Array.from(root.childNodes);
+          nodes.forEach((node) => {
+            if (node.nodeType === 3 && re.test(String(node.nodeValue || ''))) {
+              if (node.parentNode) node.parentNode.removeChild(node);
+            }
+          });
+        });
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', purgeStrayIndexNodes, { once: true });
+      } else {
+        purgeStrayIndexNodes();
+      }
+      window.addEventListener('load', purgeStrayIndexNodes, { once: true });
+    })();
 
     /* V68: Hỗ trợ vuốt ngang chuyển slide mượt 60fps trên Mobile cho Hero Banner */
     (function initHeroTouchSwipeV68() {
