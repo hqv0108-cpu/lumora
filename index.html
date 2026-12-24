@@ -2,8 +2,8 @@
 <html lang="vi"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- LUMORA Version: V93 (2026-12-24) -->
-  <meta name="lumora-version" content="V93">
+  <!-- LUMORA Version: V94 (2026-12-24) -->
+  <meta name="lumora-version" content="V94">
   <title>Văn phòng phẩm Lumora</title>
   <link rel="icon" type="image/webp" href="images/logonoel.webp">
   <link rel="shortcut icon" type="image/webp" href="images/logonoel.webp">
@@ -24097,6 +24097,200 @@
         padding: 6px 9px;
       }
     }
+
+    /* ============================================================
+       V94 UPGRADE (2026-12-24):
+       1. Nút / Logo "Năng lượng Aura" phát sáng bên trái cờ Việt Nam (PC pill / Mobile tròn 34px)
+       2. Căn chỉnh lại thanh Header cân đối sau khi xóa Hotline: 1900 4321
+       3. Hiệu ứng hạt tuyết rơi theo sau (snow trail) cho biểu tượng tuyết LUMORA
+       ============================================================ */
+
+    /* --- 1. NÚT NĂNG LƯỢNG AURA PHÁT SÁNG TRÊN NAVBAR --- */
+    @keyframes auraGlow {
+      0%, 100% {
+        box-shadow: 0 0 12px rgba(255, 182, 193, 0.45), 0 0 6px rgba(255, 215, 0, 0.35);
+        border-color: rgba(255, 215, 160, 0.72);
+      }
+      50% {
+        box-shadow: 0 0 17px rgba(255, 182, 193, 0.72), 0 0 10px rgba(255, 215, 0, 0.58), 0 0 15px rgba(192, 132, 252, 0.42);
+        border-color: rgba(255, 232, 185, 0.96);
+      }
+    }
+    .sticky-header-group .navbar .nav-aura-glow-btn {
+      margin-left: auto !important;
+      margin-right: 8px !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 7px !important;
+      padding: 6px 13px 6px 10px !important;
+      border-radius: 999px !important;
+      border: 1.5px solid rgba(255, 215, 160, 0.72) !important;
+      background: linear-gradient(135deg, rgba(64, 24, 88, 0.90) 0%, rgba(136, 36, 92, 0.84) 55%, rgba(186, 102, 38, 0.82) 100%) !important;
+      color: #FFF8DC !important;
+      font-size: 13px !important;
+      font-weight: 800 !important;
+      line-height: 1 !important;
+      white-space: nowrap !important;
+      flex-shrink: 0 !important;
+      cursor: pointer !important;
+      box-shadow: 0 0 12px rgba(255, 182, 193, 0.45), 0 0 6px rgba(255, 215, 0, 0.35);
+      animation: auraGlow 2.8s ease-in-out infinite;
+      transition: transform 0.2s ease, box-shadow 0.22s ease, filter 0.2s ease, border-color 0.2s ease !important;
+    }
+    .sticky-header-group .navbar .nav-aura-glow-btn.active {
+      border-color: #FEF08A !important;
+      background: linear-gradient(135deg, #4C1D95 0%, #BE185D 55%, #D97706 100%) !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 0 18px rgba(255, 182, 193, 0.8), 0 0 11px rgba(255, 215, 0, 0.7) !important;
+    }
+    .sticky-header-group .navbar .lang-dropdown-wrap {
+      margin-left: 0 !important;
+    }
+    .nav-aura-glow-ico {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      line-height: 0;
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.65));
+    }
+    .nav-aura-glow-ico svg {
+      width: 18px;
+      height: 18px;
+      display: block;
+    }
+    .nav-aura-glow-txt {
+      display: inline-block;
+      letter-spacing: 0.1px;
+    }
+    @media (min-width: 769px) {
+      .sticky-header-group .navbar .nav-aura-glow-btn:hover {
+        transform: scale(1.03) !important;
+        filter: brightness(1.08);
+        box-shadow: 0 0 20px rgba(255, 182, 193, 0.82), 0 0 12px rgba(255, 215, 0, 0.68), 0 0 18px rgba(192, 132, 252, 0.5) !important;
+      }
+    }
+    @media (max-width: 1120px) and (min-width: 769px) {
+      .sticky-header-group .navbar .nav-aura-glow-btn {
+        padding: 5px 10px 5px 8px !important;
+        font-size: 12px !important;
+        gap: 5px !important;
+      }
+    }
+    @media (max-width: 768px) {
+      .sticky-header-group .navbar .nav-aura-glow-btn,
+      .sticky-header-group .navbar .nav-aura-glow-btn:hover,
+      .sticky-header-group .navbar .nav-aura-glow-btn:active,
+      .sticky-header-group .navbar .nav-aura-glow-btn:focus,
+      .sticky-header-group .navbar .nav-aura-glow-btn:focus-visible {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 34px !important;
+        height: 34px !important;
+        min-width: 34px !important;
+        min-height: 34px !important;
+        padding: 0 !important;
+        margin-left: auto !important;
+        margin-right: 6px !important;
+        border-radius: 50% !important;
+        gap: 0 !important;
+        transform: none !important;
+        scale: 1 !important;
+        filter: none !important;
+        -webkit-tap-highlight-color: transparent !important;
+        touch-action: manipulation;
+      }
+      .sticky-header-group .navbar .nav-aura-glow-txt {
+        display: none !important;
+      }
+      .sticky-header-group .navbar .nav-aura-glow-ico {
+        width: 19px;
+        height: 19px;
+      }
+      .sticky-header-group .navbar .nav-aura-glow-ico svg {
+        width: 19px;
+        height: 19px;
+      }
+    }
+
+    /* --- 2. CĂN CHỈNH LẠI THANH HEADER SAU KHI XÓA HOTLINE --- */
+    @media (min-width: 769px) {
+      .sticky-header-group .header-main-inner {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 20px !important;
+      }
+      .sticky-header-group .header-main .search-wrap {
+        flex: 1 1 320px !important;
+        max-width: 460px !important;
+        margin: 0 auto !important;
+      }
+      .sticky-header-group .header-main .top-actions {
+        margin-left: 0 !important;
+        gap: 10px !important;
+        flex-shrink: 0 !important;
+      }
+    }
+    @media (max-width: 768px) {
+      .sticky-header-group .header-main .top-actions {
+        justify-content: flex-end !important;
+        gap: 8px !important;
+      }
+    }
+    @media (max-width: 400px) {
+      .sticky-header-group .header-main .top-actions {
+        gap: 6px !important;
+      }
+    }
+
+    /* --- 3. TUYẾT RƠI THEO SAU BIỂU TƯỢNG TUYẾT LUMORA (SNOW TRAIL) --- */
+    .lumora-tennoel-btn {
+      touch-action: manipulation;
+    }
+    .lumora-tennoel-trail-flake {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none !important;
+      user-select: none;
+      -webkit-user-select: none;
+      z-index: 8999;
+      line-height: 1;
+      will-change: transform, opacity;
+      color: #ffffff;
+      text-shadow: 0 0 6px rgba(147, 197, 253, 0.92), 0 0 3px rgba(255, 255, 255, 0.95);
+      animation: lumoraTrailSnowFall var(--tf-dur, 1.6s) ease-out forwards;
+    }
+    .lumora-tennoel-trail-flake.is-dot {
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 42%, rgba(191, 219, 254, 0.85) 100%);
+      box-shadow: 0 0 6px rgba(147, 197, 253, 0.9);
+      text-shadow: none;
+    }
+    @keyframes lumoraTrailSnowFall {
+      0% {
+        opacity: 0.94;
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+      }
+      65% {
+        opacity: 0.72;
+        transform: translate3d(calc(var(--tf-dx, -22px) * 0.65), calc(var(--tf-dy, 72px) * 0.68), 0) rotate(calc(var(--tf-rot, 110deg) * 0.65)) scale(0.75);
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(var(--tf-dx, -22px), var(--tf-dy, 72px), 0) rotate(var(--tf-rot, 110deg)) scale(0.32);
+      }
+    }
+    @media print, (prefers-reduced-motion: reduce) {
+      .lumora-tennoel-trail-flake {
+        display: none !important;
+      }
+    }
 </style>
 </head>
 <body>
@@ -24697,11 +24891,6 @@
         </div>
 
         <div class="top-actions">
-          <a class="header-hotline-btn" href="tel:19004321" aria-label="Gọi Hotline 1900 4321" title="Hotline: 1900 4321">
-            <span class="hl-ico" aria-hidden="true"><i data-lucide="phone" class="lu-ico" aria-hidden="true"></i></span>
-            <span class="hl-text"><span class="hl-lbl" data-i18n="hdr_hotline">Hotline:</span> <strong>1900 4321</strong></span>
-          </a>
-
           <div class="dropdown-wrap" id="notifDropdown">
             <button type="button" class="fhs-icon-btn" data-action="toggle-dd" data-target="notifDropdown" data-i18n-aria="hdr_notif" aria-label="Thông báo">
               <span class="ico-wrap"><i data-lucide="bell" class="lu-ico" aria-hidden="true"></i><span class="badge notif-badge is-hidden" id="notifBadge">0</span></span>
@@ -24774,6 +24963,25 @@
         <button type="button" class="nav-link" data-nav="products" data-tag="promo" data-nav-key="promo"><span data-i18n="nav_promo">Khuyến mãi</span> <span class="hot-tag">HOT</span></button>
         <button type="button" class="nav-link" data-nav="blog" data-nav-key="blog"><i data-lucide="book-open" class="lu-ico" aria-hidden="true"></i> <span data-i18n="nav_blog">Góc học tập</span></button>
         <button type="button" class="nav-link" data-nav="diary" data-nav-key="diary"><i data-lucide="pen-line" class="lu-ico" aria-hidden="true"></i> <span data-i18n="nav_diary">Nhật ký</span></button>
+
+        <!-- Nút Năng lượng Aura phát sáng (nằm bên trái cờ chọn ngôn ngữ) -->
+        <button type="button" class="nav-aura-glow-btn" id="navAuraGlowBtn" data-nav="account" data-tab="aura" data-nav-key="aura" data-i18n-aria="nav_aura" data-i18n-title="nav_aura" aria-label="Năng lượng Aura" title="Năng lượng Aura">
+          <span class="nav-aura-glow-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="lumoraAuraBtnGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FFD700"/>
+                  <stop offset="52%" stop-color="#FF8EC7"/>
+                  <stop offset="100%" stop-color="#C084FC"/>
+                </linearGradient>
+              </defs>
+              <path d="M12 2.2L14.35 8.65L20.8 11L14.35 13.35L12 19.8L9.65 13.35L3.2 11L9.65 8.65L12 2.2Z" fill="url(#lumoraAuraBtnGrad)" stroke="#FFF7D6" stroke-width="0.9" stroke-linejoin="round"/>
+              <circle cx="18.6" cy="5.2" r="1.4" fill="#FFD700"/>
+              <circle cx="5.4" cy="17.2" r="1.15" fill="#F9A8D4"/>
+            </svg>
+          </span>
+          <span class="nav-aura-glow-txt" data-i18n="nav_aura">Năng lượng Aura</span>
+        </button>
 
         <!-- Bộ chọn 3 ngôn ngữ dạng Dropdown có lá cờ SVG (VI / EN / CN) -->
         <div class="dropdown-wrap lang-dropdown-wrap" id="langDropdown">
@@ -25172,6 +25380,7 @@
         nav_track_full: 'Tra cứu đơn hàng',
         nav_blog: 'Góc học tập',
         nav_diary: 'Nhật ký',
+        nav_aura: 'Năng lượng Aura',
         diary_my: 'Nhật ký của tôi',
         diary_sec_title: 'NHẬT KÝ: HÔM NAY CỦA BẠN THẾ NÀO?',
         diary_view_all: 'Xem tất cả nhật ký →',
@@ -25375,6 +25584,7 @@
         nav_track_full: 'Track Your Order',
         nav_blog: 'Study Corner',
         nav_diary: 'Journal',
+        nav_aura: 'Aura Energy',
         diary_my: 'My Journal',
         diary_sec_title: 'JOURNAL: HOW WAS YOUR DAY TODAY?',
         diary_view_all: 'View all entries →',
@@ -25578,6 +25788,7 @@
         nav_track_full: '查询订单状态',
         nav_blog: '学习角',
         nav_diary: '日记',
+        nav_aura: 'Aura 能量',
         diary_my: '我的日记',
         diary_sec_title: '日记：你今天过得怎么样？',
         diary_view_all: '查看全部日记 →',
@@ -45951,14 +46162,15 @@
       }, { passive: true });
     })();
 
-    // V84: Xe Ông già Noel tennoel.webp đợi đủ 5 phút mới chạy ĐÚNG 1 LẦN DUY NHẤT mỗi phiên (sessionStorage)
-    (function initLumoraSantaGliderV81() {
-      const SANTA_DELAY_MS = 5 * 60 * 1000; // Đợi đúng 5 phút (300.000 ms) kể từ khi vào web
-      const SANTA_RAN_ONCE_KEY = 'lumora_santa_ran_once';
+    // V94: Biểu tượng tuyết LUMORA (tennoel.webp) chạy ngang ĐÚNG 1 LẦN DUY NHẤT vào phút thứ 1 (60s) kèm hiệu ứng tuyết rơi theo sau
+    (function initLumoraSantaGliderV94() {
+      const SANTA_FIRST_MIN_DELAY_MS = 60 * 1000; // Đúng phút thứ 1 (60.000 ms) sau khi vào web
+      const SANTA_RAN_ONCE_KEY = 'lumora_santa_ran_once_v94';
       const SANTA_DURATION_MS = 8600; // ~8.6 giây lướt hết màn hình
       let activeSleighEl = null;
       let sleighHideTimer = null;
-      let sleighNextTimer = null;
+      let sleighStartTimer = null;
+      let snowTrailTimer = null;
       let santaRanOnceMem = false;
 
       function hasSantaRunOnce() {
@@ -45995,7 +46207,90 @@
         }
       });
 
+      function stopSnowTrail() {
+        if (snowTrailTimer) {
+          clearInterval(snowTrailTimer);
+          snowTrailTimer = null;
+        }
+      }
+
+      function spawnTrailFlakes(btnEl) {
+        if (!btnEl || !document.body.contains(btnEl) || document.hidden) {
+          stopSnowTrail();
+          return;
+        }
+        if (document.body.classList.contains('noel-off')) {
+          stopSnowTrail();
+          return;
+        }
+        const rect = btnEl.getBoundingClientRect();
+        const vw = window.innerWidth || document.documentElement.clientWidth || 1200;
+        // Khi biểu tượng đã chạy qua khỏi mép phải màn hình -> ngừng tạo tuyết ngay
+        if (rect.left > vw + 12) {
+          stopSnowTrail();
+          return;
+        }
+        // Chỉ bắt đầu thả tuyết khi biểu tượng đã vào khung nhìn
+        if (rect.right < 6) return;
+
+        const isMob = vw <= 768;
+        // Tuyết rơi nhiều hơn một chút nhưng vẫn thoáng, không quá dày (2-3 hạt/nhịp trên PC, 2 hạt trên Mobile)
+        const count = isMob ? 2 : (Math.random() < 0.65 ? 3 : 2);
+        const symbols = ['❄', '❅', '✦', '•'];
+
+        for (let i = 0; i < count; i++) {
+          const flake = document.createElement('span');
+          const isDot = Math.random() < 0.36;
+          flake.className = 'lumora-tennoel-trail-flake' + (isDot ? ' is-dot' : '');
+          flake.setAttribute('aria-hidden', 'true');
+
+          // Tọa độ rải rác phía sau đuôi và dọc thân biểu tượng
+          const x = rect.left + Math.random() * Math.max(24, rect.width * 0.42) - (isMob ? 4 : 8);
+          const y = rect.top + rect.height * (0.16 + Math.random() * 0.72);
+          flake.style.left = Math.round(x) + 'px';
+          flake.style.top = Math.round(y) + 'px';
+
+          if (isDot) {
+            const sz = (isMob ? 4.5 : 5.5) + Math.random() * 3.8;
+            flake.style.width = sz.toFixed(1) + 'px';
+            flake.style.height = sz.toFixed(1) + 'px';
+          } else {
+            const sym = symbols[Math.floor(Math.random() * symbols.length)];
+            flake.textContent = sym;
+            const fs = (isMob ? 9 : 10.5) + Math.random() * 5.5;
+            flake.style.fontSize = fs.toFixed(1) + 'px';
+          }
+
+          const dx = -(14 + Math.random() * 34);
+          const dy = 52 + Math.random() * 56;
+          const rot = (Math.random() < 0.5 ? -1 : 1) * (55 + Math.random() * 110);
+          const dur = 1.35 + Math.random() * 0.72;
+
+          flake.style.setProperty('--tf-dx', dx.toFixed(1) + 'px');
+          flake.style.setProperty('--tf-dy', dy.toFixed(1) + 'px');
+          flake.style.setProperty('--tf-rot', rot.toFixed(0) + 'deg');
+          flake.style.setProperty('--tf-dur', dur.toFixed(2) + 's');
+
+          document.body.appendChild(flake);
+          const removeFlake = () => {
+            if (flake.parentNode) flake.parentNode.removeChild(flake);
+          };
+          flake.addEventListener('animationend', removeFlake, { once: true });
+          setTimeout(removeFlake, Math.ceil(dur * 1000) + 250);
+        }
+      }
+
+      function startSnowTrail(btnEl) {
+        stopSnowTrail();
+        const isMob = (window.innerWidth || 1200) <= 768;
+        const intervalMs = isMob ? 150 : 115;
+        snowTrailTimer = setInterval(() => {
+          spawnTrailFlakes(btnEl);
+        }, intervalMs);
+      }
+
       function stopAndRemoveSleigh() {
+        stopSnowTrail();
         if (sleighHideTimer) { clearTimeout(sleighHideTimer); sleighHideTimer = null; }
         if (activeSleighEl && activeSleighEl.parentNode) {
           activeSleighEl.parentNode.removeChild(activeSleighEl);
@@ -46079,15 +46374,18 @@
 
       function scheduleRetryUntilClear(delayMs) {
         if (hasSantaRunOnce()) return;
-        if (sleighNextTimer) { clearTimeout(sleighNextTimer); sleighNextTimer = null; }
-        sleighNextTimer = setTimeout(() => {
+        if (sleighStartTimer) { clearTimeout(sleighStartTimer); sleighStartTimer = null; }
+        sleighStartTimer = setTimeout(() => {
+          sleighStartTimer = null;
           launchSantaSleighOnce();
-        }, Math.max(3000, Number(delayMs) || 5000));
+        }, Math.max(3000, Number(delayMs) || 4000));
       }
 
       window.pauseLumoraSantaSleigh = stopAndRemoveSleigh;
 
       function isBlockedByPopupOrGame() {
+        if (document.hidden) return true;
+        if (document.body.classList.contains('noel-off')) return true;
         if (typeof window.isPlayingGame === 'function' && window.isPlayingGame()) return true;
         if (typeof window.isWelcomePopupOpen === 'function' && window.isWelcomePopupOpen()) return true;
         if (window.__lumoraWelcomePending) return true;
@@ -46098,15 +46396,20 @@
 
       function launchSantaSleighOnce() {
         if (hasSantaRunOnce()) return;
+        if (activeSleighEl) return;
         if (isBlockedByPopupOrGame()) {
           stopAndRemoveSleigh();
-          scheduleRetryUntilClear(5000);
+          scheduleRetryUntilClear(4000);
           return;
         }
-        if (activeSleighEl) return;
 
-        // Đánh dấu đã chạy đúng 1 lần duy nhất trong phiên truy cập
+        // Đánh dấu đã chạy ĐÚNG 1 LẦN DUY NHẤT vào phút thứ 1 trong phiên truy cập
         markSantaRanOnce();
+        if (sleighStartTimer) { clearTimeout(sleighStartTimer); sleighStartTimer = null; }
+
+        // Đảm bảo chỉ có đúng 1 instance duy nhất trong DOM
+        const stale = document.getElementById('lumoraSantaTennoel');
+        if (stale && stale.parentNode) stale.parentNode.removeChild(stale);
 
         const wrap = document.createElement('div');
         wrap.id = 'lumoraSantaTennoel';
@@ -46136,6 +46439,9 @@
         document.body.appendChild(wrap);
         activeSleighEl = wrap;
 
+        // Bắt đầu hiệu ứng tuyết rơi theo sau khi biểu tượng di chuyển qua màn hình
+        startSnowTrail(btn);
+
         btn.addEventListener('click', (e) => {
           e.preventDefault();
           e.stopPropagation();
@@ -46143,16 +46449,27 @@
           openSantaPicksPopup();
         });
 
+        btn.addEventListener('animationend', () => {
+          stopAndRemoveSleigh();
+        }, { once: true });
+
         sleighHideTimer = setTimeout(() => {
           stopAndRemoveSleigh();
-        }, SANTA_DURATION_MS + 350);
+        }, SANTA_DURATION_MS + 300);
       }
 
-      // Đợi đúng 5 phút kể từ lúc vào web mới cho xe tuần lộc chạy 1 lần duy nhất
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && activeSleighEl) {
+          stopAndRemoveSleigh();
+        }
+      });
+
+      // Chờ đúng 1 phút (60 giây) sau khi vào web rồi chạy ĐÚNG 1 LẦN DUY NHẤT
       if (!hasSantaRunOnce()) {
-        sleighNextTimer = setTimeout(() => {
+        sleighStartTimer = setTimeout(() => {
+          sleighStartTimer = null;
           launchSantaSleighOnce();
-        }, SANTA_DELAY_MS);
+        }, SANTA_FIRST_MIN_DELAY_MS);
       }
     })();
 
