@@ -2,8 +2,8 @@
 <html lang="vi"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- LUMORA Version: V88 (2026-12-24) -->
-  <meta name="lumora-version" content="V88">
+  <!-- LUMORA Version: V89 (2026-12-24) -->
+  <meta name="lumora-version" content="V89">
   <title>Văn phòng phẩm Lumora</title>
   <link rel="icon" type="image/webp" href="images/logonoel.webp">
   <link rel="shortcut icon" type="image/webp" href="images/logonoel.webp">
@@ -30985,6 +30985,8 @@
       };
     })();
 
+    function stopWheelTickAudio() {}
+
     function spinAuraWheel() {
       const u = getCurrentUser();
       if (!u) { toast('Vui lòng đăng nhập để quay vòng quay!'); return; }
@@ -44851,10 +44853,6 @@
       updateVisibility();
     })();
 
-    // Khởi tạo ngôn ngữ đã lưu (mặc định lần đầu là 'vi')
-    setLanguage(safeStorage.get(LANG_STORAGE_KEY) || 'vi');
-  })();
-  
     /* V65/V88: Hiệu ứng phấp phới dây lá Noel (đã tắt âm thanh tương tác phụ) */
     (function initLumoraGarlandV65() {
       const bar = document.querySelector('.xmas-garland-bar');
@@ -45243,6 +45241,9 @@
       }, { passive: true });
     })();
 
+    // Khởi tạo ngôn ngữ đã lưu (mặc định lần đầu là 'vi')
+    setLanguage(safeStorage.get(LANG_STORAGE_KEY) || 'vi');
+  })();
   </script>
 
 </body></html>
