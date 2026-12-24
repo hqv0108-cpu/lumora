@@ -2,8 +2,8 @@
 <html lang="vi"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- LUMORA Version: V90 (2026-12-24) -->
-  <meta name="lumora-version" content="V90">
+  <!-- LUMORA Version: V91 (2026-12-24) -->
+  <meta name="lumora-version" content="V91">
   <title>Văn phòng phẩm Lumora</title>
   <link rel="icon" type="image/webp" href="images/logonoel.webp">
   <link rel="shortcut icon" type="image/webp" href="images/logonoel.webp">
@@ -23482,6 +23482,294 @@
         text-indent: 0 !important;
       }
     }
+
+    /* ============================================================
+       V91 UPGRADE (2026-12-24):
+       1. Tăng nhẹ kích thước Logo Header (+15-20%) cho cả PC & Mobile (không méo, không thu nhỏ khi cuộn)
+       2. Bố cục Header Mobile (<= 768px) 2 cột ngang:
+          - Cột trái: Logo to rõ căn giữa dọc (height 60px, max-width 140px)
+          - Cột phải hàng trên: cụm 5 icon căn phải
+          - Cột phải hàng dưới: thanh tìm kiếm gọn 34px vừa khít cột phải
+          - Bảng gợi ý tìm kiếm rộng toàn chiều ngang (calc(100vw - 24px))
+       ============================================================ */
+
+    /* --- A. TĂNG KÍCH THƯỚC LOGO TRÊN PC (>= 1025px) & TABLET (769px - 1024px) --- */
+    @media (min-width: 1025px) {
+      .sticky-header-group .header-main-inner {
+        min-height: 78px !important;
+        padding-top: 7px !important;
+        padding-bottom: 7px !important;
+        gap: 16px !important;
+      }
+      .sticky-header-group .brand.brand-full-logo,
+      .sticky-header-group .brand.brand-full-logo:hover,
+      .sticky-header-group .brand.brand-full-logo:active,
+      .sticky-header-group .brand.brand-full-logo:focus,
+      .sticky-header-group .brand.brand-full-logo:focus-visible {
+        flex: 0 0 auto !important;
+        flex-shrink: 0 !important;
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: 224px !important;
+        height: 64px !important;
+        min-height: 64px !important;
+        max-height: 64px !important;
+        overflow: visible !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .sticky-header-group .brand-logo-wrap,
+      .sticky-header-group .brand.brand-full-logo:hover .brand-logo-wrap {
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: 224px !important;
+        height: 64px !important;
+        min-height: 64px !important;
+        max-height: 64px !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .sticky-header-group .header-main .brand-logo-img,
+      .sticky-header-group .header-main .brand.brand-full-logo:hover .brand-logo-img,
+      .sticky-header-group .header-main .brand.brand-full-logo:active .brand-logo-img,
+      .sticky-header-group .header-main .brand.brand-full-logo:focus .brand-logo-img,
+      .sticky-header-group .header-main .brand-logo-img.logo-trimmed,
+      .sticky-header-group .header-main .brand.brand-full-logo:hover .brand-logo-img.logo-trimmed {
+        height: 64px !important;
+        min-height: 64px !important;
+        max-height: 64px !important;
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: 224px !important;
+        object-fit: contain !important;
+        object-position: left center !important;
+        flex-shrink: 0 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+
+    @media (max-width: 1024px) and (min-width: 769px) {
+      .sticky-header-group .header-main-inner {
+        min-height: 72px !important;
+      }
+      .sticky-header-group .brand.brand-full-logo,
+      .sticky-header-group .brand.brand-full-logo:hover,
+      .sticky-header-group .brand-logo-wrap,
+      .sticky-header-group .header-main .brand-logo-img,
+      .sticky-header-group .header-main .brand-logo-img.logo-trimmed {
+        flex: 0 0 auto !important;
+        flex-shrink: 0 !important;
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: 192px !important;
+        height: 56px !important;
+        min-height: 56px !important;
+        max-height: 56px !important;
+        object-fit: contain !important;
+        object-position: left center !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* --- B. BỐ CỤC HEADER 2 CỘT NGANG TRÊN ĐIỆN THOẠI (MOBILE <= 768px) --- */
+    @media (max-width: 768px) {
+      .sticky-header-group .header-main .container {
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+      }
+      .sticky-header-group .header-main-inner {
+        display: grid !important;
+        grid-template-columns: auto minmax(0, 1fr) !important;
+        grid-template-rows: auto auto !important;
+        column-gap: 10px !important;
+        row-gap: 6px !important;
+        align-items: center !important;
+        min-height: 0 !important;
+        padding-top: 8px !important;
+        padding-bottom: 8px !important;
+      }
+
+      /* Cột trái: Logo LUMORA to rõ, căn giữa dọc giữa 2 hàng bên phải */
+      .sticky-header-group .brand.brand-full-logo,
+      .sticky-header-group .brand.brand-full-logo:hover,
+      .sticky-header-group .brand.brand-full-logo:active,
+      .sticky-header-group .brand.brand-full-logo:focus,
+      .sticky-header-group .brand.brand-full-logo:focus-visible {
+        grid-column: 1 / 2 !important;
+        grid-row: 1 / 3 !important;
+        align-self: center !important;
+        justify-self: start !important;
+        flex: 0 0 auto !important;
+        flex-shrink: 0 !important;
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: 140px !important;
+        height: 62px !important;
+        min-height: 62px !important;
+        max-height: 68px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .sticky-header-group .brand-logo-wrap,
+      .sticky-header-group .brand.brand-full-logo:hover .brand-logo-wrap {
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: 140px !important;
+        height: 62px !important;
+        min-height: 62px !important;
+        max-height: 68px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        overflow: visible !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .sticky-header-group .header-main .brand-logo-img,
+      .sticky-header-group .header-main .brand.brand-full-logo:hover .brand-logo-img,
+      .sticky-header-group .header-main .brand.brand-full-logo:active .brand-logo-img,
+      .sticky-header-group .header-main .brand.brand-full-logo:focus .brand-logo-img,
+      .sticky-header-group .header-main .brand-logo-img.logo-trimmed,
+      .sticky-header-group .header-main .brand.brand-full-logo:hover .brand-logo-img.logo-trimmed {
+        height: 62px !important;
+        min-height: 62px !important;
+        max-height: 68px !important;
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: 140px !important;
+        object-fit: contain !important;
+        object-position: left center !important;
+        flex-shrink: 0 !important;
+        display: block !important;
+        transform: none !important;
+        transition: none !important;
+      }
+
+      /* Cột phải — Hàng trên: cụm 5 nút icon căn phải */
+      .sticky-header-group .header-main .top-actions {
+        grid-column: 2 / 3 !important;
+        grid-row: 1 / 2 !important;
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        justify-content: flex-end !important;
+        align-items: center !important;
+        gap: 6px !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+      .sticky-header-group .header-main .header-hotline-btn,
+      .sticky-header-group .header-main .fhs-icon-btn,
+      #accDropdownBtn {
+        width: 33px !important;
+        height: 33px !important;
+        min-width: 33px !important;
+        min-height: 33px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        flex-shrink: 0 !important;
+      }
+
+      /* Cột phải — Hàng dưới: thanh tìm kiếm thu gọn vừa khít cột phải */
+      .sticky-header-group .header-main .search-wrap {
+        grid-column: 2 / 3 !important;
+        grid-row: 2 / 3 !important;
+        order: unset !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        height: 34px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        position: relative !important;
+      }
+      .sticky-header-group .header-main .search-box {
+        width: 100% !important;
+        height: 34px !important;
+        min-height: 34px !important;
+        max-height: 34px !important;
+        padding: 2px 3px 2px 10px !important;
+        border-radius: 999px !important;
+        display: flex !important;
+        align-items: center !important;
+        gap: 4px !important;
+      }
+      .sticky-header-group .header-main .search-box input {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        height: 28px !important;
+        line-height: 28px !important;
+        padding: 0 4px 0 0 !important;
+        font-size: 12px !important;
+      }
+      .sticky-header-group .header-main .search-box input::placeholder {
+        font-size: 12px !important;
+      }
+      .sticky-header-group .header-main .search-box button {
+        height: 28px !important;
+        min-height: 28px !important;
+        padding: 0 9px !important;
+        font-size: 11.5px !important;
+        gap: 3px !important;
+        border-radius: 999px !important;
+        flex-shrink: 0 !important;
+        white-space: nowrap !important;
+      }
+      .sticky-header-group .header-main .search-box button svg.lucide {
+        width: 13px !important;
+        height: 13px !important;
+      }
+
+      /* Bảng gợi ý tìm kiếm rộng rãi toàn màn hình trên Mobile (không bị bóp theo cột phải) */
+      .sticky-header-group .header-main .search-suggest,
+      #searchSuggest {
+        position: fixed !important;
+        left: 12px !important;
+        right: 12px !important;
+        width: calc(100vw - 24px) !important;
+        max-width: calc(100vw - 24px) !important;
+        z-index: 1030 !important;
+        max-height: 60vh !important;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .sticky-header-group .header-main-inner {
+        column-gap: 7px !important;
+      }
+      .sticky-header-group .brand.brand-full-logo,
+      .sticky-header-group .brand.brand-full-logo:hover,
+      .sticky-header-group .brand-logo-wrap,
+      .sticky-header-group .header-main .brand-logo-img,
+      .sticky-header-group .header-main .brand-logo-img.logo-trimmed {
+        height: 56px !important;
+        min-height: 56px !important;
+        max-height: 58px !important;
+        max-width: 116px !important;
+      }
+      .sticky-header-group .header-main .top-actions {
+        gap: 4px !important;
+      }
+      .sticky-header-group .header-main .header-hotline-btn,
+      .sticky-header-group .header-main .fhs-icon-btn,
+      #accDropdownBtn {
+        width: 30px !important;
+        height: 30px !important;
+        min-width: 30px !important;
+        min-height: 30px !important;
+      }
+      .sticky-header-group .header-main .search-box button {
+        padding: 0 7px !important;
+        font-size: 11px !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -31034,16 +31322,26 @@
 
 
     /* ============================================================
-       V88 MINIMAL WEB AUDIO SFX ENGINE — CHỈ PHÁT TIẾNG "TICK" KHI
-       1) BẤM YÊU THÍCH (chưa thích -> ĐÃ thích)
-       2) BẤM XÁC NHẬN THÊM VÀO GIỎ HÀNG
-       (Tắt hoàn toàn mọi âm thanh lựa chọn / chuyển tab / popup / hiệu ứng khác)
+       V91 WEB AUDIO API SFX ENGINE (HOÀN TOÀN TÁCH BIỆT KHỎI LOA NHẠC NỀN BGM)
+       - Tự mở khóa AudioContext ngay ở lần chạm/click đầu tiên (PC & Mobile)
+       - Tiếng tick nhẹ: CHỈ dùng cho Yêu thích (thêm) & Thêm vào giỏ hàng
+       - Không phát âm thanh cho chọn phân loại / tăng giảm số lượng thông thường
+       - A) Sản phẩm nổi bật (Quả cầu tuyết): whoosh lướt gió nhẹ + chuông pha lê
+       - B) Khám phá Góc Giáng Sinh: chuông leng keng / lấp lánh Giáng Sinh ấm áp
+       - C) Cuốn sách vàng LUMORA 2026: lật trang giấy + hợp âm mở màn sang trọng
+       - D) Vòng quay may mắn: tiếng tạch-tạch cơ học đồng bộ giảm tốc + hợp âm chiến thắng
+       - E) Game Hứng Quà Noel: bắt đầu, hứng quà ting/pop, trúng bom bụp/buzz, kết thúc
        ============================================================ */
     const LumoraSfx = (() => {
       let ctx = null;
       let sfxBus = null;
-      const SFX_MASTER_VOL = 0.85;
+      let noiseBuf = null;
+      let wheelTickRaf = null;
+      let lastGlobeAt = 0;
+      let lastRoomAt = 0;
+      const SFX_MASTER_VOL = 0.88;
 
+      // Kênh SFX hoàn toàn ĐỘC LẬP với nút loa tắt/bật nhạc nền (window.__lumoraBgmMuted)
       function isMuted() {
         return window.__lumoraSfxMuted === true;
       }
@@ -31083,11 +31381,32 @@
         return sfxBus || c.destination;
       }
 
+      function getNoiseBuffer(c) {
+        if (noiseBuf && noiseBuf.sampleRate === c.sampleRate) return noiseBuf;
+        const len = Math.floor(c.sampleRate * 0.5);
+        noiseBuf = c.createBuffer(1, len, c.sampleRate);
+        const data = noiseBuf.getChannelData(0);
+        for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+        return noiseBuf;
+      }
+
       function unlock() {
         ensureCtx();
       }
 
-      // Âm thanh "tick" nhẹ, gọn, rõ nét (~48ms) — CHỈ dùng cho Yêu thích & Thêm vào giỏ hàng
+      // Tự động mở khóa Web Audio API trên lần tương tác đầu tiên (PC & Mobile), bất kể loa BGM đang bật hay tắt
+      (function bindGlobalAudioUnlock() {
+        const evs = ['pointerdown', 'touchstart', 'click', 'keydown'];
+        function onFirstInteract() {
+          const c = ensureCtx();
+          if (c && c.state === 'running') {
+            evs.forEach(ev => document.removeEventListener(ev, onFirstInteract, true));
+          }
+        }
+        evs.forEach(ev => document.addEventListener(ev, onFirstInteract, { capture: true, passive: true }));
+      })();
+
+      // 0. Tiếng "tick" nhẹ, rõ nét (~48ms) — CHỈ cho Yêu thích (thêm) & Thêm vào giỏ hàng
       function playTick() {
         if (isMuted()) return;
         const c = ensureCtx();
@@ -31111,6 +31430,448 @@
         osc.stop(now + 0.055);
       }
 
+      // A. MỤC "MỘT SỐ SẢN PHẨM NỔI BẬT" — Whoosh lướt gió cực nhẹ + chuông pha lê nhỏ (~0.22s)
+      function playSnowGlobeSwitch() {
+        if (isMuted()) return;
+        const perfNow = performance.now();
+        if (perfNow - lastGlobeAt < 95) return;
+        lastGlobeAt = perfNow;
+        const c = ensureCtx();
+        if (!c) return;
+        const out = getOut(c);
+        const now = c.currentTime;
+
+        // Lớp 1: Whoosh lướt gió cực nhẹ (bandpass white noise ~0.16s)
+        try {
+          const nSrc = c.createBufferSource();
+          nSrc.buffer = getNoiseBuffer(c);
+          const filter = c.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.Q.setValueAtTime(1.8, now);
+          filter.frequency.setValueAtTime(650, now);
+          filter.frequency.exponentialRampToValueAtTime(1850, now + 0.07);
+          filter.frequency.exponentialRampToValueAtTime(820, now + 0.16);
+
+          const nGain = c.createGain();
+          nGain.gain.setValueAtTime(0.0001, now);
+          nGain.gain.linearRampToValueAtTime(0.14, now + 0.03);
+          nGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
+
+          nSrc.connect(filter);
+          filter.connect(nGain);
+          nGain.connect(out);
+          nSrc.start(now);
+          nSrc.stop(now + 0.17);
+        } catch (e) {}
+
+        // Lớp 2: Chuông pha lê nhỏ êm tai (~0.22s)
+        const bell1 = c.createOscillator();
+        const bg1 = c.createGain();
+        bell1.type = 'sine';
+        bell1.frequency.setValueAtTime(1567.98, now + 0.02); // G6
+        bg1.gain.setValueAtTime(0.0001, now + 0.02);
+        bg1.gain.linearRampToValueAtTime(0.24, now + 0.032);
+        bg1.gain.exponentialRampToValueAtTime(0.0001, now + 0.23);
+        bell1.connect(bg1);
+        bg1.connect(out);
+        bell1.start(now + 0.02);
+        bell1.stop(now + 0.24);
+
+        const bell2 = c.createOscillator();
+        const bg2 = c.createGain();
+        bell2.type = 'triangle';
+        bell2.frequency.setValueAtTime(2349.32, now + 0.035); // D7 shimmer
+        bg2.gain.setValueAtTime(0.0001, now + 0.035);
+        bg2.gain.linearRampToValueAtTime(0.11, now + 0.048);
+        bg2.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+        bell2.connect(bg2);
+        bg2.connect(out);
+        bell2.start(now + 0.035);
+        bell2.stop(now + 0.23);
+      }
+
+      // B. MỤC "KHÁM PHÁ GÓC GIÁNG SINH LUMORA" — Chuông leng keng / lấp lánh Giáng Sinh ấm áp (~0.40s)
+      function playRoomChime() {
+        if (isMuted()) return;
+        const perfNow = performance.now();
+        if (perfNow - lastRoomAt < 110) return;
+        lastRoomAt = perfNow;
+        const c = ensureCtx();
+        if (!c) return;
+        const out = getOut(c);
+        const now = c.currentTime;
+
+        const notes = [
+          { f: 1318.51, t: 0.00, d: 0.34, g: 0.26, type: 'sine' },     // E6
+          { f: 1975.53, t: 0.055, d: 0.32, g: 0.20, type: 'sine' },    // B6
+          { f: 2637.02, t: 0.11, d: 0.29, g: 0.15, type: 'triangle' }, // E7 sparkle
+          { f: 3135.96, t: 0.15, d: 0.25, g: 0.09, type: 'sine' }      // G7 shimmer
+        ];
+        notes.forEach((n) => {
+          const t0 = now + n.t;
+          const osc = c.createOscillator();
+          const gain = c.createGain();
+          osc.type = n.type;
+          osc.frequency.setValueAtTime(n.f, t0);
+          osc.frequency.exponentialRampToValueAtTime(n.f * 1.006, t0 + 0.05);
+          gain.gain.setValueAtTime(0.0001, t0);
+          gain.gain.linearRampToValueAtTime(n.g, t0 + 0.01);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t0 + n.d);
+          osc.connect(gain);
+          gain.connect(out);
+          osc.start(t0);
+          osc.stop(t0 + n.d + 0.02);
+        });
+      }
+
+      // C. HIỆU ỨNG CUỐN SÁCH MỞ "LUMORA 2026" — Lật trang giấy nhẹ + Hợp âm mở màn ấm áp, sang trọng (~0.82s)
+      function playBookOpenChord() {
+        if (isMuted()) return;
+        const c = ensureCtx();
+        if (!c) return;
+        const out = getOut(c);
+        const now = c.currentTime;
+
+        // Lớp 1: Tiếng lật trang giấy nhẹ (filtered noise sweep ~0.24s)
+        try {
+          const nSrc = c.createBufferSource();
+          nSrc.buffer = getNoiseBuffer(c);
+          const bp = c.createBiquadFilter();
+          bp.type = 'bandpass';
+          bp.Q.setValueAtTime(1.4, now);
+          bp.frequency.setValueAtTime(950, now);
+          bp.frequency.exponentialRampToValueAtTime(2400, now + 0.10);
+          bp.frequency.exponentialRampToValueAtTime(1150, now + 0.24);
+
+          const ng = c.createGain();
+          ng.gain.setValueAtTime(0.0001, now);
+          ng.gain.linearRampToValueAtTime(0.24, now + 0.04);
+          ng.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
+
+          nSrc.connect(bp);
+          bp.connect(ng);
+          ng.connect(out);
+          nSrc.start(now);
+          nSrc.stop(now + 0.26);
+        } catch (e) {}
+
+        // Lớp 2: Hợp âm mở màn Dmaj9 ấm áp, sang trọng với fade-in/out mượt (~0.82s)
+        const chord = [
+          { f: 293.66, t: 0.03, g: 0.18, type: 'triangle' }, // D4
+          { f: 369.99, t: 0.07, g: 0.16, type: 'sine' },     // F#4
+          { f: 440.00, t: 0.11, g: 0.18, type: 'sine' },     // A4
+          { f: 659.25, t: 0.16, g: 0.15, type: 'sine' },     // E5
+          { f: 880.00, t: 0.21, g: 0.12, type: 'triangle' }  // A5
+        ];
+        chord.forEach((n) => {
+          const t0 = now + n.t;
+          const dur = 0.64;
+          const osc = c.createOscillator();
+          const gain = c.createGain();
+          osc.type = n.type;
+          osc.frequency.setValueAtTime(n.f, t0);
+          gain.gain.setValueAtTime(0.0001, t0);
+          gain.gain.linearRampToValueAtTime(n.g, t0 + 0.09);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+          osc.connect(gain);
+          gain.connect(out);
+          osc.start(t0);
+          osc.stop(t0 + dur + 0.03);
+        });
+      }
+
+      // Tiếng lật đóng sách giấy cực nhẹ (~0.20s)
+      function playBookClose() {
+        if (isMuted()) return;
+        const c = ensureCtx();
+        if (!c) return;
+        const out = getOut(c);
+        const now = c.currentTime;
+        try {
+          const nSrc = c.createBufferSource();
+          nSrc.buffer = getNoiseBuffer(c);
+          const bp = c.createBiquadFilter();
+          bp.type = 'bandpass';
+          bp.Q.setValueAtTime(1.6, now);
+          bp.frequency.setValueAtTime(1600, now);
+          bp.frequency.exponentialRampToValueAtTime(680, now + 0.18);
+          const ng = c.createGain();
+          ng.gain.setValueAtTime(0.0001, now);
+          ng.gain.linearRampToValueAtTime(0.18, now + 0.025);
+          ng.gain.exponentialRampToValueAtTime(0.0001, now + 0.19);
+          nSrc.connect(bp);
+          bp.connect(ng);
+          ng.connect(out);
+          nSrc.start(now);
+          nSrc.stop(now + 0.20);
+        } catch (e) {}
+      }
+
+      // D. VÒNG QUAY MAY MẮN — Tiếng "tạch - tạch" cơ học đồng bộ tốc độ quay + hợp âm chiến thắng
+      function playWheelTick(speedNorm) {
+        if (isMuted()) return;
+        const c = ensureCtx();
+        if (!c) return;
+        const out = getOut(c);
+        const now = c.currentTime;
+        const sp = Math.max(0, Math.min(1, Number(speedNorm) || 0));
+
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(980 + sp * 420, now);
+        osc.frequency.exponentialRampToValueAtTime(340, now + 0.026);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.32 + sp * 0.14, now + 0.0025);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.032);
+
+        osc.connect(gain);
+        gain.connect(out);
+        osc.start(now);
+        osc.stop(now + 0.036);
+      }
+
+      // Tính chính xác đường cong CSS cubic-bezier(0.15, 0.85, 0.22, 1) của rotor vòng quay
+      function evalWheelBezier(x) {
+        const x1 = 0.15, y1 = 0.85, x2 = 0.22, y2 = 1.0;
+        let t = x;
+        for (let k = 0; k < 6; k++) {
+          const mt = 1 - t;
+          const bx = 3 * mt * mt * t * x1 + 3 * mt * t * t * x2 + t * t * t;
+          const dbx = 3 * mt * mt * x1 + 6 * mt * t * (x2 - x1) + 3 * t * t * (1 - x2);
+          if (Math.abs(dbx) < 1e-5) break;
+          t = Math.max(0, Math.min(1, t - (bx - x) / dbx));
+        }
+        const mt = 1 - t;
+        return 3 * mt * mt * t * y1 + 3 * mt * t * t * y2 + t * t * t;
+      }
+
+      function stopWheelTicks() {
+        if (wheelTickRaf) {
+          cancelAnimationFrame(wheelTickRaf);
+          wheelTickRaf = null;
+        }
+      }
+
+      function startWheelTicks(fromAngle, toAngle, durationMs, sliceDeg) {
+        stopWheelTicks();
+        if (isMuted()) return;
+        ensureCtx();
+        const dur = Math.max(400, Number(durationMs) || 4200);
+        const step = Math.max(10, Number(sliceDeg) || 45);
+        const totalDelta = toAngle - fromAngle;
+        let lastIndex = Math.floor(fromAngle / step);
+        const startTime = performance.now();
+
+        function tickFrame(now) {
+          const p = Math.min(1, (now - startTime) / dur);
+          const eased = evalWheelBezier(p);
+          const curAngle = fromAngle + totalDelta * eased;
+          const curIndex = Math.floor(curAngle / step);
+          if (curIndex > lastIndex) {
+            lastIndex = curIndex;
+            playWheelTick(Math.max(0, 1 - p));
+          }
+          if (p < 1) {
+            wheelTickRaf = requestAnimationFrame(tickFrame);
+          } else {
+            wheelTickRaf = null;
+          }
+        }
+        wheelTickRaf = requestAnimationFrame(tickFrame);
+      }
+
+      function playWheelWin(isJackpot) {
+        if (isMuted()) return;
+        const c = ensureCtx();
+        if (!c) return;
+        const out = getOut(c);
+        const now = c.currentTime;
+
+        const seq = isJackpot
+          ? [523.25, 659.25, 783.99, 1046.50, 1318.51, 1567.98]
+          : [523.25, 659.25, 783.99, 1046.50];
+
+        seq.forEach((freq, idx) => {
+          const t0 = now + idx * 0.075;
+          const isLast = idx === seq.length - 1;
+          const dur = isLast ? 0.42 : 0.24;
+
+          const osc = c.createOscillator();
+          const osc2 = c.createOscillator();
+          const gain = c.createGain();
+          osc.type = 'sine';
+          osc2.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, t0);
+          osc2.frequency.setValueAtTime(freq * 2, t0);
+
+          gain.gain.setValueAtTime(0.0001, t0);
+          gain.gain.linearRampToValueAtTime(isLast ? 0.34 : 0.26, t0 + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+
+          const g2 = c.createGain();
+          g2.gain.setValueAtTime(0.28, t0);
+
+          osc.connect(gain);
+          osc2.connect(g2);
+          g2.connect(gain);
+          gain.connect(out);
+          osc.start(t0);
+          osc2.start(t0);
+          osc.stop(t0 + dur + 0.02);
+          osc2.stop(t0 + dur + 0.02);
+        });
+      }
+
+      function playWheelMiss() {
+        if (isMuted()) return;
+        const c = ensureCtx();
+        if (!c) return;
+        const out = getOut(c);
+        const now = c.currentTime;
+        [440.0, 349.23].forEach((freq, idx) => {
+          const t0 = now + idx * 0.12;
+          const osc = c.createOscillator();
+          const gain = c.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, t0);
+          gain.gain.setValueAtTime(0.0001, t0);
+          gain.gain.linearRampToValueAtTime(0.22, t0 + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.22);
+          osc.connect(gain);
+          gain.connect(out);
+          osc.start(t0);
+          osc.stop(t0 + 0.24);
+        });
+      }
+
+      // E. GAME HỨNG QUÀ NOEL — Bắt đầu, Hứng quà (ting/pop), Trúng bom (bụp/buzz), Kết thúc (tổng kết)
+      function playGameStart() {
+        if (isMuted()) return;
+        const c = ensureCtx();
+        if (!c) return;
+        const out = getOut(c);
+        const now = c.currentTime;
+        [523.25, 659.25, 783.99].forEach((freq, idx) => {
+          const t0 = now + idx * 0.065;
+          const osc = c.createOscillator();
+          const gain = c.createGain();
+          osc.type = idx === 2 ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime(freq, t0);
+          gain.gain.setValueAtTime(0.0001, t0);
+          gain.gain.linearRampToValueAtTime(0.30, t0 + 0.008);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.16);
+          osc.connect(gain);
+          gain.connect(out);
+          osc.start(t0);
+          osc.stop(t0 + 0.18);
+        });
+      }
+
+      function playGameCatch(pts, combo) {
+        if (isMuted()) return;
+        const c = ensureCtx();
+        if (!c) return;
+        const out = getOut(c);
+        const now = c.currentTime;
+        const step = Math.min(8, Math.max(0, (Number(combo) || 1) - 1));
+        const baseFreq = (Number(pts) >= 20 ? 987.77 : 783.99) * Math.pow(1.055, step);
+
+        // Pop / ting sáng vui tai
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(baseFreq * 0.85, now);
+        osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.25, now + 0.055);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.36, now + 0.006);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
+        osc.connect(gain);
+        gain.connect(out);
+        osc.start(now);
+        osc.stop(now + 0.17);
+
+        const hi = c.createOscillator();
+        const hg = c.createGain();
+        hi.type = 'triangle';
+        hi.frequency.setValueAtTime(baseFreq * 1.5, now + 0.035);
+        hg.gain.setValueAtTime(0.0001, now + 0.035);
+        hg.gain.linearRampToValueAtTime(0.18, now + 0.045);
+        hg.gain.exponentialRampToValueAtTime(0.0001, now + 0.17);
+        hi.connect(hg);
+        hg.connect(out);
+        hi.start(now + 0.035);
+        hi.stop(now + 0.18);
+      }
+
+      function playGameBomb() {
+        if (isMuted()) return;
+        const c = ensureCtx();
+        if (!c) return;
+        const out = getOut(c);
+        const now = c.currentTime;
+
+        // Tiếng bụp trầm
+        const sub = c.createOscillator();
+        const sg = c.createGain();
+        sub.type = 'sine';
+        sub.frequency.setValueAtTime(145, now);
+        sub.frequency.exponentialRampToValueAtTime(46, now + 0.21);
+        sg.gain.setValueAtTime(0.0001, now);
+        sg.gain.linearRampToValueAtTime(0.45, now + 0.008);
+        sg.gain.exponentialRampToValueAtTime(0.0001, now + 0.23);
+        sub.connect(sg);
+        sg.connect(out);
+        sub.start(now);
+        sub.stop(now + 0.25);
+
+        // Tiếng buzz trầm nhẹ lọc thấp
+        const buzz = c.createOscillator();
+        const lp = c.createBiquadFilter();
+        const bg = c.createGain();
+        buzz.type = 'sawtooth';
+        buzz.frequency.setValueAtTime(170, now);
+        buzz.frequency.exponentialRampToValueAtTime(72, now + 0.20);
+        lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(420, now);
+        bg.gain.setValueAtTime(0.0001, now);
+        bg.gain.linearRampToValueAtTime(0.22, now + 0.01);
+        bg.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+        buzz.connect(lp);
+        lp.connect(bg);
+        bg.connect(out);
+        buzz.start(now);
+        buzz.stop(now + 0.24);
+      }
+
+      function playGameEnd(score) {
+        if (isMuted()) return;
+        const c = ensureCtx();
+        if (!c) return;
+        const out = getOut(c);
+        const now = c.currentTime;
+        const notes = (Number(score) || 0) >= 10
+          ? [392.00, 493.88, 587.33, 783.99] // G4 B4 D5 G5 — tổng kết vui tươi êm tai
+          : [440.00, 392.00, 349.23];
+        notes.forEach((freq, idx) => {
+          const t0 = now + idx * 0.085;
+          const isLast = idx === notes.length - 1;
+          const dur = isLast ? 0.38 : 0.20;
+          const osc = c.createOscillator();
+          const gain = c.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, t0);
+          gain.gain.setValueAtTime(0.0001, t0);
+          gain.gain.linearRampToValueAtTime(isLast ? 0.28 : 0.22, t0 + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+          osc.connect(gain);
+          gain.connect(out);
+          osc.start(t0);
+          osc.stop(t0 + dur + 0.02);
+        });
+      }
+
       function noop() {}
 
       return {
@@ -31118,16 +31879,22 @@
         playTick,
         playCartAdd: playTick,
         playFavPop: playTick,
-        playGameCatch: noop,
-        playGameBomb: noop,
-        playWheelTick: noop,
-        playWheelWin: noop,
-        playWheelMiss: noop,
-        startWheelTicks: noop,
+        playSnowGlobeSwitch,
+        playRoomChime,
+        playBookOpenChord,
+        playBookClose,
+        playGameStart,
+        playGameCatch,
+        playGameBomb,
+        playGameEnd,
+        playWheelTick,
+        playWheelWin,
+        playWheelMiss,
+        startWheelTicks,
+        stopWheelTicks,
         playBookGather: noop,
-        playBookOpen: noop,
-        playBookClose: noop,
-        playRoomEnter: noop,
+        playBookOpen: playBookOpenChord,
+        playRoomEnter: playRoomChime,
         playRoomBack: noop,
         playProductSwitch: noop,
         playPopupOpen: noop,
@@ -31135,7 +31902,11 @@
       };
     })();
 
-    function stopWheelTickAudio() {}
+    function stopWheelTickAudio() {
+      if (typeof LumoraSfx !== 'undefined' && LumoraSfx.stopWheelTicks) {
+        LumoraSfx.stopWheelTicks();
+      }
+    }
 
     function spinAuraWheel() {
       const u = getCurrentUser();
@@ -31704,8 +32475,9 @@
         toast('Bạn đã hết lượt chơi! Hoàn thành nhiệm vụ bên cạnh để nhận thêm lượt.');
         return;
       }
-      // Khởi tạo / kích hoạt Web Audio API ngay khi bấm nút Bắt đầu chơi
+      // Khởi tạo / kích hoạt Web Audio API & phát tiếng bắt đầu chơi phấn khởi
       LumoraSfx.unlock();
+      LumoraSfx.playGameStart();
       // Hủy sạch vòng lặp rAF cũ & DOM trước khi bắt đầu ván mới
       stopAuraGame();
       aura.gamePlays = Math.max(0, aura.gamePlays - 1);
@@ -31881,6 +32653,7 @@
       function finishAuraGame() {
         const sc = auraGameState ? auraGameState.score : 0;
         stopAuraGame();
+        LumoraSfx.playGameEnd(sc);
         const auraEarned = sc <= 0 ? 0 : Math.floor(sc / 10);
         if (sc > (aura.gameBestScore || 0)) aura.gameBestScore = sc;
         if (auraEarned > 0) {
@@ -32568,13 +33341,15 @@
       if (cur !== 'closed') return;
 
       clearGoldenBookTimers();
+      LumoraSfx.unlock();
 
       // Bước 2A: Gom hạt sáng vàng rực về giữa gáy sổ & rung nhẹ trong 0.72s
       setGoldenBookState('gathering');
 
-      // Bước 2B: Lật mở bìa 3D sang hai bên để lộ 2 trang kem ngà sáng rực
+      // Bước 2B: Lật mở bìa 3D sang hai bên + phát âm thanh lật trang giấy & hợp âm mở màn sang trọng
       _gbBookTimers.push(setTimeout(() => {
         setGoldenBookState('opening');
+        LumoraSfx.playBookOpenChord();
       }, 720));
 
       // Bước 3A: 3 dải hạt sáng & 3 chòm sao bay vút từ trang sổ lên bầu trời
@@ -32594,6 +33369,10 @@
       const cur = stage.getAttribute('data-state') || 'closed';
       clearGoldenBookTimers();
       setGoldenBookState('closed');
+      if (cur !== 'closed') {
+        LumoraSfx.unlock();
+        LumoraSfx.playBookClose();
+      }
     }
 
     window.lumoraGoldenBookOpen = openGoldenBook;
@@ -35138,10 +35917,12 @@
           });
           btn.addEventListener('click', (e) => {
             e.stopPropagation();
+            LumoraSfx.unlock();
             const isHoverCapable = window.matchMedia('(hover: hover)').matches;
             if (!isHoverCapable && activeOverviewZoneId !== z.id) {
               // Trên Mobile/Touch: chạm lần 1 làm sáng nổi bật vùng & hiện nhãn tên vùng; chạm lần 2 mở góc phòng
               setOverviewZoneHighlight(z.id);
+              LumoraSfx.playRoomChime();
               return;
             }
             setOverviewZoneHighlight(null);
@@ -35191,10 +35972,12 @@
           btn.addEventListener('click', (e) => {
             e.stopPropagation();
             clearTimeout(hideTimer);
+            LumoraSfx.unlock();
             if (activeItemKey === item.key && pinned) {
               closeTooltip();
             } else {
               openTooltip(item.key, true);
+              LumoraSfx.playRoomChime();
             }
           });
           btn.addEventListener('keydown', (e) => {
@@ -35239,6 +36022,7 @@
           hotspotsLayer.classList.remove('is-hidden');
           if (animDir) {
             sceneLayer.classList.add('is-zoom-in');
+            LumoraSfx.playRoomChime();
           }
         }
       }
@@ -36420,7 +37204,9 @@
 
       function updateActiveCard(idx) {
         if (idx === activeIdx || !prods[idx]) return;
+        const hadPrev = activeIdx !== -1;
         activeIdx = idx;
+        if (hadPrev) LumoraSfx.playSnowGlobeSwitch();
         const p = prods[idx];
         const price = getProductMinPrice(p);
         const oldP = (p.variants && p.variants[0] && p.variants[0].oldPrice) || p.oldPrice || 0;
@@ -36736,8 +37522,8 @@
         ensureLoop();
       }
 
-      function onPrevClick(e) { e.stopPropagation(); stepBy(1); }
-      function onNextClick(e) { e.stopPropagation(); stepBy(-1); }
+      function onPrevClick(e) { e.stopPropagation(); LumoraSfx.unlock(); stepBy(1); }
+      function onNextClick(e) { e.stopPropagation(); LumoraSfx.unlock(); stepBy(-1); }
 
       function onResize() {
         if (resizeRaf) return;
@@ -43683,9 +44469,23 @@
       return arr.slice(0, count);
     }
 
+    function positionMobileSearchSuggest(box) {
+      if (!box) return;
+      if (window.innerWidth <= 768) {
+        const sb = document.getElementById('searchForm') || document.querySelector('.header-main .search-box');
+        if (sb && sb.getBoundingClientRect) {
+          const r = sb.getBoundingClientRect();
+          box.style.top = Math.max(56, Math.round(r.bottom + 6)) + 'px';
+        }
+      } else {
+        box.style.top = '';
+      }
+    }
+
     function renderHeaderSearchSuggest(rawVal) {
       const box = document.getElementById('searchSuggest');
       if (!box) return;
+      positionMobileSearchSuggest(box);
       const q = String(rawVal || '').trim().toLowerCase();
       if (!q) {
         const picks = pickRandomSuggestProducts(4);
