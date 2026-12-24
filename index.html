@@ -2,8 +2,8 @@
 <html lang="vi"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- LUMORA Version: V74 (2026-12-24) -->
-  <meta name="lumora-version" content="V74">
+  <!-- LUMORA Version: V75 (2026-12-24) -->
+  <meta name="lumora-version" content="V75">
   <title>Văn phòng phẩm Lumora</title>
   <link rel="icon" type="image/webp" href="images/logonoel.webp">
   <link rel="shortcut icon" type="image/webp" href="images/logonoel.webp">
@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&amp;family=Quicksand:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
     /* ============================================================
        LUMORA x FAHASA STYLE — NOEL 2026 EDITION
@@ -20092,6 +20093,84 @@
       }
     }
 
+
+    /* ============================================================
+       V75 UPGRADE (2026-12-24):
+       - Đường ngăn cách & nút Đăng nhập bằng Google thật (Google Identity Services)
+       - Cân đối, sắc nét trên cả PC & Mobile trong khung Thành viên LUMORA
+       ============================================================ */
+    .lumora-auth-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 16px 0 14px;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .lumora-auth-divider::before,
+    .lumora-auth-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #E6DDD0;
+    }
+    .lumora-google-auth-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
+    .lumora-google-btn-slot {
+      width: 100%;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      min-height: 44px;
+    }
+    .lumora-google-btn {
+      width: 100%;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1.5px solid #DADCE0;
+      background: #FFFFFF !important;
+      color: #1F1F1F !important;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.1px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+      transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
+    }
+    .lumora-google-btn:hover {
+      background: #F8FAFC !important;
+      border-color: #CBD5E1;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.11);
+    }
+    .lumora-google-btn:active {
+      transform: scale(0.985);
+    }
+    .lumora-google-g-ico {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+    @media (max-width: 680px) {
+      .lumora-google-btn {
+        min-height: 42px;
+        font-size: 13.5px;
+        padding: 9px 14px;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -21049,6 +21128,14 @@
       appId: 'PASTE_YOUR_APP_ID'
     };
     const CLOUD_USERS_COLLECTION = 'lumora_users';
+
+    /* ============================================================
+       CẤU HÌNH ĐĂNG NHẬP BẰNG GOOGLE THẬT (GOOGLE IDENTITY SERVICES)
+       👉 Dán OAuth 2.0 Web Client ID từ Google Cloud Console vào dòng bên dưới
+          (hoặc dán trực tiếp trên giao diện khi bấm nút Đăng nhập bằng Google).
+       ============================================================ */
+    const GOOGLE_CLIENT_ID_STORAGE_KEY = 'lumora_google_client_id';
+    const DEFAULT_GOOGLE_CLIENT_ID = 'PASTE_YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com';
 
     const COMPANY_INFO = {
       name: 'CÔNG TY CỔ PHẦN VĂN PHÒNG PHẨM LUMORA',
@@ -22431,7 +22518,14 @@
       'Tối đa 6 ký tự...': ['Max 6 chars...', '最多6位...'],
       'Nhập mật khẩu hiện tại...': ['Enter current password...', '请输入当前密码...'],
       'Tối thiểu 9 ký tự, có thể nhập nhiều hơn.': ['Minimum 9 characters, you can enter more.', '至少9位字符，可输入更多。'],
+      'Tối thiểu 9 ký tự, gồm ít nhất 1 chữ hoa, 1 số và 1 ký tự đặc biệt.': ['Minimum 9 characters, including at least 1 uppercase letter, 1 number, and 1 special character.', '至少 9 个字符，须包含至少 1 个大写字母、1 个数字和 1 个特殊字符。'],
       'Mật khẩu phải có ít nhất 9 ký tự.': ['Password must be at least 9 characters.', '密码至少需要9位字符。'],
+      'Mật khẩu phải tối thiểu 9 ký tự, gồm ít nhất 1 chữ hoa, 1 số và 1 ký tự đặc biệt.': ['Password must be at least 9 characters, including at least 1 uppercase letter, 1 number, and 1 special character.', '密码至少需要 9 个字符，须包含至少 1 个大写字母、1 个数字和 1 个特殊字符。'],
+      'Hoặc đăng nhập nhanh bằng': ['Or sign in quickly with', '或使用以下方式快速登录'],
+      'Đăng nhập bằng Google': ['Sign in with Google', '使用 Google 登录'],
+      'Cấu hình Google Client ID (GIS)': ['Configure Google Client ID (GIS)', '配置 Google Client ID (GIS)'],
+      'Lưu Client ID & kích hoạt': ['Save Client ID & Activate', '保存 Client ID 并启用'],
+      'Nhập mật khẩu mạnh (tối thiểu 9 ký tự)...': ['Enter strong password (min 9 chars)...', '请输入强密码（至少 9 个字符）...'],
       'Xác nhận mật khẩu *': ['Confirm Password *', '确认密码 *'],
       'Nhập lại mật khẩu...': ['Re-enter password...', '请再次输入密码...'],
       'Nhập mật khẩu (tối thiểu 9 ký tự)...': ['Enter password (min 9 chars)...', '请输入密码（至少9位）...'],
@@ -24300,13 +24394,237 @@
       return false;
     }
 
-    // Quy tắc mật khẩu: bắt buộc tối thiểu 9 ký tự, không giới hạn độ dài tối đa
+    // Quy tắc mật khẩu mạnh (V75): tối thiểu 9 ký tự, gồm ít nhất 1 chữ hoa, 1 số và 1 ký tự đặc biệt
+    const PASSWORD_STRONG_REGEX = /^(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{9,}$/;
+
     function validatePasswordRule(pw) {
       const s = String(pw || '');
       if (!s.trim()) return 'Vui lòng nhập mật khẩu.';
       if (/\s/.test(s)) return 'Mật khẩu không được chứa khoảng trắng.';
-      if (s.length < 9) return 'Mật khẩu phải có ít nhất 9 ký tự.';
+      if (!PASSWORD_STRONG_REGEX.test(s)) {
+        return 'Mật khẩu phải tối thiểu 9 ký tự, gồm ít nhất 1 chữ hoa, 1 số và 1 ký tự đặc biệt.';
+      }
       return '';
+    }
+
+    /* ---------- GOOGLE IDENTITY SERVICES (REAL GOOGLE SIGN-IN — V75) ---------- */
+    let _lumoraGisInitializedCid = '';
+    let _lumoraGisRetryTimer = null;
+
+    function getGoogleClientId() {
+      const candidates = [
+        (typeof window !== 'undefined' && typeof window.LUMORA_GOOGLE_CLIENT_ID === 'string') ? window.LUMORA_GOOGLE_CLIENT_ID : '',
+        safeStorage.get(GOOGLE_CLIENT_ID_STORAGE_KEY) || '',
+        DEFAULT_GOOGLE_CLIENT_ID
+      ];
+      for (let i = 0; i < candidates.length; i++) {
+        const c = String(candidates[i] || '').trim();
+        if (c && !c.includes('PASTE_YOUR_') && !c.includes('YOUR_GOOGLE_CLIENT_ID') && c.endsWith('.apps.googleusercontent.com')) {
+          return c;
+        }
+      }
+      return '';
+    }
+
+    function parseGoogleJwtPayload(token) {
+      try {
+        const parts = String(token || '').split('.');
+        if (parts.length < 2) return null;
+        let b64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+        while (b64.length % 4) b64 += '=';
+        const binStr = atob(b64);
+        const bytes = new Uint8Array(binStr.length);
+        for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
+        const jsonStr = (typeof TextDecoder !== 'undefined')
+          ? new TextDecoder('utf-8').decode(bytes)
+          : decodeURIComponent(escape(binStr));
+        return JSON.parse(jsonStr);
+      } catch (err) {
+        return null;
+      }
+    }
+
+    async function handleGoogleCredentialResponse(response) {
+      if (!response || !response.credential) {
+        toast('Không nhận được thông tin xác thực từ Google. Vui lòng thử lại!');
+        return;
+      }
+      const payload = parseGoogleJwtPayload(response.credential);
+      if (!payload || !payload.email) {
+        toast('Không thể giải mã tài khoản Google. Vui lòng thử lại!');
+        return;
+      }
+      const normEmail = normUserEmail(payload.email);
+      const displayName = String(payload.name || payload.given_name || normEmail.split('@')[0] || 'Thành viên Google').trim();
+      const pictureUrl = String(payload.picture || '').trim();
+      const googleSub = String(payload.sub || '').trim();
+
+      let found = null;
+      if (isCloudDbConfigured()) {
+        const cloudDoc = await cloudFetchUserByContact(normEmail);
+        if (cloudDoc) found = mergeCloudUserIntoLocalState(cloudDoc);
+      }
+      if (!found) {
+        found = findUserByContact(normEmail);
+      }
+
+      if (found) {
+        // Giữ nguyên 100% dữ liệu cũ (Aura, lượt quay, đơn hàng, mã giảm giá...)
+        if (!found.avatar && pictureUrl) found.avatar = pictureUrl;
+        if (!found.googleSub && googleSub) found.googleSub = googleSub;
+        if (!found.authProvider) found.authProvider = 'google';
+        enrichUserNormFields(found);
+        restoreUserPersonalData(found);
+        saveCurrentUserSession(found);
+        accountAuthErr = '';
+        const gotSpin = grantDailyLoginSpin(found);
+        persist();
+        cloudSaveUser(found);
+        toast(gotSpin
+          ? `Chào mừng ${found.name}! Tặng +1 lượt quay Vòng quay may mắn hôm nay`
+          : `Đăng nhập Google thành công! Chào mừng ${found.name} quay trở lại LUMORA!`);
+        navigateAfterLogin();
+        return;
+      }
+
+      // Chưa có tài khoản -> tự động khởi tạo tài khoản mới (0 Aura, 0 lượt quay, 0đ) & lưu vào localStorage
+      const newUser = enrichUserNormFields({
+        id: 'u_gg_' + Date.now(),
+        name: displayName,
+        rawName: displayName,
+        phone: '',
+        email: normEmail,
+        passwordHash: '',
+        authProvider: 'google',
+        googleSub: googleSub,
+        gender: 'Khác',
+        birthday: '',
+        avatar: pictureUrl,
+        addresses: [],
+        savedCart: [],
+        savedFavorites: [],
+        savedVouchers: [],
+        usedVouchers: [],
+        aura: {
+          balance: 0,
+          spins: 0,
+          gamePlays: 0,
+          lastLoginSpinDate: '',
+          checkinDates: [],
+          gameLastRewardDate: '',
+          gameBestScore: 0,
+          taskDay: getTodayKey(),
+          taskViewedToday: false,
+          taskOrdersToday: 0,
+          claimedWheelTasks: [],
+          claimedGameTasks: [],
+          history: []
+        }
+      });
+      state.users.push(newUser);
+      restoreUserPersonalData(newUser);
+      saveCurrentUserSession(newUser);
+      accountAuthErr = '';
+      await cloudSaveUser(newUser);
+      persist();
+      toast(`Đăng nhập Google thành công! Chào mừng ${newUser.name} đến với LUMORA!`);
+      navigateAfterLogin();
+    }
+    window.lumoraHandleGoogleCredential = handleGoogleCredentialResponse;
+
+    function mountLumoraGoogleSignIn(retryCount) {
+      const slot = document.getElementById('lumoraGoogleBtnSlot');
+      const fallbackBtn = document.getElementById('lumoraGoogleFallbackBtn');
+      if (!slot) return;
+
+      const clientId = getGoogleClientId();
+      const hasGis = Boolean(window.google && window.google.accounts && window.google.accounts.id);
+
+      if (!clientId) {
+        slot.innerHTML = '';
+        slot.style.display = 'none';
+        if (fallbackBtn) fallbackBtn.style.display = 'inline-flex';
+        return;
+      }
+
+      if (!hasGis) {
+        slot.style.display = 'none';
+        if (fallbackBtn) fallbackBtn.style.display = 'inline-flex';
+        const n = Number(retryCount || 0);
+        if (n < 12) {
+          if (_lumoraGisRetryTimer) clearTimeout(_lumoraGisRetryTimer);
+          _lumoraGisRetryTimer = setTimeout(() => mountLumoraGoogleSignIn(n + 1), 350);
+        }
+        return;
+      }
+
+      try {
+        if (_lumoraGisInitializedCid !== clientId) {
+          window.google.accounts.id.initialize({
+            client_id: clientId,
+            callback: handleGoogleCredentialResponse,
+            auto_select: false,
+            cancel_on_tap_outside: true,
+            itp_support: true
+          });
+          _lumoraGisInitializedCid = clientId;
+        }
+        const wrapW = slot.parentElement ? slot.parentElement.clientWidth : 340;
+        const btnW = Math.min(400, Math.max(240, Math.floor(wrapW || 340)));
+        const gisLocale = currentLang === 'en' ? 'en' : (currentLang === 'cn' ? 'zh_CN' : 'vi');
+        slot.innerHTML = '';
+        slot.style.display = 'flex';
+        window.google.accounts.id.renderButton(slot, {
+          type: 'standard',
+          theme: 'outline',
+          size: 'large',
+          text: 'signin_with',
+          shape: 'pill',
+          logo_alignment: 'left',
+          locale: gisLocale,
+          width: btnW
+        });
+        if (fallbackBtn) fallbackBtn.style.display = 'none';
+      } catch (err) {
+        slot.style.display = 'none';
+        if (fallbackBtn) fallbackBtn.style.display = 'inline-flex';
+      }
+    }
+
+    function openGoogleConfigModal() {
+      const savedCid = safeStorage.get(GOOGLE_CLIENT_ID_STORAGE_KEY) || '';
+      const originTxt = (window.location && window.location.origin && window.location.origin !== 'null')
+        ? window.location.origin
+        : 'https://ten-mien-cua-ban.github.io';
+      openModal(`<div style="padding:4px 2px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid #EFE7DC;">
+          <div style="display:inline-flex;align-items:center;gap:9px;">
+            <span style="display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#FFFFFF;border:1px solid #E5E7EB;">
+              <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+            </span>
+            <h3 style="margin:0;font-size:16.5px;color:#1B4D3E;">Cấu hình Google Client ID (GIS)</h3>
+          </div>
+          <button type="button" class="modal-close" data-action="close-overlays" aria-label="${esc(t('aria_close'))}">${svgIcon('x', 16)}</button>
+        </div>
+        <p style="font-size:13px;color:var(--muted);line-height:1.55;margin:12px 0;">
+          Để kích hoạt <strong>Đăng nhập bằng Google thật (Google Identity Services)</strong>, hãy dán <strong>OAuth 2.0 Web Client ID</strong> từ Google Cloud Console vào ô bên dưới (hoặc dán vào hằng <code>DEFAULT_GOOGLE_CLIENT_ID</code> trong file <code>index.html</code>):
+        </p>
+        <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:10px 12px;font-size:12px;color:#334155;line-height:1.6;margin-bottom:12px;">
+          <div>1. Vào <strong>Google Cloud Console → APIs &amp; Services → Credentials → OAuth 2.0 Client ID (Web)</strong>.</div>
+          <div>2. Thêm <strong>Authorized JavaScript origins</strong>: <code>${esc(originTxt)}</code>.</div>
+          <div>3. Sao chép mã dạng <code>xxxxxxxxxxxx.apps.googleusercontent.com</code> và dán bên dưới.</div>
+        </div>
+        <form id="lumoraGoogleCidForm" novalidate>
+          <div class="field">
+            <label>Google OAuth 2.0 Web Client ID *</label>
+            <input type="text" name="googleClientId" value="${esc(savedCid)}" placeholder="VD: 1234567890-abcdefg.apps.googleusercontent.com" autocomplete="off" required />
+          </div>
+          <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm" data-action="close-overlays">Đóng</button>
+            <button type="submit" class="btn btn-red btn-sm">Lưu Client ID &amp; kích hoạt</button>
+          </div>
+        </form>
+      </div>`);
     }
 
     /* ---------- CLOUD SYNC: FIREBASE FIRESTORE (WITH LOCALSTORAGE FALLBACK) ---------- */
@@ -24359,6 +24677,8 @@
         normEmail: userObj.normEmail || '',
         normContact: userObj.normContact || '',
         passwordHash: userObj.passwordHash || '',
+        authProvider: userObj.authProvider || '',
+        googleSub: userObj.googleSub || '',
         gender: userObj.gender || 'Khác',
         birthday: userObj.birthday || '',
         avatar: userObj.avatar || '',
@@ -25626,7 +25946,7 @@
                 <input type="password" name="newPassword" placeholder="Nhập mật khẩu mới (tối thiểu 9 ký tự)..." autocomplete="new-password" minlength="9" required />
                 <button type="button" class="pw-toggle-btn" data-action="toggle-pw-vis" aria-label="Hiện mật khẩu" title="Ẩn/hiện mật khẩu">${svgIcon('eye', 16)}</button>
               </div>
-              <div class="pw-rule-hint">Tối thiểu 9 ký tự, có thể nhập nhiều hơn.</div>
+              <div class="pw-rule-hint">Tối thiểu 9 ký tự, gồm ít nhất 1 chữ hoa, 1 số và 1 ký tự đặc biệt.</div>
             </div>
             <div class="field">
               <label>Xác nhận mật khẩu mới *</label>
@@ -34446,7 +34766,7 @@
                 <input type="password" name="password" placeholder="Nhập mật khẩu (tối thiểu 9 ký tự)..." autocomplete="current-password" minlength="9" required />
                 <button type="button" class="pw-toggle-btn" data-action="toggle-pw-vis" aria-label="Hiện mật khẩu" title="Ẩn/hiện mật khẩu">${svgIcon('eye', 16)}</button>
               </div>
-              <div class="pw-rule-hint">Tối thiểu 9 ký tự, có thể nhập nhiều hơn.</div>
+              <div class="pw-rule-hint">Tối thiểu 9 ký tự, gồm ít nhất 1 chữ hoa, 1 số và 1 ký tự đặc biệt.</div>
             </div>
             <div style="text-align:right;margin:0 0 12px;">
               <button type="button" data-action="open-forgot-pw" style="border:0;background:transparent;padding:2px 0;font-size:12.5px;font-weight:700;color:var(--fhs-red);text-decoration:underline;cursor:pointer;">Quên mật khẩu?</button>
@@ -34467,7 +34787,7 @@
                 <input type="password" name="password" placeholder="Nhập mật khẩu từ 9 ký tự trở lên..." autocomplete="new-password" minlength="9" required />
                 <button type="button" class="pw-toggle-btn" data-action="toggle-pw-vis" aria-label="Hiện mật khẩu" title="Ẩn/hiện mật khẩu">${svgIcon('eye', 16)}</button>
               </div>
-              <div class="pw-rule-hint">Tối thiểu 9 ký tự, có thể nhập nhiều hơn.</div>
+              <div class="pw-rule-hint">Tối thiểu 9 ký tự, gồm ít nhất 1 chữ hoa, 1 số và 1 ký tự đặc biệt.</div>
             </div>
             <div class="field">
               <label>Xác nhận mật khẩu *</label>
@@ -34478,6 +34798,19 @@
             </div>
             <button type="submit" class="btn btn-red" style="width:100%;">Đăng ký tài khoản</button>
           </form>`}
+
+          <div class="lumora-auth-divider" aria-hidden="true">
+            <span>Hoặc đăng nhập nhanh bằng</span>
+          </div>
+          <div class="lumora-google-auth-wrap">
+            <div id="lumoraGoogleBtnSlot" class="lumora-google-btn-slot"></div>
+            <button type="button" id="lumoraGoogleFallbackBtn" class="lumora-google-btn" data-action="google-signin-btn">
+              <span class="lumora-google-g-ico" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+              </span>
+              <span>Đăng nhập bằng Google</span>
+            </button>
+          </div>
 
         </div>
       </section>`;
@@ -34719,7 +35052,7 @@
                   </div>
                 </div>
               </div>
-              <div class="pw-rule-hint" style="margin-top:-6px;margin-bottom:12px;">Tối thiểu 9 ký tự, có thể nhập nhiều hơn.</div>
+              <div class="pw-rule-hint" style="margin-top:-6px;margin-bottom:12px;">Tối thiểu 9 ký tự, gồm ít nhất 1 chữ hoa, 1 số và 1 ký tự đặc biệt.</div>
               <button type="submit" class="btn btn-outline btn-sm">Cập nhật mật khẩu</button>
             </form>
           </div>` : ''}
@@ -35890,6 +36223,7 @@
       try { if (typeof initHallOfFame === 'function' && document.getElementById('hofStage')) initHallOfFame(); } catch (e) { console.error('initHallOfFame:', e); }
       try { if (typeof initSnowGlobeCarousel === 'function' && document.getElementById('sgCarouselStage')) initSnowGlobeCarousel(); } catch (e) { console.error('initSnowGlobeCarousel:', e); }
       try { if (typeof initDobDualInput === 'function' && document.getElementById('accBirthdayText')) initDobDualInput(); } catch (e) { console.error('initDobDualInput:', e); }
+      try { if (typeof mountLumoraGoogleSignIn === 'function' && document.getElementById('lumoraGoogleBtnSlot')) mountLumoraGoogleSignIn(0); } catch (e) { console.error('mountLumoraGoogleSignIn:', e); }
 
       if (mode === 'top') {
         if (app) app.style.minHeight = '';
@@ -37472,8 +37806,25 @@
             renderWithScroll(() => { document.getElementById('app').innerHTML = renderCheckout(); }, 'preserve');
           }
         }
+      } else if (act === 'google-signin-btn') {
+        const cid = getGoogleClientId();
+        const hasGis = Boolean(window.google && window.google.accounts && window.google.accounts.id);
+        if (cid && hasGis) {
+          mountLumoraGoogleSignIn(0);
+          try { window.google.accounts.id.prompt(); } catch (e) {}
+        } else if (cid && !hasGis) {
+          toast('Đang tải thư viện Google Identity Services... Vui lòng kiểm tra kết nối mạng và thử lại.');
+          mountLumoraGoogleSignIn(0);
+        } else {
+          openGoogleConfigModal();
+        }
       } else if (act === 'acc-logout') {
         stopAuraGame();
+        try {
+          if (window.google && window.google.accounts && window.google.accounts.id) {
+            window.google.accounts.id.disableAutoSelect();
+          }
+        } catch (e) {}
         saveCurrentUserSession(null);
         state.useAura = false;
         checkoutDraft.loadedForUserId = '';
@@ -38008,8 +38359,10 @@
         const curPw = e.target.currentPassword ? e.target.currentPassword.value : '';
         const newPw = e.target.newPassword ? e.target.newPassword.value : '';
         const confirmPw = e.target.confirmPassword ? e.target.confirmPassword.value : '';
-        if (!curPw) { showErr('Vui lòng nhập mật khẩu hiện tại!'); return; }
-        if (!verifyPassword(curPw, u.passwordHash)) { showErr('Mật khẩu hiện tại không chính xác!'); return; }
+        if (u.passwordHash) {
+          if (!curPw) { showErr('Vui lòng nhập mật khẩu hiện tại!'); return; }
+          if (!verifyPassword(curPw, u.passwordHash)) { showErr('Mật khẩu hiện tại không chính xác!'); return; }
+        }
         const pwErr = validatePasswordRule(newPw);
         if (pwErr) { showErr(pwErr); return; }
         if (newPw !== confirmPw) { showErr('Xác nhận mật khẩu mới không khớp. Vui lòng kiểm tra lại.'); return; }
@@ -38020,6 +38373,18 @@
         showErr('');
         e.target.reset();
         toast('✓ Đổi mật khẩu thành công!');
+      } else if (e.target.id === 'lumoraGoogleCidForm') {
+        e.preventDefault();
+        const cid = (e.target.googleClientId ? e.target.googleClientId.value : '').trim();
+        if (!cid || !cid.endsWith('.apps.googleusercontent.com')) {
+          toast('Client ID chưa đúng định dạng (.apps.googleusercontent.com). Vui lòng kiểm tra lại!');
+          return;
+        }
+        safeStorage.set(GOOGLE_CLIENT_ID_STORAGE_KEY, cid);
+        _lumoraGisInitializedCid = '';
+        closeOverlays();
+        toast('✓ Đã lưu Google Client ID! Đang kích hoạt nút Đăng nhập bằng Google...');
+        mountLumoraGoogleSignIn(0);
       } else if (e.target.id === 'accLoginForm') {
         e.preventDefault();
         const rawIdentity = (e.target.identity ? e.target.identity.value : '').trim();
@@ -38030,20 +38395,17 @@
           renderWithScroll(() => { document.getElementById('app').innerHTML = renderAccountAuth('overview'); }, 'preserve');
           return;
         }
-        if (!pw.trim()) {
-          accountAuthErr = 'Vui lòng nhập mật khẩu.';
-          renderWithScroll(() => { document.getElementById('app').innerHTML = renderAccountAuth('overview'); }, 'preserve');
-          return;
-        }
-        if (pw.length < 9) {
-          accountAuthErr = 'Mật khẩu phải có ít nhất 9 ký tự.';
-          renderWithScroll(() => { document.getElementById('app').innerHTML = renderAccountAuth('overview'); }, 'preserve');
-          return;
-        }
 
         const parsed = parseAuthContact(rawIdentity);
         if (!parsed.valid) {
           accountAuthErr = 'Số điện thoại hoặc Email không hợp lệ! Vui lòng kiểm tra lại.';
+          renderWithScroll(() => { document.getElementById('app').innerHTML = renderAccountAuth('overview'); }, 'preserve');
+          return;
+        }
+
+        const pwErr = validatePasswordRule(pw);
+        if (pwErr) {
+          accountAuthErr = pwErr;
           renderWithScroll(() => { document.getElementById('app').innerHTML = renderAccountAuth('overview'); }, 'preserve');
           return;
         }
@@ -38062,14 +38424,64 @@
         if (submitBtn) submitBtn.disabled = false;
 
         if (!found) {
-          accountAuthErr = 'Không tìm thấy tài khoản với Số điện thoại hoặc Email này!';
-          renderWithScroll(() => { document.getElementById('app').innerHTML = renderAccountAuth('overview'); }, 'preserve');
+          // Chế độ Đăng nhập ngay (V75): tự động khởi tạo tài khoản mới (0 Aura, 0 lượt quay, 0đ), lưu localStorage & đăng nhập thẳng
+          let autoName = '';
+          if (parsed.type === 'email') {
+            const prefix = parsed.norm.split('@')[0].replace(/[._-]+/g, ' ').trim();
+            autoName = prefix ? prefix.replace(/\b\w/g, ch => ch.toUpperCase()) : parsed.norm;
+          } else {
+            autoName = 'Thành viên ' + parsed.norm.slice(-4);
+          }
+          const newUser = enrichUserNormFields({
+            id: 'u_' + Date.now(),
+            name: autoName,
+            rawName: autoName,
+            phone: parsed.type === 'phone' ? parsed.norm : '',
+            email: parsed.type === 'email' ? parsed.norm : '',
+            passwordHash: hashPassword(pw),
+            gender: 'Khác',
+            birthday: '',
+            avatar: '',
+            addresses: [],
+            savedCart: [],
+            savedFavorites: [],
+            savedVouchers: [],
+            usedVouchers: [],
+            aura: {
+              balance: 0,
+              spins: 0,
+              gamePlays: 0,
+              lastLoginSpinDate: '',
+              checkinDates: [],
+              gameLastRewardDate: '',
+              gameBestScore: 0,
+              taskDay: getTodayKey(),
+              taskViewedToday: false,
+              taskOrdersToday: 0,
+              claimedWheelTasks: [],
+              claimedGameTasks: [],
+              history: []
+            }
+          });
+          state.users.push(newUser);
+          restoreUserPersonalData(newUser);
+          saveCurrentUserSession(newUser);
+          accountAuthErr = '';
+          persist();
+          cloudSaveUser(newUser);
+          toast(`Chào mừng ${newUser.name}! Đã tự động tạo tài khoản & đăng nhập thành công.`);
+          navigateAfterLogin();
           return;
         }
-        if (!verifyPassword(pw, found.passwordHash)) {
+
+        // Tài khoản đã tồn tại trong localStorage: giữ nguyên dữ liệu cũ & đăng nhập bình thường
+        if (found.passwordHash && !verifyPassword(pw, found.passwordHash)) {
           accountAuthErr = 'Mật khẩu không chính xác. Vui lòng kiểm tra lại!';
           renderWithScroll(() => { document.getElementById('app').innerHTML = renderAccountAuth('overview'); }, 'preserve');
           return;
+        }
+        if (!found.passwordHash) {
+          found.passwordHash = hashPassword(pw);
         }
 
         restoreUserPersonalData(found);
@@ -39025,4 +39437,4 @@
   </script>
 
 </body></html>
-Đang hiển thị index-v74.html.
+Đang hiển thị index-v75.html.
