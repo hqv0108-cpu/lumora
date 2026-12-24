@@ -1,11 +1,9 @@
-index.html
-100%
 <!DOCTYPE html>
 <html lang="vi"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- LUMORA Version: V81 (2026-12-24) -->
-  <meta name="lumora-version" content="V81">
+  <!-- LUMORA Version: V82 (2026-12-24) -->
+  <meta name="lumora-version" content="V82">
   <title>Văn phòng phẩm Lumora</title>
   <link rel="icon" type="image/webp" href="images/logonoel.webp">
   <link rel="shortcut icon" type="image/webp" href="images/logonoel.webp">
@@ -22449,6 +22447,463 @@ index.html
       .santa-pick-cta { padding: 6px 10px !important; font-size: 12px !important; }
     }
 
+
+    /* ============================================================
+       V82 UPGRADE (2026-12-24):
+       1. Welcome Popup z-index: 100000 + Santa Sleigh z-index: 9000 & cắt gọn phần trên (ẩn chữ LUMORA lớn)
+       2. Khóa cứng kích thước Header, Logo & Thanh tìm kiếm + scrollbar-gutter ổn định chống giật
+       3. Hiệu ứng bóng/tim bay .lumora-fly-dot (z-index: 9999999) + nảy icon scale(1.32)
+       4. Bảng phụ nhỏ (Mini Popover) chọn phân loại & số lượng ngay trên thẻ sản phẩm
+       ============================================================ */
+
+    /* --- 1. WELCOME POPUP ON TOP (100000) & SANTA SLEIGH BELOW (9000) + CROPPED COMPACT SLEIGH --- */
+    .welcome-popup-backdrop {
+      z-index: 100000 !important;
+    }
+    .welcome-popup-shell .welcome-popup-close {
+      font-size: 22px !important;
+      line-height: 1 !important;
+      font-weight: 800 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+    .lumora-tennoel-track {
+      z-index: 9000 !important;
+    }
+    .lumora-tennoel-btn {
+      z-index: 9000 !important;
+      top: 22% !important;
+      width: clamp(168px, 17.5vw, 236px) !important;
+      overflow: hidden !important;
+    }
+    .lumora-tennoel-crop {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 7;
+      overflow: hidden;
+      position: relative;
+    }
+    .lumora-tennoel-img {
+      width: 100% !important;
+      height: 158% !important;
+      object-fit: cover !important;
+      object-position: center top !important;
+      clip-path: inset(0 0 34% 0);
+      filter: drop-shadow(0 6px 12px rgba(45, 25, 12, 0.24)) !important;
+    }
+    @media (max-width: 768px) {
+      .lumora-tennoel-btn {
+        top: 26% !important;
+        width: clamp(114px, 31vw, 152px) !important;
+      }
+    }
+
+    /* --- 2. KHÓA CỨNG KÍCH THƯỚC LOGO, THANH TÌM KIẾM & CHỐNG GIẬT SCROLLBAR --- */
+    html {
+      overflow-y: scroll !important;
+      scrollbar-gutter: stable;
+    }
+    .sticky-header-group,
+    .sticky-header-group .site-header,
+    .sticky-header-group .header-main,
+    .sticky-header-group .header-main-inner {
+      transition: none !important;
+      animation: none !important;
+    }
+    .sticky-header-group .header-main-inner {
+      min-height: 70px !important;
+      padding-top: 8px !important;
+      padding-bottom: 8px !important;
+      gap: 16px !important;
+      align-items: center !important;
+    }
+    .sticky-header-group .brand.brand-full-logo,
+    .sticky-header-group .brand.brand-full-logo:hover,
+    .sticky-header-group .brand.brand-full-logo:active,
+    .sticky-header-group .brand.brand-full-logo:focus,
+    .sticky-header-group .brand.brand-full-logo:focus-visible {
+      flex: 0 0 176px !important;
+      flex-shrink: 0 !important;
+      white-space: nowrap !important;
+      width: 176px !important;
+      min-width: 176px !important;
+      max-width: 176px !important;
+      height: 54px !important;
+      min-height: 54px !important;
+      max-height: 54px !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      overflow: hidden !important;
+      transform: none !important;
+      transition: none !important;
+      animation: none !important;
+    }
+    .sticky-header-group .brand-logo-wrap,
+    .sticky-header-group .brand.brand-full-logo:hover .brand-logo-wrap {
+      width: 176px !important;
+      height: 54px !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      transform: none !important;
+      transition: none !important;
+      animation: none !important;
+    }
+    .sticky-header-group .header-main .brand-logo-img,
+    .sticky-header-group .header-main .brand.brand-full-logo:hover .brand-logo-img,
+    .sticky-header-group .header-main .brand.brand-full-logo:active .brand-logo-img,
+    .sticky-header-group .header-main .brand.brand-full-logo:focus .brand-logo-img,
+    .sticky-header-group .header-main .brand-logo-img.logo-trimmed,
+    .sticky-header-group .header-main .brand.brand-full-logo:hover .brand-logo-img.logo-trimmed {
+      width: 176px !important;
+      min-width: 176px !important;
+      max-width: 176px !important;
+      height: 54px !important;
+      min-height: 54px !important;
+      max-height: 54px !important;
+      object-fit: contain !important;
+      object-position: left center !important;
+      display: block !important;
+      transform: none !important;
+      transition: none !important;
+      animation: none !important;
+    }
+    .sticky-header-group .header-main .search-wrap {
+      flex: 1 1 auto !important;
+      min-width: 180px !important;
+      max-width: 360px !important;
+      height: 40px !important;
+      margin: 0 auto !important;
+      transition: none !important;
+    }
+    .sticky-header-group .header-main .search-box {
+      width: 100% !important;
+      height: 40px !important;
+      min-height: 40px !important;
+      max-height: 40px !important;
+      padding: 3px 4px 3px 14px !important;
+      box-sizing: border-box !important;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease !important;
+    }
+    .sticky-header-group .header-main .search-box input {
+      height: 32px !important;
+      line-height: 32px !important;
+      padding: 0 8px 0 0 !important;
+      font-size: 13.5px !important;
+      transition: none !important;
+    }
+    .sticky-header-group .header-main .search-box button {
+      height: 32px !important;
+      padding: 0 16px !important;
+      font-size: 13px !important;
+      flex-shrink: 0 !important;
+      transition: background-color 0.16s ease !important;
+    }
+    @media (max-width: 1024px) and (min-width: 769px) {
+      .sticky-header-group .brand.brand-full-logo,
+      .sticky-header-group .brand.brand-full-logo:hover,
+      .sticky-header-group .brand-logo-wrap,
+      .sticky-header-group .header-main .brand-logo-img,
+      .sticky-header-group .header-main .brand-logo-img.logo-trimmed {
+        flex: 0 0 152px !important;
+        width: 152px !important;
+        min-width: 152px !important;
+        max-width: 152px !important;
+        height: 48px !important;
+        min-height: 48px !important;
+        max-height: 48px !important;
+      }
+    }
+    @media (max-width: 768px) {
+      .sticky-header-group .brand.brand-full-logo,
+      .sticky-header-group .brand.brand-full-logo:hover,
+      .sticky-header-group .brand-logo-wrap,
+      .sticky-header-group .header-main .brand-logo-img,
+      .sticky-header-group .header-main .brand-logo-img.logo-trimmed {
+        flex: 0 0 132px !important;
+        width: 132px !important;
+        min-width: 132px !important;
+        max-width: 132px !important;
+        height: 40px !important;
+        min-height: 40px !important;
+        max-height: 40px !important;
+      }
+      .sticky-header-group .header-main .search-wrap {
+        flex: 1 0 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        height: 38px !important;
+        margin: 2px 0 0 !important;
+      }
+      .sticky-header-group .header-main .search-box {
+        height: 38px !important;
+        min-height: 38px !important;
+        max-height: 38px !important;
+        padding: 3px 4px 3px 12px !important;
+      }
+      .sticky-header-group .header-main .search-box input {
+        height: 30px !important;
+        line-height: 30px !important;
+      }
+      .sticky-header-group .header-main .search-box button {
+        height: 30px !important;
+        padding: 0 12px !important;
+      }
+    }
+
+    /* --- 3. BÓNG / TIM BAY LÊN HEADER (.lumora-fly-dot, z-index: 9999999) --- */
+    .lumora-fly-dot {
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      z-index: 9999999 !important;
+      pointer-events: none !important;
+      will-change: transform, opacity;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lumora-fly-dot.is-cart {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #9e1b32;
+      border: 2px solid #fde047;
+      box-shadow: 0 0 12px rgba(250, 204, 21, 0.8), 0 4px 14px rgba(158, 27, 50, 0.5);
+    }
+    .lumora-fly-dot.is-cart img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .lumora-fly-dot.is-heart {
+      width: 26px;
+      height: 26px;
+      font-size: 22px;
+      line-height: 1;
+      filter: drop-shadow(0 0 8px rgba(220, 38, 38, 0.72));
+    }
+    .lumora-comet-trail {
+      z-index: 9999998 !important;
+    }
+    @keyframes lumoraHdrBounce {
+      0%   { transform: scale(1); }
+      38%  { transform: scale(1.32); }
+      70%  { transform: scale(0.93); }
+      100% { transform: scale(1); }
+    }
+
+    /* --- 4. BẢNG PHỤ NHỎ (MINI POPOVER) CHỌN PHÂN LOẠI NGAY TRÊN THẺ SẢN PHẨM --- */
+    .prod-card.has-mini-popover {
+      overflow: visible !important;
+      z-index: 45 !important;
+    }
+    .prod-mini-popover {
+      position: absolute;
+      left: 6px;
+      right: 6px;
+      bottom: 6px;
+      z-index: 50;
+      background: #fffdf8;
+      border: 1px solid #e2cfa9;
+      border-radius: 10px;
+      padding: 9px 10px 10px;
+      box-shadow: 0 10px 28px rgba(31, 27, 24, 0.2), 0 2px 6px rgba(158, 27, 50, 0.08);
+      animation: pmpPopUp 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+      text-align: left;
+    }
+    @keyframes pmpPopUp {
+      from { opacity: 0; transform: translateY(6px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .pmp-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-bottom: 6px;
+      margin-bottom: 7px;
+      border-bottom: 1px dashed #eadbc3;
+    }
+    .pmp-head-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+    .pmp-lbl {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #6b635b;
+      text-transform: uppercase;
+      letter-spacing: 0.2px;
+    }
+    .pmp-price {
+      font-size: 14px;
+      font-weight: 900;
+      color: #9e1b32;
+      line-height: 1.15;
+    }
+    .pmp-close {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1px solid #e6d5b8;
+      background: #ffffff;
+      color: #575049;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      padding: 0;
+      cursor: pointer;
+    }
+    .pmp-close:hover {
+      background: #fee2e2;
+      border-color: #fca5a5;
+      color: #b91c1c;
+    }
+    .pmp-vars {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      max-height: 92px;
+      overflow-y: auto;
+      padding-right: 2px;
+      margin-bottom: 8px;
+      scrollbar-width: thin;
+      scrollbar-color: #d6c3a5 transparent;
+    }
+    .pmp-var-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 7px;
+      border: 1px solid #dfd1ba;
+      background: #ffffff;
+      color: #2f2a25;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.25;
+      cursor: pointer;
+      transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+    }
+    .pmp-var-btn:hover:not(:disabled) {
+      border-color: #9e1b32;
+      color: #9e1b32;
+    }
+    .pmp-var-btn.active {
+      background: #fff1f2;
+      border-color: #9e1b32;
+      color: #9e1b32;
+      box-shadow: 0 0 0 1px #9e1b32 inset;
+    }
+    .pmp-var-btn.is-out {
+      opacity: 0.45;
+      text-decoration: line-through;
+      cursor: not-allowed;
+    }
+    .pmp-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.2);
+      flex-shrink: 0;
+    }
+    .pmp-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .pmp-qty {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid #dfd1ba;
+      border-radius: 7px;
+      background: #ffffff;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .pmp-qty-btn {
+      width: 24px;
+      height: 26px;
+      border: 0;
+      background: #faf3e8;
+      color: #2f2a25;
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      cursor: pointer;
+    }
+    .pmp-qty-btn:hover {
+      background: #f0e2cc;
+      color: #9e1b32;
+    }
+    .pmp-qty-val {
+      min-width: 22px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: #1f1b18;
+      font-variant-numeric: tabular-nums;
+    }
+    .pmp-add-btn {
+      flex: 1;
+      min-width: 0;
+      height: 28px;
+      border: 0;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #9e1b32 0%, #c92127 100%);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 0 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer;
+      transition: filter 0.14s ease, transform 0.12s ease;
+    }
+    .pmp-add-btn:hover:not(:disabled) {
+      filter: brightness(1.06);
+    }
+    .pmp-add-btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+    .pmp-add-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    @media (max-width: 680px) {
+      .prod-mini-popover {
+        left: 4px;
+        right: 4px;
+        bottom: 4px;
+        padding: 8px;
+      }
+      .pmp-var-btn {
+        font-size: 10.5px;
+        padding: 3.5px 6px;
+      }
+      .pmp-add-btn {
+        font-size: 11px;
+        padding: 0 6px;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -23349,7 +23804,7 @@ index.html
   <!-- Pop-up Banner Khuyến mãi Giáng sinh LUMORA 2026 (3 banner ảnh xoay vòng 3 phút) -->
   <div class="welcome-popup-backdrop" id="welcomePopup" role="dialog" aria-modal="true" aria-label="Khuyến mãi Giáng sinh Văn phòng phẩm LUMORA">
     <div class="welcome-popup-shell wp-img-shell">
-      <button type="button" class="welcome-popup-close" id="welcomePopupClose" data-i18n-aria="aria_close" aria-label="Đóng banner khuyến mãi"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="lu-ico lu-svg" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      <button type="button" class="welcome-popup-close" id="welcomePopupClose" data-i18n-aria="aria_close" aria-label="Đóng banner khuyến mãi" title="Đóng">×</button>
       <a href="#khuyen-mai" class="welcome-popup-card wp-img-banner" id="welcomePopupBanner" title="Xem ưu đãi Giáng sinh LUMORA">
         <img id="welcomePopupImg" class="wp-banner-img" src="" alt="Khuyến mãi Giáng sinh LUMORA 2026" draggable="false" />
       </a>
@@ -25625,22 +26080,9 @@ index.html
           }
 
           ctx.putImageData(imgData, 0, 0);
-          if (maxX > minX && maxY > minY) {
-            const pad = 2;
-            const cx = Math.max(0, minX - pad);
-            const cy = Math.max(0, minY - pad);
-            const cw = Math.min(w - cx, (maxX - minX + 1) + pad * 2);
-            const ch = Math.min(h - cy, (maxY - minY + 1) + pad * 2);
-            const out = document.createElement('canvas');
-            out.width = cw;
-            out.height = ch;
-            out.getContext('2d').drawImage(cv, cx, cy, cw, ch, 0, 0, cw, ch);
-            imgEl.dataset.logoTrimmed = '1';
-            imgEl.classList.add('logo-trimmed');
-            imgEl.src = out.toDataURL('image/png');
-          } else {
-            imgEl.dataset.logoTrimmed = '1';
-          }
+          // V82: Giữ nguyên kích thước khung canvas gốc (w x h) khi tách nền trắng để logo tuyệt đối không bị giật/phóng to sau khi tải
+          imgEl.dataset.logoTrimmed = '1';
+          imgEl.src = cv.toDataURL('image/png');
         } catch (err) {
           imgEl.dataset.logoTrimmed = '1';
         }
@@ -42358,19 +42800,20 @@ index.html
       } else if (act === 'toggle-fav') {
         const id = actEl.getAttribute('data-id');
         const idx = state.favorites.indexOf(id);
-        const favStartRect = (idx < 0 && actEl && actEl.getBoundingClientRect) ? actEl.getBoundingClientRect() : null;
+        const becomingFav = (idx < 0);
+        // Bắt tọa độ nút vừa bấm NGAY TRƯỚC khi cập nhật DOM/re-render
+        const favStartRect = (becomingFav && actEl && actEl.getBoundingClientRect) ? actEl.getBoundingClientRect() : null;
         if (idx >= 0) {
           state.favorites.splice(idx, 1);
-          toast('Đã bỏ khỏi yêu thích');
         } else {
           state.favorites.push(id);
           markAuraProductAction();
-          toast('Đã thêm vào yêu thích');
         }
         persist();
-        updateBadges();
-        if (favStartRect) {
-          animateFlyToFav(actEl, favStartRect);
+        if (becomingFav && favStartRect) {
+          animateFlyToFav(actEl, favStartRect, () => updateBadges());
+        } else {
+          updateBadges();
         }
         navigate(currentRoute.page, Object.assign({}, currentRoute.opts, { scrollMode: 'preserve' }));
       } else if (act === 'quick-pick-variant') {
@@ -42378,7 +42821,13 @@ index.html
         const p = CATALOG.find(x => x.id === id);
         if (!p || p.comingSoon) return;
         const vars = Array.isArray(p.variants) ? p.variants : [];
-        const v = vars.find(x => (Number(x.stock) || 0) > 0) || vars[0];
+        if (vars.length > 1) {
+          // Sản phẩm nhiều loại/mẫu -> mở bảng phụ nhỏ (mini popover) gọn ngay trên thẻ sản phẩm
+          openCardMiniPopover(actEl, p);
+          return;
+        }
+        // Sản phẩm chỉ có 1 mẫu mặc định -> thêm thẳng vào giỏ & bắn bóng bay lên Header (KHÔNG toast đen)
+        const v = vars[0];
         if (!v || (Number(v.stock) || 0) <= 0) {
           toast('Sản phẩm hiện đã tạm hết hàng!');
           return;
@@ -42390,7 +42839,6 @@ index.html
         else state.cart.push({ cartKey, id: p.id, variantId: v.id, qty: 1 });
         persist();
         animateFlyToCart(actEl, p, v, startRect, () => updateBadges());
-        toast(`Đã thêm "${p.name} (${v.label})" vào giỏ hàng!`);
       } else if (act === 'quick-buy-variant') {
         const id = actEl.getAttribute('data-id');
         toast('Vui lòng chọn mẫu mã / kiểu cách sản phẩm để tiến hành mua hàng!');
@@ -42476,7 +42924,6 @@ index.html
           navigate('checkout');
         } else {
           animateFlyToCart(actEl, p, v, cartStartRect, () => updateBadges());
-          toast(`Đã thêm "${p.name} (${v.label})" vào giỏ hàng!`);
         }
       } else if (act === 'cart-qty') {
         const key = actEl.getAttribute('data-key');
@@ -43791,9 +44238,16 @@ index.html
       }
       window.isPlayingGame = isPlayingGame;
 
+      function isWelcomePopupOpen() {
+        return Boolean(wp && wp.classList.contains('open'));
+      }
+      window.isWelcomePopupOpen = isWelcomePopupOpen;
+
       function getRemainingCooldownMs() {
         try {
-          const raw = safeStorage.get(PROMO_LAST_CLOSED_KEY);
+          let raw = null;
+          try { raw = window.localStorage.getItem(PROMO_LAST_CLOSED_KEY); } catch (e) {}
+          if (raw == null) raw = safeStorage.get(PROMO_LAST_CLOSED_KEY);
           const lastClosed = Number(raw || 0);
           if (!lastClosed || isNaN(lastClosed)) return 0;
           const elapsed = Date.now() - lastClosed;
@@ -43828,6 +44282,7 @@ index.html
 
       function showWelcomePopup(idx) {
         clearPopupTimers();
+        window.__lumoraWelcomePending = false;
         // Chặn tuyệt đối nếu người dùng đang chơi game / quay vòng quay may mắn -> hoãn kiểm tra lại sau 10 giây
         if (isPlayingGame()) {
           scheduleNextShow(idx, 10000);
@@ -43838,6 +44293,10 @@ index.html
         if (remain > 0) {
           scheduleNextShow(idx, remain);
           return;
+        }
+        // Tạm ẩn xe tuần lộc nếu đang chạy để không bao giờ đè lên popup quảng cáo
+        if (typeof window.pauseLumoraSantaSleigh === 'function') {
+          window.pauseLumoraSantaSleigh();
         }
         applyBanner(idx);
         wp.classList.add('open');
@@ -43853,7 +44312,11 @@ index.html
         if (!wp.classList.contains('open')) return;
         wp.classList.remove('open');
         clearPopupTimers();
-        try { safeStorage.set(PROMO_LAST_CLOSED_KEY, String(Date.now())); } catch (e) {}
+        const nowStr = String(Date.now());
+        try { window.localStorage.setItem(PROMO_LAST_CLOSED_KEY, nowStr); } catch (e) {}
+        try { safeStorage.set(PROMO_LAST_CLOSED_KEY, nowStr); } catch (e) {}
+        // Thông báo để xe tuần lộc tennoel.webp bắt đầu lướt qua SAU KHI đã đóng popup quảng cáo
+        try { window.dispatchEvent(new CustomEvent('lumora:welcome-popup-closed')); } catch (e) {}
         // Sau đúng 4 phút mới hiện banner kế tiếp (và chỉ khi không đang chơi game)
         const nextIdx = (currentBannerIdx + 1) % POPUP_BANNERS.length;
         scheduleNextShow(nextIdx, PROMO_COOLDOWN_MS);
@@ -43863,9 +44326,14 @@ index.html
       applyBanner(currentBannerIdx);
       const initRemain = getRemainingCooldownMs();
       if (initRemain > 0) {
+        window.__lumoraWelcomePending = false;
         scheduleNextShow(currentBannerIdx, initRemain);
+      } else if (!isPlayingGame()) {
+        window.__lumoraWelcomePending = true;
+        setTimeout(() => { showWelcomePopup(currentBannerIdx); }, 250);
       } else {
-        setTimeout(() => { showWelcomePopup(currentBannerIdx); }, 350);
+        window.__lumoraWelcomePending = false;
+        scheduleNextShow(currentBannerIdx, 10000);
       }
 
       if (closeBtn) {
@@ -44173,10 +44641,20 @@ index.html
         }, Math.max(1500, delayMs || SANTA_REPEAT_MS));
       }
 
+      window.pauseLumoraSantaSleigh = stopAndRemoveSleigh;
+
+      function isBlockedByPopupOrGame() {
+        if (typeof window.isPlayingGame === 'function' && window.isPlayingGame()) return true;
+        if (typeof window.isWelcomePopupOpen === 'function' && window.isWelcomePopupOpen()) return true;
+        if (window.__lumoraWelcomePending) return true;
+        const wpEl = document.getElementById('welcomePopup');
+        if (wpEl && wpEl.classList.contains('open')) return true;
+        return false;
+      }
+
       function launchSantaSleigh() {
-        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        if (typeof window.isPlayingGame === 'function' && window.isPlayingGame()) {
-          scheduleNextGlide(15000);
+        if (isBlockedByPopupOrGame()) {
+          stopAndRemoveSleigh();
           return;
         }
         if (activeSleighEl) return;
@@ -44191,6 +44669,9 @@ index.html
         btn.setAttribute('aria-label', 'Xe ông già Noel LUMORA — Bấm để nhận 3 gợi ý quà tặng');
         btn.title = '🎁 Bấm vào Ông già Noel để xem 3 gợi ý quà tặng!';
 
+        const cropBox = document.createElement('span');
+        cropBox.className = 'lumora-tennoel-crop';
+
         const img = document.createElement('img');
         img.className = 'lumora-tennoel-img';
         img.src = 'tennoel.webp';
@@ -44204,7 +44685,8 @@ index.html
           }
         };
 
-        btn.appendChild(img);
+        cropBox.appendChild(img);
+        btn.appendChild(cropBox);
         wrap.appendChild(btn);
         document.body.appendChild(wrap);
         activeSleighEl = wrap;
@@ -44223,10 +44705,24 @@ index.html
         }, SANTA_DURATION_MS + 350);
       }
 
+      // Chỉ cho xe tuần lộc lướt qua SAU KHI người dùng đóng popup quảng cáo đầu web
+      window.addEventListener('lumora:welcome-popup-closed', () => {
+        if (sleighNextTimer) { clearTimeout(sleighNextTimer); sleighNextTimer = null; }
+        setTimeout(() => {
+          launchSantaSleigh();
+        }, 850);
+      });
+
+      // Nếu popup đầu web đang trong thời gian chờ 4 phút (không tự bật), cho xe lướt qua sau ~1.2s
+      function tryInitialSantaGlide() {
+        if (!isBlockedByPopupOrGame()) {
+          launchSantaSleigh();
+        }
+      }
       if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', () => setTimeout(launchSantaSleigh, 900), { once: true });
+        document.addEventListener('DOMContentLoaded', () => setTimeout(tryInitialSantaGlide, 1200), { once: true });
       } else {
-        setTimeout(launchSantaSleigh, 900);
+        setTimeout(tryInitialSantaGlide, 1200);
       }
     })();
 
@@ -44448,10 +44944,8 @@ index.html
     })();
 
     /* ============================================================
-       V81: VỆT HOẠT ẢNH BAY CÓ ĐUÔI SAO CHỔI SÁNG (FLY TO CART / WISHLIST)
-       - 650–780ms đường cong bezier mượt 60fps, position: fixed; z-index: 999999; pointer-events: none
-       - Đầu tròn thumbnail/icon đỏ đô viền vàng + 7 hạt đuôi sao chổi nhỏ dần tan biến
-       - Tự kiểm tra target ẩn để tránh lỗi console, chạm đích nảy icon & cập nhật badge mượt
+       V82: HIỆU ỨNG BÓNG / TIM BAY LÊN HEADER (lumora-fly-dot + ĐUÔI SÁNG)
+       + BẢNG PHỤ NHỎ (MINI POPOVER) CHỌN PHÂN LOẠI TRÊN THẺ SẢN PHẨM
        ============================================================ */
     function triggerHeaderIconBounce(targetEl, badgeId) {
       if (targetEl) {
@@ -44473,34 +44967,35 @@ index.html
 
     function launchCometFlyer(headEl, startX, startY, endX, endY, opts, onArrive) {
       const cfg = opts || {};
-      const durationMs = cfg.durationMs || 720;
-      const trailCount = cfg.trailCount || 7;
+      const durationMs = cfg.durationMs || 700;
+      const trailCount = cfg.trailCount || 6;
       const trailKind = cfg.trailKind || 'cart'; // 'cart' | 'heart'
 
-      // Tạo 7 hạt đuôi sao chổi mờ nhỏ dần phía sau đầu bay
+      // Khởi tạo vị trí ngay lập tức trước khi gắn vào body để không bị nháy ở góc (0,0)
+      headEl.style.transform = `translate3d(${startX.toFixed(1)}px, ${startY.toFixed(1)}px, 0) translate(-50%, -50%) scale(1)`;
+      headEl.style.opacity = '1';
+
+      // Tạo 5–6 đốm sáng nhỏ đi theo đuôi
       const trailNodes = [];
       for (let i = 0; i < trailCount; i++) {
         const dot = document.createElement('div');
         dot.className = 'lumora-comet-trail ' + (trailKind === 'heart' ? 'is-heart' : 'is-cart');
-        if (trailKind === 'heart' && i % 2 === 0) {
-          dot.innerHTML = '❤';
-        }
-        const baseSz = Math.max(5, (trailKind === 'heart' ? 14 : 13) - i * 1.15);
+        const baseSz = Math.max(5, (trailKind === 'heart' ? 12 : 11) - i * 1.1);
         dot.style.width = baseSz.toFixed(1) + 'px';
         dot.style.height = baseSz.toFixed(1) + 'px';
-        dot.style.fontSize = Math.max(7, baseSz).toFixed(1) + 'px';
+        dot.style.transform = `translate3d(${startX.toFixed(1)}px, ${startY.toFixed(1)}px, 0) translate(-50%, -50%) scale(0.5)`;
         dot.style.opacity = '0';
         document.body.appendChild(dot);
         trailNodes.push(dot);
       }
       document.body.appendChild(headEl);
 
-      // Điểm điều khiển đường cong mượt hướng vòng lên trên
+      // Đường cong bezier mượt hướng vòng lên
       const dx = endX - startX;
       const dy = endY - startY;
       const dist = Math.hypot(dx, dy);
-      const ctrlX = (startX + endX) * 0.5 + (dx >= 0 ? -Math.min(70, dist * 0.14) : Math.min(70, dist * 0.14));
-      const ctrlY = Math.min(startY, endY) - Math.max(85, Math.min(210, dist * 0.32));
+      const ctrlX = (startX + endX) * 0.5 + (dx >= 0 ? -Math.min(68, dist * 0.14) : Math.min(68, dist * 0.14));
+      const ctrlY = Math.min(startY, endY) - Math.max(80, Math.min(200, dist * 0.3));
 
       const evalPos = (pRaw) => {
         const p = Math.max(0, Math.min(1, pRaw));
@@ -44514,13 +45009,13 @@ index.html
       };
 
       const t0 = performance.now();
-      const totalTailSpan = 0.24; // Đuôi trải dài theo quỹ đạo phía sau đầu
+      const totalTailSpan = 0.22;
 
       function frame(now) {
         const p = Math.min(1, (now - t0) / durationMs);
         const head = evalPos(p);
-        const headScale = 1.05 - head.t * 0.65;
-        const headOpacity = p > 0.86 ? Math.max(0.18, 1 - (p - 0.86) / 0.14) : 1;
+        const headScale = 1.06 - head.t * 0.56;
+        const headOpacity = p > 0.88 ? Math.max(0.2, 1 - (p - 0.88) / 0.12) : 1;
         headEl.style.transform = `translate3d(${head.x.toFixed(1)}px, ${head.y.toFixed(1)}px, 0) translate(-50%, -50%) scale(${headScale.toFixed(3)})`;
         headEl.style.opacity = headOpacity.toFixed(3);
 
@@ -44533,10 +45028,10 @@ index.html
             continue;
           }
           const pos = evalPos(tp);
-          const fadeHead = 1 - (i + 1) / (trailNodes.length + 1.4);
-          const fadeEnd = p > 0.82 ? Math.max(0, 1 - (p - 0.82) / 0.18) : 1;
-          const op = Math.max(0, fadeHead * 0.86 * fadeEnd);
-          const sc = Math.max(0.35, (1 - i * 0.08) * (1 - pos.t * 0.35));
+          const fadeHead = 1 - (i + 1) / (trailNodes.length + 1.35);
+          const fadeEnd = p > 0.84 ? Math.max(0, 1 - (p - 0.84) / 0.16) : 1;
+          const op = Math.max(0, fadeHead * 0.9 * fadeEnd);
+          const sc = Math.max(0.35, (1 - i * 0.09) * (1 - pos.t * 0.3));
           node.style.transform = `translate3d(${pos.x.toFixed(1)}px, ${pos.y.toFixed(1)}px, 0) translate(-50%, -50%) scale(${sc.toFixed(3)})`;
           node.style.opacity = op.toFixed(3);
         }
@@ -44552,21 +45047,34 @@ index.html
       requestAnimationFrame(frame);
     }
 
-    function resolveVisibleHeaderTarget(selector, fallbackId) {
-      const el = document.querySelector(selector) || (fallbackId ? document.getElementById(fallbackId) : null);
-      if (!el || !el.getBoundingClientRect) return null;
-      const rect = el.getBoundingClientRect();
-      if ((rect.width <= 0 && rect.height <= 0) || getComputedStyle(el).display === 'none' || getComputedStyle(el).visibility === 'hidden') {
-        return null;
+    function resolveVisibleHeaderTarget(selectors, fallbackId) {
+      const list = Array.isArray(selectors) ? selectors : [selectors];
+      for (let i = 0; i < list.length; i++) {
+        const el = document.querySelector(list[i]);
+        if (!el || !el.getBoundingClientRect) continue;
+        const rect = el.getBoundingClientRect();
+        const cs = getComputedStyle(el);
+        if ((rect.width > 0 || rect.height > 0) && cs.display !== 'none' && cs.visibility !== 'hidden') {
+          return { el, rect };
+        }
       }
-      return { el, rect };
+      if (fallbackId) {
+        const fb = document.getElementById(fallbackId);
+        if (fb && fb.getBoundingClientRect) {
+          const rect = fb.getBoundingClientRect();
+          if (rect.width > 0 || rect.height > 0) return { el: fb.closest('button') || fb, rect };
+        }
+      }
+      return null;
     }
 
     function animateFlyToCart(sourceEl, prodObj, variantObj, preRect, onDone) {
       try {
-        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const target = resolveVisibleHeaderTarget('button[data-nav="cart"]', 'cartBadge');
-        if (reduced || !target) {
+        const target = resolveVisibleHeaderTarget(
+          ['.header-main button[data-nav="cart"] .ico-wrap', '.header-main button[data-nav="cart"]', 'button[data-nav="cart"]'],
+          'cartBadge'
+        );
+        if (!target) {
           if (typeof onDone === 'function') onDone();
           return;
         }
@@ -44581,7 +45089,7 @@ index.html
         const endY = target.rect.top + target.rect.height / 2;
 
         const flyer = document.createElement('div');
-        flyer.className = 'lumora-fly-ball';
+        flyer.className = 'lumora-fly-dot is-cart';
         let imgSrc = '';
         if (variantObj && (variantObj.image || variantObj.img)) imgSrc = variantObj.image || variantObj.img;
         else if (prodObj && (prodObj.image || prodObj.img)) imgSrc = prodObj.image || prodObj.img;
@@ -44594,37 +45102,173 @@ index.html
         if (imgSrc) {
           flyer.innerHTML = `<img src="${esc(imgSrc)}" alt="" />`;
         } else {
-          flyer.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>`;
+          flyer.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>`;
         }
-        launchCometFlyer(flyer, startX, startY, endX, endY, { durationMs: 740, trailCount: 7, trailKind: 'cart' }, () => {
+        const bounceEl = target.el.closest('button') || target.el;
+        launchCometFlyer(flyer, startX, startY, endX, endY, { durationMs: 700, trailCount: 6, trailKind: 'cart' }, () => {
           if (typeof onDone === 'function') onDone();
-          triggerHeaderIconBounce(target.el, 'cartBadge');
+          triggerHeaderIconBounce(bounceEl, 'cartBadge');
         });
       } catch (err) {
         if (typeof onDone === 'function') onDone();
       }
     }
 
-    function animateFlyToFav(sourceEl, preRect) {
+    function animateFlyToFav(sourceEl, preRect, onDone) {
       try {
-        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        const target = resolveVisibleHeaderTarget('button[data-nav="account"][data-tab="favorites"]', 'favBadge');
-        if (!target) return;
+        const target = resolveVisibleHeaderTarget(
+          ['.header-main button[data-nav="account"][data-tab="favorites"] .ico-wrap', '.header-main button[data-nav="account"][data-tab="favorites"]'],
+          'favBadge'
+        );
+        if (!target) {
+          if (typeof onDone === 'function') onDone();
+          return;
+        }
         const sRect = preRect || ((sourceEl && sourceEl.getBoundingClientRect) ? sourceEl.getBoundingClientRect() : null);
-        if (!sRect || (sRect.width === 0 && sRect.height === 0)) return;
+        if (!sRect || (sRect.width === 0 && sRect.height === 0)) {
+          if (typeof onDone === 'function') onDone();
+          return;
+        }
         const startX = sRect.left + sRect.width / 2;
         const startY = sRect.top + sRect.height / 2;
         const endX = target.rect.left + target.rect.width / 2;
         const endY = target.rect.top + target.rect.height / 2;
 
         const heart = document.createElement('div');
-        heart.className = 'lumora-fly-heart';
-        heart.innerHTML = `<svg width="26" height="26" viewBox="0 0 24 24" fill="#DC2626" stroke="#FEF08A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>`;
-        launchCometFlyer(heart, startX, startY, endX, endY, { durationMs: 720, trailCount: 7, trailKind: 'heart' }, () => {
-          triggerHeaderIconBounce(target.el, 'favBadge');
+        heart.className = 'lumora-fly-dot is-heart';
+        heart.textContent = '❤️';
+        const bounceEl = target.el.closest('button') || target.el;
+        launchCometFlyer(heart, startX, startY, endX, endY, { durationMs: 690, trailCount: 6, trailKind: 'heart' }, () => {
+          if (typeof onDone === 'function') onDone();
+          triggerHeaderIconBounce(bounceEl, 'favBadge');
         });
-      } catch (err) {}
+      } catch (err) {
+        if (typeof onDone === 'function') onDone();
+      }
     }
+
+    /* --- 4. BẢNG PHỤ NHỎ (MINI POPOVER) CHỌN LOẠI/MẪU KHI BẤM GIỎ HÀNG BÊN NGOÀI --- */
+    function closeAllMiniPopovers() {
+      document.querySelectorAll('.prod-mini-popover').forEach((pop) => {
+        const card = pop.closest('.prod-card');
+        if (card) card.classList.remove('has-mini-popover');
+        if (pop.parentNode) pop.parentNode.removeChild(pop);
+      });
+    }
+
+    function openCardMiniPopover(triggerBtn, prod) {
+      const card = triggerBtn && triggerBtn.closest ? triggerBtn.closest('.prod-card') : null;
+      if (!card || !prod) return;
+
+      const existing = card.querySelector('.prod-mini-popover');
+      if (existing) {
+        closeAllMiniPopovers();
+        return;
+      }
+      closeAllMiniPopovers();
+
+      const vars = Array.isArray(prod.variants) ? prod.variants : [];
+      if (!vars.length) return;
+      let selVar = vars.find(x => (Number(x.stock) || 0) > 0) || vars[0];
+      let qty = 1;
+
+      const lang = (typeof currentLang !== 'undefined') ? currentLang : 'vi';
+      const lblPick = lang === 'en' ? 'Choose option' : (lang === 'cn' ? '选择款式' : 'Chọn loại / mẫu');
+      const lblAdd = lang === 'en' ? 'Add to cart' : (lang === 'cn' ? '加入购物车' : 'Thêm vào giỏ');
+      const lblOut = lang === 'en' ? 'Out of stock' : (lang === 'cn' ? '缺货' : 'Hết hàng');
+
+      const pop = document.createElement('div');
+      pop.className = 'prod-mini-popover';
+      pop.setAttribute('data-pid', prod.id);
+      pop.setAttribute('role', 'dialog');
+      pop.setAttribute('aria-label', lblPick);
+
+      function renderInner() {
+        const maxStock = Math.max(1, Number(selVar && selVar.stock) || 0);
+        const isOut = !selVar || (Number(selVar.stock) || 0) <= 0;
+        qty = Math.max(1, Math.min(maxStock, qty));
+
+        pop.innerHTML = `
+          <div class="pmp-head">
+            <div class="pmp-head-info">
+              <span class="pmp-lbl" data-no-i18n="1">${esc(lblPick)}</span>
+              <strong class="pmp-price">${fmt(selVar ? selVar.price : prod.price)}</strong>
+            </div>
+            <button type="button" class="pmp-close" data-pmp-act="close" aria-label="Đóng">×</button>
+          </div>
+          <div class="pmp-vars">
+            ${vars.map((v) => {
+              const vOut = (Number(v.stock) || 0) <= 0;
+              const isAct = selVar && selVar.id === v.id;
+              return `<button type="button" class="pmp-var-btn ${isAct ? 'active' : ''} ${vOut ? 'is-out' : ''}" data-pmp-act="pick" data-vid="${esc(v.id)}" ${vOut ? 'disabled' : ''} data-no-i18n="1">
+                ${v.color ? `<span class="pmp-dot" style="background:${esc(v.color)};"></span>` : ''}
+                <span>${esc(v.label)}</span>
+              </button>`;
+            }).join('')}
+          </div>
+          <div class="pmp-foot">
+            <div class="pmp-qty">
+              <button type="button" class="pmp-qty-btn" data-pmp-act="qty" data-delta="-1" aria-label="Giảm">−</button>
+              <span class="pmp-qty-val">${qty}</span>
+              <button type="button" class="pmp-qty-btn" data-pmp-act="qty" data-delta="1" aria-label="Tăng">+</button>
+            </div>
+            <button type="button" class="pmp-add-btn" data-pmp-act="add" ${isOut ? 'disabled' : ''} data-no-i18n="1">${esc(isOut ? lblOut : lblAdd)}</button>
+          </div>
+        `;
+      }
+
+      pop.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        const btn = ev.target.closest('[data-pmp-act]');
+        if (!btn) return;
+        ev.preventDefault();
+        const act = btn.getAttribute('data-pmp-act');
+        if (act === 'close') {
+          closeAllMiniPopovers();
+        } else if (act === 'pick') {
+          const vid = btn.getAttribute('data-vid');
+          const found = vars.find(x => x.id === vid);
+          if (found && (Number(found.stock) || 0) > 0) {
+            selVar = found;
+            qty = Math.min(qty, found.stock);
+            renderInner();
+          }
+        } else if (act === 'qty') {
+          const delta = parseInt(btn.getAttribute('data-delta'), 10) || 0;
+          const maxStock = Math.max(1, Number(selVar && selVar.stock) || 1);
+          qty = Math.max(1, Math.min(maxStock, qty + delta));
+          renderInner();
+        } else if (act === 'add') {
+          if (!selVar || (Number(selVar.stock) || 0) <= 0) return;
+          // Bắt tọa độ nút Thêm vào giỏ NGAY TRƯỚC khi đóng popover
+          const startRect = btn.getBoundingClientRect();
+          const cartKey = `${prod.id}__${selVar.id}`;
+          const existingCart = state.cart.find(c => (c.cartKey || `${c.id}__${c.variantId}`) === cartKey);
+          if (existingCart) existingCart.qty = Math.min(selVar.stock, existingCart.qty + qty);
+          else state.cart.push({ cartKey, id: prod.id, variantId: selVar.id, qty });
+          persist();
+          closeAllMiniPopovers();
+          animateFlyToCart(btn, prod, selVar, startRect, () => updateBadges());
+        }
+      });
+
+      renderInner();
+      card.classList.add('has-mini-popover');
+      card.appendChild(pop);
+    }
+
+    (function initMiniPopoverOutsideCloseV82() {
+      document.addEventListener('click', (e) => {
+        if (!document.querySelector('.prod-mini-popover')) return;
+        if (e.target && e.target.closest && (e.target.closest('.prod-mini-popover') || e.target.closest('[data-action="quick-pick-variant"]'))) {
+          return;
+        }
+        closeAllMiniPopovers();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeAllMiniPopovers();
+      });
+    })();
 
 
     /* V79: Tự động quét và xóa triệt để mọi text node thừa "Đang hiển thị index-..." nếu có */
@@ -44675,3 +45319,4 @@ index.html
   </script>
 
 </body></html>
+Đang hiển thị index.html.
